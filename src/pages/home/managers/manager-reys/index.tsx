@@ -32,7 +32,9 @@ import TripFuelSummary, { type TripFuel } from "./trip-fuel-summary"
 import EmptyLegPayModal, { EMPTY_LEG_PAY_MODAL_KEY, type EmptyLeg } from "./empty-leg-pay-modal"
 import ExtraPayModal, { EXTRA_PAY_MODAL_KEY, type ExtraPayTarget } from "./extra-pay-modal"
 import {
+    GPS_REBUILD_MODAL_KEY,
     GPS_SEQUENCE_MODAL_KEY,
+    GpsRebuildModal,
     GpsSequenceModal,
     isSwappable,
     LOGISTICS_IMPORT_MODAL_KEY,
@@ -108,6 +110,7 @@ export default function ManagerReys() {
     const { openModal: openMoveModal } = useModal(MOVE_TRIP_MODAL_KEY)
     const canReorder = useHasAction("manager_flights_control")
     const { openModal: openGpsSequence } = useModal(GPS_SEQUENCE_MODAL_KEY)
+    const { openModal: openGpsRebuild } = useModal(GPS_REBUILD_MODAL_KEY)
     const { openModal: openLogisticsImport } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
     const { swap, isPending: swapping } = useSwapOrders(tripId)
 
@@ -365,6 +368,12 @@ export default function ManagerReys() {
                                                 </Button>
                                             )}
                                             {canReorder && (
+                                                <Button variant="outline" disabled={locked} title={lockedTitle ?? t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
+                                                    <Route size={16} />
+                                                    {t("reys_order.rebuild_button")}
+                                                </Button>
+                                            )}
+                                            {canReorder && (
                                                 <Button variant="outline" title={t("reys_order.import_title")} onClick={openLogisticsImport}>
                                                     <Download size={16} />
                                                     {t("reys_order.import_button")}
@@ -402,6 +411,7 @@ export default function ManagerReys() {
             <MoveTripModal order={moveOrder} vehicle={trip?.vehicle} />
 
             <GpsSequenceModal tripId={tripId} />
+            <GpsRebuildModal tripId={tripId} />
             <LogisticsImportModal tripId={tripId} />
             <EmptyLegPayModal leg={payLeg} />
             <ExtraPayModal target={extraPay} />

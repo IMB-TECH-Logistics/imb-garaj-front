@@ -3818,6 +3818,14 @@
         "free_at": "Expected free"
     },
     "reys_order": {
+        "rebuild_button": "Rebuild from GPS",
+        "rebuild_title": "Rebuild trips from GPS",
+        "rebuild_hint": "For each trip the GPS loading and unloading stops are found; times, the point (if the place is imprecise), km, fuel and empty runs are recalculated. Review first, then apply.",
+        "rebuild_found": "{{found}}/{{total}} found",
+        "rebuild_changes": "{{count}} will change",
+        "rebuild_departed": "Departed",
+        "rebuild_unloading": "At unloading",
+        "rebuild_point": "place updated from GPS point",
         "gps_button": "GPS order",
         "gps_title": "Trip order by GPS",
         "gps_hint": "The vehicle's GPS track shows when each trip was loaded and unloaded. Only a reliable result is applied.",
