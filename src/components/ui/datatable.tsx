@@ -96,6 +96,8 @@ interface DataTableProps<TData> {
     clearSelectionTrigger?: any
     controlledRowSelection?: RowSelectionState
     onAllSelectedChange?: (allSelected: boolean) => void
+    /** Jadval oxiridagi qo'shimcha qator(lar), masalan «Jami» — TableRow'lar */
+    footer?: React.ReactNode
 }
 
 export function DataTable<TData>({
@@ -120,6 +122,7 @@ export function DataTable<TData>({
     viewAll,
     head,
     numeration = false,
+    footer,
     manualSorting = false,
     stickyHeader = true,
     stickyActions = true,
@@ -645,7 +648,7 @@ export function DataTable<TData>({
                                 </TableRow>
                             }
                         </TableBody>
-                        <TableFooter></TableFooter>
+                        <TableFooter>{footer}</TableFooter>
                     </Table>
                 :   null}
                 {data?.length === 0 && !loading ?

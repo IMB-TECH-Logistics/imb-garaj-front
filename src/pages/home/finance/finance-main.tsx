@@ -18,6 +18,7 @@ import { MonthlyReport, VehicleExpenses, useInvestors } from "./investor-report"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
+import { TotalsBreakdown, TotalsFooterRow, computeTotals } from "./totals"
 import { useTranslation } from "react-i18next"
 
 const FinanceStatisticMain = () => {
@@ -29,6 +30,7 @@ const FinanceStatisticMain = () => {
     const { openModal: openCreateModal, closeModal: closeCreateModal } =
         useModal("create")
     const { openModal: openDeleteModal } = useModal("delete")
+    const { openModal: openTotalsModal, closeModal: closeTotalsModal } = useModal("truck-totals")
     const currentTrip = getData<TripRow>(VEHICLES)
 
     const currentDate = new Date()
@@ -107,6 +109,8 @@ const FinanceStatisticMain = () => {
             totalInvestorExpense: round3(totalInvestorExpense),
         }
     }, [statisticsData])
+
+    const rowTotals = useMemo(() => computeTotals(statisticsData || []), [statisticsData])
 
     const columns = useCostCols()
     const investors = useInvestors()
@@ -191,6 +195,7 @@ const FinanceStatisticMain = () => {
                                 numeration
                                 viewAll
                                 onRowClick={handleRowClick}
+                                footer={statisticsData?.length ? <TotalsFooterRow totals={rowTotals} onClick={openTotalsModal} /> : null}
                             />
                         ),
                     },
@@ -208,6 +213,21 @@ const FinanceStatisticMain = () => {
                 <div className="max-h-[80vh] overflow-y-auto p-0.5">
                     <AddTransport />
                 </div>
+            </Modal>
+            <Modal
+                modalKey="truck-totals"
+                size="max-w-6xl"
+                classNameTitle="font-medium text-xl"
+                title={t("fin.totals.title", { defaultValue: "Jami: har bir summa qayerdan" })}
+            >
+                <TotalsBreakdown
+                    rows={statisticsData || []}
+                    totals={rowTotals}
+                    onTruck={(r) => {
+                        closeTotalsModal()
+                        handleRowClick(r)
+                    }}
+                />
             </Modal>
             <DeleteModal path={VEHICLES} id={currentTrip?.id} />
         </div>
