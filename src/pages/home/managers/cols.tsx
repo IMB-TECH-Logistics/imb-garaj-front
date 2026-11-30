@@ -16,23 +16,23 @@ const ACTIVITY_LABELS: Record<number, string> = {
 }
 
 const ACTIVITY_COLORS: Record<number, string> = {
-    1: "bg-green-500/10 text-green-600 border-transparent",
-    2: "bg-blue-500/10 text-blue-600 border-transparent",
-    3: "bg-orange-500/10 text-orange-600 border-transparent",
-    4: "bg-red-500/10 text-red-600 border-transparent",
-    5: "bg-yellow-500/10 text-yellow-600 border-transparent",
+    1: "bg-green-500/10 text-green-700 dark:text-green-400 border-transparent",
+    2: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-transparent",
+    3: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-transparent",
+    4: "bg-red-500/10 text-red-700 dark:text-red-400 border-transparent",
+    5: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-transparent",
 }
 
 const EMPTY_RUN_COLOR = "bg-slate-500/10 text-slate-600 border-transparent dark:text-slate-300"
 
 const REYS_STAGES: Record<number, { label: string; color: string }> = {
-    0: { label: "trips.managers.stage_waiting", color: "bg-gray-500/10 text-gray-500 border-transparent" },
-    1: { label: "trips.managers.stage_heading_to_load", color: "bg-sky-500/10 text-sky-600 border-transparent" },
-    5: { label: "trips.managers.stage_loading", color: "bg-amber-500/10 text-amber-600 border-transparent" },
-    6: { label: "trips.managers.stage_on_road", color: "bg-green-500/10 text-green-600 border-transparent" },
-    7: { label: "trips.managers.stage_unloading", color: "bg-violet-500/10 text-violet-600 border-transparent" },
-    2: { label: "trips.managers.stage_empty", color: "bg-gray-500/10 text-gray-500 border-transparent" },
-    3: { label: "trips.managers.stage_empty", color: "bg-gray-500/10 text-gray-500 border-transparent" },
+    0: { label: "trips.managers.stage_waiting", color: "bg-gray-500/10 text-gray-700 dark:text-gray-400 border-transparent" },
+    1: { label: "trips.managers.stage_heading_to_load", color: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-transparent" },
+    5: { label: "trips.managers.stage_loading", color: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-transparent" },
+    6: { label: "trips.managers.stage_on_road", color: "bg-green-500/10 text-green-700 dark:text-green-400 border-transparent" },
+    7: { label: "trips.managers.stage_unloading", color: "bg-violet-500/10 text-violet-700 dark:text-violet-400 border-transparent" },
+    2: { label: "trips.managers.stage_empty", color: "bg-gray-500/10 text-gray-700 dark:text-gray-400 border-transparent" },
+    3: { label: "trips.managers.stage_empty", color: "bg-gray-500/10 text-gray-700 dark:text-gray-400 border-transparent" },
 }
 
 const ACTIVE_ORDER_STATUSES = [1, 5, 6, 7]

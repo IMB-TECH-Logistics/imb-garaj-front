@@ -24,6 +24,7 @@ export default function Image({ className, src, ...props }: Props) {
                 className,
             )}
             src={src || placeHolderImg}
+            alt=""
             {...props}
         />
     )

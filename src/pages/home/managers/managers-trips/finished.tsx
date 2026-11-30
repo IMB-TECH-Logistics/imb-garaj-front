@@ -252,6 +252,7 @@ export default function FinishManagerTrips({ tab: tabProp, onTabChange }: { tab?
                                     ? URL.createObjectURL(endImage)
                                     : endImage
                             }
+                            alt=""
                             className="w-24 h-24 object-cover rounded-md"
                         />
                         <button

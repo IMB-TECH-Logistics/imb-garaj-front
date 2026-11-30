@@ -14,6 +14,10 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                     className,
                 )}
                 ref={ref}
+                aria-label={
+                    props["aria-label"] ??
+                    (props["aria-labelledby"] || props.id ? undefined : props.placeholder || props.title || undefined)
+                }
                 {...props}
             />
         )

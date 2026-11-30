@@ -54,6 +54,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             >
                 {type === "search" && (
                     <Search
+                        aria-hidden="true"
                         width={18}
                         className="absolute left-1 top-1/2 -translate-y-1/2 text-muted-foreground p-1 box-content cursor-pointer backdrop-blur z-1"
                     />
@@ -81,6 +82,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                         (type === "password" || !!suffix) && "pr-8",
                         className,
                     )}
+                    // GARAJ-05-UI-03: ko'rinadigan yorlig'i yo'q maydon uchun placeholder/title ekran o'qigichga nom bo'ladi
+                    aria-label={
+                        props["aria-label"] ??
+                        (props["aria-labelledby"] || props.id ? undefined : props.placeholder || props.title || undefined)
+                    }
                     {...props}
                     hidden={props.hidden}
                 />
