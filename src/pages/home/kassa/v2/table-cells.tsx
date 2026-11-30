@@ -7,6 +7,7 @@ import { fmtDate, CloseBreakdown, money, n } from "./api"
 
 export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" }) => {
     const x = n(v)
+    if (Math.round(x) === 0) return <span className="font-semibold tabular-nums whitespace-nowrap text-muted-foreground">0</span> // «±0» emas (GARAJ-06-UI-01)
     const sign = dir ? (dir === "in" ? "+" : "−") : x < 0 ? "−" : "+"
     const pos = dir ? dir === "in" : x >= 0
     return <span className={cn("font-semibold tabular-nums whitespace-nowrap", pos ? "text-green-600" : "text-destructive")}>{sign}{formatMoney(Math.abs(x))}</span>
