@@ -72,8 +72,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                     }),
                 )}
                 ref={ref}
+                // GARAJ-05-UI-02: matnsiz (faqat ikonli) tugma nomi — title bo'lsa shu
+                aria-label={props["aria-label"] ?? (!props.children && props.title ? props.title : undefined)}
                 {...props}
                 disabled={loading || disabled}
+                aria-busy={loading || undefined}
             >
                 {loading && (
                     <Spinner

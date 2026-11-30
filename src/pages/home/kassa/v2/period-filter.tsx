@@ -2,6 +2,7 @@ import { YearMonthRange } from "@/components/custom/year-month-range"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { endOfMonth, format, startOfMonth } from "date-fns"
 import { useEffect } from "react"
+import { todayDate } from "@/lib/today-iso"
 
 const DAY = "yyyy-MM-dd"
 
@@ -16,7 +17,7 @@ export const KassaPeriodFilter = () => {
 
     useEffect(() => {
         if (!from && !to) {
-            const now = new Date()
+            const now = todayDate()
             setRange(format(startOfMonth(now), DAY), format(endOfMonth(now), DAY), true)
         }
     }, [from, to])

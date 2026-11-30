@@ -1,3 +1,4 @@
+import { tashkentInputToIso } from "@/lib/today-iso"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
 import { FormMultiCombobox } from "@/components/form/multi-combobox"
@@ -103,7 +104,7 @@ const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx | null; 
                     v.kind === "office" ? { vehicles: [], category: v.category }
                     : v.kind === "vehicle" ? { vehicles: v.vehicles, category: null }
                     : { vehicles: v.vehicles ?? [], category: v.category ?? null }
-                const body = { amount: Number(v.amount), source: v.source || null, comment: v.comment || null, date: new Date(v.date.replace(" ", "T")).toISOString(), ...(out ? target : {}) }
+                const body = { amount: Number(v.amount), source: v.source || null, comment: v.comment || null, date: tashkentInputToIso(v.date), ...(out ? target : {}) }
                 const url = out ? KV2_EXPENSE : KV2_INCOME
                 const done = out ? t("fin.kv2.cash_out_done") : t("fin.kv2.cash_in_done")
                 if (editing) patch.mutate(`${url}/${editing.id}`, body, { onSuccess: () => toast.success(t("fin.kv2.income_updated")), onError: onErr })
@@ -197,7 +198,7 @@ const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
                     kontragent: kontragentId,
                     source: kontragent?.name ?? (v.income_type === "vst" ? "VST" : null),
                     comment: v.comment || null,
-                    date: new Date(v.date.replace(" ", "T")).toISOString(),
+                    date: tashkentInputToIso(v.date),
                 }
                 const done = () => {
                     refresh()

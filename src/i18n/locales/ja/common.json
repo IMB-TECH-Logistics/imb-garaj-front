@@ -1517,6 +1517,7 @@
         "errors": {
             "wrong_password": "パスワードが正しくありません",
             "generic": "エラーが発生しました",
+            "excel_failed": "Excelファイルをダウンロードできませんでした。もう一度お試しください",
             "select_tenant_first": "先にテナントを選択してください",
             "forbidden_desc": "お客様のロールにはこの操作の権限がありません。管理者にお問い合わせください。",
             "image_compress": "画像サイズの縮小に失敗しました。もう一度試すか、小さい画像をアップロードしてください。",
@@ -3803,6 +3804,10 @@
             "approved_at": "承認: {{date}} · {{name}}",
             "approve": "承認",
             "unapprove": "承認を取り消す",
+            "approve_confirm_title": "月次レポートを承認しますか？",
+            "approve_confirm_desc": "配分は取引先の勘定に記帳されます。後で「承認を取り消す」で元に戻せます。",
+            "unapprove_confirm_title": "承認を取り消しますか？",
+            "unapprove_confirm_desc": "取引先に記帳された配分が削除され、レポートは下書きに戻ります。",
             "approved_ok": "承認し、取引先に記帳しました",
             "unapproved_ok": "承認を取り消し、取引先の記帳を削除しました",
             "who": "配分先",

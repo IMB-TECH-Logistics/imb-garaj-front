@@ -14,6 +14,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, Send } from "lucide-react"
 import { ReactNode, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { OverviewState } from "../v2/overview-state"
 import VstGarageModal from "./garage-modal"
 import VstPayerReport from "./payer-report"
 import VstPaymentRequests from "./payment-requests"
@@ -63,8 +64,8 @@ const VstKassa = () => {
     const { openModal: openLedger } = useModal("vst-driver-ledger")
     const [ledgerDriver, setLedgerDriver] = useState<{ id: number; name: string } | null>(null)
 
-    const { data: overview } = useGet<VstOverview>(KASSA_OVERVIEW, { enabled: canSeeKassa })
-    const { data: summary } = useGet<VstSummary>(KASSA_SUMMARY, {
+    const { data: overview, isError: overviewError, refetch: refetchOverview } = useGet<VstOverview>(KASSA_OVERVIEW, { enabled: canSeeKassa })
+    const { data: summary, isError: summaryError, refetch: refetchSummary } = useGet<VstSummary>(KASSA_SUMMARY, {
         params: { from_date: search.from_date, to_date: search.to_date },
         enabled: canSeeKassa,
     })
@@ -104,6 +105,8 @@ const VstKassa = () => {
                     <CardContent className="p-3 flex flex-col gap-3 h-full min-h-0 overflow-y-auto">
                         <ParamDateRange from="from_date" to="to_date" addButtonProps={{ className: "w-full justify-start !bg-muted/50" }} />
 
+                        {overview && summary ? (
+                        <>
                         <Box>
                             <Line strong label={t("vst.total")} value={n(overview?.total)} />
                             <Line sub label={t("vst.garage")} value={n(overview?.garage.balance)} />
@@ -137,6 +140,10 @@ const VstKassa = () => {
                             <Line sub label={t("vst.garage")} value={n(summary?.residue.garage)} />
                             <Line sub label={t("vst.drivers")} value={n(summary?.residue.drivers)} />
                         </Box>
+                        </>
+                        ) : (
+                            <OverviewState bare error={overviewError || summaryError} onRetry={() => { void refetchOverview(); void refetchSummary() }} />
+                        )}
                         {!!summary?.payer_paid?.length && (
                             <Box>
                                 {summary.payer_paid.map((p) => (

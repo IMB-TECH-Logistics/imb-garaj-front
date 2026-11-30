@@ -28,6 +28,7 @@ import { Exp, SummaryPanel } from "./summary-panel"
 import { IzumiSummaryPanel } from "./summary-panel-izumi"
 import { useUser } from "@/constants/useUser"
 import { DriverHead, ExpensesHead } from "./view-head"
+import { OverviewState } from "./overview-state"
 
 type View = "kassa" | "requests" | "trips" | "driver" | "expenses"
 
@@ -49,7 +50,7 @@ const KassaV2 = () => {
         return plain + closes.size + reqs
     }, [txAll, reqData, tripsData])
     const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.length, kassa: txCount }
-    const { data: ov } = useOverview()
+    const { data: ov, isError: ovError, error: ovErr, refetch: refetchOv } = useOverview()
     const sm = ov?.summary
     const [view, setView] = useState<View>("trips")
     const [group, setGroup] = useState<string | null>(null)
@@ -109,7 +110,10 @@ const KassaV2 = () => {
 
     return (
         <div className={izumi ? "grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-3 lg:h-full min-h-0" : "grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-3 lg:h-full min-h-0"}>
-            <Panel sm={sm} ov={ov} drivers={drivers} from_date={from_date} view={view} driver={driver} lineProps={lineProps} expProps={expProps} expenseLines={expenseLines} setDriver={setDriver} setView={setView} />
+            {!ov ?
+                <OverviewState error={ovError} status={(ovErr as any)?.response?.status} onRetry={() => refetchOv()} />
+            :   <Panel sm={sm} ov={ov} drivers={drivers} from_date={from_date} view={view} driver={driver} lineProps={lineProps} expProps={expProps} expenseLines={expenseLines} setDriver={setDriver} setView={setView} />
+            }
 
             <div className="w-full min-w-0 lg:h-full min-h-0">
                 {view === "driver" && selected ?

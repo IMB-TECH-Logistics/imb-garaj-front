@@ -1,3 +1,4 @@
+import { formatTashkent } from "@/lib/today-iso"
 import { useHasAction } from "@/constants/useUser"
 import { useDelete } from "@/hooks/useDelete"
 import { buildQueryKey, getRequest, useGet } from "@/hooks/useGet"
@@ -225,9 +226,7 @@ export const money = (v: number | string | null | undefined) => {
 
 export const fmtDate = (iso: string | null | undefined) => {
     if (!iso) return "—"
-    const d = new Date(iso)
-    const p = (x: number) => String(x).padStart(2, "0")
-    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`
+    return formatTashkent(iso)
 }
 
 export const usePeriod = () => {

@@ -1520,6 +1520,7 @@
         "errors": {
             "wrong_password": "Parol xato",
             "generic": "Xatolik yuz berdi",
+            "excel_failed": "Excel faylni yuklab bo'lmadi. Qayta urinib ko'ring",
             "select_tenant_first": "Avval tenantni tanlang",
             "forbidden_desc": "Bu amal uchun rolingizda ruxsat yo‘q. Administratorga murojaat qiling.",
             "image_compress": "Rasm hajmini kichraytirishda muammo yuzaga keldi. Qayta urinib ko'ring yoki kichkina hajmli rasm yuklang!",
@@ -3816,6 +3817,10 @@
             "approved_at": "Tasdiqlangan: {{date}} · {{name}}",
             "approve": "Tasdiqlash",
             "unapprove": "Tasdiqni bekor qilish",
+            "approve_confirm_title": "Oylik hisobotni tasdiqlaysizmi?",
+            "approve_confirm_desc": "Taqsimot kontragentlar hisobiga yoziladi. Keyin uni «Tasdiqni bekor qilish» orqali qaytarish mumkin.",
+            "unapprove_confirm_title": "Tasdiqni bekor qilasizmi?",
+            "unapprove_confirm_desc": "Kontragentlarga yozilgan taqsimot yozuvlari olib tashlanadi va hisobot qoralama holatiga qaytadi.",
             "approved_ok": "Tasdiqlandi, kontragentlarga yozildi",
             "unapproved_ok": "Tasdiq bekor qilindi, kontragent yozuvlari olib tashlandi",
             "who": "Kimga",

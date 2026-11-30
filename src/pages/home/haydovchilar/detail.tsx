@@ -630,12 +630,14 @@ export default function HaydovchiDetail() {
                                     {formatMoneyText(balance)}
                                 </span>
                             </div>
+                            {overview.salary_due_uzs !== undefined && (
                             <div className="flex w-full gap-2 items-center justify-between">
                                 <span className="font-semibold">{t("fleet.drivers.salary_due")}</span>
                                 <span className={`text-xl font-bold tabular-nums ${salaryDue > 0 ? "text-amber-600" : salaryDue < 0 ? "text-red-500" : "text-muted-foreground"}`}>
                                     {formatMoneyText(salaryDue)}
                                 </span>
                             </div>
+                            )}
                         </div>
                     </div>
                 </div>

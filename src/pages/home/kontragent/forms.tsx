@@ -1,3 +1,4 @@
+import { todayIso } from "@/lib/today-iso"
 import { useState } from "react"
 import { FormCheckbox } from "@/components/form/checkbox"
 import { FormCombobox } from "@/components/form/combobox"
@@ -12,7 +13,6 @@ import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
-import { format } from "date-fns"
 import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -27,7 +27,7 @@ export const CONTRAGENT_CASH = "contragent-cash"
 export const CONTRAGENT_ENTRY_EDIT = "contragent-entry-edit"
 
 const MAX_AMOUNT = 10_000_000_000
-const today = () => format(new Date(), "yyyy-MM-dd")
+const today = () => todayIso()
 
 export const AddContragentForm = ({
     onCreated,

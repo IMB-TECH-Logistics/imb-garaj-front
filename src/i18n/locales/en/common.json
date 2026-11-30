@@ -1523,6 +1523,7 @@
         "errors": {
             "wrong_password": "Wrong password",
             "generic": "An error occurred",
+            "excel_failed": "Could not download the Excel file. Please try again",
             "select_tenant_first": "Select a tenant first",
             "forbidden_desc": "Your role does not have permission for this action. Contact the administrator.",
             "image_compress": "Failed to reduce the image size. Try again or upload a smaller image!",
@@ -3819,6 +3820,10 @@
             "approved_at": "Approved: {{date}} · {{name}}",
             "approve": "Approve",
             "unapprove": "Cancel approval",
+            "approve_confirm_title": "Approve the monthly report?",
+            "approve_confirm_desc": "The distribution will be posted to the contractors' accounts. You can reverse it later with \"Cancel approval\".",
+            "unapprove_confirm_title": "Cancel the approval?",
+            "unapprove_confirm_desc": "The distribution entries posted to contractors will be removed and the report returns to draft.",
             "approved_ok": "Approved and posted to counterparties",
             "unapproved_ok": "Approval cancelled, counterparty entries removed",
             "who": "To",

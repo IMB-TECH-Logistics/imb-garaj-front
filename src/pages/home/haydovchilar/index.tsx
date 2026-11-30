@@ -200,13 +200,19 @@ export default function HaydovchilarList() {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false })
-    const cols = useCols()
+    const allCols = useCols()
 
     const { data, isLoading } = useGet<DriverRow[]>(DRIVERS_LIST, {
         params: { search: search.driver_search },
     })
 
     const rows = data ?? []
+    // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga maydon javobda kelmaydi — 0 emas, ustun yashirin
+    const showSalary = !rows.length || rows.some((r) => r.salary_due_uzs !== undefined)
+    const cols = useMemo(
+        () => (showSalary ? allCols : allCols.filter((c: any) => c.accessorKey !== "salary_due_uzs")),
+        [allCols, showSalary],
+    )
 
     const hasControl = useHasAction("hr_drivers_control")
     const { openModal: openDismiss } = useModal(DISMISS_MODAL)

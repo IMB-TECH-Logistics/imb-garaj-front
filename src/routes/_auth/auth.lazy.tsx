@@ -52,11 +52,11 @@ function AuthComponent() {
     const langCode = LANGS.some((l) => l.code === lng) ? lng : lng.split("-")[0]
     const current = LANGS.find((l) => l.code === langCode) ?? LANGS[0]
 
-    const form = useForm<Form>({
-        disabled: isPending,
-    })
+    // GARAJ-06-AUTH-01: `disabled: isPending` xato kelgach maydon qiymatlarini formadan o'chirib yuborardi
+    const form = useForm<Form>()
 
     const onSubmit = form.handleSubmit((data) => {
+        if (isPending) return
         mutate(LOGIN, data, {
             onSuccess(res) {
                 localStorage.setItem("token", res.access)

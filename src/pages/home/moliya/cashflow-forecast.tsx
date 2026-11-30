@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next"
 import { useGet } from "@/hooks/useGet"
 import { FINANCE_FORECAST } from "@/constants/api-endpoints"
+import { todayIso } from "@/lib/today-iso"
 
 type ForecastPoint = {
     month: string
@@ -31,12 +32,18 @@ const fmt = (v: number) => {
 
 const fmtFull = (v: number, unit: string) => new Intl.NumberFormat("uz-UZ").format(Math.round(v)) + " " + unit
 
+// Server faqat oy nomini beradi (bugundan keyingi 1..N oy) — yilni Toshkent sanasidan hisoblaymiz
+const forecastYear = (index: number) => {
+    const [year, month] = todayIso().split("-").map(Number)
+    return year + Math.floor((month - 1 + index + 1) / 12)
+}
+
 function ForecastTooltip({ active, payload, label }: any) {
     const { t } = useTranslation()
     if (!active || !payload?.length) return null
     return (
         <div className="bg-popover/95 backdrop-blur-sm border rounded-lg px-3 py-2 shadow-xl text-xs space-y-1">
-            <p className="font-semibold text-foreground">{label} 2026</p>
+            <p className="font-semibold text-foreground">{label} {payload[0]?.payload?.year}</p>
             {payload.map((entry: any) => (
                 <div key={entry.dataKey} className="flex items-center gap-2">
                     <span className="size-2 rounded-full shrink-0" style={{ background: entry.stroke || entry.color }} />
@@ -50,12 +57,13 @@ function ForecastTooltip({ active, payload, label }: any) {
 
 export default function CashflowForecast() {
     const { t } = useTranslation()
-    const { data: raw } = useGet<ForecastPoint[]>(FINANCE_FORECAST)
+    const { data: raw, isError, isLoading } = useGet<ForecastPoint[]>(FINANCE_FORECAST)
 
     const data = useMemo(
         () =>
-            (raw ?? []).map((d) => ({
+            (raw ?? []).map((d, i) => ({
                 month: d.month,
+                year: forecastYear(i),
                 income: Number(d.income),
                 expense: Number(d.expense),
                 balance: Number(d.balance),
@@ -64,10 +72,9 @@ export default function CashflowForecast() {
         [raw],
     )
 
-    const minBalance = data.length ? Math.min(...data.map((d) => d.balance)) : 0
-    const hasCashGap = minBalance < 5_000_000
-
-    const cashGapMonths = data.filter((d) => d.balance < 5_000_000)
+    // Ma'lumot yo'q/xato/yuklanayotganda "Cash gap" ogohlantirishi chiqmaydi (soxta signal)
+    const minBalance = data.length ? Math.min(...data.map((d) => d.balance)) : null
+    const hasCashGap = !isError && minBalance !== null && minBalance < 5_000_000
 
     return (
         <div className="bg-card border rounded-xl overflow-hidden h-full flex flex-col">
@@ -83,6 +90,11 @@ export default function CashflowForecast() {
                 )}
             </div>
             <div className="flex-1 min-h-0 px-2 pb-2">
+                {isError || (!isLoading && !data.length) ? (
+                    <p className="h-full flex items-center justify-center text-xs text-muted-foreground" role="status">
+                        {isError ? t("messages.not_loaded") : t("messages.not_found")}
+                    </p>
+                ) : (
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data}>
                         <defs>
@@ -154,6 +166,7 @@ export default function CashflowForecast() {
                         />
                     </AreaChart>
                 </ResponsiveContainer>
+                )}
             </div>
         </div>
     )

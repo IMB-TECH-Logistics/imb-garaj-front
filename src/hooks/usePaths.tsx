@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import { ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { TFunction } from "i18next"
 
 export interface MenuItem {
     label: string
@@ -177,6 +178,10 @@ const GUARDED_EXTRA: Record<string, string | string[]> = {
     "/flights": ["manager_flights_view", "manager_flights_control", "accounting_view", "accounting_control"],
     // shared_warehouse UnitViewSet — APP_MODULES bo'yicha warehouse_view
     "/units": "warehouse_view",
+    // VehicleCashFlowViewSet (apps.checkout -> manager_cashflow) + selectable/vehicle, selectable/expense-category (_KASSA_MODULES)
+    "/vehicle-expenses": ["manager_cashflow_view", "manager_cashflow_control"],
+    // /manager/trips/<id>/ (apps.manager -> manager_flights)
+    "/monitoring/trips": ["manager_flights_view", "manager_flights_control"],
 }
 
 export const usePaths = () => {
@@ -187,6 +192,7 @@ export const usePaths = () => {
     const isSuperuser = data?.is_superuser
 
     const items = useItems()
+    const knownPaths = useKnownPaths()
     const disabledModules = data?.disabled_modules
 
     const isWarehouseOwner = useWarehouseOwner()
@@ -229,10 +235,10 @@ export const usePaths = () => {
 
     const deniedPaths = useMemo(
         () =>
-            collectPaths(items).filter(
+            knownPaths.filter(
                 (path) => !allowedPaths.some((allowed) => allowed === path),
             ),
-        [items, allowedPaths],
+        [knownPaths, allowedPaths],
     )
 
     const firstAllowedPath = useMemo(
@@ -272,18 +278,20 @@ export const usePaths = () => {
     }
 }
 
-export const useItems = () => {
-    const { t } = useTranslation()
-    const { data: me } = useUser()
-    const kassaV2 = me?.kassa_mode === "driver_cash" && me?.kassa_version === 2
-    const investorsV1 = me?.investor_version === 1 || import.meta.env.VITE_INVESTORS_V1 === "1"
-    const kontragentOn = investorsV1 || !!me?.kontragent_enabled
-    const bankOn = !!me?.bank_enabled
-    // Moliyaviy hisobot bo'limi faqat yangi moliya rejimidagi firmada (hozir Izumi).
-    // VST (investor_version=1) da backend kontragent_enabled=true qaytaradi — shuning uchun alohida yopamiz.
-    const finReportOn = !investorsV1 && !!me?.kontragent_enabled
-    return useMemo<MenuItem[]>(
-        () => [
+type MenuFlags = {
+    kassaV2: boolean
+    investorsV1: boolean
+    kontragentOn: boolean
+    bankOn: boolean
+    finReportOn: boolean
+}
+
+// GARAJ-05-UI-05: firma sozlamasi (kontragent/bank/investor rejimi) bilan menyudan olib tashlangan
+// sahifalar ham "ma'lum" yo'l — ular URL orqali ochilsa qobiq emas, "Ruxsat yo'q" ko'rsatiladi.
+const buildMenuItems = (
+    t: TFunction,
+    { kassaV2, investorsV1, kontragentOn, bankOn, finReportOn }: MenuFlags,
+): MenuItem[] => [
             {
                 label: t("nav.manager"),
                 icon: <User size={18} />,
@@ -543,7 +551,36 @@ export const useItems = () => {
                     },
                 ],
             },
-        ],
+        ]
+
+const ALL_FEATURES_ON = { kassaV2: false, kontragentOn: true, bankOn: true, finReportOn: true }
+
+export const useItems = () => {
+    const { t } = useTranslation()
+    const { data: me } = useUser()
+    const kassaV2 = me?.kassa_mode === "driver_cash" && me?.kassa_version === 2
+    const investorsV1 = me?.investor_version === 1 || import.meta.env.VITE_INVESTORS_V1 === "1"
+    const kontragentOn = investorsV1 || !!me?.kontragent_enabled
+    const bankOn = !!me?.bank_enabled
+    // Moliyaviy hisobot bo'limi faqat yangi moliya rejimidagi firmada (hozir Izumi).
+    // VST (investor_version=1) da backend kontragent_enabled=true qaytaradi — shuning uchun alohida yopamiz.
+    const finReportOn = !investorsV1 && !!me?.kontragent_enabled
+    return useMemo<MenuItem[]>(
+        () => buildMenuItems(t, { kassaV2, investorsV1, kontragentOn, bankOn, finReportOn }),
         [t, kassaV2, investorsV1, kontragentOn, bankOn, finReportOn],
+    )
+}
+
+// Menyu rejimidan qat'i nazar mavjud barcha sahifa yo'llari
+export const useKnownPaths = () => {
+    const { t } = useTranslation()
+    return useMemo(
+        () => [
+            ...new Set([
+                ...collectPaths(buildMenuItems(t, { ...ALL_FEATURES_ON, investorsV1: true })),
+                ...collectPaths(buildMenuItems(t, { ...ALL_FEATURES_ON, investorsV1: false })),
+            ]),
+        ],
+        [t],
     )
 }

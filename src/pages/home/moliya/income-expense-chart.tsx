@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/today-iso"
 import { useMemo } from "react"
 import {
     Bar,
@@ -40,7 +41,7 @@ const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep
 
 function isMonthRange(from?: string, to?: string) {
     if (!from || !to) return false
-    const fd = new Date(from), td = new Date(to)
+    const fd = parseDay(from), td = parseDay(to)
     return fd.getFullYear() === td.getFullYear() && fd.getMonth() === td.getMonth()
 }
 
@@ -76,8 +77,8 @@ export default function IncomeExpenseChart() {
     const monthName = (i: number) => t(`fin.months_short.${MONTH_KEYS[i]}`)
 
     const isDaily = isMonthRange(search?.from_date, search?.to_date)
-    const selectedMonth = isDaily ? new Date(search.from_date).getMonth() : null
-    const selectedYear = isDaily ? new Date(search.from_date).getFullYear() : null
+    const selectedMonth = isDaily ? parseDay(search.from_date).getMonth() : null
+    const selectedYear = isDaily ? parseDay(search.from_date).getFullYear() : null
 
     const { data: raw } = useGet<IncomeExpensePoint[]>(FINANCE_INCOME_EXPENSE, {
         params: { from_date: search?.from_date, to_date: search?.to_date },
@@ -86,7 +87,7 @@ export default function IncomeExpenseChart() {
     const chartData = useMemo(() => {
         const rows = raw ?? []
         return rows.map((r) => {
-            const d = new Date(r.date)
+            const d = parseDay(r.date)
             const name = isDaily
                 ? String(d.getDate())
                 : `${monthName(d.getMonth())}'${String(d.getFullYear()).slice(2)}`

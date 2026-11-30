@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { useTranslation } from "react-i18next"
 import { DateRange, SelectRangeEventHandler } from "react-day-picker";
 import { X } from "lucide-react";
@@ -91,8 +92,8 @@ export default function ParamDateRange({
         }
         if (isReversed) {
             const fallback = defaultValue ?? {
-                from: startOfMonth(new Date()),
-                to: endOfMonth(new Date()),
+                from: startOfMonth(todayDate()),
+                to: endOfMonth(todayDate()),
             };
             navigate({
                 search: {

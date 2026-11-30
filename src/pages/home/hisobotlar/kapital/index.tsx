@@ -1,3 +1,4 @@
+import { parseDay, todayDate } from "@/lib/today-iso"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
@@ -62,7 +63,7 @@ const M = ({ v, strong, className }: { v: Money; strong?: boolean; className?: s
     )
 }
 
-const thisMonth = () => startOfMonth(new Date())
+const thisMonth = () => startOfMonth(todayDate())
 
 // ---------- waterfall ----------
 type Bar_ = { name: string; base: number; value: number; delta: number; kind: "total" | "up" | "down" }
@@ -174,7 +175,7 @@ export default function KapitalPage() {
                 <>
                     <div className="grid gap-3 sm:grid-cols-3">
                         <Card><CardContent className="p-4">
-                            <div className="text-xs text-muted-foreground">Davr boshidagi kapital ({format(new Date(data.start.date), "dd.MM.yyyy")})</div>
+                            <div className="text-xs text-muted-foreground">Davr boshidagi kapital ({format(parseDay(data.start.date), "dd.MM.yyyy")})</div>
                             <div className="text-lg"><M v={startK.total} strong /></div>
                             <div className="text-xs text-muted-foreground">×0.88: <M v={startK.weighted} /></div>
                         </CardContent></Card>
@@ -184,7 +185,7 @@ export default function KapitalPage() {
                             <div className="text-xs text-muted-foreground">×0.88: <M v={data.change.weighted} /></div>
                         </CardContent></Card>
                         <Card><CardContent className="p-4">
-                            <div className="text-xs text-muted-foreground">Davr oxiridagi kapital ({format(new Date(data.end.date), "dd.MM.yyyy")})</div>
+                            <div className="text-xs text-muted-foreground">Davr oxiridagi kapital ({format(parseDay(data.end.date), "dd.MM.yyyy")})</div>
                             <div className="text-lg"><M v={endK.total} strong /></div>
                             <div className="text-xs text-muted-foreground">×0.88: <M v={endK.weighted} /></div>
                         </CardContent></Card>
