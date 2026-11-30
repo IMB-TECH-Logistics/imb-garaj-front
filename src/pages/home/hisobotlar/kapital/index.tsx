@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
@@ -62,7 +63,7 @@ const M = ({ v, strong, className }: { v: Money; strong?: boolean; className?: s
     )
 }
 
-const thisMonth = () => startOfMonth(new Date())
+const thisMonth = () => startOfMonth(todayDate())
 
 // ---------- waterfall ----------
 type Bar_ = { name: string; base: number; value: number; delta: number; kind: "total" | "up" | "down" }

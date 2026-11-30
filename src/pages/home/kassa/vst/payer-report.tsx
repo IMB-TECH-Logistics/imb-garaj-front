@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import Modal from "@/components/custom/modal"
@@ -43,7 +44,7 @@ const VstPayerReport = ({ switcher }: Props) => {
     const { openModal: openReject } = useModal("vst-report-reject")
     const { openModal: openDetail } = useModal("vst-report-detail")
 
-    const today = new Date()
+    const today = todayDate()
     const fromDate = search.from_date ?? format(startOfMonth(today), "yyyy-MM-dd")
     const toDate = search.to_date ?? format(today, "yyyy-MM-dd")
     const isPayerOnly = !profile?.is_superuser && !!profile?.actions?.includes("kassa_payer_view") &&

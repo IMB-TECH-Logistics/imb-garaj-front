@@ -1,3 +1,4 @@
+import { todayDate, todayIso } from "@/lib/today-iso"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -430,11 +431,11 @@ const TABS: { key: View; label: string }[] = [
 ]
 
 export default function QarzlarHisobot() {
-    const [date, setDate] = useState(new Date())
+    const [date, setDate] = useState(todayDate())
     const [view, setView] = useState<View>("debitor")
     const dateStr = format(date, "yyyy-MM-dd")
     const { data, isLoading, isError } = useGet<Report>("kontragent/reports/debts", { params: { date: dateStr } })
-    const isToday = dateStr === format(new Date(), "yyyy-MM-dd")
+    const isToday = dateStr === todayIso()
 
     const totalDeb = num(data?.debitor.total.total)
     const totalKre = num(data?.kreditor.total.total)
@@ -453,7 +454,7 @@ export default function QarzlarHisobot() {
                     <Button variant="outline" size="icon" onClick={() => setDate((d) => addDays(d, 1))}>
                         <ChevronRight className="h-4 w-4" />
                     </Button>
-                    <Button variant="outline" size="sm" disabled={isToday} onClick={() => setDate(new Date())}>
+                    <Button variant="outline" size="sm" disabled={isToday} onClick={() => setDate(todayDate())}>
                         Bugun
                     </Button>
                 </div>

@@ -1,3 +1,4 @@
+import { toTashkentInput } from "@/lib/today-iso"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { errorText } from "./api"
@@ -8,9 +9,7 @@ export const useAmountRules = () => {
 }
 
 export const toLocalInput = (iso: string) => {
-    const d = new Date(iso)
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
-    return d.toISOString().slice(0, 16)
+    return toTashkentInput(iso)
 }
 
 export const onErr = (e: unknown) => toast.error(errorText(e))

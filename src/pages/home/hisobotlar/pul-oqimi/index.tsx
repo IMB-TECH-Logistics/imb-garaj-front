@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
@@ -47,7 +48,7 @@ const M = ({ v, strong }: { v: Money; strong?: boolean }) => {
     )
 }
 
-const thisMonth = () => format(startOfMonth(new Date()), "yyyy-MM-dd")
+const thisMonth = () => format(startOfMonth(todayDate()), "yyyy-MM-dd")
 const MONTHS = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"]
 
 const Kpi = ({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: Money; tone?: string }) => (
