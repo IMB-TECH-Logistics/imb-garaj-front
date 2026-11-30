@@ -420,6 +420,7 @@
         "vehicle_number": "Vehicle Number",
         "optional_comment": "Comment (optional)",
         "tariff_no": "no tariff",
+        "salary_missing": "no salary — set the tariff",
         "company_code": "Company Code",
         "client_percent": "Percent (%)",
         "amount_total": "Amount",
@@ -1630,7 +1631,14 @@
         },
         "debtor": {
             "owed_to_us": "Owed to us",
-            "we_owe": "We owe"
+            "we_owe": "We owe",
+            "empty": "No data",
+            "load_error": "Failed to load — please try again",
+            "loading": "Loading..."
+        },
+        "investor": {
+            "empty_title": "No data",
+            "empty_text": "Investor figures are not yet connected to real reports. Sample numbers are not shown."
         },
         "common": {
             "days_n": "{{count}} days",

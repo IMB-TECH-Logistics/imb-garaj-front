@@ -6,7 +6,7 @@ import { DRIVERS_OVERVIEW } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { formatMoney } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
-import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
+import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
@@ -108,12 +108,27 @@ const useOrderCols = () => {
                 accessorKey: "salary_tariff_uzs",
                 cell: ({ row }) => {
                     const v = row.original.salary_tariff_uzs
-                    if (v == null)
-                        return (
-                            <Badge variant="destructive" className="w-fit whitespace-nowrap">
-                                {t("form.tariff_no")}
-                            </Badge>
-                        )
+                    if (v == null) {
+                        const o = row.original
+                        // G-10: tarifsiz reys — oylik yaratilmaydi; belgi tarif sahifasini shu yo'nalish bo'yicha ochadi
+                        if (o.salary_tariff_missing)
+                            return (
+                                <Link
+                                    to="/driver-salaries"
+                                    search={{
+                                        sf_unpriced: "1",
+                                        ...(o.loading ? { sf_viloyat: String(o.loading) } : {}),
+                                    }}
+                                    onClick={(e) => e.stopPropagation()}
+                                    title={t("form.salary_missing")}
+                                >
+                                    <Badge variant="destructive" className="w-fit whitespace-nowrap cursor-pointer">
+                                        {t("form.salary_missing")}
+                                    </Badge>
+                                </Link>
+                            )
+                        return <span className="text-muted-foreground">—</span>
+                    }
                     return (
                         <span className="tabular-nums">{formatMoney(num(v))}</span>
                     )

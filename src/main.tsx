@@ -48,6 +48,16 @@ const queryClient = new QueryClient({
         },
     }),
     mutationCache: new MutationCache({
+        // Kassa/hisob yozuvi (checkout/*) o'zgargach moliya sahifasi (finance/*) keshi eskirmasin:
+        // refetchOnMount o'chiq, shuning uchun nofaol so'rovlar ham darhol bekor qilinadi (refetchType: "all").
+        onSuccess: (_data, variables) => {
+            const url = typeof variables === "string" ? variables : (variables as { url?: unknown } | undefined)?.url
+            if (typeof url !== "string" || !url.startsWith("checkout/")) return
+            queryClient.invalidateQueries({
+                predicate: (q) => typeof q.queryKey[0] === "string" && q.queryKey[0].startsWith("finance/"),
+                refetchType: "all",
+            })
+        },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         onError: (error: any, _variables, _context, mutation) => {
             const status = error?.response?.status

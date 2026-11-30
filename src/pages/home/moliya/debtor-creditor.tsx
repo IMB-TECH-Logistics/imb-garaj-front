@@ -10,39 +10,22 @@ type Entry = { name: string; amount: number; days: number; note?: string }
 type PartnerItem = { id: number; name: string; amount: string | number; days: number; note: string }
 type PartnerResponse = { results: PartnerItem[]; total: string | number }
 
-// TODO: vaqtinchalik default data — backend tayyor bo'lgach olib tashlash kerak
-const DEFAULT_DEBTORS: Entry[] = [
-    { name: "Кола", amount: 601_117_470, days: 42 },
-    { name: "Coca Cola PRO", amount: 34_753_767.44, days: 27 },
-    { name: "CocaCola", amount: 28_684_876.64, days: 27 },
-    { name: "TAPO disk", amount: 21_789_240, days: 42 },
-    { name: "Coca Cola Shosh", amount: 2_718_367, days: 27 },
-]
-
-const DEFAULT_CREDITORS: Entry[] = [
-    { name: "Mantella", amount: 3_568_590, days: 42 },
-    { name: "Aqua-Products", amount: 1_511_112, days: 42 },
-    { name: "Dinay", amount: 1_203_896, days: 42 },
-    { name: "Evita", amount: 591_304, days: 42 },
-    { name: "Family", amount: 566_667, days: 42 },
-    { name: "RC Cola", amount: 380_000, days: 31 },
-]
-
-function usePartners(url: string, fallback: Entry[]): Entry[] {
+function usePartners(url: string) {
     const search: any = useSearch({ strict: false })
-    const { data } = useGet<PartnerResponse>(url, {
+    const { data, isLoading, isError } = useGet<PartnerResponse>(url, {
         params: { from_date: search?.from_date, to_date: search?.to_date },
     })
-    return useMemo(() => {
-        const results = data?.results ?? []
-        if (!results.length) return fallback
-        return results.map((r) => ({
-            name: r.name,
-            amount: Number(r.amount),
-            days: r.days,
-            note: r.note,
-        }))
-    }, [data, fallback])
+    const entries = useMemo<Entry[]>(
+        () =>
+            (data?.results ?? []).map((r) => ({
+                name: r.name,
+                amount: Number(r.amount),
+                days: r.days,
+                note: r.note,
+            })),
+        [data],
+    )
+    return { entries, isLoading, isError }
 }
 
 const fmt = (v: number) => new Intl.NumberFormat("uz-UZ").format(Math.round(v))
@@ -60,7 +43,17 @@ function StatusDot({ days }: { days: number }) {
     )
 }
 
-function EntryList({ entries, variant }: { entries: Entry[]; variant: "income" | "expense" }) {
+function EntryList({
+    entries,
+    variant,
+    isLoading,
+    isError,
+}: {
+    entries: Entry[]
+    variant: "income" | "expense"
+    isLoading: boolean
+    isError: boolean
+}) {
     const { t } = useTranslation()
     const total = entries.reduce((s, e) => s + e.amount, 0)
     const isIncome = variant === "income"
@@ -73,6 +66,20 @@ function EntryList({ entries, variant }: { entries: Entry[]; variant: "income" |
                 </span>
             </div>
             <div className="flex-1 overflow-y-auto">
+                {(isLoading || isError || entries.length === 0) && (
+                    <div
+                        className={cn(
+                            "px-4 py-6 text-center text-xs",
+                            isError ? "text-destructive" : "text-muted-foreground",
+                        )}
+                    >
+                        {isLoading
+                            ? t("fin.debtor.loading")
+                            : isError
+                              ? t("fin.debtor.load_error")
+                              : t("fin.debtor.empty")}
+                    </div>
+                )}
                 {entries.map((e, i) => (
                     <div key={i} className="px-4 py-2 border-b border-border/40 hover:bg-muted/30 transition-colors flex items-start gap-2">
                         <StatusDot days={e.days} />
@@ -99,13 +106,13 @@ function EntryList({ entries, variant }: { entries: Entry[]; variant: "income" |
 }
 
 export function DebtorCard() {
-    const entries = usePartners(FINANCE_DEBTORS, DEFAULT_DEBTORS)
-    return <EntryList entries={entries} variant="income" />
+    const { entries, isLoading, isError } = usePartners(FINANCE_DEBTORS)
+    return <EntryList entries={entries} variant="income" isLoading={isLoading} isError={isError} />
 }
 
 export function CreditorCard() {
-    const entries = usePartners(FINANCE_CREDITORS, DEFAULT_CREDITORS)
-    return <EntryList entries={entries} variant="expense" />
+    const { entries, isLoading, isError } = usePartners(FINANCE_CREDITORS)
+    return <EntryList entries={entries} variant="expense" isLoading={isLoading} isError={isError} />
 }
 
 export default function DebtorCreditor() {
