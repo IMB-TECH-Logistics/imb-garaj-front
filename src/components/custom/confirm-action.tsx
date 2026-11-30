@@ -1,4 +1,4 @@
-import { ReactElement, cloneElement, useState } from "react"
+import { ReactElement, cloneElement, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Button } from "../ui/button"
 import {
@@ -25,11 +25,27 @@ export default function ConfirmAction({
 }) {
     const { t } = useTranslation()
     const [open, setOpen] = useState(false)
+    // Oyna yopilganda fokus chaqirgan tugmaga qaytsin (trigger DialogTrigger emas).
+    const opener = useRef<HTMLElement | null>(null)
     return (
         <>
-            {cloneElement(trigger, { onClick: () => setOpen(true) })}
+            {cloneElement(trigger, {
+                onClick: () => {
+                    opener.current = document.activeElement as HTMLElement | null
+                    setOpen(true)
+                },
+            })}
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="max-w-md">
+                <DialogContent
+                    className="max-w-md"
+                    onCloseAutoFocus={(e) => {
+                        const el = opener.current
+                        if (el && el.isConnected) {
+                            e.preventDefault()
+                            el.focus()
+                        }
+                    }}
+                >
                     <DialogHeader>
                         <DialogTitle>{title}</DialogTitle>
                         <DialogDescription>{description}</DialogDescription>
