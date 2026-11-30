@@ -265,7 +265,9 @@
         "expand": "Kattalashtirish",
         "prev": "Oldingi",
         "next": "Keyingi",
-        "info": "Ma'lumot"
+        "info": "Ma'lumot",
+        "search_chats": "Suhbatlarni qidirish",
+        "question_input": "Savol kiritish"
     },
     "messages": {
         "reverse_salary_hint": "Kassa va haydovchi oylik farqi qaytariladi, reyslar yana 'Berilmagan' bo'ladi.",

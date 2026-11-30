@@ -349,7 +349,8 @@ export default function HaydovchiDetail() {
 
     const allAylanmaCols = useAylanmaCols()
     // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga driver_earnings/salary_unpaid_uzs kelmaydi — 0 emas, ustun yashirin
-    const showTripSalary = !trips?.length || trips.some((r) => r.driver_earnings !== undefined)
+    // reys yo'q bo'lsa ham oylik ustunlari ko'rsatilmaydi (bo'sh jadvalda "—" qolmasin)
+    const showTripSalary = !!trips?.length && trips.some((r) => r.driver_earnings !== undefined)
     const aylanmaCols = useMemo(
         () => (showTripSalary ? allAylanmaCols : allAylanmaCols.filter((c: any) => c.accessorKey !== "driver_earnings" && c.id !== "salary_status")),
         [allAylanmaCols, showTripSalary],

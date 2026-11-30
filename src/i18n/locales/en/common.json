@@ -265,7 +265,9 @@
         "expand": "Expand",
         "prev": "Previous",
         "next": "Next",
-        "info": "Info"
+        "info": "Info",
+        "search_chats": "Search chats",
+        "question_input": "Question input"
     },
     "messages": {
         "reverse_salary_hint": "The cash desk and the driver's salary difference are restored; the trips become unpaid again.",

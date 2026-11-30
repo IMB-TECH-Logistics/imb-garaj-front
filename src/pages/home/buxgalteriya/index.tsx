@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import Modal from "@/components/custom/modal"
 import { DataTable } from "@/components/ui/datatable"
 import { MANAGERS_RUNS } from "@/constants/api-endpoints"
@@ -25,7 +26,7 @@ const BuxgalteriyaPage = () => {
     const { openModal } = useModal("edit-reys")
     const { openModal: openExcelModal } = useBuxgalteriyaExcelModal()
 
-    const currentDate = new Date()
+    const currentDate = todayDate()
     const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1)
     const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0)
     const defaultDateRange =

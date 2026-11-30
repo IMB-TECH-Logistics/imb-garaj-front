@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamDateRange, {
     isReversedRange,
@@ -24,7 +25,7 @@ export default function FlightsPage() {
 
     const { openModal: openExcelModal } = useBuxgalteriyaExcelModal()
 
-    const currentDate = new Date()
+    const currentDate = todayDate()
     const startOfMonth = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),

@@ -1,4 +1,4 @@
-import { todayDate } from "@/lib/today-iso"
+import { parseDay, todayDate } from "@/lib/today-iso"
 import { useTranslation } from "react-i18next"
 import { DateRange, SelectRangeEventHandler } from "react-day-picker";
 import { X } from "lucide-react";
@@ -125,8 +125,8 @@ export default function ParamDateRange({
     }, [fromDateString, toDateString]);
 
     const parsedDate: DateRange | undefined = {
-        from: isValidDateParam(fromDateString) ? new Date(fromDateString) : undefined,
-        to: isValidDateParam(toDateString) ? new Date(toDateString) : undefined,
+        from: isValidDateParam(fromDateString) ? parseDay(fromDateString!) : undefined,
+        to: isValidDateParam(toDateString) ? parseDay(toDateString!) : undefined,
     };
 
     const handleOnChange = (range: DateRange | undefined) => {

@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -208,7 +209,7 @@ const SectionTable = ({
     )
 }
 
-const thisMonth = () => format(startOfMonth(new Date()), "yyyy-MM-dd")
+const thisMonth = () => format(startOfMonth(todayDate()), "yyyy-MM-dd")
 
 export default function BalancePage() {
     const { t } = useTranslation()
