@@ -420,6 +420,7 @@
         "vehicle_number": "車両番号",
         "optional_comment": "コメント（任意）",
         "tariff_no": "料金未設定",
+        "salary_missing": "給与なし — 料金を設定",
         "company_code": "会社コード",
         "client_percent": "割合 (%)",
         "amount_total": "金額",
@@ -1624,7 +1625,14 @@
         },
         "debtor": {
             "owed_to_us": "未収金",
-            "we_owe": "未払金"
+            "we_owe": "未払金",
+            "empty": "データなし",
+            "load_error": "読み込めませんでした。再試行してください",
+            "loading": "読み込み中..."
+        },
+        "investor": {
+            "empty_title": "データなし",
+            "empty_text": "投資家指標はまだ実データに接続されていません。サンプル数値は表示しません。"
         },
         "common": {
             "days_n": "{{count}}日",
