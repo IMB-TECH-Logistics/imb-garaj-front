@@ -29,6 +29,7 @@ import {
     Paged,
     n,
     STATUS,
+    useAllRequests,
     useKassaPost,
     useKassaRoles,
     usePeriod,
@@ -82,7 +83,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     const { data, isLoading } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params })
     const vst = useVstFinance()
     const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle
-    const { data: reqData } = useGet<Paged<KassaRequest>>(KV2_REQUESTS, { params: { status: `${STATUS.PENDING},${STATUS.REJECTED}`, page_size: 1000 } })
+    const reqData = useAllRequests()
     const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
     const reqs = useMemo(() => looseRequests(reqData?.results, tripsData), [reqData, tripsData])
     const pendingCount = reqs.filter((q) => q.status === STATUS.PENDING).length

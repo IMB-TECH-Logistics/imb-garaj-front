@@ -5,6 +5,7 @@ import { buildQueryKey, getRequest, useGet } from "@/hooks/useGet"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useQueries, useQueryClient } from "@tanstack/react-query"
+import { useMemo } from "react"
 import { useSearch } from "@tanstack/react-router"
 import i18n from "@/i18n/i18n"
 
@@ -269,6 +270,28 @@ export const useAllPeriodTx = (period: { from_date?: string; to_date?: string })
     })
     if (!first || !rest) return undefined
     return [...first.results, ...rest]
+}
+
+const REQ_PAGE_SIZE = 1000
+
+/** Kutilayotgan/rad etilgan so'rovlarning HAMMASI (1000 da kesilmaydi): birinchi sahifa + qolgan sahifalar (GARAJ-02-UI-161 / 05-UI-66). */
+export const useAllRequests = (): { results: KassaRequest[] } | undefined => {
+    const params = { status: `${STATUS.PENDING},${STATUS.REJECTED}`, page_size: REQ_PAGE_SIZE }
+    const { data: first } = useGet<Paged<KassaRequest>>(KV2_REQUESTS, { params })
+    const extraPages = Math.max((first?.total_pages ?? 1) - 1, 0)
+    const rest = useQueries({
+        queries: Array.from({ length: extraPages }, (_, i) => {
+            const pageParams = { ...params, page: i + 2 }
+            return {
+                queryKey: buildQueryKey(KV2_REQUESTS, pageParams),
+                queryFn: (): Promise<Paged<KassaRequest>> => getRequest(KV2_REQUESTS, { params: pageParams }),
+                staleTime: 1000 * 5 * 60,
+            }
+        }),
+        combine: (results) => (results.every((r) => r.data) ? results.flatMap((r) => r.data!.results) : undefined),
+    })
+    const memo = useMemo(() => (first && rest ? { results: [...first.results, ...rest] } : undefined), [first, rest])
+    return memo
 }
 
 export type ExpenseByCategory = { id: number | null; name: string | null; code: string | null; amount: number | string }
