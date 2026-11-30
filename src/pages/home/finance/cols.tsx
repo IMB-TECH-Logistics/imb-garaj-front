@@ -161,6 +161,7 @@ export const useCostCols = () => {
             {
                 header: t("fin.cols.trip_profit"),
                 id: "profit",
+                accessorFn: (r) => toNum(r.income) - toNum(r.expense),
                 enableSorting: true,
                 cell: ({ row }) => {
                     const profit = round3(toNum(row.original.income) - toNum(row.original.expense))
@@ -180,6 +181,8 @@ export const useCostCols = () => {
             {
                 header: t("fin.cols.net_profit"),
                 id: "net",
+                accessorFn: (r) =>
+                    toNum(r.income) - toNum(r.expense) - (toNum(r.vehicle_expense) - toNum(r.investor_expense)),
                 enableSorting: true,
                 cell: ({ row }) => {
                     const net = round3(
