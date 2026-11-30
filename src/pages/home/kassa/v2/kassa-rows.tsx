@@ -43,6 +43,13 @@ export const requestKindFilter = (r: KassaRequest) => {
 export const mergeCloses = (list: KassaRow[], closeLabel: string): KassaRow[] => {
     const seen = new Set<number>()
     const out: KassaRow[] = []
+    // aylanma qatori qoldig'i = ichidagi tranzaksiyalardan (created, id) bo'yicha oxirgisining server qoldig'i
+    const latest = new Map<number, KassaRow>()
+    for (const r of list) {
+        if (!r.close || r.req) continue
+        const p = latest.get(r.close.id)
+        if (!p || r.created > p.created || (r.created === p.created && r.id > p.id)) latest.set(r.close.id, r)
+    }
     for (const r of list) {
         if (!r.close) {
             out.push(r)
@@ -51,7 +58,7 @@ export const mergeCloses = (list: KassaRow[], closeLabel: string): KassaRow[] =>
         if (seen.has(r.close.id)) continue
         seen.add(r.close.id)
         const net = n(r.close.net)
-        out.push({ ...r, amount: String(Math.abs(net)), dir: net >= 0 ? "in" : "out", kind_label: closeLabel, expense_type: null })
+        out.push({ ...r, balance: latest.get(r.close.id)?.balance ?? r.balance, amount: String(Math.abs(net)), dir: net >= 0 ? "in" : "out", kind_label: closeLabel, expense_type: null })
     }
     return out
 }
