@@ -150,7 +150,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                 id: "status",
                 cell: ({ row }) => {
                     const tr = row.original
-                    const [label, variant] = TRIP_STATUS[tr.status]
+                    const [label, variant] = TRIP_STATUS[tr.status] ?? [String(tr.status), "secondary"]
                     return (
                         <div className="flex flex-col gap-0.5">
                             <Badge variant={variant} className="w-fit whitespace-nowrap">{t(label)}</Badge>
@@ -220,7 +220,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
             tableWrapperClassName="flex-1 min-h-0 overflow-auto"
             rowAction={(tr: KassaTrip) => {
                 const av = tr.avans_request
-                if (av && av.status === STATUS.REJECTED) return av.can_unreject ? undoBtn(av) : null
+                if (av && av.status === STATUS.REJECTED && tr.status !== "yopilmoqda") return av.can_unreject ? undoBtn(av) : null
                 if (tr.status === "rad_etildi" && tr.close_request?.can_unreject) return undoBtn(tr.close_request)
                 if (av && cashier) {
                     return (
@@ -243,7 +243,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                     return q?.reverse_tx ? <TableActions onUndo={() => onReverse({ ...requestRow(q), id: q.reverse_tx as number })} /> : null
                 }
                 const ready = tr.status === "yopilmoqda"
-                return (
+                const closeBtn = (
                     <Button
                         size="sm"
                         variant={ready ? "default" : "outline"}
@@ -255,6 +255,9 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                         {t("fin.kv2.close_btn")}
                     </Button>
                 )
+                // Avans rad etilgan, lekin reys yopishga tayyor — «Yopish» ham ko'rinsin (GARAJ-06-KASSA-02)
+                if (av && av.status === STATUS.REJECTED && av.can_unreject) return <div className="flex items-center justify-end gap-1">{undoBtn(av)}{closeBtn}</div>
+                return closeBtn
             }}
             head={
                 <Head
