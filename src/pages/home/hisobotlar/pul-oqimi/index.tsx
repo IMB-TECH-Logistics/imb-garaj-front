@@ -1,4 +1,4 @@
-import { todayDate } from "@/lib/today-iso"
+import { parseDay, todayDate } from "@/lib/today-iso"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
@@ -81,8 +81,8 @@ export default function PulOqimiPage() {
     const [open, setOpen] = useState<Record<string, boolean>>({})
     const month = date.slice(0, 7)
     const { data: r, isLoading, isError } = useGet<Report>("kontragent/reports/cash-flow", { params: { month } })
-    const shift = (n: number) => setDate(format(addMonths(startOfMonth(new Date(date)), n), "yyyy-MM-dd"))
-    const d = new Date(date)
+    const shift = (n: number) => setDate(format(addMonths(startOfMonth(parseDay(date)), n), "yyyy-MM-dd"))
+    const d = parseDay(date)
     const monthLabel = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`
 
     const renderLine = (l: Line, id: string) => {

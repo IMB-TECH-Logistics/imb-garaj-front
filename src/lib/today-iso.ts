@@ -50,3 +50,9 @@ export function tashkentInputToIso(value: string) {
     const v = value.replace(" ", "T")
     return new Date(`${v.length === 16 ? `${v}:00` : v}+05:00`).toISOString()
 }
+
+/** "yyyy-MM-dd" (yoki ISO boshi) ni mahalliy yarim tunga aylantiradi — `new Date("yyyy-MM-dd")` UTC yarim tun bo'lib, manfiy mintaqada oldingi kunga tushadi. */
+export function parseDay(value: string) {
+    const [y, m, d] = value.slice(0, 10).split("-").map(Number)
+    return new Date(y, m - 1, d)
+}
