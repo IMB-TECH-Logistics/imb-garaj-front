@@ -10,7 +10,7 @@ import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, TrendingDown, TrendingUp, Wrench } from "lucide-react"
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import ParamYearMonth from "@/components/as-params/year-month-range"
 import { useCostCols, OwnerStatistic } from "./cols"
@@ -18,7 +18,7 @@ import { MonthlyReport, VehicleExpenses, useInvestors } from "./investor-report"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
-import { TotalsBreakdown, TotalsFooterRow, computeTotals } from "./totals"
+import { TotalDetail, TotalKey, TotalsFooterRow, computeTotals } from "./totals"
 import { useTranslation } from "react-i18next"
 
 const FinanceStatisticMain = () => {
@@ -111,6 +111,11 @@ const FinanceStatisticMain = () => {
     }, [statisticsData])
 
     const rowTotals = useMemo(() => computeTotals(statisticsData || []), [statisticsData])
+    const [totalCol, setTotalCol] = useState<TotalKey | null>(null)
+    const openTotal = (key: TotalKey) => {
+        setTotalCol(key)
+        openTotalsModal()
+    }
 
     const columns = useCostCols()
     const investors = useInvestors()
@@ -195,7 +200,7 @@ const FinanceStatisticMain = () => {
                                 numeration
                                 viewAll
                                 onRowClick={handleRowClick}
-                                footer={statisticsData?.length ? <TotalsFooterRow totals={rowTotals} onClick={openTotalsModal} /> : null}
+                                footer={statisticsData?.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
                             />
                         ),
                     },
@@ -218,16 +223,19 @@ const FinanceStatisticMain = () => {
                 modalKey="truck-totals"
                 size="max-w-6xl"
                 classNameTitle="font-medium text-xl"
-                title={t("fin.totals.title", { defaultValue: "Jami: har bir summa qayerdan" })}
+                title={t("fin.totals.title", { defaultValue: "Jami summa qayerdan" })}
             >
-                <TotalsBreakdown
-                    rows={statisticsData || []}
-                    totals={rowTotals}
-                    onTruck={(r) => {
-                        closeTotalsModal()
-                        handleRowClick(r)
-                    }}
-                />
+                {totalCol && (
+                    <TotalDetail
+                        col={totalCol}
+                        rows={statisticsData || []}
+                        totals={rowTotals}
+                        onTruck={(r) => {
+                            closeTotalsModal()
+                            handleRowClick(r)
+                        }}
+                    />
+                )}
             </Modal>
             <DeleteModal path={VEHICLES} id={currentTrip?.id} />
         </div>
