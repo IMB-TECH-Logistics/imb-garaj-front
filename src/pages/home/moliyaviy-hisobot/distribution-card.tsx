@@ -18,6 +18,14 @@ import { InfoTip } from "./tax-card"
 import { MonthlyReport, reportUrl } from "./api"
 import { Money } from "./index"
 
+// Server HALF_EVEN (bankir yaxlitlash) bilan bir xil: aniq .5 juft songa (GARAJ-03-BIZ-11)
+const roundEven = (v: number) => {
+    const f = Math.floor(v)
+    const d = v - f
+    if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1
+    return Math.round(v)
+}
+
 const PCT_RE = /^(100(\.0{0,2})?|\d{0,2}(\.\d{0,2})?)$/
 
 export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
@@ -83,7 +91,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
     const base = net > 0 ? net : 0
     const pool = (base * investorsPct) / 100
     const investorsSum = report.shares.reduce(
-        (a, s) => a + Math.round((pool * num(shares[s.kontragent] ?? "0")) / 100),
+        (a, s) => a + roundEven((pool * num(shares[s.kontragent] ?? "0")) / 100),
         0,
     )
     const pctInput = (value: string, onChange: (v: string) => void) =>
@@ -181,7 +189,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                 </td>
                                 <td className="py-2 px-2 text-right">
                                     <Money
-                                        value={Math.round(
+                                        value={roundEven(
                                             (base * num(firm)) / 100,
                                         )}
                                     />
@@ -201,14 +209,14 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                     {investorsPct}%
                                 </td>
                                 <td className="py-2 px-2 text-right">
-                                    <Money value={Math.round(pool)} strong />
+                                    <Money value={roundEven(pool)} strong />
                                 </td>
                                 <td colSpan={2} />
                             </tr>
                             {report.shares.map((s) => {
                                 const o = owner(s.kontragent)
                                 const pct = shares[s.kontragent] ?? "0"
-                                const share = Math.round(
+                                const share = roundEven(
                                     (pool * num(pct)) / 100,
                                 )
                                 return (
