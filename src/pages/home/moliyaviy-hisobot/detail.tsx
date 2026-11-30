@@ -233,7 +233,7 @@ const TaxLine = ({
                             if (e.key === "Escape") setEditing(false)
                         }}
                     />
-                    <Button
+                    <Button aria-label={t("actions.save")}
                         size="icon"
                         className="h-7 w-7"
                         loading={saving}
@@ -241,7 +241,7 @@ const TaxLine = ({
                     >
                         <Check className="w-3.5 h-3.5" />
                     </Button>
-                    <Button
+                    <Button aria-label={t("actions.close")}
                         size="icon"
                         variant="ghost"
                         className="h-7 w-7"
@@ -253,7 +253,7 @@ const TaxLine = ({
             :   <span className="flex items-center gap-1.5">
                     <Money value={-total} />
                     {editable && (
-                        <button
+                        <button aria-label={t("actions.edit")}
                             type="button"
                             onClick={start}
                             className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"

@@ -66,7 +66,7 @@ export function ColumnFilter<T>({
             <span className="flex items-center gap-1.5">{title}</span>
             <Popover>
                 <PopoverTrigger asChild>
-                    <button
+                    <button aria-label={t("actions.filter")}
                         type="button"
                         onClick={(e) => e.stopPropagation()}
                         className={cn(

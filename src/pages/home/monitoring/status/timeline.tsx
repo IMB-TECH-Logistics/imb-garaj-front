@@ -92,7 +92,7 @@ export default function VehicleTimeline({
         <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                    <Button
+                    <Button aria-label={t("actions.back")}
                         variant="ghost"
                         size="icon"
                         onClick={onBack}

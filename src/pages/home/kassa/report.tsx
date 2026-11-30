@@ -95,7 +95,7 @@ const useReportCols = () => {
                     return (
                         <Popover>
                             <PopoverTrigger asChild>
-                                <button
+                                <button aria-label={t("actions.info")}
                                     type="button"
                                     className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary"
                                 >

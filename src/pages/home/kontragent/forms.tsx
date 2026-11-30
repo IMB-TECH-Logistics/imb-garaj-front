@@ -146,7 +146,7 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                     <TooltipProvider delayDuration={100}>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <button type="button" tabIndex={-1} className="text-muted-foreground hover:text-foreground">
+                                <button aria-label={t("actions.info")} type="button" tabIndex={-1} className="text-muted-foreground hover:text-foreground">
                                     <Info className="w-4 h-4" />
                                 </button>
                             </TooltipTrigger>

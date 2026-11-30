@@ -94,7 +94,7 @@ const TripOrderMain = () => {
                     className="flex items-center gap-3 cursor-pointer"
                     onClick={handleToBack}
                 >
-                    <Button>
+                    <Button aria-label={t("actions.back")}>
                         <ArrowLeft size={16} />
                     </Button>
                     <h1 className="font-bold">{t("page.trip_list")}</h1>

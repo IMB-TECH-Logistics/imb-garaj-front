@@ -236,7 +236,7 @@ export default function ManagersTrips() {
                 )}
                 style={{ height: "100vh", left: "var(--sidebar-width, 14rem)" }}
             >
-                <button
+                <button aria-label={t("actions.close")}
                     onClick={() => setMoliyaOpen(false)}
                     className="absolute -left-10 top-2 z-50 bg-gray-500/70 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-sm hover:bg-gray-500/90"
                 >

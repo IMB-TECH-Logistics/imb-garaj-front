@@ -26,7 +26,7 @@ export default function DriverFormPage({
     return (
         <div className="pb-6">
             <div className="flex items-center gap-3">
-                <Button variant="default" size="icon" onClick={onBack} className="shrink-0">
+                <Button aria-label={t("actions.back")} variant="default" size="icon" onClick={onBack} className="shrink-0">
                     <ArrowLeft size={18} />
                 </Button>
                 <h1 className="text-xl font-semibold">

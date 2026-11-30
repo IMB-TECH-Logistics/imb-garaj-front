@@ -114,7 +114,7 @@ export const useLogsCols = (onView: (log: LogItem) => void) => {
                 id: "actions",
                 size: 80,
                 cell: ({ row }) => (
-                    <Button
+                    <Button aria-label={t("actions.view")}
                         type="button"
                         size="icon"
                         variant="ghost"

@@ -58,7 +58,7 @@ const VehicleFuelDetailPage = () => {
         <div className="space-y-4 pb-6">
             <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                    <Button
+                    <Button aria-label={t("actions.back")}
                         variant="ghost"
                         size="icon"
                         className="shrink-0"

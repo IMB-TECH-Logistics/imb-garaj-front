@@ -231,7 +231,7 @@ export default function AylanmaDetail() {
     return (
         <div className="space-y-4 pb-6">
             <div className="flex items-center gap-3">
-                <Button
+                <Button aria-label={t("actions.back")}
                     variant="default"
                     size="icon"
                     onClick={() =>

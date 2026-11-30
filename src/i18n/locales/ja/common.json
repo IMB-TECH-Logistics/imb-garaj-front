@@ -262,7 +262,10 @@
         "more": "操作",
         "undo": "元に戻す",
         "toggle_theme": "テーマ切替",
-        "expand": "拡大"
+        "expand": "拡大",
+        "prev": "前へ",
+        "next": "次へ",
+        "info": "情報"
     },
     "messages": {
         "reverse_salary_hint": "レジとドライバーの給与差額が戻り、便は未払いに戻ります。",

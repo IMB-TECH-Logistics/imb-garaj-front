@@ -1,3 +1,4 @@
+import i18n from "i18next"
 import { todayDate, todayIso } from "@/lib/today-iso"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -371,7 +372,7 @@ const PartyTable = ({ data }: { data: SideData }) => {
 const Check = ({ label, balance, report }: { label: string; balance: Money; report: Money }) => {
     const a = num(balance)
     const b = num(report)
-    const ok = Math.round(a) === Math.round(b)
+    const ok = Math.abs(a - b) < 0.005 // tiyin aniqligi (GARAJ-02-BIZ-86)
     const diff = b - a
     return (
         <div
@@ -445,13 +446,13 @@ export default function QarzlarHisobot() {
         <div className="space-y-4 p-1">
             <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1">
-                    <Button variant="outline" size="icon" onClick={() => setDate((d) => addDays(d, -1))}>
+                    <Button aria-label={i18n.t("actions.prev")} variant="outline" size="icon" onClick={() => setDate((d) => addDays(d, -1))}>
                         <ChevronLeft className="h-4 w-4" />
                     </Button>
                     <div className="min-w-[110px] text-center text-sm font-medium tabular-nums">
                         {format(date, "dd.MM.yyyy")}
                     </div>
-                    <Button variant="outline" size="icon" onClick={() => setDate((d) => addDays(d, 1))}>
+                    <Button aria-label={i18n.t("actions.next")} variant="outline" size="icon" onClick={() => setDate((d) => addDays(d, 1))}>
                         <ChevronRight className="h-4 w-4" />
                     </Button>
                     <Button variant="outline" size="sm" disabled={isToday} onClick={() => setDate(todayDate())}>

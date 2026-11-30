@@ -221,7 +221,7 @@ const AddTripOrders = () => {
                             </div>
 
                             {fields.length > 1 && (
-                                <Button
+                                <Button aria-label={t("actions.close")}
                                     type="button"
                                     variant="destructive"
                                     size="icon"

@@ -167,7 +167,7 @@ const TruckTripOrderMain = () => {
                                             className="border-r border-secondary last:border-none cursor-default p-0 text-right"
                                             onClick={(e) => e.stopPropagation()}
                                         >
-                                            <Button variant="ghost" size="sm">
+                                            <Button aria-label={t("actions.expand")} variant="ghost" size="sm">
                                                 <ChevronDown
                                                     className={cn(
                                                         "transition-transform",

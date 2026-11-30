@@ -204,7 +204,7 @@ export default function ExpensesModal({ expenses }: Props) {
                         </div>
 
                         <div className="flex justify-end gap-2 mt-3">
-                            <Button
+                            <Button aria-label={t("actions.edit")}
                                 type="button"
                                 variant="outline"
                                 size="sm"
@@ -213,7 +213,7 @@ export default function ExpensesModal({ expenses }: Props) {
                                 <Edit className="w-4 h-4" />
                             </Button>
 
-                            <Button
+                            <Button aria-label={t("actions.delete")}
                                 type="button"
                                 variant="destructive"
                                 size="sm"

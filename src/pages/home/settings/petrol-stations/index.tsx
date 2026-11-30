@@ -303,13 +303,13 @@ const PetrolStationsPage = () => {
                             <PopoverContent className="w-[280px] p-3" align="end">
                                 <div className="flex justify-center relative items-center mb-2">
                                     <span className="text-sm font-medium">{reportYear}</span>
-                                    <button
+                                    <button aria-label={t("actions.prev")}
                                         onClick={() => setReportYear(y => y - 1)}
                                         className={cn(buttonVariants({ variant: "outline" }), "absolute left-0 h-7 w-7 p-0 flex items-center justify-center")}
                                     >
                                         <ChevronLeft size={14} />
                                     </button>
-                                    <button
+                                    <button aria-label={t("actions.next")}
                                         onClick={() => setReportYear(y => y + 1)}
                                         className={cn(buttonVariants({ variant: "outline" }), "absolute right-0 h-7 w-7 p-0 flex items-center justify-center")}
                                     >

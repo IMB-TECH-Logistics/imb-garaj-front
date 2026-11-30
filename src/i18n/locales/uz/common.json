@@ -262,7 +262,10 @@
         "more": "Amallar",
         "undo": "Bekor qilish",
         "toggle_theme": "Mavzuni almashtirish",
-        "expand": "Kattalashtirish"
+        "expand": "Kattalashtirish",
+        "prev": "Oldingi",
+        "next": "Keyingi",
+        "info": "Ma'lumot"
     },
     "messages": {
         "reverse_salary_hint": "Kassa va haydovchi oylik farqi qaytariladi, reyslar yana 'Berilmagan' bo'ladi.",

@@ -1,3 +1,4 @@
+import i18n from "i18next"
 import * as React from "react"
 import { CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button, buttonVariants } from "./button"
@@ -111,7 +112,7 @@ function MonthCal({
                                 : menuYear}
                         </div>
                         <div className="space-x-1 flex items-center">
-                            <button
+                            <button aria-label={i18n.t("actions.prev")}
                                 onClick={() => {
                                     setMenuYear(menuYear - 1)
                                     if (onYearBackward) onYearBackward()
@@ -125,7 +126,7 @@ function MonthCal({
                             >
                                 <ChevronLeft className="opacity-50 h-4 w-4" />
                             </button>
-                            <button
+                            <button aria-label={i18n.t("actions.next")}
                                 onClick={() => {
                                     setMenuYear(menuYear + 1)
                                     if (onYearForward) onYearForward()
