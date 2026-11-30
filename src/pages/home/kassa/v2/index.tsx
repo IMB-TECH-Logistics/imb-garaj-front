@@ -18,6 +18,7 @@ import {
     Paged,
     STATUS,
     useAllPeriodTx,
+    useAllRequests,
     useKassaRoles,
     useOverview,
     usePeriod,
@@ -41,7 +42,7 @@ const KassaV2 = () => {
     const { from_date } = period
     const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
     const txAll = useAllPeriodTx(period)
-    const { data: reqData } = useGet<Paged<KassaRequest>>(KV2_REQUESTS, { params: { status: `${STATUS.PENDING},${STATUS.REJECTED}`, page_size: 1000 } })
+    const reqData = useAllRequests()
     const txCount = useMemo(() => {
         if (!txAll) return undefined
         const closes = new Set(txAll.filter((t) => t.close).map((t) => t.close!.id))

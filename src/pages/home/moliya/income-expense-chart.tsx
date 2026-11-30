@@ -9,6 +9,7 @@ import {
     CartesianGrid,
     ResponsiveContainer,
     Tooltip,
+    ReferenceLine,
 } from "recharts"
 import { useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
@@ -106,10 +107,15 @@ export default function IncomeExpenseChart() {
         profit: chartData.reduce((s, i) => s + i.foyda, 0),
     }), [chartData])
 
-    const yMax = useMemo(() => {
+    // Zarar (manfiy foyda) ham ko'rinsin: o'q 0 dan pastga ham cho'ziladi (GARAJ-02-UI-153)
+    const [yMin, yMax] = useMemo(() => {
         let max = 0
-        for (const d of chartData) max = Math.max(max, d.tushum, d.xarajat)
-        return Math.ceil(max * 1.1)
+        let min = 0
+        for (const d of chartData) {
+            max = Math.max(max, d.tushum, d.xarajat, d.foyda)
+            min = Math.min(min, d.foyda)
+        }
+        return [Math.floor(min * 1.1), Math.ceil(max * 1.1)] as const
     }, [chartData])
 
     return (
@@ -169,7 +175,7 @@ export default function IncomeExpenseChart() {
                             tickFormatter={formatCompactT}
                             tick={{ fill: "hsl(var(--muted-foreground))" }}
                             width={55}
-                            domain={[0, yMax]}
+                            domain={[yMin, yMax]}
                         />
                         <YAxis
                             yAxisId="right"
@@ -180,12 +186,13 @@ export default function IncomeExpenseChart() {
                             tickFormatter={formatCompactT}
                             tick={{ fill: "hsl(var(--muted-foreground))" }}
                             width={55}
-                            domain={[0, yMax]}
+                            domain={[yMin, yMax]}
                         />
                         <Tooltip
                             content={<CustomTooltip />}
                             cursor={{ fill: "hsl(var(--foreground))", opacity: 0.05 }}
                         />
+                        <ReferenceLine yAxisId="left" y={0} stroke="hsl(var(--border))" />
                         <Bar yAxisId="left" dataKey="tushum" name={t("form.income")} fill={p.income} opacity={0.85} radius={[3, 3, 0, 0]} />
                         <Bar yAxisId="left" dataKey="xarajat" name={t("form.expense")} fill={p.expense} opacity={0.85} radius={[3, 3, 0, 0]} />
                         <Area
