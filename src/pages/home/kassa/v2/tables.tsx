@@ -31,7 +31,6 @@ import {
     STATUS,
     useKassaPost,
     useKassaRoles,
-    useOverview,
     usePeriod,
 } from "./api"
 import { Money, Party, DateCell, Head, Filter, KindWithFrom } from "./table-cells"
@@ -81,23 +80,8 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
         vehicle: byVehicle && vehicle ? vehicle : undefined,
     }
     const { data, isLoading } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params })
-    const { data: overview } = useOverview()
-    const { data: allPeriod } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params: { ...period, page_size: 1000 } })
     const vst = useVstFinance()
     const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle
-    const balances = useMemo(() => {
-        const byTx = new Map<number, number>()
-        const byClose = new Map<number, number>()
-        let balance = n(overview?.summary?.opening)
-        ;[...(allPeriod?.results ?? [])]
-            .sort((a, b) => a.created.localeCompare(b.created) || a.id - b.id)
-            .forEach((tx) => {
-                balance += tx.dir === "in" ? n(tx.amount) : -n(tx.amount)
-                byTx.set(tx.id, balance)
-                if (tx.close) byClose.set(tx.close.id, balance)
-            })
-        return { byTx, byClose }
-    }, [allPeriod, overview])
     const { data: reqData } = useGet<Paged<KassaRequest>>(KV2_REQUESTS, { params: { status: `${STATUS.PENDING},${STATUS.REJECTED}`, page_size: 1000 } })
     const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
     const reqs = useMemo(() => looseRequests(reqData?.results, tripsData), [reqData, tripsData])
@@ -180,7 +164,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                     id: "balance",
                     cell: ({ row }) => {
                         const r = row.original
-                        const v = r.req ? undefined : r.close ? balances.byClose.get(r.close.id) : balances.byTx.get(r.id)
+                        const v = r.req || r.balance == null ? undefined : n(r.balance)
                         if (v === undefined) return <span className="text-muted-foreground">—</span>
                         return <span className={cn("tabular-nums font-semibold whitespace-nowrap", v < 0 && "text-destructive")}>{formatMoney(v)}</span>
                     },
@@ -188,7 +172,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                 ] as ColumnDef<KassaRow>[])
             :   []),
         ],
-        [t, balances, vst, filtered],
+        [t, vst, filtered],
     )
     return (
         <DataTable

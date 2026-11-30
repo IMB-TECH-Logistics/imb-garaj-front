@@ -103,6 +103,8 @@ export type KassaTx = {
     comment: string | null
     executor_name: string | null
     created: string
+    // server hisoblagan shu yozuvdan keyingi kassa qoldig'i (yaratish/tahrir javobida null)
+    balance?: string | null
     edited_at: string | null
     reversed: { at: string; reason: string; by: string | null } | null
     reversal_of: number | null
