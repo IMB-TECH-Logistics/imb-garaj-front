@@ -62,7 +62,7 @@ export function TotalsFooterRow({ totals, onCell }: { totals: Totals; onCell: (k
     const money = (v: number, cls: string) => <span className={cn("font-semibold", cls)}>{v ? formatMoney(v) : "—"}</span>
     const cells: [TotalKey | null, React.ReactNode][] = [
         [null, <span className="font-bold">{t("fin.totals.row", { defaultValue: "JAMI" })}</span>],
-        [null, <span className="text-xs text-muted-foreground">{t("fin.totals.click", { defaultValue: "summani bosing — ro'yxati ochiladi" })}</span>],
+        [null, null],
         ["trips", <span className="font-semibold">{totals.trips}</span>],
         ["unpriced", totals.unpriced ? <span className="font-semibold text-amber-700">{totals.unpriced}</span> : <span>—</span>],
         ["km", <span className="font-semibold whitespace-nowrap">{totals.anyEstimated ? "≈ " : ""}{formatMoneyText(totals.km)}</span>],
