@@ -67,6 +67,15 @@ const NUM_FIELDS = [
     "tax_payroll", "tax_cash", "tax", "management_total", "rent_total", "leasing_total", "net",
 ] as const
 
+// «Oxirgi N oy» — kalendar oylar (oy uzilishi bo'lsa ham oxirgi N ta yozuv emas) (GARAJ-02-BIZ-84)
+const lastMonths = (sorted: Col[], n: number): Col[] => {
+    if (!sorted.length) return sorted
+    const last = sorted[sorted.length - 1].month
+    const idx = Number(last.slice(0, 4)) * 12 + Number(last.slice(5, 7)) - 1 - (n - 1)
+    const from = `${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, "0")}`
+    return sorted.filter((r) => r.month.slice(0, 7) >= from)
+}
+
 // Oylarni chorak/yil bo'yicha jamlash
 const groupCols = (rows: Col[], g: "m" | "q" | "y"): Col[] => {
     if (g === "m") return rows
@@ -116,7 +125,7 @@ export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; a
     const months = useMemo(() => {
         const src: Col[] = list.map((r) => ({ ...r, _dist: distOf(r) }))
         const s = [...src].sort((a, b) => a.month.localeCompare(b.month))
-        return groupCols(period ? s.slice(-period) : s, group)
+        return groupCols(period ? lastMonths(s, period) : s, group)
     }, [list, period, group])
     const monthCount = months.reduce((a, r) => a + (r._n ?? 1), 0)
     // ochilganda eng yangi oylar ko'rinsin (o'ngga surish)
