@@ -1,3 +1,4 @@
+import ConfirmAction from "@/components/custom/confirm-action"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -303,29 +304,28 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                         </Button>
                         )}
                         {draft ?
-                            <Button
-                                loading={approving}
-                                disabled={dirty || !valid}
-                                onClick={() =>
-                                    approve(reportUrl(report.id, "approve"), {})
+                            <ConfirmAction
+                                title={t("fin_report.dist.approve_confirm_title")}
+                                description={t("fin_report.dist.approve_confirm_desc")}
+                                onConfirm={() => approve(reportUrl(report.id, "approve"), {})}
+                                trigger={
+                                    <Button loading={approving} disabled={dirty || !valid}>
+                                        <CheckCircle2 className="w-4 h-4" />
+                                        {t("fin_report.dist.approve")}
+                                    </Button>
                                 }
-                            >
-                                <CheckCircle2 className="w-4 h-4" />
-                                {t("fin_report.dist.approve")}
-                            </Button>
-                        :   <Button
-                                variant="outline"
-                                loading={unapproving}
-                                onClick={() =>
-                                    unapprove(
-                                        reportUrl(report.id, "unapprove"),
-                                        {},
-                                    )
+                            />
+                        :   <ConfirmAction
+                                title={t("fin_report.dist.unapprove_confirm_title")}
+                                description={t("fin_report.dist.unapprove_confirm_desc")}
+                                onConfirm={() => unapprove(reportUrl(report.id, "unapprove"), {})}
+                                trigger={
+                                    <Button variant="outline" loading={unapproving}>
+                                        <Undo2 className="w-4 h-4" />
+                                        {t("fin_report.dist.unapprove")}
+                                    </Button>
                                 }
-                            >
-                                <Undo2 className="w-4 h-4" />
-                                {t("fin_report.dist.unapprove")}
-                            </Button>
+                            />
                         }
                     </div>
                 )}
