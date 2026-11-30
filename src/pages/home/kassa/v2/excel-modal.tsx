@@ -33,7 +33,7 @@ export const ExcelModal = () => {
         <Modal modalKey={EXCEL_MODAL} title={`Excel ${t("actions.download")}`} size="max-w-md">
             <div className="flex flex-col gap-3">
                 <DatePickerWithRange date={range} setDate={setRange} />
-                <Button loading={excel.isFetching} onClick={async () => { await excel.trigger(); closeModal() }}>
+                <Button loading={excel.isFetching} onClick={async () => { if (await excel.trigger()) closeModal() }}>
                     <Download size={16} />
                     {t("actions.download")}
                 </Button>

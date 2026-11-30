@@ -27,7 +27,8 @@ export const useDownloadAsExcel = ({
     const navigate = useNavigate()
     const search: any = useSearch({ strict: false })
 
-    const trigger = async () => {
+    // true — fayl yuklandi yoki parol so'rovi ochildi; false — xato (foydalanuvchiga xabar ko'rsatilgan)
+    const trigger = async (): Promise<boolean> => {
         setIsFetching(true)
         try {
             const response = await axiosInstance.get(normalizeUrl(url), {
@@ -38,8 +39,10 @@ export const useDownloadAsExcel = ({
             if (response.status === 200) {
                 downloadAsExcel({ data: response.data, name, fileType })
             }
+            return true
         } catch (error) {
-            if ((error as AxiosError)?.status === 455) {
+            const status = (error as AxiosError)?.response?.status ?? (error as AxiosError)?.status
+            if (status === 455) {
                 openModal()
                 navigate({
                     search: {
@@ -47,7 +50,15 @@ export const useDownloadAsExcel = ({
                         downloadUrl: url,
                     },
                 })
+                return true
             }
+            // 401 (login'ga yo'naltiriladi) va 403 (interceptor xabari) dan boshqa xatolar jim qolmasin
+            if (status !== 401 && status !== 403) {
+                toast.error(i18n.t("core.errors.excel_failed"), {
+                    id: "excel-download-failed",
+                })
+            }
+            return false
         } finally {
             setIsFetching(false)
         }

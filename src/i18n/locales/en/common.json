@@ -1523,6 +1523,7 @@
         "errors": {
             "wrong_password": "Wrong password",
             "generic": "An error occurred",
+            "excel_failed": "Could not download the Excel file. Please try again",
             "select_tenant_first": "Select a tenant first",
             "forbidden_desc": "Your role does not have permission for this action. Contact the administrator.",
             "image_compress": "Failed to reduce the image size. Try again or upload a smaller image!",
