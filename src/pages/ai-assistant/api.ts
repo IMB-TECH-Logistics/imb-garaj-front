@@ -1,0 +1,147 @@
+import axiosInstance from "@/services/axios-instance"
+import type { ActionProposal, Attachment, ChatMessage, FeatureRequest } from "./types"
+
+/** Brauzerda vaqtincha id (yuklanayotgan fayl uchun) */
+export const uid = (p: string) => `${p}-${Math.random().toString(36).slice(2, 9)}`
+
+export type ConvMeta = { id: string; title: string; updatedAt: string }
+
+/** Chat ma'lumot manbai: backend `ai/` */
+export interface ChatSource {
+    list(): Promise<ConvMeta[]>
+    messages(convId: string): Promise<ChatMessage[]>
+    upload(file: File, onProgress?: (pct: number) => void, signal?: AbortSignal): Promise<Attachment>
+    /** xabar yuboradi; javob tayyor bo'lguncha onUpdate chaqiriladi */
+    send(
+        convId: string | null,
+        text: string,
+        files: Attachment[],
+        onConv: (c: ConvMeta) => void,
+        onUpdate: (m: ChatMessage) => void,
+        signal: { cancelled: boolean },
+    ): Promise<void>
+    /** kutilayotgan javobni tayyor bo'lguncha kuzatadi */
+    follow(
+        convId: string,
+        messageId: string,
+        onUpdate: (m: ChatMessage) => void,
+        signal: { cancelled: boolean },
+    ): Promise<void>
+    cancel(messageId: string): Promise<void>
+    proposal(id: string, action: "approve" | "reject" | "undo"): Promise<ActionProposal>
+    sendFeature(id: string): Promise<FeatureRequest>
+    feedback(messageId: string, value: "up" | "down" | ""): Promise<void>
+    shortcoming(messageId: string, note?: string): Promise<void>
+    remove(convId: string): Promise<void>
+    download(file: Attachment): Promise<void>
+}
+
+/* ---------------------------------------------------------------- backend */
+type ApiMsg = {
+    id: number
+    role: "user" | "assistant"
+    status: string
+    pending: boolean
+    parts: ChatMessage["parts"]
+    feedback: "up" | "down" | null
+    attachments?: Attachment[]
+    created_at: string
+    queue?: number
+}
+
+const toMsg = (m: ApiMsg): ChatMessage => ({
+    id: String(m.id),
+    role: m.role,
+    parts: m.parts || [],
+    attachments: m.attachments,
+    createdAt: m.created_at,
+    pending: m.pending,
+    feedback: m.feedback || undefined,
+    queue: m.queue,
+})
+
+const toConv = (c: { id: number; title: string; updated_at: string }): ConvMeta => ({
+    id: String(c.id),
+    title: c.title,
+    updatedAt: c.updated_at,
+})
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+export const apiSource: ChatSource = {
+    async list() {
+        const { data } = await axiosInstance.get("ai/conversations/")
+        return data.map(toConv)
+    },
+    async messages(convId) {
+        const { data } = await axiosInstance.get(`ai/conversations/${convId}/`)
+        return data.messages.map(toMsg)
+    },
+    async upload(file, onProgress, signal) {
+        const fd = new FormData()
+        fd.append("file", file)
+        const { data } = await axiosInstance.post("ai/attachments/", fd, {
+            signal,
+            onUploadProgress: (e) => {
+                if (onProgress && e.total) onProgress(Math.min(99, Math.round((e.loaded / e.total) * 100)))
+            },
+        })
+        return data
+    },
+    async send(convId, text, files, onConv, onUpdate, signal) {
+        const { data } = await axiosInstance.post("ai/messages/", {
+            conversation: convId ? Number(convId) : undefined,
+            text,
+            attachments: files.map((f) => Number(f.id)),
+        })
+        onConv(toConv(data.conversation))
+        const [userMsg, assistant] = data.messages.map(toMsg)
+        onUpdate(userMsg)
+        onUpdate(assistant)
+        await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
+    },
+    async follow(convId, messageId, onUpdate, signal) {
+        // javob tayyor bo'lguncha so'rab turamiz (WebSocket emas — JWT bilan xavfsiz).
+        // Xodim boshqa bo'limga o'tib qaytsa ham — suhbat ochilganda shu yerdan davom etadi.
+        while (!signal.cancelled) {
+            // javob kutilayotganda barqaror ~0,65 s (oqim matni silliq chiqadi); sahifa yashirin bo'lsa — 3 s
+            await wait(typeof document !== "undefined" && document.hidden ? 3000 : 650)
+            const res = await axiosInstance.get(`ai/conversations/${convId}/`, {
+                params: { after: messageId },
+            })
+            const m = (res.data.messages as ApiMsg[]).find((x) => String(x.id) === messageId)
+            if (!m) break
+            onUpdate(toMsg(m))
+            if (!m.pending) break
+        }
+    },
+    async cancel(messageId) {
+        await axiosInstance.post(`ai/messages/${messageId}/cancel/`)
+    },
+    async proposal(id, action) {
+        const { data } = await axiosInstance.post(`ai/proposals/${id}/${action}/`)
+        return data
+    },
+    async sendFeature(id) {
+        const { data } = await axiosInstance.post(`ai/features/${id}/send/`)
+        return data
+    },
+    async feedback(messageId, value) {
+        await axiosInstance.post(`ai/messages/${messageId}/feedback/`, { value })
+    },
+    async shortcoming(messageId, note) {
+        await axiosInstance.post(`ai/messages/${messageId}/shortcoming/`, { note: note || "" })
+    },
+    async remove(convId) {
+        await axiosInstance.delete(`ai/conversations/${convId}/`)
+    },
+    async download(file) {
+        const res = await axiosInstance.get(`ai/attachments/${file.id}/download/`, { responseType: "blob" })
+        const url = URL.createObjectURL(res.data)
+        const a = document.createElement("a")
+        a.href = url
+        a.download = file.name
+        a.click()
+        URL.revokeObjectURL(url)
+    },
+}
