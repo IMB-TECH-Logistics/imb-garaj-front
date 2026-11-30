@@ -87,6 +87,8 @@ const ORDER_STATUS: Record<number, string> = { [-1]: "status.draft", 0: "trips.s
 
 const COMPACT = "min-w-0"
 const money = (v: number) => (v < 0 ? "−" : "") + Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+// Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
+const minus = (v: number) => (Math.round(v) === 0 ? "0" : `−${money(v)}`)
 
 const errorText = (e: any) => {
     const d = e?.response?.data
@@ -328,7 +330,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                     </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="expenses" className="border-0">
-                    <AccordionTrigger className={trigger}>{line(t("trips.kclose.cash_expenses"), `−${money(Number(preview.spent))}`)}</AccordionTrigger>
+                    <AccordionTrigger className={trigger}>{line(t("trips.kclose.cash_expenses"), minus(Number(preview.spent)))}</AccordionTrigger>
                     <AccordionContent className="pb-3">
                         <div className="max-h-[38vh] overflow-y-auto">
                             <DataTable
@@ -347,12 +349,12 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                     <Row
                         className="py-2.5 pr-6"
                         label={t("trips.kclose.carry_in_owed")}
-                        value={<span className="text-destructive">−{money(Math.abs(carryIn))}</span>}
+                        value={<span className="text-destructive">{minus(Math.abs(carryIn))}</span>}
                     />
                 )}
                 <Row className="py-2.5 pr-6" label={t("trips.kclose.driver_holds")} value={<span className="text-blue-600 dark:text-blue-400">{money(due)}</span>} />
                 <AccordionItem value="salaries" className="border-0">
-                    <AccordionTrigger className={trigger}>{line(t("trips.kclose.salary"), `−${money(salaryTotal)}`)}</AccordionTrigger>
+                    <AccordionTrigger className={trigger}>{line(t("trips.kclose.salary"), minus(salaryTotal))}</AccordionTrigger>
                     <AccordionContent className="pb-3">
                         <div className="max-h-[38vh] overflow-y-auto">
                             <DataTable
@@ -371,7 +373,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                         <AccordionTrigger className={trigger}>
                             {line(
                                 <>{emptyLegs.label || t("trips.managers.empty_run")}<Badge variant="outline" className="h-5 px-1.5">{emptyLegs.count}</Badge></>,
-                                `−${money(emptyLegAmount)}`,
+                                minus(emptyLegAmount),
                             )}
                         </AccordionTrigger>
                         <AccordionContent className="pb-3">
@@ -386,7 +388,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                         <AccordionTrigger className={trigger}>
                             {line(
                                 <>{t("trips.reys_cols.extra_pay_list")}<Badge variant="outline" className="h-5 px-1.5">{extraPay.count}</Badge></>,
-                                `−${money(extraPayAmount)}`,
+                                minus(extraPayAmount),
                             )}
                         </AccordionTrigger>
                         <AccordionContent className="pb-3">
@@ -401,7 +403,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                         <AccordionTrigger className={trigger}>
                             {line(
                                 <>{t("trips.row.extra_salary")}<Badge variant="outline" className="h-5 px-1.5">{manualSalary.count}</Badge></>,
-                                `−${money(manualAmount)}`,
+                                minus(manualAmount),
                             )}
                         </AccordionTrigger>
                         <AccordionContent className="pb-3">

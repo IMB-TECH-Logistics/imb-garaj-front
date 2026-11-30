@@ -1,3 +1,4 @@
+import i18n from "i18next"
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
@@ -230,7 +231,7 @@ const InfoHint = ({ text }: { text: string }) => (
     <TooltipProvider delayDuration={100}>
         <Tooltip>
             <TooltipTrigger asChild>
-                <button
+                <button aria-label={i18n.t("actions.info")}
                     type="button"
                     tabIndex={-1}
                     className="text-muted-foreground hover:text-foreground"

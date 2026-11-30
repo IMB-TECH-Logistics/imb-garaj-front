@@ -49,7 +49,7 @@ function ViewPage() {
             <div
                 className="flex flex-wrap items-center gap-3 mb-4"
             >
-                <Button
+                <Button aria-label={t("actions.back")}
                     onClick={goBack}
                     className="shrink-0"
                 >

@@ -255,7 +255,7 @@ export default function FinishManagerTrips({ tab: tabProp, onTabChange }: { tab?
                             alt=""
                             className="w-24 h-24 object-cover rounded-md"
                         />
-                        <button
+                        <button aria-label={t("actions.close")}
                             type="button"
                             onClick={() => removeImage("end_mileage_image")}
                             className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center"

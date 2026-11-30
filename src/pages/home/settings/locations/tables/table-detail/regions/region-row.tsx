@@ -27,7 +27,7 @@ const RegionRowActions = ({ onEdit, onDelete }: RegionRowActionsProps) => {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button
+                <Button aria-label={t("actions.more")}
                     variant="ghost"
                     size="sm"
                     className="h-8 w-8 p-0"
@@ -121,7 +121,7 @@ export const RegionRowTable = ({ region, index, colSpan }: RegionRowProps) => {
                     )}
                 </TableCell>
                 <TableCell className="text-right p-0 w-[40px] sticky right-0 bg-card">
-                    <Button
+                    <Button aria-label={t("actions.expand")}
                         variant="ghost"
                         size="sm"
                         className="h-8 w-8 p-0"

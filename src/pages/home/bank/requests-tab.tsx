@@ -246,7 +246,7 @@ const BankRequestsTab = () => {
                                     <Check size={14} className="mr-1" />
                                     {t("bank_page.req.approve")}
                                 </Button>
-                                <Button
+                                <Button aria-label={t("actions.close")}
                                     size="sm"
                                     variant="outline"
                                     className="text-rose-600"

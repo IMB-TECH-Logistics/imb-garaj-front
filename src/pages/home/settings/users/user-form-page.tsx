@@ -109,7 +109,7 @@ const UserFormPage = () => {
     return (
         <div className="p-4">
             <div className="flex items-center gap-3 mb-6">
-                <Button
+                <Button aria-label={t("actions.back")}
                     size="icon"
                     onClick={() => navigate({ to: "/users" })}
                     className="shrink-0"

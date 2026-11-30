@@ -262,7 +262,10 @@
         "more": "Actions",
         "undo": "Undo",
         "toggle_theme": "Toggle theme",
-        "expand": "Expand"
+        "expand": "Expand",
+        "prev": "Previous",
+        "next": "Next",
+        "info": "Info"
     },
     "messages": {
         "reverse_salary_hint": "The cash desk and the driver's salary difference are restored; the trips become unpaid again.",

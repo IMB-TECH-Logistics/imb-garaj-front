@@ -151,7 +151,15 @@ export default function AiAssistant() {
     }
 
     const addFiles = (list: FileList | File[]) => {
-        const arr = Array.from(list).slice(0, Math.max(0, 5 - files.length))
+        // Tur tekshiruvi sudrab tashlash/Ctrl+V da ham ishlaydi; ortiqcha fayllar jimgina tashlanmaydi (GARAJ-02-SEC-152)
+        const ALLOWED = /\.(xlsx?|csv|pdf|png|jpe?g|webp)$/i
+        const incoming = Array.from(list)
+        const bad = incoming.filter((f) => f.name && f.name !== "image.png" && !ALLOWED.test(f.name) && !/^image\/(png|jpeg|webp)$/.test(f.type))
+        if (bad.length) toast.error(bad.map((f) => f.name).join(", ") + " — fayl turi qo'llab-quvvatlanmaydi")
+        const okList = incoming.filter((f) => !bad.includes(f))
+        const room = Math.max(0, 5 - files.length)
+        if (okList.length > room) toast.error("Bitta xabarga 5 tagacha fayl biriktiriladi")
+        const arr = okList.slice(0, room)
         const tooBig = arr.find((f) => f.size > 20 * 1024 * 1024)
         if (tooBig) return toast.error(tooBig.name + " — 20 MB dan katta")
         // karta DARHOL chiqadi (Ctrl+V, tanlash, sudrab tashlash) — yuklanish fonda, foizi bilan

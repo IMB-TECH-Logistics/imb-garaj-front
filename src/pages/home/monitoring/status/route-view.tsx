@@ -49,7 +49,7 @@ export default function RouteView({
     return (
         <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-                <Button
+                <Button aria-label={t("actions.back")}
                     variant="ghost"
                     size="icon"
                     onClick={onBack}

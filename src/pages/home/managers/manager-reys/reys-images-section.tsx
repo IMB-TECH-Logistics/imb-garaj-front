@@ -31,7 +31,7 @@ export function ReysImagesSection({ previewItems, existingImages, images, setPre
                                     alt={t("trips.create_reys.image_alt", { n: img.id })}
                                     className="w-full h-full object-cover"
                                 />
-                                <button
+                                <button aria-label={t("actions.close")}
                                     type="button"
                                     onClick={(e) => {
                                         e.stopPropagation()
@@ -56,7 +56,7 @@ export function ReysImagesSection({ previewItems, existingImages, images, setPre
                                     alt={t("trips.create_reys.image_alt", { n: index })}
                                     className="w-full h-full object-cover"
                                 />
-                                <button
+                                <button aria-label={t("actions.close")}
                                     type="button"
                                     onClick={(e) => {
                                         e.stopPropagation()

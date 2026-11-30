@@ -520,7 +520,7 @@ export const DriverForm = ({
                                 <FormInput name={`driver.previous_jobs.${i}.position` as any} label={t("anketa.job_position")} methods={form} maxLength={255} />
                                 <FormInput name={`driver.previous_jobs.${i}.period` as any} label={t("anketa.job_period")} methods={form} maxLength={255} placeholder="2018 – 2022" />
                                 <FormInput name={`driver.previous_jobs.${i}.leave_reason` as any} label={t("anketa.job_reason")} methods={form} maxLength={255} />
-                                <Button type="button" size="icon" variant="ghost" className="text-destructive" onClick={() => jobs.remove(i)}>
+                                <Button aria-label={t("actions.delete")} type="button" size="icon" variant="ghost" className="text-destructive" onClick={() => jobs.remove(i)}>
                                     <Trash2 className="w-4 h-4" />
                                 </Button>
                             </div>

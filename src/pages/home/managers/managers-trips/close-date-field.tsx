@@ -23,7 +23,7 @@ export default function CloseDateField({ value, onChange, label, hint, placehold
                     calendarProps={{ disabled: { after: today } }}
                 />
                 {value && (
-                    <Button type="button" variant="outline" size="icon" onClick={() => onChange("")}>
+                    <Button aria-label={t("actions.close")} type="button" variant="outline" size="icon" onClick={() => onChange("")}>
                         <X size={14} />
                     </Button>
                 )}
