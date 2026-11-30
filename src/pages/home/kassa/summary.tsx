@@ -1,3 +1,4 @@
+import { todayDate } from "@/lib/today-iso"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import { Skeleton } from "@/components/ui/skeleton"
 import { CHECKOUT_SUMMARY } from "@/constants/api-endpoints"
@@ -101,7 +102,7 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
     const { t } = useTranslation()
     const search = useSearch({ strict: false }) as any
     const defaultRange = useMemo(() => {
-        const now = new Date()
+        const now = todayDate()
         return { from: startOfMonth(now), to: endOfDay(now) }
     }, [])
     const rangeReady = useDefaultRangeApplied()
