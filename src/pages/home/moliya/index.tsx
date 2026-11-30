@@ -241,10 +241,14 @@ export default function MoliyaPage() {
     const [expandedId, setExpandedId] = useState<string | null>(null)
     const pageRef = useRef<HTMLDivElement>(null)
     const search: any = useSearch({ strict: false })
-    const { data: summary, isError: summaryFailed } = useGet<FinanceSummary>(FINANCE_SUMMARY, {
-        enabled: !isReversedRange(search?.from_date, search?.to_date),
+    const reversedRange = isReversedRange(search?.from_date, search?.to_date)
+    const { data: summary, isError: summaryError } = useGet<FinanceSummary>(FINANCE_SUMMARY, {
+        enabled: !reversedRange,
         params: { from_date: search?.from_date, to_date: search?.to_date },
     })
+
+    // Teskari davrda so'rov yuborilmaydi — kartalar «0 so'm» emas, xato holatini ko'rsatadi (GARAJ-02-UI-151)
+    const summaryFailed = summaryError || reversedRange
 
     // Prevent browser pinch-to-zoom on this page
     useEffect(() => {
