@@ -81,9 +81,9 @@ export const som = (v: number | string) => `${amountText(v)} so'm`
 export const usd = (v: number | string) => `$ ${Math.round(num(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`
 
 export const TYPE_STYLE: Record<ContragentType, string> = {
-    investor: "bg-blue-500/10 text-blue-600 border-blue-500/30",
-    supplier: "bg-amber-500/10 text-amber-600 border-amber-500/30",
-    client: "bg-violet-500/10 text-violet-600 border-violet-500/30",
+    investor: "bg-blue-500/10 text-blue-700 border-blue-500/30",
+    supplier: "bg-amber-500/10 text-amber-700 border-amber-500/30",
+    client: "bg-violet-500/10 text-violet-700 border-violet-500/30",
     other: "bg-muted text-muted-foreground border-border",
 }
 

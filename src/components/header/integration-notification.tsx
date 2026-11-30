@@ -127,7 +127,7 @@ export function IntegrationNotification() {
                 <Button variant="default" size="icon" className="relative size-9 shrink-0" aria-label={t("ui.integration.title")}>
                     <Bell size={18} />
                     {total > 0 && (
-                        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 flex items-center justify-center px-1 leading-none">
+                        <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 flex items-center justify-center px-1 leading-none">
                             {total > 99 ? "99+" : total}
                         </span>
                     )}
