@@ -5,6 +5,7 @@ import { useNoPriceAlerts } from "@/hooks/use-no-price-alerts"
 import { useLocation } from "@tanstack/react-router"
 import {
     Activity,
+    Bot,
     BarChart3,
     Boxes,
     Coins,
@@ -417,6 +418,12 @@ export const useItems = () => {
                         allowKey: "route_norms_view",
                     },
                 ],
+            },
+            {
+                label: t("nav.ai_assistant"),
+                icon: <Bot width={18} />,
+                path: "/ai-assistant",
+                allowKey: "ai_assistant_view",
             },
             {
                 label: t("nav.warehouse"),

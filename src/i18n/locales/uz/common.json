@@ -158,7 +158,28 @@
             "kind_station_fuel": "E-zapravka yoqilg'isi"
         }
     },
+    "ai": {
+        "error": "Xatolik yuz berdi",
+        "tg": {
+            "button": "Telegramga ulash",
+            "hint": "Kodni oling va Telegram botda oching — AI yordamchi o'sha yerda ham sizning nomingizdan ishlaydi.",
+            "get_code": "Kod olish",
+            "copy": "Nusxalash",
+            "copy_link": "Havolani nusxalash",
+            "copied": "Nusxalandi",
+            "open": "Ochish",
+            "expires_in": "Amal qilish muddati",
+            "expired": "Kod muddati tugadi, yangisini oling",
+            "linked": "Ulangan chatlar",
+            "empty": "Hali ulangan chat yo'q",
+            "linked_at": "Ulangan",
+            "last_used": "Oxirgi marta",
+            "unlink": "Uzish",
+            "unlinked": "Chat uzildi"
+        }
+    },
     "nav": {
+        "ai_assistant": "AI yordamchi",
         "investor_dashboard": "Investor",
         "tech_base": "Texnik baza",
         "manager": "Meneger",

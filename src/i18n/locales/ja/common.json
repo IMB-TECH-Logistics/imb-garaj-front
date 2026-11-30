@@ -158,7 +158,28 @@
             "kind_station_fuel": "E給油所の燃料"
         }
     },
+    "ai": {
+        "error": "エラーが発生しました",
+        "tg": {
+            "button": "Telegramを連携",
+            "hint": "コードを取得してTelegramボットで開いてください。あなたの名義でアシスタントが動作します。",
+            "get_code": "コードを取得",
+            "copy": "コピー",
+            "copy_link": "リンクをコピー",
+            "copied": "コピーしました",
+            "open": "開く",
+            "expires_in": "有効期限",
+            "expired": "コードの有効期限が切れました。新しいコードを取得してください",
+            "linked": "連携済みチャット",
+            "empty": "連携済みチャットはまだありません",
+            "linked_at": "連携日時",
+            "last_used": "最終利用",
+            "unlink": "連携解除",
+            "unlinked": "チャットの連携を解除しました"
+        }
+    },
     "nav": {
+        "ai_assistant": "AIアシスタント",
         "investor_dashboard": "投資家",
         "tech_base": "技術ベース",
         "manager": "マネージャー",

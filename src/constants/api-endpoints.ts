@@ -209,3 +209,7 @@ export const FINANCE_LEDGER = "finance/ledger"
 export const FINANCE_DEBTORS = "finance/debtors"
 export const FINANCE_CREDITORS = "finance/creditors"
 export const FINANCE_FORECAST = "finance/forecast"
+
+/** ===== AI ASSISTANT ===== */
+export const AI_TG_LINK_CODE = "ai/tg/link-code"
+export const AI_TG_LINKS = "ai/tg/links"

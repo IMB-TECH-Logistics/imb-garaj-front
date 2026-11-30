@@ -59,6 +59,7 @@ const MainBuxgalteriyaIndexLazyImport = createFileRoute(
   '/_main/buxgalteriya/',
 )()
 const MainBankIndexLazyImport = createFileRoute('/_main/bank/')()
+const MainAiAssistantIndexLazyImport = createFileRoute('/_main/ai-assistant/')()
 const MainTexnikBazaIdLazyImport = createFileRoute('/_main/texnik-baza/$id')()
 const MainRouteNormsRouteLazyImport = createFileRoute(
   '/_main/route-norms/$route',
@@ -291,6 +292,13 @@ const MainBankIndexLazyRoute = MainBankIndexLazyImport.update({
   getParentRoute: () => MainRoute,
 } as any).lazy(() =>
   import('./routes/_main/bank/index.lazy').then((d) => d.Route),
+)
+
+const MainAiAssistantIndexLazyRoute = MainAiAssistantIndexLazyImport.update({
+  path: '/ai-assistant/',
+  getParentRoute: () => MainRoute,
+} as any).lazy(() =>
+  import('./routes/_main/ai-assistant/index.lazy').then((d) => d.Route),
 )
 
 const MainOmborIndexRoute = MainOmborIndexImport.update({
@@ -780,6 +788,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainOmborIndexImport
       parentRoute: typeof MainImport
     }
+    '/_main/ai-assistant/': {
+      id: '/_main/ai-assistant/'
+      path: '/ai-assistant'
+      fullPath: '/ai-assistant'
+      preLoaderRoute: typeof MainAiAssistantIndexLazyImport
+      parentRoute: typeof MainImport
+    }
     '/_main/bank/': {
       id: '/_main/bank/'
       path: '/bank'
@@ -1191,6 +1206,7 @@ interface MainRouteChildren {
   MainRouteNormsRouteLazyRoute: typeof MainRouteNormsRouteLazyRoute
   MainTexnikBazaIdLazyRoute: typeof MainTexnikBazaIdLazyRoute
   MainOmborIndexRoute: typeof MainOmborIndexRoute
+  MainAiAssistantIndexLazyRoute: typeof MainAiAssistantIndexLazyRoute
   MainBankIndexLazyRoute: typeof MainBankIndexLazyRoute
   MainBuxgalteriyaIndexLazyRoute: typeof MainBuxgalteriyaIndexLazyRoute
   MainHaydovchilarIndexLazyRoute: typeof MainHaydovchilarIndexLazyRoute
@@ -1256,6 +1272,7 @@ const MainRouteChildren: MainRouteChildren = {
   MainRouteNormsRouteLazyRoute: MainRouteNormsRouteLazyRoute,
   MainTexnikBazaIdLazyRoute: MainTexnikBazaIdLazyRoute,
   MainOmborIndexRoute: MainOmborIndexRoute,
+  MainAiAssistantIndexLazyRoute: MainAiAssistantIndexLazyRoute,
   MainBankIndexLazyRoute: MainBankIndexLazyRoute,
   MainBuxgalteriyaIndexLazyRoute: MainBuxgalteriyaIndexLazyRoute,
   MainHaydovchilarIndexLazyRoute: MainHaydovchilarIndexLazyRoute,
@@ -1337,6 +1354,7 @@ export interface FileRoutesByFullPath {
   '/route-norms/$route': typeof MainRouteNormsRouteLazyRoute
   '/texnik-baza/$id': typeof MainTexnikBazaIdLazyRoute
   '/ombor': typeof MainOmborIndexRoute
+  '/ai-assistant': typeof MainAiAssistantIndexLazyRoute
   '/bank': typeof MainBankIndexLazyRoute
   '/buxgalteriya': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar': typeof MainHaydovchilarIndexLazyRoute
@@ -1405,6 +1423,7 @@ export interface FileRoutesByTo {
   '/route-norms/$route': typeof MainRouteNormsRouteLazyRoute
   '/texnik-baza/$id': typeof MainTexnikBazaIdLazyRoute
   '/ombor': typeof MainOmborIndexRoute
+  '/ai-assistant': typeof MainAiAssistantIndexLazyRoute
   '/bank': typeof MainBankIndexLazyRoute
   '/buxgalteriya': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar': typeof MainHaydovchilarIndexLazyRoute
@@ -1476,6 +1495,7 @@ export interface FileRoutesById {
   '/_main/route-norms/$route': typeof MainRouteNormsRouteLazyRoute
   '/_main/texnik-baza/$id': typeof MainTexnikBazaIdLazyRoute
   '/_main/ombor/': typeof MainOmborIndexRoute
+  '/_main/ai-assistant/': typeof MainAiAssistantIndexLazyRoute
   '/_main/bank/': typeof MainBankIndexLazyRoute
   '/_main/buxgalteriya/': typeof MainBuxgalteriyaIndexLazyRoute
   '/_main/haydovchilar/': typeof MainHaydovchilarIndexLazyRoute
@@ -1547,6 +1567,7 @@ export interface FileRouteTypes {
     | '/route-norms/$route'
     | '/texnik-baza/$id'
     | '/ombor'
+    | '/ai-assistant'
     | '/bank'
     | '/buxgalteriya'
     | '/haydovchilar'
@@ -1614,6 +1635,7 @@ export interface FileRouteTypes {
     | '/route-norms/$route'
     | '/texnik-baza/$id'
     | '/ombor'
+    | '/ai-assistant'
     | '/bank'
     | '/buxgalteriya'
     | '/haydovchilar'
@@ -1683,6 +1705,7 @@ export interface FileRouteTypes {
     | '/_main/route-norms/$route'
     | '/_main/texnik-baza/$id'
     | '/_main/ombor/'
+    | '/_main/ai-assistant/'
     | '/_main/bank/'
     | '/_main/buxgalteriya/'
     | '/_main/haydovchilar/'
@@ -1785,6 +1808,7 @@ export const routeTree = rootRoute
         "/_main/route-norms/$route",
         "/_main/texnik-baza/$id",
         "/_main/ombor/",
+        "/_main/ai-assistant/",
         "/_main/bank/",
         "/_main/buxgalteriya/",
         "/_main/haydovchilar/",
@@ -1888,6 +1912,10 @@ export const routeTree = rootRoute
     },
     "/_main/ombor/": {
       "filePath": "_main/ombor/index.tsx",
+      "parent": "/_main"
+    },
+    "/_main/ai-assistant/": {
+      "filePath": "_main/ai-assistant/index.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/bank/": {

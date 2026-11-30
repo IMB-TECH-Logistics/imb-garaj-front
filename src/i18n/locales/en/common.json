@@ -158,7 +158,28 @@
             "kind_station_fuel": "E-station fuel"
         }
     },
+    "ai": {
+        "error": "Something went wrong",
+        "tg": {
+            "button": "Connect Telegram",
+            "hint": "Get a code and open it in the Telegram bot — the assistant works there too, on your behalf.",
+            "get_code": "Get code",
+            "copy": "Copy",
+            "copy_link": "Copy link",
+            "copied": "Copied",
+            "open": "Open",
+            "expires_in": "Expires in",
+            "expired": "Code expired, get a new one",
+            "linked": "Linked chats",
+            "empty": "No linked chats yet",
+            "linked_at": "Linked",
+            "last_used": "Last used",
+            "unlink": "Unlink",
+            "unlinked": "Chat unlinked"
+        }
+    },
     "nav": {
+        "ai_assistant": "AI assistant",
         "investor_dashboard": "Investor",
         "tech_base": "Tech base",
         "manager": "Manager",
