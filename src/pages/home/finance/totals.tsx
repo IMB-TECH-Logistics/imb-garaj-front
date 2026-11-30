@@ -1,6 +1,6 @@
 import { TableCell, TableRow } from "@/components/ui/table"
 import { Table, TableBody, TableHead, TableHeader } from "@/components/ui/table"
-import { formatMoney, formatNumber } from "@/lib/format-money"
+import { formatMoney, formatMoneyText, formatNumber } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { useTranslation } from "react-i18next"
 import { OwnerStatistic } from "./cols"
@@ -39,7 +39,7 @@ export function computeTotals(rows: OwnerStatistic[]) {
 }
 
 const fuelText = (t: Totals) =>
-    Object.entries(t.fuelByUnit).map(([u, v]) => `${formatNumber(r3(v))} ${u}`).join(" · ") || "—"
+    Object.entries(t.fuelByUnit).map(([u, v]) => `${formatMoneyText(r3(v))} ${u}`).join(" · ") || "—"
 
 const per100Text = (t: Totals) =>
     Object.entries(t.fuelByUnit)
