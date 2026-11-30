@@ -189,7 +189,7 @@ const UserFormPage = () => {
                             />
 
                             {!isDriver && (
-                                <div className="flex items-center justify-between gap-3 self-end rounded-lg border px-3 h-10">
+                                <label className="flex items-center justify-between gap-3 self-end rounded-lg border px-3 h-10">
                                     <span className="text-sm font-medium">{t("settings.users.inherit_role")}</span>
                                     <Controller
                                         name="inherits_role"
@@ -201,7 +201,7 @@ const UserFormPage = () => {
                                             />
                                         )}
                                     />
-                                </div>
+                                </label>
                             )}
 
                             {!isDriver && (

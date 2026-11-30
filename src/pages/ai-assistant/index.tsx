@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { useUser } from "@/constants/useUser"
 import { cn } from "@/lib/utils"
@@ -50,6 +51,7 @@ const groupLabel = (iso: string) => {
 const errText = (e: any) => e?.response?.data?.detail || "Xatolik yuz berdi"
 
 export default function AiAssistant() {
+    const { t } = useTranslation()
     const { data: user } = useUser()
     const firstName = user?.first_name || ""
     const [convs, setConvs] = useState<Conversation[]>([])
@@ -394,6 +396,7 @@ export default function AiAssistant() {
             )}
             <textarea
                 ref={taRef}
+                aria-label={t("actions.question_input")}
                 rows={1}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -476,6 +479,7 @@ export default function AiAssistant() {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Qidirish"
+                            aria-label={t("actions.search_chats")}
                             className="h-9 w-full rounded-md border border-border bg-card pl-8 pr-2 text-sm outline-none focus:border-primary/50"
                         />
                     </div>
