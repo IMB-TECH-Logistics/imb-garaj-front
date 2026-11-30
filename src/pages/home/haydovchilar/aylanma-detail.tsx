@@ -118,7 +118,7 @@ const useOrderCols = () => {
                                     search={{
                                         sf_unpriced: "1",
                                         ...(o.loading ? { sf_viloyat: String(o.loading) } : {}),
-                                    }}
+                                    } as never}
                                     onClick={(e) => e.stopPropagation()}
                                     title={t("form.salary_missing")}
                                 >
