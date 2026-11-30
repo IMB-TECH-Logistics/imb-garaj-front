@@ -120,7 +120,7 @@ type DriverTripRow = {
     orders_count: number
     income_uzs: string | number
     expense_uzs: string | number
-    driver_earnings: string | number
+    driver_earnings?: string | number
     salary_unpaid_uzs?: string | number
     status: "completed" | "ongoing" | "pending"
 }
@@ -347,7 +347,13 @@ export default function HaydovchiDetail() {
         { enabled: !!driverId },
     )
 
-    const aylanmaCols = useAylanmaCols()
+    const allAylanmaCols = useAylanmaCols()
+    // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga driver_earnings/salary_unpaid_uzs kelmaydi — 0 emas, ustun yashirin
+    const showTripSalary = !trips?.length || trips.some((r) => r.driver_earnings !== undefined)
+    const aylanmaCols = useMemo(
+        () => (showTripSalary ? allAylanmaCols : allAylanmaCols.filter((c: any) => c.accessorKey !== "driver_earnings" && c.id !== "salary_status")),
+        [allAylanmaCols, showTripSalary],
+    )
 
     const setEditing = (on: boolean) =>
         navigate({
@@ -541,7 +547,7 @@ export default function HaydovchiDetail() {
         <div className="space-y-3 pb-6">
             <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <Button
+                    <Button aria-label={t("actions.back")}
                         variant="default"
                         size="icon"
                         onClick={() => navigate({ to: "/haydovchilar" })}
@@ -552,7 +558,7 @@ export default function HaydovchiDetail() {
                     <h1 className="text-xl font-semibold">{t("driver_profile.title")}</h1>
                 </div>
                 {canEdit && (
-                    <Button onClick={handleEdit}>
+                    <Button aria-label={t("actions.edit")} onClick={handleEdit}>
                         <Edit size={18} />
                     </Button>
                 )}
