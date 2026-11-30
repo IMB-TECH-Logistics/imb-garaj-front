@@ -24,14 +24,14 @@ import {
     usePeriod,
 } from "./api"
 import { CloseTripModal, DeleteIncomeModal, IncomeModal, M, PayModal, RejectModal, RequestModal, ReverseModal } from "./modals"
-import { DriverExpensesTable, KassaTable, LedgerTable, RequestsTable, TripsTable } from "./tables"
+import { DriverExpensesTable, KassaTable, LedgerTable, TripsTable } from "./tables"
 import { Exp, SummaryPanel } from "./summary-panel"
 import { IzumiSummaryPanel } from "./summary-panel-izumi"
 import { useUser } from "@/constants/useUser"
 import { DriverHead, ExpensesHead } from "./view-head"
 import { OverviewState } from "./overview-state"
 
-type View = "kassa" | "requests" | "trips" | "driver" | "expenses"
+type View = "kassa" | "trips" | "driver" | "expenses"
 
 const TABS: [View, string][] = [["trips", "fin.kv2.tab_trips"], ["kassa", "fin.kv2.tab_transactions"]]
 
@@ -128,13 +128,6 @@ const KassaV2 = () => {
                     <DriverExpensesTable key={exp.kind}
                         kind={exp.kind}
                         head={(total, filters) => <ExpensesHead switcher={switcher} exp={exp} setView={setView} amount={total} filters={filters} />}
-                    />
-                : view === "requests" ?
-                    <RequestsTable
-                        switcher={switcher}
-                        onReject={(r) => { setRejecting(r); reject.openModal() }}
-                        onPay={(r) => { setPaying(r); pay.openModal() }}
-                        onEdit={(r) => { setEditing(r); request.openModal() }}
                     />
                 : view === "trips" ?
                     <TripsTable

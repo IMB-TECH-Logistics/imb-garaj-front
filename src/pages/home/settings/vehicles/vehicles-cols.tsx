@@ -13,9 +13,9 @@ const FUEL_KEYS: Record<string, string> = {
 }
 
 const STATUS_COLORS: Record<number, string> = {
-    1: "bg-green-500/10 text-green-600 border-transparent",
-    2: "bg-gray-500/10 text-gray-500 border-transparent",
-    3: "bg-orange-500/10 text-orange-600 border-transparent",
+    1: "bg-green-500/10 text-green-700 border-transparent",
+    2: "bg-gray-500/10 text-gray-600 border-transparent",
+    3: "bg-orange-500/10 text-orange-700 border-transparent",
 }
 
 const DriverCell = ({ name }: { name: string | null }) => (

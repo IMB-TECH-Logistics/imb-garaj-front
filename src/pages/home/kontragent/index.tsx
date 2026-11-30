@@ -41,7 +41,7 @@ type Row = Omit<Kontragent, "type"> & { type: RowType; stationId?: number }
 
 const ROW_STYLE: Record<RowType, string> = {
     ...TYPE_STYLE,
-    petrol: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
+    petrol: "bg-emerald-500/10 text-emerald-700 border-emerald-500/30",
 }
 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${som(Math.abs(v))}`
