@@ -222,7 +222,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                 const av = tr.avans_request
                 if (av && av.status === STATUS.REJECTED && tr.status !== "yopilmoqda") return av.can_unreject ? undoBtn(av) : null
                 if (tr.status === "rad_etildi" && tr.close_request?.can_unreject) return undoBtn(tr.close_request)
-                if (av && cashier) {
+                if (av && cashier && av.status !== STATUS.REJECTED) {
                     return (
                         <div className="flex flex-col items-end gap-1">
                             <div className="flex items-center gap-1">
