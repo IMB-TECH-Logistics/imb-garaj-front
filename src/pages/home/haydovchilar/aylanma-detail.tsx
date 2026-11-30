@@ -202,7 +202,7 @@ export default function AylanmaDetail() {
 
     const allOrderCols = useOrderCols()
     // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga maydon javobda kelmaydi — 0 emas, ustun yashirin
-    const showSalary = !rawOrders?.length || rawOrders.some((o) => o.salary_paid_uzs !== undefined)
+    const showSalary = !!rawOrders?.length && rawOrders.some((o) => o.salary_paid_uzs !== undefined)
     const orderCols = useMemo(
         () => (showSalary ? allOrderCols : allOrderCols.filter((c: any) => c.accessorKey !== "salary_paid_uzs" && c.id !== "salary_status")),
         [allOrderCols, showSalary],
