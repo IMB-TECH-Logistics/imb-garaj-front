@@ -203,7 +203,7 @@ function ArrowDownIcon() {
     )
 }
 
-function StatCard({ label, value, icon, color, hint, failed }: { label: string; value: number; icon: ReactNode; color: "blue" | "emerald" | "red"; hint?: string; failed?: boolean }) {
+function StatCard({ label, value, icon, color, hint, failed, pending }: { label: string; value: number; icon: ReactNode; color: "blue" | "emerald" | "red"; hint?: string; failed?: boolean; pending?: boolean }) {
     const { t } = useTranslation()
     const colors = {
         blue: "text-blue-600 bg-blue-500/10",
@@ -217,7 +217,7 @@ function StatCard({ label, value, icon, color, hint, failed }: { label: string; 
             </div>
             <div className="min-w-0">
                 <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="text-sm font-semibold truncate">{failed ? "—" : `${fmt(value)} ${t("page.som")}`}</p>
+                <p className="text-sm font-semibold truncate">{failed || pending ? "—" : `${fmt(value)} ${t("page.som")}`}</p>
                 {failed ? (
                     <p className="text-[10px] text-destructive truncate">{t("messages.not_loaded")}</p>
                 ) : (
@@ -281,6 +281,7 @@ export default function MoliyaPage() {
                     icon={<WalletIcon />}
                     color="blue"
                     failed={summaryFailed}
+                    pending={!summary && !summaryFailed}
                 />
                 <StatCard
                     label={t("form.income")}
@@ -288,6 +289,7 @@ export default function MoliyaPage() {
                     icon={<ArrowUpIcon />}
                     color="emerald"
                     failed={summaryFailed}
+                    pending={!summary && !summaryFailed}
                 />
                 <StatCard
                     label={t("form.expense")}
@@ -296,6 +298,7 @@ export default function MoliyaPage() {
                     icon={<ArrowDownIcon />}
                     color="red"
                     failed={summaryFailed}
+                    pending={!summary && !summaryFailed}
                 />
             </div>
 
