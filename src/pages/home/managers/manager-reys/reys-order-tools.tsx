@@ -105,7 +105,7 @@ export function GpsSequenceModal({ tripId }: { tripId?: string }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen, tripId])
 
-    const canApply = !!plan && plan.trusted && !plan.locked && plan.rows.some((r) => r.will_change)
+    const canApply = !!plan && plan.trusted && plan.rows.some((r) => r.will_change)
 
     return (
         <Modal size="max-w-3xl" modalKey={GPS_SEQUENCE_MODAL_KEY} titleInChildren>
@@ -494,7 +494,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
     }, [isOpen, tripId])
 
     const changes = plan?.rows.filter((r) => r.will_change).length ?? 0
-    const canApply = !!plan && !plan.locked && changes > 0
+    const canApply = !!plan && changes > 0
     const cell = (row: RebuildRow, oldValue: string | null, newValue: string | null) =>
         row.will_change && newValue ? (
             <>

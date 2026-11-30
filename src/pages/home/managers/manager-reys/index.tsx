@@ -280,8 +280,7 @@ export default function ManagerReys() {
         if (!near) return null
         return (
             <SwapArrows
-                disabled={locked || swapping}
-                title={lockedTitle}
+                disabled={swapping}
                 onUp={near.up ? () => swap(order, near.up) : undefined}
                 onDown={near.down ? () => swap(order, near.down) : undefined}
             />
@@ -362,13 +361,13 @@ export default function ManagerReys() {
                                     hasControl && tripId ? (
                                         <div className="flex flex-wrap items-center gap-2">
                                             {canReorder && (
-                                                <Button variant="outline" disabled={locked} title={lockedTitle ?? t("reys_order.gps_title")} onClick={openGpsSequence}>
+                                                <Button variant="outline" title={t("reys_order.gps_title")} onClick={openGpsSequence}>
                                                     <Route size={16} />
                                                     {t("reys_order.gps_button")}
                                                 </Button>
                                             )}
                                             {canReorder && (
-                                                <Button variant="outline" disabled={locked} title={lockedTitle ?? t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
+                                                <Button variant="outline" title={t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
                                                     <Route size={16} />
                                                     {t("reys_order.rebuild_button")}
                                                 </Button>
