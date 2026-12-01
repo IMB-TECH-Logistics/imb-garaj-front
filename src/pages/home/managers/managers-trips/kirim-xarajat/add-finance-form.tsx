@@ -56,6 +56,8 @@ export function AddFinanceForm({
     const queryClient = useQueryClient()
     const editItem = getData(MANAGERS_EXPENSES) as FinanceRow | undefined
     const isEdit = !!editItem?.id
+    // Hisoblangan oylik (to'lov turisiz): tahrirda to'lov turi yo'q — «Naqd» tanlansa haydovchi naqd xarajatiga tushadi
+    const lockPaymentType = isEdit && editItem?.category_code === "salary" && !editItem?.payment_type
     // Zapravka moduli o'chiq tenantda stansiya maydoni ko'rsatilmaydi va yuborilmaydi.
     const { data: profile } = useUser()
     const withStation =
@@ -216,7 +218,7 @@ export function AddFinanceForm({
         // Faqat so'm: tahrirda valyuta yuborilmaydi (eski yozuv valyutasi o'zgarmaydi)
         if (!isEdit) fd.append("currency", "1")
         if (data.comment) fd.append("comment", data.comment)
-        if (data.payment_type && !(withStation && !isEdit)) fd.append("payment_type", String(data.payment_type))
+        if (data.payment_type && !lockPaymentType && !(withStation && !isEdit)) fd.append("payment_type", String(data.payment_type))
         if (data.quantity) fd.append("quantity", String(data.quantity))
         if (withStation && data.petrol_station) fd.append("petrol_station", String(data.petrol_station))
         if (showOrderSelect && data.order) fd.append("order", String(data.order))
@@ -274,7 +276,7 @@ export function AddFinanceForm({
                         }}
                     />
                 </div>
-                {!(withStation && !isEdit) && (
+                {!(withStation && !isEdit) && !lockPaymentType && (
                     <div className="flex-1 min-w-0">
                         <FormCombobox
                             control={control}
