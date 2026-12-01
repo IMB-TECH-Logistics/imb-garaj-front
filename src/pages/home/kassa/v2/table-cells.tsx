@@ -47,14 +47,14 @@ export const CloseLines = ({ c }: { c: CloseBreakdown }) => {
     const { t } = useTranslation()
     return (
         <div className="flex flex-col text-xs tabular-nums whitespace-nowrap">
-            {n(c.earned) !== 0 && <span>{t("fin.kv2.trip_cash_paren")}: <span className="text-green-600">+{money(c.earned)}</span></span>}
-            {n(c.avans_left) !== 0 && (
+            {Math.round(n(c.earned)) !== 0 && <span>{t("fin.kv2.trip_cash_paren")}: <span className="text-green-600">+{money(c.earned)}</span></span>}
+            {Math.round(n(c.avans_left)) !== 0 && (
                 <span>
-                    {n(c.avans_left) > 0 ? t("fin.kv2.advance_left") : t("fin.kv2.advance_overspent")}:{" "}
-                    <span className={n(c.avans_left) > 0 ? "text-green-600" : "text-destructive"}>{n(c.avans_left) > 0 ? "+" : "−"}{money(Math.abs(n(c.avans_left)))}</span>
+                    {Math.round(n(c.avans_left)) > 0 ? t("fin.kv2.advance_left") : t("fin.kv2.advance_overspent")}:{" "}
+                    <span className={Math.round(n(c.avans_left)) > 0 ? "text-green-600" : "text-destructive"}>{Math.round(n(c.avans_left)) > 0 ? "+" : "−"}{money(Math.abs(n(c.avans_left)))}</span>
                 </span>
             )}
-            {n(c.salary) !== 0 && <span>{t("table.monthly_salary")}: <span className="text-destructive">−{money(c.salary)}</span></span>}
+            {Math.round(n(c.salary)) !== 0 && <span>{t("table.monthly_salary")}: <span className="text-destructive">−{money(c.salary)}</span></span>}
         </div>
     )
 }
@@ -84,7 +84,7 @@ export const Filter = ({ value, onChange, options }: { value: string; onChange: 
 
 export const Part = ({ v, sign }: { v: number | string | undefined; sign: "+" | "−" }) => {
     const x = n(v)
-    if (!x) return <span className="text-muted-foreground">—</span>
+    if (Math.round(x) === 0) return <span className="text-muted-foreground">—</span> // 0,01 → «−0» emas (GARAJ-06-UI-01)
     const plus = sign === "+" ? x > 0 : x < 0
     return <span className={cn("tabular-nums whitespace-nowrap font-medium", plus ? "text-green-600" : "text-destructive")}>{plus ? "+" : "−"}{money(Math.abs(x))}</span>
 }
