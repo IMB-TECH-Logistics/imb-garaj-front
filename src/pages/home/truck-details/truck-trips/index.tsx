@@ -149,6 +149,13 @@ const VehicleTrips = () => {
             })
         }
 
+        const fuelPrice = Number(trip.fuel_price) || 0
+        rows.forEach((r) => {
+            if (fuelPrice && r.fuel_consume != null && !r.is_residual) {
+                r.fuel_money = Math.round((Number(r.fuel_consume) || 0) * fuelPrice)
+                r.fuel_price = fuelPrice
+            }
+        })
         const sumOf = (key: string) => rows.reduce((acc, r) => acc + (Number(r[key]) || 0), 0)
         rows.push({
             is_summary: true,
@@ -160,6 +167,10 @@ const VehicleTrips = () => {
             rest_expense: sumOf("rest_expense"),
             total_mileage: trip.total_mileage,
             fuel_consume: trip.fuel_consume,
+            fuel_price: fuelPrice || null,
+            fuel_money: fuelPrice
+                ? (Number(trip.fuel_consume) > 0 ? Math.round(Number(trip.fuel_consume) * fuelPrice) : sumOf("fuel_money"))
+                : null,
             income: totalIncome,
         })
 
