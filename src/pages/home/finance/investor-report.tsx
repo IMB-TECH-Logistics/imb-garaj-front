@@ -211,6 +211,13 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
                 viewAll
                 onRowClick={(row: VehicleExpenseGroup) => setOpenVehicle(row.id)}
             />
+            {/* Jami — backend `total` (brauzerda qayta yig'ilmaydi; GARAJ-02-BIZ-169) */}
+            {data?.total != null && (
+                <div className="flex items-center justify-end gap-3 px-2 text-sm font-semibold" data-testid="vehicle-expenses-total">
+                    <span>{t("page.total")}</span>
+                    <Money value={toNum(data.total)} tone="expense" />
+                </div>
+            )}
             <Sheet open={!!opened} onOpenChange={(open) => !open && setOpenVehicle(null)}>
                 <SheetContent side="right" className="w-full sm:max-w-3xl overflow-y-auto">
                     <SheetHeader>
