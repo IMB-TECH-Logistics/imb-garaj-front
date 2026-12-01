@@ -201,12 +201,22 @@ const PartyTable = ({ data }: { data: SideData }) => {
         })
     }, [rows, q, kind, sort])
 
-    const tot = {
-        bank: list.reduce((a, r) => a + num(r.bank), 0),
-        naqd: list.reduce((a, r) => a + num(r.naqd), 0),
-        total: list.reduce((a, r) => a + num(r.total), 0),
-        aging: BUCKET_KEYS.map((k) => list.reduce((a, r) => a + (r.aging ? num(r.aging[k]) : 0), 0)),
-    }
+    // Filtrsiz holatda jami/aging — backend qiymati; filtr bo'lsa faqat ko'rinadigan qatorlar yig'iladi (GARAJ-02-BIZ-86)
+    const unfiltered = kind === "all" && !q.trim()
+    const tot =
+        unfiltered ?
+            {
+                bank: num(data.total.bank),
+                naqd: num(data.total.naqd),
+                total: num(data.total.total),
+                aging: BUCKET_KEYS.map((k) => num(data.aging[k])),
+            }
+        :   {
+                bank: list.reduce((a, r) => a + num(r.bank), 0),
+                naqd: list.reduce((a, r) => a + num(r.naqd), 0),
+                total: list.reduce((a, r) => a + num(r.total), 0),
+                aging: BUCKET_KEYS.map((k) => list.reduce((a, r) => a + (r.aging ? num(r.aging[k]) : 0), 0)),
+            }
 
     const th = (k: SortKey, label: string, right?: boolean) => (
         <th className={cn("px-3 py-2 font-medium", right ? "text-right" : "text-left")}>

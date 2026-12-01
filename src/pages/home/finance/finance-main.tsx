@@ -98,7 +98,9 @@ const FinanceStatisticMain = () => {
         const totalVehicleExpense =
             data.reduce((sum, item) => sum + toNum(item.vehicle_expense), 0) - totalInvestorExpense
         const totalProfit = totalIncome - totalExpense
+        const totalUnpriced = data.reduce((sum, item) => sum + toNum(item.unpriced_count), 0)
         return {
+            totalUnpriced,
             totalIncome: round3(totalIncome),
             totalExpense: round3(totalExpense),
             totalProfit: round3(totalProfit),
@@ -114,7 +116,7 @@ const FinanceStatisticMain = () => {
     const cards = [
         { title: t("fin.cols.trip_income"), value: totals.totalIncome, icon: ArrowUpCircle, tone: "green", signed: true },
         { title: t("fin.finance_main.trip_expense"), value: totals.totalExpense, icon: ArrowDownCircle, tone: "yellow", expense: true },
-        { title: t("fin.cols.trip_profit"), value: totals.totalProfit, icon: totals.totalProfit >= 0 ? TrendingUp : TrendingDown, tone: totals.totalProfit >= 0 ? "green" : "red", signed: true },
+        { title: t("fin.cols.trip_profit"), value: totals.totalProfit, icon: totals.totalProfit >= 0 ? TrendingUp : TrendingDown, tone: totals.totalProfit >= 0 ? "green" : "red", signed: true, hint: totals.totalUnpriced > 0 ? t("fin.cols.unpriced_warn", { count: totals.totalUnpriced }) : undefined },
         { title: t("fin.cols.vehicle_expense"), value: totals.totalVehicleExpense, icon: Wrench, tone: "yellow", expense: true },
         { title: t("fin.cols.net_profit"), value: totals.totalNet, icon: totals.totalNet >= 0 ? TrendingUp : TrendingDown, tone: totals.totalNet >= 0 ? "green" : "red", signed: true },
         ...(totals.totalInvestorExpense

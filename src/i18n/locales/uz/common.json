@@ -1660,6 +1660,7 @@
         },
         "cols": {
             "unpriced_trips": "Narxsiz reys",
+            "unpriced_warn": "{{count}} ta reys narxsiz — foyda to'liq emas",
             "fuel_per_100km": "Sarfi / 100 km",
             "fuel_estimated": "Taxminiy: aylanma hali ochiq, bakdagi qoldiq ayirilmagan",
             "fuel_norm_estimated": "Taxminiy: ochiq aylanma uchun GPS km × norma ({{rate}} / 100 km, shu mashinaning oxirgi 5 yopilgan aylanmasidan)",
@@ -3521,6 +3522,7 @@
             "total_invested": "Jami investitsiya",
             "total_loan_left": "Investorlarga qarzimiz",
             "debt_to": "{{count}} ta investorga",
+            "overpaid": "Ortiqcha to'langan: {{sum}}",
             "invested": "Investitsiya",
             "share": "Ulush",
             "loaned": "Olingan qarz",
@@ -3871,6 +3873,7 @@
             "bank_income": "Bank orqali",
             "cash_income_gross": "Naqd pul orqali",
             "cash_fee": "Naqd qilish xarajati ({{rate}}%)",
+            "rate_invalid": "Stavka noto'g'ri: faqat son kiriting (masalan 12 yoki 12.5)",
             "cash_income": "Naqd tushum (sof)",
             "vat": "QQS hisobi",
             "bank_vat": "Tushum ichidagi QQS",

@@ -36,6 +36,9 @@ const RATES: Field[] = [
 ]
 const AMOUNTS: Field[] = ["bank_income", "salary_official", "bank_service"]
 
+// Stavka: "12", "12.5", "12." — "1.2.3" va "." jimgina 0 bo'lmasin (GARAJ-03-BIZ-84)
+const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v)
+
 const groupDigits = (v: string) => v.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 
 export const InfoTip = ({ text }: { text?: ReactNode }) =>
@@ -238,6 +241,10 @@ export const TaxReport = ({
     const dirty = (Object.keys(draft) as Field[]).filter((k) => draft[k] !== base[k])
     const feeDirty = num(feeUsd) !== num(r.management_fee_usd)
     const onSave = () => {
+        if (dirty.some((k) => RATES.includes(k) && !validRate(draft[k]))) {
+            toast.error(t("fin_report.tf.rate_invalid"))
+            return
+        }
         if (dirty.length)
             mutate(reportUrl(r.id), {
                 tax_params: Object.fromEntries(
@@ -268,6 +275,7 @@ export const TaxReport = ({
                     className={cn(
                         "h-7 text-right text-xs",
                         rate ? "w-16" : "w-36",
+                        rate && !validRate(draft[k]) && "border-destructive",
                     )}
                     type="text"
                     inputMode="decimal"
@@ -280,6 +288,7 @@ export const TaxReport = ({
                             rate ?
                                 e.target.value.replace(",", ".").replace(/[^\d.]/g, "").slice(0, 5)
                             :   e.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 15)
+                        if (rate && (v.match(/\./g) ?? []).length > 1) return
                         setDraft({ ...draft, [k]: v })
                     }}
                     onKeyDown={(e) => e.key === "Enter" && onSave()}

@@ -46,10 +46,13 @@ type EquityData = {
     unexplained: { total: Money; note: string }
     sources: Source[]
     report: { id: number; status: string; net: Money; dividends: Money } | null
+    bank_to_cash?: Money
 }
 
 const MLN = 1_000_000
-const TOLERANCE = 1000
+// Backend jami butun so'mga yaxlitlanadi — 1 so'mgacha farq yaxlitlash, undan ko'pi tushuntirilmagan (GARAJ-03-BIZ-88)
+const TOLERANCE = 1
+const DEFAULT_BANK_TO_CASH = "0.88"
 
 // ---------- small UI ----------
 const M = ({ v, strong, className }: { v: Money; strong?: boolean; className?: string }) => {
@@ -141,7 +144,8 @@ export default function KapitalPage() {
     const endK = data?.end.kapital
     const change = data ? num(data.change.total) : 0
     const diff = data ? num(data.unexplained.total) : 0
-    const balanced = Math.abs(diff) < TOLERANCE
+    const balanced = Math.abs(diff) <= TOLERANCE
+    const rateLabel = `×${data?.bank_to_cash ?? DEFAULT_BANK_TO_CASH}`
 
     return (
         <div className="flex flex-col gap-4">
@@ -177,17 +181,17 @@ export default function KapitalPage() {
                         <Card><CardContent className="p-4">
                             <div className="text-xs text-muted-foreground">Davr boshidagi kapital ({format(parseDay(data.start.date), "dd.MM.yyyy")})</div>
                             <div className="text-lg"><M v={startK.total} strong /></div>
-                            <div className="text-xs text-muted-foreground">×0.88: <M v={startK.weighted} /></div>
+                            <div className="text-xs text-muted-foreground">{rateLabel}: <M v={startK.weighted} /></div>
                         </CardContent></Card>
                         <Card><CardContent className="p-4">
                             <div className="text-xs text-muted-foreground">O'zgarish</div>
                             <div className="text-lg"><M v={data.change.total} strong className={change > 0 ? "text-green-600" : undefined} /></div>
-                            <div className="text-xs text-muted-foreground">×0.88: <M v={data.change.weighted} /></div>
+                            <div className="text-xs text-muted-foreground">{rateLabel}: <M v={data.change.weighted} /></div>
                         </CardContent></Card>
                         <Card><CardContent className="p-4">
                             <div className="text-xs text-muted-foreground">Davr oxiridagi kapital ({format(parseDay(data.end.date), "dd.MM.yyyy")})</div>
                             <div className="text-lg"><M v={endK.total} strong /></div>
-                            <div className="text-xs text-muted-foreground">×0.88: <M v={endK.weighted} /></div>
+                            <div className="text-xs text-muted-foreground">{rateLabel}: <M v={endK.weighted} /></div>
                         </CardContent></Card>
                     </div>
 

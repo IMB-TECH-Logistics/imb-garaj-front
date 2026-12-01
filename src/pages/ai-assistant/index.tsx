@@ -65,6 +65,13 @@ export default function AiAssistant() {
     const [dragging, setDragging] = useState(false)
 
     const cancelRef = useRef({ cancelled: false })
+    // Sahifadan chiqilganda javob kuzatuvi (so'rov sikli) to'xtasin (GARAJ-02-PERF-151)
+    useEffect(() => {
+        const ref = cancelRef
+        return () => {
+            ref.current.cancelled = true
+        }
+    }, [])
     const pendingIdRef = useRef<string | null>(null)
     const scrollRef = useRef<HTMLDivElement>(null)
     const fileRef = useRef<HTMLInputElement>(null)
@@ -265,8 +272,18 @@ export default function AiAssistant() {
                 cancelRef.current,
             )
         } catch (e) {
-            toast.error(errText(e))
-            if (!textArg) setInput(text)
+            if ((e as any)?.afterSend) {
+                // Xabar serverga yetgan: yozuv va fayllarni qaytarmaymiz, faqat kuzatish uzilganini aytamiz
+                toast.error("Xabar yuborildi, lekin javobni kuzatish uzildi. Suhbatni qayta oching.")
+                const pid = pendingIdRef.current
+                if (pid && convId) patchConv(convId, (c) => ({ ...c, messages: c.messages.map((m) => (m.id === pid ? { ...m, pending: false } : m)) }))
+            } else {
+                toast.error(errText(e))
+                if (!textArg) {
+                    setInput(text)
+                    setFiles(sentFiles)
+                }
+            }
         } finally {
             pendingIdRef.current = null
             setBusy(false)

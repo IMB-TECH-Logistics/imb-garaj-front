@@ -68,6 +68,8 @@ const toConv = (c: { id: number; title: string; updated_at: string }): ConvMeta 
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+const FOLLOW_MAX_MS = 10 * 60 * 1000
+
 export const apiSource: ChatSource = {
     async list() {
         const { data } = await axiosInstance.get("ai/conversations/")
@@ -98,14 +100,24 @@ export const apiSource: ChatSource = {
         const [userMsg, assistant] = data.messages.map(toMsg)
         onUpdate(userMsg)
         onUpdate(assistant)
-        await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
+        // Xabar serverga yetdi — shundan keyingi kuzatish xatosi «yuborilmadi» degani emas (GARAJ-03-BIZ-92)
+        try {
+            await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
+        } catch (e) {
+            throw Object.assign(e instanceof Error ? e : new Error("follow"), { afterSend: true, response: (e as any)?.response })
+        }
     },
     async follow(convId, messageId, onUpdate, signal) {
         // javob tayyor bo'lguncha so'rab turamiz (WebSocket emas — JWT bilan xavfsiz).
         // Xodim boshqa bo'limga o'tib qaytsa ham — suhbat ochilganda shu yerdan davom etadi.
+        // Cheksiz so'rov yo'q (GARAJ-02-PERF-151): dastlabki 20 s ~0,65 s, keyin 2 s, 10 daqiqadan keyin to'xtaydi
+        const started = Date.now()
         while (!signal.cancelled) {
-            // javob kutilayotganda barqaror ~0,65 s (oqim matni silliq chiqadi); sahifa yashirin bo'lsa — 3 s
-            await wait(typeof document !== "undefined" && document.hidden ? 3000 : 650)
+            const elapsed = Date.now() - started
+            if (elapsed > FOLLOW_MAX_MS) break
+            const hidden = typeof document !== "undefined" && document.hidden
+            await wait(hidden ? 3000 : elapsed < 20_000 ? 650 : 2000)
+            if (signal.cancelled) break
             const res = await axiosInstance.get(`ai/conversations/${convId}/`, {
                 params: { after: messageId },
             })

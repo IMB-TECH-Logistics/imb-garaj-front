@@ -1663,6 +1663,7 @@
         },
         "cols": {
             "unpriced_trips": "Unpriced trip",
+            "unpriced_warn": "{{count}} trip(s) unpriced — profit is incomplete",
             "fuel_per_100km": "Consumption / 100 km",
             "fuel_estimated": "Estimate: the trip is still open, the fuel left in the tank is not subtracted yet",
             "fuel_norm_estimated": "Estimate: open turnover GPS km × norm ({{rate}} / 100 km, from this truck's last 5 closed turnovers)",
@@ -3524,6 +3525,7 @@
             "total_invested": "Total investment",
             "total_loan_left": "Our debt to investors",
             "debt_to": "to {{count}} investors",
+            "overpaid": "Overpaid: {{sum}}",
             "invested": "Investment",
             "share": "Share",
             "loaned": "Borrowed",
