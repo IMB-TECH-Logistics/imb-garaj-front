@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import { DataTable } from "@/components/ui/datatable"
 import { MONITORING_ROUTE_NORMS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
@@ -24,7 +25,7 @@ export default function RouteNormsPage() {
         page_size: search?.page_size || undefined,
     }
 
-    const { data, isLoading, isError } = useGet<RouteNormListResponse>(
+    const { data, isLoading, isError, error } = useGet<RouteNormListResponse>(
         MONITORING_ROUTE_NORMS,
         {
             params: requestParams,
@@ -35,6 +36,9 @@ export default function RouteNormsPage() {
             },
         },
     )
+
+    // Ro'yxatga ruxsat yo'q: bo'sh jadval/xato matni ko'rsatilmaydi (G-57)
+    if (isForbidden(error)) return null
 
     const openRoute = (row: RouteNorm) =>
         navigate({

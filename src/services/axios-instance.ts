@@ -1,4 +1,4 @@
-import axios from "axios"
+import axios, { type AxiosResponse } from "axios"
 import { toast } from "sonner"
 import i18n from "@/i18n/i18n"
 import { getGeoHeaders, startGeoTracking } from "@/lib/geo-location"
@@ -6,6 +6,10 @@ import { getGeoHeaders, startGeoTracking } from "@/lib/geo-location"
 declare module "axios" {
     interface InternalAxiosRequestConfig {
         _retried?: boolean
+        _pageFill?: boolean
+    }
+    interface AxiosRequestConfig {
+        _pageFill?: boolean
     }
 }
 
@@ -135,8 +139,41 @@ const refreshAccessToken = (failedToken: string | null) => {
     return refreshPromise
 }
 
+// G-54=1: backend bir sahifada eng ko'pi MAX_PAGE_SIZE qator qaytaradi. Ekranlar esa page_size=10000/100000/...
+// so'rab keladi — shunday GET javobi bir sahifadan ortiq bo'lsa, qolgan sahifalar ketma-ket olinib
+// birlashtiriladi (natija avvalgidek: bitta `results`, `total_pages: 1`, `count` o'zgarmaydi).
+export const MAX_PAGE_SIZE = 1000
+
+const fillPages = async (response: AxiosResponse): Promise<AxiosResponse> => {
+    const cfg = response.config
+    const data = response.data
+    if (!cfg || cfg._pageFill || (cfg.method ?? "get").toLowerCase() !== "get") return response
+    const params = (cfg.params ?? {}) as Record<string, unknown>
+    const requested = Number(params.page_size)
+    if (!(requested > MAX_PAGE_SIZE)) return response
+    if (!data || !Array.isArray(data.results) || !(Number(data.total_pages) > 1)) return response
+    if (params.page && Number(params.page) !== 1) return response
+    const totalPages = Number(data.total_pages)
+    const size = data.results.length
+    const wanted = Math.min(totalPages, Math.ceil(requested / Math.max(size, 1)))
+    const all = [...data.results]
+    for (let page = 2; page <= wanted; page++) {
+        const next = await axiosInstance.request({
+            method: "get",
+            url: cfg.url,
+            params: { ...params, page, page_size: MAX_PAGE_SIZE },
+            headers: cfg.headers,
+            signal: cfg.signal,
+            _pageFill: true,
+        })
+        all.push(...(next.data?.results ?? []))
+    }
+    response.data = { ...data, results: all, total_pages: Math.max(Math.ceil(Number(data.count) / requested), 1) || 1 }
+    return response
+}
+
 axiosInstance.interceptors.response.use(
-    (response) => response,
+    (response) => fillPages(response),
 
     async (error) => {
         const status = error.response?.status
@@ -163,6 +200,8 @@ axiosInstance.interceptors.response.use(
         }
         if (status === 403) {
             console.warn("403:", error?.config?.method, error?.config?.url)
+            // GET (o'qish) 403: bo'lim o'zi yashirinadi (G-57), xabar chiqarilmaydi; yozish amallarida xabar qoladi
+            if ((error?.config?.method ?? "get").toLowerCase() === "get") return Promise.reject(error)
             toast.error(i18n.t("page.forbidden_title"), {
                 id: "forbidden",
                 description: i18n.t("core.errors.forbidden_desc"),

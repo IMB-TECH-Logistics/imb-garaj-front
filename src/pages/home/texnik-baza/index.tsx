@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import EmptyBox from "@/components/custom/empty-box"
 import Image from "@/components/custom/image"
 import { Button } from "@/components/ui/button"
@@ -46,11 +47,13 @@ const TexnikBaza = () => {
         return () => clearTimeout(id)
     }, [searchInput])
 
-    const { data, isLoading } = useGet<ListResponse<TechRow>>(TECH_BASE, {
+    const { data, isLoading, error } = useGet<ListResponse<TechRow>>(TECH_BASE, {
         params: { kind, search, page },
     })
     const rows = data?.results ?? []
     const totalPages = data?.total_pages ?? 1
+
+    if (isForbidden(error)) return null
 
     const open = (row: TechRow) =>
         navigate({ to: "/texnik-baza/$id", params: { id: String(row.id) } })

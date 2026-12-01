@@ -7,6 +7,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog"
 import { AI_TG_LINKS, AI_TG_LINK_CODE } from "@/constants/api-endpoints"
+import { useHasAction } from "@/constants/useUser"
 import { useDelete } from "@/hooks/useDelete"
 import { useGet } from "@/hooks/useGet"
 import { usePost } from "@/hooks/usePost"
@@ -41,6 +42,7 @@ export function TelegramLink() {
     const qc = useQueryClient()
     const [open, setOpen] = useState(false)
     const [code, setCode] = useState<LinkCode | null>(null)
+    const canUse = useHasAction("ai_assistant_view")
     const left = useCountdown(code?.expires_at)
     const active = !!code && left > 0
 
@@ -55,8 +57,17 @@ export function TelegramLink() {
     const refetchLinks = () => qc.invalidateQueries({ queryKey: [AI_TG_LINKS] })
 
     const create = usePost<object, LinkCode>({
-        onSuccess: (data) => setCode(data),
-        onError: (e) => toast.error(e?.response?.data?.detail || t("ai.error")),
+        onSuccess: (data) => {
+            setCode(data)
+            // Tugma bosilganda botga havola ochiladi (brauzer bloklasa — dialogdagi «Ochish» tugmasi qoladi)
+            window.open(data.url, "_blank", "noopener,noreferrer")
+        },
+        onError: (e) => {
+            const status = e?.response?.status
+            if (status === 503) toast.error(t("ai.tg.err_unconfigured"))
+            else if (status === 403) toast.error(t("ai.tg.err_forbidden"))
+            else toast.error(e?.response?.data?.detail || t("ai.error"))
+        },
     })
     const unlink = useDelete({
         onSuccess: () => {
@@ -81,6 +92,9 @@ export function TelegramLink() {
     }
     const mm = String(Math.floor(left / 60)).padStart(2, "0")
     const ss = String(left % 60).padStart(2, "0")
+
+    // Faqat AI ruxsati bor xodimga ko'rinadi
+    if (!canUse) return null
 
     return (
         <>
@@ -107,10 +121,13 @@ export function TelegramLink() {
                                 {t("ai.tg.expires_in")}: <span className="tabular-nums font-medium">{mm}:{ss}</span>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                                <Button asChild size="sm" className="gap-1.5">
-                                    <a href={code.url} target="_blank" rel="noreferrer">
-                                        <ExternalLink className="h-4 w-4" /> {t("ai.tg.open")} @{code.bot_username}
-                                    </a>
+                                {/* asChild emas: Button ichida qo'shimcha bola bo'lgani uchun Slot xato berardi (sahifa qulardi) */}
+                                <Button
+                                    size="sm"
+                                    className="gap-1.5"
+                                    onClick={() => window.open(code.url, "_blank", "noopener,noreferrer")}
+                                >
+                                    <ExternalLink className="h-4 w-4" /> {t("ai.tg.open")} @{code.bot_username}
                                 </Button>
                                 <Button size="sm" variant="outline" className="gap-1.5" onClick={() => copy(code.url)}>
                                     <Copy className="h-4 w-4" /> {t("ai.tg.copy_link")}

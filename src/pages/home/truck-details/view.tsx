@@ -23,6 +23,8 @@ function ViewPage() {
     const search: any = useSearch({ strict: false })
     const { id } = useParams({ strict: false }) as { id?: string }
     const canViewVehicle = useHasAction("settings_vehicles_view")
+    // Barcha uch yorliq dashboard (financial_result) ma'lumoti — ruxsati yo'q bo'lsa yorliqlar ko'rsatilmaydi (G-57)
+    const canViewResult = useHasAction("financial_result_view")
     const { error: vehicleError } = useGet(`${VEHICLES}/${id}`, {
         enabled: !!id && canViewVehicle,
         options: { retry: false },
@@ -94,14 +96,14 @@ function ViewPage() {
                 </div>
             </div>
 
-            <ParamTabs
+            {canViewResult && <ParamTabs
                 paramName="truck_tab"
                 options={[
                     { value: "trips", label: t("page.turnovers"), content: <VehicleTrips /> },
                     { value: "expenses", label: t("fleet.truck_details.tab_vehicle_expenses"), content: <VehicleExpenses vehicleId={id} /> },
                     { value: "monthly", label: t("fleet.truck_details.tab_monthly"), content: <MonthlyReport vehicleId={id} /> },
                 ]}
-            />
+            />}
         </div>
     )
 }

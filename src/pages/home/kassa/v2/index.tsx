@@ -5,7 +5,7 @@ import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { useTranslation } from "react-i18next"
 import { ArrowDownCircle, ArrowUpCircle } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
     KassaRequest,
     KassaTrip,
@@ -28,6 +28,7 @@ import { DriverExpensesTable, KassaTable, LedgerTable, TripsTable } from "./tabl
 import { Exp, SummaryPanel } from "./summary-panel"
 import { IzumiSummaryPanel } from "./summary-panel-izumi"
 import { useUser } from "@/constants/useUser"
+import { isForbidden } from "@/lib/forbidden"
 import { DriverHead, ExpensesHead } from "./view-head"
 import { OverviewState } from "./overview-state"
 
@@ -40,8 +41,12 @@ const KassaV2 = () => {
     const { cashier } = useKassaRoles()
     const period = usePeriod()
     const { from_date } = period
-    const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
+    const { data: tripsData, error: tripsErr } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
+    const tripsForbidden = isForbidden(tripsErr)
     const [view, setView] = useState<View>("trips")
+    useEffect(() => {
+        if (tripsForbidden && view === "trips") setView("kassa")
+    }, [tripsForbidden, view])
     // Barcha sahifalarni faqat «Tranzaksiyalar» yorlig'i ochiq bo'lganda yuklaymiz (GARAJ-02-PERF-150)
     const txAll = useAllPeriodTx(period, view === "kassa")
     const reqData = useAllRequests()
@@ -98,7 +103,7 @@ const KassaV2 = () => {
     const switcher = (
         <Tabs value={view === "trips" ? "trips" : "kassa"} onValueChange={(v) => { setDriver(null); setGroup(null); setView(v as View) }}>
             <TabsList>
-                {TABS.map(([v, labelKey]) => (
+                {TABS.filter(([v]) => !(v === "trips" && tripsForbidden)).map(([v, labelKey]) => (
                     <TabsTrigger key={v} value={v}>{t(labelKey)}{counts[v] != null ? ` (${counts[v]})` : ""}</TabsTrigger>
                 ))}
             </TabsList>

@@ -64,7 +64,7 @@ type Props = {
 export default function RouteNormFilters({ params, ordering, ready }: Props) {
     const { t } = useTranslation()
 
-    const { vehicleOptions, driverOptions } = useRunFilterOptions({
+    const { vehicleOptions, driverOptions, forbidden: optionsForbidden } = useRunFilterOptions({
         from_date: params.from_date,
         to_date: params.to_date,
         enabled: ready,
@@ -101,18 +101,22 @@ export default function RouteNormFilters({ params, ordering, ready }: Props) {
                 isSearch={false}
                 addButtonProps={comboStyle}
             />
-            <ParamCombobox
-                paramName="vehicle"
-                options={vehicleOptions}
-                label={t("route_norms.filters.vehicle")}
-                addButtonProps={comboStyle}
-            />
-            <ParamCombobox
-                paramName="driver"
-                options={driverOptions}
-                label={t("route_norms.filters.driver")}
-                addButtonProps={comboStyle}
-            />
+            {!optionsForbidden && (
+                <>
+                    <ParamCombobox
+                        paramName="vehicle"
+                        options={vehicleOptions}
+                        label={t("route_norms.filters.vehicle")}
+                        addButtonProps={comboStyle}
+                    />
+                    <ParamCombobox
+                        paramName="driver"
+                        options={driverOptions}
+                        label={t("route_norms.filters.driver")}
+                        addButtonProps={comboStyle}
+                    />
+                </>
+            )}
             <ParamInput
                 placeholder={t("route_norms.filters.search")}
                 wrapperClassName="!w-52"

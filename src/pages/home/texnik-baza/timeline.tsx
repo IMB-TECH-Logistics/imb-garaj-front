@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TECH_BASE } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
@@ -37,7 +38,7 @@ const Timeline = ({ id }: { id: number }) => {
     const [items, setItems] = useState<TimelineItem[]>([])
     const boxRef = useRef<HTMLDivElement>(null)
 
-    const { data, isLoading, isFetching } = useGet<ListResponse<TimelineItem>>(
+    const { data, isLoading, isFetching, error } = useGet<ListResponse<TimelineItem>>(
         `${TECH_BASE}/${id}/timeline`,
         { params: { kind: filter, page } },
     )
@@ -68,6 +69,8 @@ const Timeline = ({ id }: { id: number }) => {
             setPage(page + 1)
         }
     }
+
+    if (isForbidden(error)) return null
 
     return (
         <section className="rounded-lg border p-4 flex flex-col gap-4">

@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import { MANAGERS_RUNS_FILTER_OPTIONS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useMemo } from "react"
@@ -26,7 +27,7 @@ type ScopeParams = {
 const EMPTY: SelectOption[] = []
 
 export const useRunFilterOptions = (scope: ScopeParams) => {
-    const { data } = useGet<RunFilterOptions>(MANAGERS_RUNS_FILTER_OPTIONS, {
+    const { data, error } = useGet<RunFilterOptions>(MANAGERS_RUNS_FILTER_OPTIONS, {
         enabled: scope.enabled ?? true,
         params: {
             from_date: scope.from_date,
@@ -45,7 +46,8 @@ export const useRunFilterOptions = (scope: ScopeParams) => {
             tripOptions: data?.trip ?? EMPTY,
             driverOptions: data?.driver ?? EMPTY,
             statusOptions: data?.status ?? [],
+            forbidden: isForbidden(error),
         }),
-        [data],
+        [data, error],
     )
 }
