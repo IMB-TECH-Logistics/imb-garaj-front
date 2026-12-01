@@ -1,3 +1,6 @@
+export const OMBOR_SECTIONS = ["moves", "others", "transfers", "debts", "suppliers", "catalog", "units"] as const
+export type OmborSection = (typeof OMBOR_SECTIONS)[number]
+
 export type WhUnit = {
     id: number
     name: string
@@ -100,7 +103,7 @@ export type OmborSearchParams = {
     to_date?: string
     tenant?: number
     vehicle_plate?: string
-    section?: "moves" | "others" | "transfers" | "debts" | "suppliers" | "catalog" | "units"
+    section?: OmborSection
     direction?: "in" | "out"
     dtab?: "owed" | "mine"
     creditor?: number

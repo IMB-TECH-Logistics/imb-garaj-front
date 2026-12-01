@@ -1,4 +1,4 @@
-import type { OmborSearchParams } from "@/pages/home/ombor/types"
+import { OMBOR_SECTIONS, type OmborSearchParams, type OmborSection } from "@/pages/home/ombor/types"
 import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/_main/ombor/")({
@@ -13,8 +13,8 @@ export const Route = createFileRoute("/_main/ombor/")({
         lpage: Number(search.lpage) || undefined,
         lpage_size: Number(search.lpage_size) || undefined,
         section:
-            search.section === "moves" || search.section === "suppliers" || search.section === "catalog" || search.section === "units" ?
-                search.section
+            OMBOR_SECTIONS.includes(search.section as OmborSection) ?
+                (search.section as OmborSection)
             :   undefined,
         item: Number(search.item) || undefined,
         istate: search.istate ? String(search.istate) : undefined,
