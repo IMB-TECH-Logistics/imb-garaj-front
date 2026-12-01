@@ -125,7 +125,7 @@ export function DimensionEmpty({
             </div>
             <p className="text-sm text-muted-foreground">{title}</p>
             {hint && (
-                <p className="text-[11px] text-muted-foreground/70">{hint}</p>
+                <p className="text-[11px] text-muted-foreground">{hint}</p>
             )}
         </div>
     )

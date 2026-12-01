@@ -107,6 +107,7 @@ export default function PermissionField({
                     <div key={mod.name} className="bg-muted/50 rounded-xl p-4">
                         <Label className="flex items-center gap-2 font-semibold">
                             <Checkbox
+                                aria-label={mod.name}
                                 checked={mod.actions.some(
                                     (a) =>
                                         isChecked(a.key) ||
@@ -129,6 +130,7 @@ export default function PermissionField({
                                 <div key={act.name}>
                                     <Label className="flex items-center gap-2">
                                         <Checkbox
+                                            aria-label={`${mod.name}: ${act.name}`}
                                             checked={
                                                 !act.actions?.length ?
                                                     isChecked(act.key)
@@ -173,6 +175,7 @@ export default function PermissionField({
                                                     className="flex items-center gap-2"
                                                 >
                                                     <Checkbox
+                                                        aria-label={`${mod.name}: ${act.name}: ${sub.name}`}
                                                         checked={isChecked(
                                                             sub.key,
                                                         )}

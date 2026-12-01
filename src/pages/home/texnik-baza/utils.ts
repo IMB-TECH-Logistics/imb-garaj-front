@@ -10,7 +10,7 @@ export const STATUS_DOT: Record<TechStatus, string> = {
 export const STATUS_WHEEL: Record<TechStatus, string> = {
     ok: "bg-emerald-500 border-emerald-700 text-white",
     warn: "bg-amber-400 border-amber-600 text-black",
-    over: "bg-red-500 border-red-700 text-white",
+    over: "bg-red-600 border-red-700 text-white",
     none: "bg-muted border-border text-muted-foreground",
 }
 

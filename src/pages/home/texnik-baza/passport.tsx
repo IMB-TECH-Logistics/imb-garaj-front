@@ -209,7 +209,7 @@ const PassportPage = () => {
 
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
                 <div className="flex flex-col gap-4">
-                    <FuelCard id={data.id} />
+                    {isTruck && <FuelCard id={data.id} />}
 
                     <section className="rounded-lg border p-4 flex flex-col gap-3">
                         <h2 className="font-semibold">🔗 {t("tb.couplings")}</h2>

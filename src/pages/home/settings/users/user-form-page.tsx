@@ -196,6 +196,7 @@ const UserFormPage = () => {
                                         control={form.control}
                                         render={({ field }) => (
                                             <Switch
+                                                aria-label={t("settings.users.inherit_role")}
                                                 checked={field.value ?? true}
                                                 onCheckedChange={(checked) => field.onChange(checked)}
                                             />
