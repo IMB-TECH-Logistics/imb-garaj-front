@@ -34,12 +34,13 @@ export const useInvestorRows = () => {
             ...r,
             share: total ? (num(r.invested_usd) / total) * 100 : 0,
             loanLeft: Math.max(num(r.balance), 0),
+            overpaid: Math.max(-num(r.balance), 0),
         }))
     }, [query.data])
     return { ...query, rows }
 }
 
-type Row = Kontragent & { share: number; loanLeft: number }
+type Row = Kontragent & { share: number; loanLeft: number; overpaid: number }
 
 const InvestorsPage = () => {
     const { t } = useTranslation()
@@ -50,6 +51,7 @@ const InvestorsPage = () => {
     const totalInvested = rows.reduce((s, r) => s + num(r.invested_usd), 0)
     const totalLoanLeft = rows.reduce((s, r) => s + r.loanLeft, 0)
     const debtors = rows.filter((r) => r.loanLeft > 0).length
+    const totalOverpaid = rows.reduce((s, r) => s + r.overpaid, 0)
     const open = (id: number) => navigate({ to: "/investor-royxati/$id", params: { id: String(id) } })
 
     const columns = useMemo<ColumnDef<Row>[]>(
@@ -77,7 +79,13 @@ const InvestorsPage = () => {
                 header: t("investors.list.loan_left"),
                 cell: ({ row }) => (
                     <span className={`tabular-nums ${row.original.loanLeft ? "font-medium text-amber-600" : ""}`}>
-                        {row.original.loanLeft ? som(row.original.loanLeft) : "—"}
+                        {row.original.loanLeft ?
+                            som(row.original.loanLeft)
+                        : row.original.overpaid ?
+                            <span className="text-xs font-normal text-green-600">
+                                {t("investors.list.overpaid", { sum: som(row.original.overpaid) })}
+                            </span>
+                        :   "—"}
                     </span>
                 ),
             },
@@ -101,7 +109,14 @@ const InvestorsPage = () => {
                 <StatCard
                     label={t("investors.list.total_loan_left")}
                     value={som(totalLoanLeft)}
-                    sub={debtors ? t("investors.list.debt_to", { count: debtors }) : undefined}
+                    sub={
+                        [
+                            debtors ? t("investors.list.debt_to", { count: debtors }) : "",
+                            totalOverpaid ? t("investors.list.overpaid", { sum: som(totalOverpaid) }) : "",
+                        ]
+                            .filter(Boolean)
+                            .join(" · ") || undefined
+                    }
                     tone={totalLoanLeft ? "warn" : undefined}
                 />
             </div>
