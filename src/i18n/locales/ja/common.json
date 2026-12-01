@@ -1657,6 +1657,7 @@
         },
         "cols": {
             "unpriced_trips": "価格未設定の運行",
+            "unpriced_warn": "{{count}} 件の運行が価格未設定 — 利益は不完全",
             "fuel_per_100km": "燃費 / 100 km",
             "fuel_estimated": "概算: 運行が未完了のため、タンクに残った燃料はまだ差し引かれていません",
             "fuel_norm_estimated": "推定: 未完了の回転は GPS km × 基準 ({{rate}} / 100 km、この車両の直近5回の締め済み回転より)",
@@ -3508,6 +3509,7 @@
             "total_invested": "投資総額",
             "total_loan_left": "投資家への借入残高",
             "debt_to": "{{count}} 人の投資家へ",
+            "overpaid": "過払い: {{sum}}",
             "invested": "投資額",
             "share": "持分",
             "loaned": "借入額",
