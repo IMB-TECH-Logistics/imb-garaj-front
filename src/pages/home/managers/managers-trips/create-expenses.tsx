@@ -9,6 +9,7 @@ import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
+    MANAGERS_CASHFLOW,
     MANAGERS_EXPENSES,
     SETTINGS_EXPENSES,
     SETTINTS_PAYMENT_TYPE,
@@ -89,7 +90,7 @@ export default function ExpensesModal({ expenses }: Props) {
                 onSuccess: () => {
                     toast.success(t("toast.deleted"))
                     queryClient.invalidateQueries({
-                        queryKey: [MANAGERS_EXPENSES],
+                        queryKey: [MANAGERS_CASHFLOW],
                     })
                 },
             })
@@ -117,20 +118,21 @@ export default function ExpensesModal({ expenses }: Props) {
                     toast.success(t("toast.updated"))
                     update(index, { ...expense, editable: false })
                     queryClient.invalidateQueries({
-                        queryKey: [MANAGERS_EXPENSES],
+                        queryKey: [MANAGERS_CASHFLOW],
                     })
                 },
             })
         } else {
+            // Yaratish yo'li: `manager/cashflow/` (`manager/expense/` faqat PATCH/DELETE uchun); action -1 = xarajat
             createExpense(
-                MANAGERS_EXPENSES,
-                { trip: currentSelected?.id, ...payload },
+                MANAGERS_CASHFLOW,
+                { trip: currentSelected?.id, action: -1, ...payload },
                 {
                     onSuccess: () => {
                         toast.success(t("toast.added"))
                         update(index, { ...expense, editable: false })
                         queryClient.invalidateQueries({
-                            queryKey: [MANAGERS_EXPENSES],
+                            queryKey: [MANAGERS_CASHFLOW],
                         })
                     },
                 },
