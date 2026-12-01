@@ -1,4 +1,5 @@
-import { formatTashkent } from "@/lib/today-iso"
+import { formatTashkent, todayDate } from "@/lib/today-iso"
+import { endOfMonth, format, startOfMonth } from "date-fns"
 import { useHasAction } from "@/constants/useUser"
 import { useDelete } from "@/hooks/useDelete"
 import { buildQueryKey, getRequest, useGet } from "@/hooks/useGet"
@@ -8,6 +9,7 @@ import { useQueries, useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { useSearch } from "@tanstack/react-router"
 import i18n from "@/i18n/i18n"
+import { isReversedRange } from "@/components/as-params/date-picker-range"
 
 export const KV2 = "checkout/kassa-v2"
 export const KV2_OVERVIEW = `${KV2}/overview`
@@ -232,7 +234,12 @@ export const fmtDate = (iso: string | null | undefined) => {
 
 export const usePeriod = () => {
     const search = useSearch({ strict: false }) as { from_date?: string; to_date?: string; real?: string | number }
-    return { from_date: search.from_date, to_date: search.to_date, real: String(search.real ?? "") === "1" ? "1" : undefined }
+    // Teskari oraliq (from > to) backendda 400 beradi: KassaPeriodFilter URL ni tuzatguncha so'rovlar joriy oy bilan ketadi.
+    const reversed = isReversedRange(search.from_date, search.to_date)
+    const now = todayDate()
+    const from_date = reversed ? format(startOfMonth(now), "yyyy-MM-dd") : search.from_date
+    const to_date = reversed ? format(endOfMonth(now), "yyyy-MM-dd") : search.to_date
+    return { from_date, to_date, real: String(search.real ?? "") === "1" ? "1" : undefined }
 }
 
 export const useKassaRoles = () => {
