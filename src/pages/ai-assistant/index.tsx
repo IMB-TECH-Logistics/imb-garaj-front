@@ -333,8 +333,13 @@ export default function AiAssistant() {
             if (res.status === "undone") toast("O'zgarish qaytarildi")
             if (res.status === "stale") toast.error("Ma'lumot boshqa birov tomonidan o'zgargan — qaytadan so'rang")
             if (res.status === "failed") toast.error(res.error || "Bajarilmadi — ruxsat yo'q yoki xato")
-        } catch (e) {
-            toast.error(errText(e))
+        } catch (e: any) {
+            // 409 — taklif hozir boshqa so'rov bilan bajarilmoqda yoki allaqachon bajarilgan
+            if (e?.response?.status === 409) {
+                toast.error("Taklif hozir bajarilmoqda yoki allaqachon bajarilgan")
+            } else {
+                toast.error(errText(e))
+            }
         }
     }
 

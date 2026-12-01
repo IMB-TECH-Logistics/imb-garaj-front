@@ -15,7 +15,7 @@ import {
     Send,
     X,
 } from "lucide-react"
-import { Fragment, ReactNode, useEffect, useMemo, useState } from "react"
+import { Fragment, ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import type {
     ActionProposal,
     Attachment,
@@ -296,9 +296,23 @@ export const ProposalCard = ({
     onAction,
 }: {
     proposal: ActionProposal
-    onAction: (action: "approve" | "reject" | "undo") => void
+    onAction: (action: "approve" | "reject" | "undo") => void | Promise<void>
 }) => {
     const [confirmDanger, setConfirmDanger] = useState(false)
+    // So'rov tugaguncha tugmalar bloklanadi (qo'sh bosish — bitta so'rov)
+    const [acting, setActing] = useState(false)
+    const actingRef = useRef(false)
+    const run = async (action: "approve" | "reject" | "undo") => {
+        if (actingRef.current) return
+        actingRef.current = true
+        setActing(true)
+        try {
+            await onAction(action)
+        } finally {
+            actingRef.current = false
+            setActing(false)
+        }
+    }
     const s = proposal.status
 
     return (
@@ -347,13 +361,15 @@ export const ProposalCard = ({
                 <div className="flex gap-2">
                     {s === "pending" && !confirmDanger && (
                         <>
-                            <Button size="sm" variant="ghost" onClick={() => onAction("reject")}>
+                            <Button size="sm" variant="ghost" disabled={acting}
+                                onClick={() => run("reject")}>
                                 Bekor qilish
                             </Button>
                             <Button
                                 size="sm"
                                 variant={proposal.danger ? "destructive" : "default"}
-                                onClick={() => (proposal.danger ? setConfirmDanger(true) : onAction("approve"))}
+                                disabled={acting}
+                                onClick={() => (proposal.danger ? setConfirmDanger(true) : run("approve"))}
                             >
                                 <Check className="h-4 w-4" /> Tasdiqlash
                             </Button>
@@ -362,16 +378,17 @@ export const ProposalCard = ({
                     {s === "pending" && confirmDanger && (
                         <>
                             <span className="self-center text-sm text-destructive">Rostdan o'chirilsinmi?</span>
-                            <Button size="sm" variant="ghost" onClick={() => setConfirmDanger(false)}>
+                            <Button size="sm" variant="ghost" disabled={acting} onClick={() => setConfirmDanger(false)}>
                                 Yo'q
                             </Button>
-                            <Button size="sm" variant="destructive" onClick={() => onAction("approve")}>
+                            <Button size="sm" variant="destructive" disabled={acting} onClick={() => run("approve")}>
                                 Ha, o'chirish
                             </Button>
                         </>
                     )}
                     {s === "approved" && proposal.can_undo !== false && (
-                        <Button size="sm" variant="outline" onClick={() => onAction("undo")}>
+                        <Button size="sm" variant="outline" disabled={acting}
+                            onClick={() => run("undo")}>
                             <RotateCcw className="h-4 w-4" /> Qaytarish
                         </Button>
                     )}
