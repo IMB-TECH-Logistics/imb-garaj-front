@@ -138,7 +138,7 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 cell: ({ row }: { row: { original: any } }) => {
                     const data = row.original
                     const isFuel = key === "fuel_expense"
-                    const value = isFuel ? toNum(data.fuel_money) : toNum(data[key])
+                    const value = isFuel && data.fuel_money !== undefined ? toNum(data.fuel_money) : toNum(data[key])
                     if (!value) return <span className="text-muted-foreground">—</span>
                     const hint = isFuel && data.fuel_price
                         ? t("fleet.fuel_money_hint", { price: formatMoney(Math.round(toNum(data.fuel_price))), defaultValue: "Sarf × 1 birlik narxi {{price}} (aylanmadagi zapravkalar o'rtacha narxi)" })
