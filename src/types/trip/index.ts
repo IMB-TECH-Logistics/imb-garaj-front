@@ -105,7 +105,9 @@ type TripOrdersRow = {
         id?: number
         payment_type: number | null
         amount: number | string | null
-        cash_receiver?: "driver" | "kassa"
+        cash_receiver?: "driver" | "kassa" | "kontragent"
+        cash_kontragent?: number | null
+        cash_kontragent_name?: string | null
     }[]
     payments: [
         {

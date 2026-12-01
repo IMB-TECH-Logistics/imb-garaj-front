@@ -66,6 +66,7 @@ const AddTripOrders = () => {
                         payment_type: p.payment_type,
                         amount: p.amount,
                         cash_receiver: p.cash_receiver ?? "driver",
+                        cash_kontragent: p.cash_kontragent ?? null,
                     }))
                     : [
                         {
@@ -367,7 +368,8 @@ const AddTripOrders = () => {
                     payment_type: inc.payment_type,
                     currency: 1,
                     amount: String(inc.amount ?? "0"),
-                    cash_receiver: inc.cash_receiver === "kassa" ? "kassa" : "driver",
+                    cash_receiver: inc.cash_receiver === "kassa" || inc.cash_receiver === "kontragent" ? inc.cash_receiver : "driver",
+                    ...(inc.cash_receiver === "kontragent" ? { cash_kontragent: inc.cash_kontragent ?? null } : {}),
                 }))
                 : [
                     {

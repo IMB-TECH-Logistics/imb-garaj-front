@@ -101,7 +101,9 @@ type ManagerOrders = {
         id?: number
         payment_type: number | null
         amount?: string | number
-        cash_receiver?: "driver" | "kassa"
+        cash_receiver?: "driver" | "kassa" | "kontragent"
+        cash_kontragent?: number | null
+        cash_kontragent_name?: string | null
         kassa_request?: { id: number; status: "pending" | "accepted" | "rejected"; rejected_comment?: string | null } | null
     }[]
     truck_number?: string | null
