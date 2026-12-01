@@ -41,7 +41,9 @@ const KassaV2 = () => {
     const period = usePeriod()
     const { from_date } = period
     const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
-    const txAll = useAllPeriodTx(period)
+    const [view, setView] = useState<View>("trips")
+    // Barcha sahifalarni faqat «Tranzaksiyalar» yorlig'i ochiq bo'lganda yuklaymiz (GARAJ-02-PERF-150)
+    const txAll = useAllPeriodTx(period, view === "kassa")
     const reqData = useAllRequests()
     const txCount = useMemo(() => {
         if (!txAll) return undefined
@@ -53,7 +55,6 @@ const KassaV2 = () => {
     const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.length, kassa: txCount }
     const { data: ov, isError: ovError, error: ovErr, refetch: refetchOv } = useOverview()
     const sm = ov?.summary
-    const [view, setView] = useState<View>("trips")
     const [group, setGroup] = useState<string | null>(null)
     const pick = (g: string, labelKey: string) => () => {
         setDriver(null)

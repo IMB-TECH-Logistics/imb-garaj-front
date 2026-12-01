@@ -253,10 +253,11 @@ export const useRefreshKassa = () => {
 // kelmaguncha `undefined` qaytadi (yorliqda noto'liq son ko'rinmasin).
 const TX_PAGE_SIZE = 1000
 
-export const useAllPeriodTx = (period: { from_date?: string; to_date?: string }): KassaTx[] | undefined => {
+// `enabled=false` bo'lsa hech narsa yuklanmaydi (faqat tranzaksiyalar yorlig'i ochiq bo'lganda kerak — GARAJ-02-PERF-150).
+export const useAllPeriodTx = (period: { from_date?: string; to_date?: string }, enabled = true): KassaTx[] | undefined => {
     const params = { ...period, page_size: TX_PAGE_SIZE }
-    const { data: first } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params })
-    const extraPages = Math.max((first?.total_pages ?? 1) - 1, 0)
+    const { data: first } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params, enabled })
+    const extraPages = enabled ? Math.max((first?.total_pages ?? 1) - 1, 0) : 0
     const rest = useQueries({
         queries: Array.from({ length: extraPages }, (_, i) => {
             const pageParams = { ...params, page: i + 2 }
@@ -264,11 +265,12 @@ export const useAllPeriodTx = (period: { from_date?: string; to_date?: string })
                 queryKey: buildQueryKey(KV2_TRANSACTIONS, pageParams),
                 queryFn: (): Promise<Paged<KassaTx>> => getRequest(KV2_TRANSACTIONS, { params: pageParams }),
                 staleTime: 1000 * 5 * 60,
+                enabled,
             }
         }),
         combine: (results) => (results.every((r) => r.data) ? results.flatMap((r) => r.data!.results) : undefined),
     })
-    if (!first || !rest) return undefined
+    if (!enabled || !first || !rest) return undefined
     return [...first.results, ...rest]
 }
 
