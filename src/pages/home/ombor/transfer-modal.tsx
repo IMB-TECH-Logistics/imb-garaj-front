@@ -174,7 +174,7 @@ const TransferForm = ({ fromTenant, tenants }: FormProps) => {
 
     const { data: stockData } = useGet<ListResponse<WhOtherStock>>(
         WAREHOUSE_OTHER_STOCK,
-        { params: { tenant: source, page_size: 500 }, enabled: !!source },
+        { params: { tenant: source, page_size: 10000 }, enabled: !!source },
     )
     const stock = useMemo(
         () => (source ? (stockData?.results ?? []) : []),

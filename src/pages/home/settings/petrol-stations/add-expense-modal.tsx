@@ -99,7 +99,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
 
     const { data: vehiclesData } = useGet<ListResponse<VehicleOption>>(
         VEHICLES,
-        { params: { page_size: 1000 } },
+        { params: { page_size: 10000 } },
     )
     const { data: otherVehicles, refetch: refetchOtherVehicles } =
         useGet<OtherVehicleOption[]>(PETROL_STATIONS_OTHER_VEHICLES)
@@ -133,7 +133,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const { data: tripsData } = useGet<ListResponse<TripOption>>(
         MANAGERS_TRIPS,
         {
-            params: { vehicle: vehicleId, page_size: 1000 },
+            params: { vehicle: vehicleId, page_size: 10000 },
             enabled: !!vehicleId && !isOther,
         },
     )
@@ -145,7 +145,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const { data: ordersData } = useGet<ListResponse<OrderOption>>(
         MANAGERS_ORDERS,
         {
-            params: { trip: tripId, page_size: 1000 },
+            params: { trip: tripId, page_size: 10000 },
             enabled: !!tripId && !isOther,
         },
     )

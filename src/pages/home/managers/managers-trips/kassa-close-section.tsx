@@ -124,7 +124,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
         enabled: !!tripId,
         options: { queryKey: [MANAGERS_CASHFLOW, "kassa-close", tripId] },
     })
-    const { data: orders } = useGet<{ results: OrderRow[] }>(MANAGERS_ORDERS, { params: { trip: tripId, page_size: 200 }, enabled: !!tripId })
+    const { data: orders } = useGet<{ results: OrderRow[] }>(MANAGERS_ORDERS, { params: { trip: tripId, page_size: 10000 }, enabled: !!tripId })
     const { data: pendingReqs } = useGet<{ results: { amount: string }[] }>("checkout/kassa-v2/requests", {
         params: { trip: tripId, kind: "avans,qoshimcha", status: "10" },
         enabled: !!tripId,

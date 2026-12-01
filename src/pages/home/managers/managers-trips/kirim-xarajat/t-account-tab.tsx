@@ -310,7 +310,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : t("trips.units.liter")
     const { data: stationsData } = useGet<ListResponse<{ id: number; fuel_type?: string | null }>>(
         SETTINGS_PETROL_STATIONS,
-        { params: { page_size: 1000 } },
+        { params: { page_size: 10000 } },
     )
     const stationUnit = useMemo(() => {
         const m = new Map<number, string>()

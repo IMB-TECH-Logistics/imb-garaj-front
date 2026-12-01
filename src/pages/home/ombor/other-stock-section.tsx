@@ -35,7 +35,7 @@ const OtherStockSection = () => {
     )
     const { data: all } = useGet<ListResponse<WhOtherStock>>(
         WAREHOUSE_OTHER_STOCK,
-        { params: { page_size: 500 } },
+        { params: { page_size: 10000 } },
     )
 
     const tenants = useMemo(() => {

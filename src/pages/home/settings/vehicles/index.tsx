@@ -48,7 +48,7 @@ const VehiclesPage = () => {
     const { data: techTrailers } = useGet<
         ListResponse<{ id: number; plate: string; type_name: string | null; capacity_tons: number | null; coupled: unknown }>
     >(TECH_BASE, {
-        params: { kind: "trailer", page_size: 1000 },
+        params: { kind: "trailer", page_size: 10000 },
         enabled: isTrailers,
     })
     const freeTrailers = (techTrailers?.results ?? []).filter((r) => !r.coupled)

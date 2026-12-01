@@ -229,7 +229,7 @@ const TushumList = ({ orderId }: { orderId: number }) => {
     const { t } = useTranslation()
     const { data: paymentTypes } = useGet<ListResponse<PaymentType>>(
         SETTINTS_PAYMENT_TYPE,
-        { params: { page_size: 1000 } },
+        { params: { page_size: 10000 } },
     )
 
     const { data: cashflows, isLoading } = useGet<ListResponse<OrderCashflow>>(
@@ -238,7 +238,7 @@ const TushumList = ({ orderId }: { orderId: number }) => {
             params: {
                 order: orderId,
                 action: INCOME_ACTION,
-                page_size: 100,
+                page_size: 10000,
             },
             enabled: !!orderId,
         },

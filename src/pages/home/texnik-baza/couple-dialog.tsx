@@ -37,7 +37,7 @@ const CoupleDialog = ({ passport, mode, onClose }: Props) => {
     const coupled = passport.coupled
 
     const { data: partners } = useGet<ListResponse<TechRow>>(TECH_BASE, {
-        params: { kind: isTruck ? "trailer" : "truck", page_size: 1000 },
+        params: { kind: isTruck ? "trailer" : "truck", page_size: 10000 },
         enabled: mode === "couple",
     })
 

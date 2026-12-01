@@ -8,7 +8,7 @@ const STALE_TIME = 1000 * 30
 
 export const useProductLots = (productIds: number[]) => {
     const { scope, pending } = useTenantRequest(WAREHOUSE_PRODUCTS)
-    const params = { in_stock: 1, page_size: 1000 }
+    const params = { in_stock: 1, page_size: 10000 }
 
     return useQueries({
         queries: productIds.map((id) => {

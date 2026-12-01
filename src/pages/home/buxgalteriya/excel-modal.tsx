@@ -47,7 +47,7 @@ const BuxgalteriyaExcelModal = () => {
     }, [isOpen])
 
     const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>("vehicles", {
-        params: { page_size: 500 },
+        params: { page_size: 10000 },
         enabled: !!isOpen,
     })
     const vehicleList = Array.isArray(vehicles) ? vehicles : vehicles?.results ?? []

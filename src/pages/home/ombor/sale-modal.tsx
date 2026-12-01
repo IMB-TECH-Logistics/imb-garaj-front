@@ -42,7 +42,7 @@ const SaleForm = () => {
         onError: onApiError(t("messages.error")),
     })
     const [error, setError] = useState("")
-    const { data } = useGet<ListResponse<WhProduct>>(WAREHOUSE_PRODUCTS, { params: { received: 1, page_size: 1000 } })
+    const { data } = useGet<ListResponse<WhProduct>>(WAREHOUSE_PRODUCTS, { params: { received: 1, page_size: 10000 } })
     const products = data?.results ?? []
 
     const form = useForm<F>({
