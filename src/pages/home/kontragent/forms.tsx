@@ -191,10 +191,8 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                     allowNegative={false}
                     isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT}
                     registerOptions={{
-                        validate: (v: unknown) =>
-                            Number(v) <= 0 ? t("investors.errors.gt_zero")
-                            : limit !== undefined && Number(v) > limit ? `${t("investors.list.loan_left")}: ${som(limit)}`
-                            : true,
+                        // Qarzdan ko'p ham to'lash mumkin — ortig'i kontragentning bizdan qarzi bo'ladi
+                        validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero"),
                     }}
                 />
             </div>
@@ -266,7 +264,7 @@ export const CashForm = ({
                     thousandSeparator=" "
                     decimalScale={0}
                     allowNegative={false}
-                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= (max ?? MAX_AMOUNT)}
+                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT}
                     registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
                 />
             </div>
