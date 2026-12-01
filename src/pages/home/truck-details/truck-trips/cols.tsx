@@ -119,25 +119,11 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 enableSorting: false,
                 cell: ({ row }) => {
                     const data = row.original;
-                    const money = toNum(data.fuel_money)
-                    const hint = data.fuel_price
-                        ? t("fleet.fuel_money_hint", { price: formatMoney(Math.round(toNum(data.fuel_price))), defaultValue: "1 birlik ≈ {{price}} (aylanmadagi zapravkalar o'rtacha narxi)" })
-                        : undefined
                     if (!data.is_summary) {
                         if (data.fuel_consume == null) return <span className="text-muted-foreground">—</span>;
-                        return (
-                            <div className="flex flex-col" title={hint}>
-                                <span>{round2(Number(data.fuel_consume))}</span>
-                                {money > 0 && <span className="text-xs text-red-600 whitespace-nowrap">≈ {formatMoney(money)}</span>}
-                            </div>
-                        )
+                        return <span>{round2(Number(data.fuel_consume))}</span>
                     }
-                    return (
-                        <div className="flex flex-col" title={hint}>
-                            <span className="font-bold text-white">{round2(data.fuel_consume)}</span>
-                            {money > 0 && <span className="text-xs font-semibold text-red-500 whitespace-nowrap">≈ {formatMoney(money)}</span>}
-                        </div>
-                    )
+                    return <span className="font-bold text-white">{round2(data.fuel_consume)}</span>
                 },
             },
             ...([
@@ -151,10 +137,14 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 enableSorting: false,
                 cell: ({ row }: { row: { original: any } }) => {
                     const data = row.original
-                    const value = toNum(data[key])
+                    const isFuel = key === "fuel_expense"
+                    const value = isFuel ? toNum(data.fuel_money) : toNum(data[key])
                     if (!value) return <span className="text-muted-foreground">—</span>
+                    const hint = isFuel && data.fuel_price
+                        ? t("fleet.fuel_money_hint", { price: formatMoney(Math.round(toNum(data.fuel_price))), defaultValue: "Sarf × 1 birlik narxi {{price}} (aylanmadagi zapravkalar o'rtacha narxi)" })
+                        : undefined
                     return (
-                        <span className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
+                        <span title={hint} className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
                     )
                 },
             })),
