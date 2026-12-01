@@ -175,7 +175,9 @@
             "linked_at": "Ulangan",
             "last_used": "Oxirgi marta",
             "unlink": "Uzish",
-            "unlinked": "Chat uzildi"
+            "unlinked": "Chat uzildi",
+            "err_unconfigured": "Telegram bot hali sozlanmagan. Administratorga murojaat qiling.",
+            "err_forbidden": "Telegramga ulash uchun ruxsatingiz yo'q."
         }
     },
     "nav": {

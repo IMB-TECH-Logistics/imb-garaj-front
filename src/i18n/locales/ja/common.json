@@ -175,7 +175,9 @@
             "linked_at": "連携日時",
             "last_used": "最終利用",
             "unlink": "連携解除",
-            "unlinked": "チャットの連携を解除しました"
+            "unlinked": "チャットの連携を解除しました",
+            "err_unconfigured": "Telegram ボットはまだ設定されていません。管理者に連絡してください。",
+            "err_forbidden": "Telegram に接続する権限がありません。"
         }
     },
     "nav": {

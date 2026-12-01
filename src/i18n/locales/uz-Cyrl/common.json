@@ -175,7 +175,9 @@
             "linked_at": "Уланган",
             "last_used": "Охирги марта",
             "unlink": "Узиш",
-            "unlinked": "Чат узилди"
+            "unlinked": "Чат узилди",
+            "err_unconfigured": "Telegram бот ҳали созланмаган. Администраторга мурожаат қилинг.",
+            "err_forbidden": "Telegram га улаш учун рухсатингиз йўқ."
         }
     },
     "nav": {

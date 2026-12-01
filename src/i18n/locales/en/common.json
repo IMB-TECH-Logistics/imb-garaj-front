@@ -175,7 +175,9 @@
             "linked_at": "Linked",
             "last_used": "Last used",
             "unlink": "Unlink",
-            "unlinked": "Chat unlinked"
+            "unlinked": "Chat unlinked",
+            "err_unconfigured": "The Telegram bot is not configured yet. Contact your administrator.",
+            "err_forbidden": "You do not have permission to connect Telegram."
         }
     },
     "nav": {
