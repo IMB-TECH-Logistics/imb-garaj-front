@@ -66,7 +66,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     const [vehicle, setVehicle] = useState<number | null>(null)
     const byVehicle = group === "out_garaj"
     const { data: vehiclesData } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
-        params: { page_size: 500 },
+        params: { page_size: 10000 },
         enabled: byVehicle,
     })
     const vehicleList = Array.isArray(vehiclesData) ? vehiclesData : vehiclesData?.results ?? []

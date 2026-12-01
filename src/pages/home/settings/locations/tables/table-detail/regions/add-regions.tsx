@@ -34,7 +34,7 @@ const AddRegionsModal = ({ country_id }: AddRegionsModalProps) => {
     const { data: viloyats, isLoading: isLoadingViloyats } = useGet<
         ListResponse<RegionsType>
     >(SETTINGS_REGIONS, {
-        params: { country: country_id, top_level: true, page_size: 1000 },
+        params: { country: country_id, top_level: true, page_size: 10000 },
         enabled: !!country_id,
     })
 

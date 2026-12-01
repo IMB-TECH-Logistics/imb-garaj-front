@@ -94,7 +94,7 @@ export function AddFinanceForm({
 
     const { data: ordersData } = useGet<ListResponse<{ id: number; loading: number; unloading: number; loading_name: string; unloading_name: string; date?: string }>>(
         MANAGERS_ORDERS,
-        { params: { trip: tripId, page_size: 100 }, enabled: showOrderSelect && !!tripId },
+        { params: { trip: tripId, page_size: 10000 }, enabled: showOrderSelect && !!tripId },
     )
     const orderOptions = useMemo(() =>
         (ordersData?.results ?? []).map((o) => ({
@@ -142,7 +142,7 @@ export function AddFinanceForm({
 
     const { data: regionsData } = useGet<ListResponse<{ id: number; name: string }>>(
         SETTINGS_REGIONS,
-        { params: { page_size: 1000 }, enabled: isSalaryExpense },
+        { params: { page_size: 10000 }, enabled: isSalaryExpense },
     )
     const regionOptions = regionsData?.results ?? []
 

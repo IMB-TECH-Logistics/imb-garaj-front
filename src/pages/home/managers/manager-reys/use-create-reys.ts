@@ -23,7 +23,7 @@ export const useReysLookups = (id: string | undefined) => {
 
     const { data: cargoTypesResponse } = useGet<ListResponse<{ id: number; name: string }>>(
         SETTINGS_CARGO_TYPE,
-        { params: { page_size: 1000 } },
+        { params: { page_size: 10000 } },
     )
 
     const { data: tripData } = useGet<{ driver: number | null; vehicle: number | null }>(

@@ -49,7 +49,7 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
     const post = useKassaPost(closeModal)
     const { data: trips } = useGet<KassaTrip[]>(KV2_TRIPS, { enabled: isOpen })
     const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
-        params: { page_size: 500 },
+        params: { page_size: 10000 },
         enabled: isOpen,
     })
     const vehicleList = Array.isArray(vehicles) ? vehicles : vehicles?.results ?? []

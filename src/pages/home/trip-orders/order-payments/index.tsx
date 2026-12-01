@@ -31,7 +31,7 @@ const orderId = Number(childId)
                 order:orderId,
                 action: 1,
                 page: 1,
-                page_size: 1000,
+                page_size: 10000,
                 ordering: (search as any).ordering,
             },
         },

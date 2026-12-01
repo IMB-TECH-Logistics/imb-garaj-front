@@ -68,7 +68,7 @@ const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx | null; 
         { id: "vehicle", name: t("fin.kv2.expense_kind_vehicle") },
     ]
     const { data: vehicleOptions } = useGet<{ id: number; name: string }[]>("selectable/vehicle", { params: { model_name: "vehicle" }, enabled: isOpen && out })
-    const { data: categoryData } = useGet<{ results?: { id: number; name: string }[] } | { id: number; name: string }[]>(SETTINGS_EXPENSES, { params: { type: 4, page_size: 500, ordering: "name" }, enabled: isOpen && out })
+    const { data: categoryData } = useGet<{ results?: { id: number; name: string }[] } | { id: number; name: string }[]>(SETTINGS_EXPENSES, { params: { type: 4, page_size: 10000, ordering: "name" }, enabled: isOpen && out })
     const categoryOptions = Array.isArray(categoryData) ? categoryData : categoryData?.results ?? []
     const post = useKassaPost(closeModal)
     const patch = useKassaPatch(closeModal)

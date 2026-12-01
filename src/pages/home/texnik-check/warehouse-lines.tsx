@@ -70,7 +70,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
     }))
 
     const { data } = useGet<ListResponse<SerialProduct>>(WAREHOUSE_PRODUCTS, {
-        params: { in_stock: 1, page_size: 1000 },
+        params: { in_stock: 1, page_size: 10000 },
     })
 
     const products = useMemo<ProductOption[]>(() => {

@@ -70,7 +70,7 @@ const AddRentForm = ({ kontragentId }: { kontragentId: number }) => {
     const { closeModal } = useModal(RENT_ADD)
     const { data: vehiclesData, isLoading } = useGet<
         { results: VehicleOption[] } | VehicleOption[]
-    >("vehicles", { params: { page_size: 1000 } })
+    >("vehicles", { params: { page_size: 10000 } })
     const vehicles = useMemo(
         () =>
             Array.isArray(vehiclesData) ? vehiclesData : (

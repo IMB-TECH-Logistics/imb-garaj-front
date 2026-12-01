@@ -28,7 +28,7 @@ const TripOrderDetailRow = () => {
             params: {
                 order: orderId,
                 page: 1,
-                page_size: 1000,
+                page_size: 10000,
                 ordering: (search as any).ordering,
             },
         },

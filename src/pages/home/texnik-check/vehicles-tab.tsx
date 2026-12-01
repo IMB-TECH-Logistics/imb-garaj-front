@@ -169,7 +169,7 @@ const VehicleExpenses = ({
             vehicle: vehicleId,
             from_date: search.from_date || undefined,
             to_date: search.to_date || undefined,
-            page_size: 500,
+            page_size: 10000,
         },
     })
     const rows = data?.results ?? []

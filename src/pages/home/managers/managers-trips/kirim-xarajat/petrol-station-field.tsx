@@ -24,7 +24,7 @@ export function PetrolStationField({
     const { t } = useTranslation()
     const { data } = useGet<ListResponse<PetrolStationOption>>(
         SETTINGS_PETROL_STATIONS,
-        { params: { page_size: 1000 } },
+        { params: { page_size: 10000 } },
     )
     const options = useMemo(() => {
         const list = (data?.results ?? [])

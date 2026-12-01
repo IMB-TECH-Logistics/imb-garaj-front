@@ -171,7 +171,7 @@ export const useMonitoringData = ({ historical, dimension, filters, mode, truckS
         [linkedItems, ordersByVehicle, truckStatus, connection, noGpsOnly, plateNeedle],
     )
     const allVehicles = useGet<{ results: (UnlinkedVehicle & { gps_imei: string | null })[] }>(VEHICLES, {
-        params: { page_size: 1000 },
+        params: { page_size: 10000 },
         enabled: mode === "map" && dimension === "driver" && !historical,
         options: { staleTime: 60 * 1000 },
     })

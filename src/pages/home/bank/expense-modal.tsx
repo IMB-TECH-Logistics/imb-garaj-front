@@ -91,7 +91,7 @@ const BankExpenseModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?:
     const kassaLocked = editType === "bank_kassaga"
 
     const { data: stations } = useGet<ListResponse<{ id: number; name: string }>>(SETTINGS_PETROL_STATIONS, {
-        params: { is_cash: false, page_size: 1000 },
+        params: { is_cash: false, page_size: 10000 },
         enabled: isOpen && type === "bank_zapravka",
     })
     const { data: kontragents } = useKontragents(undefined, isOpen && type === "bank_kontr_out")

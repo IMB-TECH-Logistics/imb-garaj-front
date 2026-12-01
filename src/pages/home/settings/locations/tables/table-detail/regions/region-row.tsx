@@ -78,7 +78,7 @@ export const RegionRowTable = ({ region, index, colSpan }: RegionRowProps) => {
     const { data: children, isLoading } = useGet<ListResponse<RegionsType>>(
         SETTINGS_REGIONS,
         {
-            params: { parent: region.id, page_size: 1000 },
+            params: { parent: region.id, page_size: 10000 },
             enabled: expanded,
         },
     )

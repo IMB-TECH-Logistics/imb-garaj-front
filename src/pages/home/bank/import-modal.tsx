@@ -75,7 +75,7 @@ const BankImportModal = ({ refetchKeys }: { refetchKeys: string[] }) => {
     const [saving, setSaving] = useState(false)
 
     const { data: stations } = useGet<ListResponse<StationOption>>(SETTINGS_PETROL_STATIONS, {
-        params: { is_cash: false, page_size: 1000 },
+        params: { is_cash: false, page_size: 10000 },
         enabled: isOpen,
     })
     const stationOptions = stations?.results ?? []

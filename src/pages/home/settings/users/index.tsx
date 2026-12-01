@@ -18,7 +18,7 @@ const UsersPage = () => {
     const { t } = useTranslation()
     const roleFilter = (search as { role?: (string | number)[] }).role
     const { data: roles } = useGet<{ results?: { id: number; name: string }[] }>(SETTINGS_ROLES, {
-        params: { page_size: 1000 },
+        params: { page_size: 10000 },
     })
     const defaultApplied = useRef(false)
     useEffect(() => {
