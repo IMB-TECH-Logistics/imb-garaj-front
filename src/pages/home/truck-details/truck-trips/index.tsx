@@ -130,7 +130,6 @@ const VehicleTrips = () => {
             }
             target.expense = (Number(target.expense) || 0) + amount
             target.rest_expense = (Number(target.rest_expense) || 0) + amount
-            target.other_notes = [...(target.other_notes ?? []), { text: item.comment || item.category || "—", amount }]
         })
         const residualSalary = Number(trip.other_salary) || 0
         const residualExpense = residualSalary + residualFuel + unassigned

@@ -153,17 +153,8 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                     const data = row.original
                     const value = toNum(data[key])
                     if (!value) return <span className="text-muted-foreground">—</span>
-                    const notes: { text: string; amount: number }[] = key === "rest_expense" && !data.is_summary ? (data.other_notes ?? []) : []
                     return (
-                        <div className="flex flex-col">
-                            <span className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
-                            {notes.map((n, i) => (
-                                <span key={i} className="text-xs text-muted-foreground leading-tight max-w-48 break-words">
-                                    {n.text}
-                                    {notes.length > 1 && <> · {formatMoney(n.amount)}</>}
-                                </span>
-                            ))}
-                        </div>
+                        <span className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
                     )
                 },
             })),
