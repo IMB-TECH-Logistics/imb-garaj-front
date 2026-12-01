@@ -8,7 +8,8 @@ import CheckoutRequests from "./requests"
 import CheckoutReport from "./report"
 import { KASSA_SUMMARY_GROUPS, KassaSummaryData, KassaSummaryGroup } from "./summary"
 import { useGet } from "@/hooks/useGet"
-import { useHasAction } from "@/constants/useUser"
+import Forbidden from "@/components/custom/forbidden"
+import { useHasAction, useUser } from "@/constants/useUser"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useModal } from "@/hooks/useModal"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -18,7 +19,7 @@ import { DriverRow, PendingCounts, KassaSidebar } from "./kassa-sidebar"
 import { TransactionsHead } from "./transactions-head"
 import { KassaModals } from "./kassa-modals"
 
-const Kassa = () => {
+const KassaContent = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("manager_cashflow_control")
     const transactionCols = useTransactionCols()
@@ -258,6 +259,16 @@ const Kassa = () => {
             <KassaModals selected={selected} />
         </div>
     )
+}
+
+// GARAJ-G-57: kassa ma'lumot so'rovlari (summary, haydovchi qoldig'i, so'rovlar soni, tranzaksiyalar) "manager_cashflow_view" talab qiladi.
+// Roli faqat menyu orqali kirgan (masalan kassir) bo'lsa — so'rovlar yuborilmaydi (4 ta 403, bo'sh sahifa emas), "Ruxsat yo'q" ko'rsatiladi.
+const Kassa = () => {
+    const { data: me } = useUser()
+    const canView = useHasAction("manager_cashflow_view")
+    if (!me) return null
+    if (!canView) return <Forbidden />
+    return <KassaContent />
 }
 
 export default Kassa
