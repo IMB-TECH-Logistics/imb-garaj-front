@@ -29,6 +29,7 @@ const orderId = Number(childId)
         {
             params: {
                 order:orderId,
+                action: 1,
                 page: 1,
                 page_size: 1000,
                 ordering: (search as any).ordering,

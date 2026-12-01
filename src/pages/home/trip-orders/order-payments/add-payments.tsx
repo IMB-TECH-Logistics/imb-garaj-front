@@ -63,15 +63,8 @@ const AddPayment = () => {
         })
     }
 
-    // `trips/order-payments/` backendda mavjud emas (404, Django HTML sahifasi) — xom HTML o'rniga tushunarli xabar
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const onError = (err: any) => {
-        if (err?.response?.status === 404) {
-            toast.error(t("messages.payment_unavailable"), { id: "order-payment-unavailable", duration: 6000 })
-            return
-        }
-        handleFormError(err, form)
-    }
+    const onError = (err: any) => handleFormError(err, form)
 
     const { mutate: create, isPending: creating } = usePost({ onSuccess, onError })
     const { mutate: update, isPending: updating } = usePatch({ onSuccess, onError })
@@ -88,7 +81,8 @@ const AddPayment = () => {
         if (currentCashflow?.id) {
             update(`${TRIPS_ORDERS_PAYMENT}/${currentCashflow.id}`, payload)
         } else {
-            create(TRIPS_ORDERS_PAYMENT, payload)
+            // action 1 = tushum (kategoriya bo'sh bo'lsa backend «Reys» toifasini qo'yadi); comment majburiy
+            create(TRIPS_ORDERS_PAYMENT, { ...payload, action: 1, comment: t("actions.pay") })
         }
     }
 
