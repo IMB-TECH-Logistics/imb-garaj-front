@@ -11,6 +11,14 @@ export type TablePart = {
     caption?: string
 }
 
+export type ChartPart = {
+    kind: "bar" | "line" | "pie"
+    title?: string
+    labels: string[]
+    series: { name: string; values: (number | null)[] }[]
+    unit?: string
+}
+
 export type ProposalChange = {
     field: string
     before: string
@@ -47,7 +55,7 @@ export type Attachment = {
     id: string | number
     name: string
     size: number
-    kind: "excel" | "pdf" | "image" | "file"
+    kind: "excel" | "pdf" | "image" | "audio" | "file"
     url?: string | null
     expired?: boolean
     /** faqat brauzerda: yuklanayotgan fayl (serverga yetib bormagan) */
@@ -65,6 +73,8 @@ export type MessagePart =
     | { type: "proposal"; proposal: ActionProposal }
     | { type: "feature"; feature: FeatureRequest }
     | { type: "denied"; permission: string; text: string }
+    | { type: "chart"; chart: ChartPart }
+    | { type: "suggestions"; items: string[] }
 
 export type ChatMessage = {
     id: string

@@ -26,8 +26,12 @@ export interface ChatSource {
         messageId: string,
         onUpdate: (m: ChatMessage) => void,
         signal: { cancelled: boolean },
+        /** shu xodim xabari ham yangilanadi (ovozli xabar matni «🎙 …» keyin qo'shiladi) */
+        userMessageId?: string,
     ): Promise<void>
     cancel(messageId: string): Promise<void>
+    /** 🎙 diktovka: yuklangan ovozli fayl → matn (chatga yuborilmaydi) */
+    transcribe(attachmentId: string | number, signal?: { cancelled: boolean }): Promise<string>
     proposal(id: string, action: "approve" | "reject" | "undo"): Promise<ActionProposal>
     sendFeature(id: string): Promise<FeatureRequest>
     feedback(messageId: string, value: "up" | "down" | ""): Promise<void>
@@ -98,22 +102,43 @@ export const apiSource: ChatSource = {
         const [userMsg, assistant] = data.messages.map(toMsg)
         onUpdate(userMsg)
         onUpdate(assistant)
-        await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
+        const hasVoice = files.some((f) => f.kind === "audio")
+        await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal, hasVoice ? userMsg.id : undefined)
     },
-    async follow(convId, messageId, onUpdate, signal) {
+    async follow(convId, messageId, onUpdate, signal, userMessageId) {
+        let userSeen = ""
         // javob tayyor bo'lguncha so'rab turamiz (WebSocket emas — JWT bilan xavfsiz).
         // Xodim boshqa bo'limga o'tib qaytsa ham — suhbat ochilganda shu yerdan davom etadi.
         while (!signal.cancelled) {
             // javob kutilayotganda barqaror ~0,65 s (oqim matni silliq chiqadi); sahifa yashirin bo'lsa — 3 s
             await wait(typeof document !== "undefined" && document.hidden ? 3000 : 650)
             const res = await axiosInstance.get(`ai/conversations/${convId}/`, {
-                params: { after: messageId },
+                params: { after: userMessageId ?? messageId },
             })
+            if (userMessageId) {
+                const u = (res.data.messages as ApiMsg[]).find((x) => String(x.id) === userMessageId)
+                const key = u ? JSON.stringify(u.parts) : ""
+                if (u && key !== userSeen) {
+                    userSeen = key
+                    onUpdate(toMsg(u))
+                }
+            }
             const m = (res.data.messages as ApiMsg[]).find((x) => String(x.id) === messageId)
             if (!m) break
             onUpdate(toMsg(m))
             if (!m.pending) break
         }
+    },
+    async transcribe(attachmentId, signal) {
+        await axiosInstance.post(`ai/attachments/${attachmentId}/transcribe/`)
+        const t0 = Date.now()
+        while (!signal?.cancelled && Date.now() - t0 < 90_000) {
+            await wait(600)
+            const { data } = await axiosInstance.get(`ai/attachments/${attachmentId}/transcribe/`)
+            if (data.status === "done") return data.text as string
+            if (data.status === "error") throw new Error(data.error || "Ovozni matnga aylantirib bo'lmadi")
+        }
+        throw new Error("Ovozni matnga aylantirish juda uzoq davom etdi — qaytadan urinib ko'ring")
     },
     async cancel(messageId) {
         await axiosInstance.post(`ai/messages/${messageId}/cancel/`)

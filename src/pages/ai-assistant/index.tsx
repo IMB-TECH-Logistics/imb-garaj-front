@@ -21,24 +21,48 @@ import { KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { apiSource as source, uid } from "./api"
 import {
+    Chart,
     Denied,
     FeatureCard,
     FileCard,
     ProposalCard,
     RichText,
     Steps,
+    SuggestionChips,
     Table,
     ThinkingLabel,
 } from "./parts"
 import { TelegramLink } from "./telegram-link"
+import { VoiceButton } from "./voice-button"
 import type { ActionProposal, Attachment, ChatMessage, Conversation } from "./types"
 
-const SUGGESTIONS = [
-    { title: "Bugungi reyslar", text: "Bugun qanaqa reyslar bor?" },
-    { title: "Oylik reestr", text: "Shu oy reestrini tortib ber" },
-    { title: "Nega o'zgardi?", text: "01 319 MKA kontaktida raqam nega o'zgarib qolgan?" },
-    { title: "Taklif berish", text: "Tizimda bir narsani yaxshilashni taklif qilmoqchiman" },
+/** Boshlang'ich tayyor savollar — xodimning ruxsati bor bo'limlar bo'yicha (keys: birortasi bo'lsa yetarli). */
+const STARTER_POOL: { title: string; text: string; keys: string[] }[] = [
+    { title: "Bo'sh mashinalar", text: "Hozir qaysi mashinalar bo'sh turibdi va qancha vaqtdan beri?", keys: ["manager_vehicles_view", "monitoring_view"] },
+    { title: "Yo'ldagi mashinalar", text: "Hozir yo'lda qaysi mashinalar bor, qayerga ketyapti?", keys: ["manager_vehicles_view", "monitoring_view"] },
+    { title: "GPS muammolari", text: "Qaysi mashinalarda GPS signal yo'q yoki uzoq vaqtdan beri o'chiq?", keys: ["monitoring_view"] },
+    { title: "Me'yordan oshgan reyslar", text: "Shu oy yo'nalish me'yoridan ko'p yurgan reyslarni ko'rsat", keys: ["route_norms_view"] },
+    { title: "Bugungi kassa", text: "Bugun kassada qancha kirim va chiqim bo'ldi?", keys: ["manager_cashflow_view", "kassa_cashier_view", "kassa_payer_view"] },
+    { title: "Eng foydali mashinalar", text: "Shu oy eng ko'p foyda qilgan 10 ta mashinani grafikda ko'rsat", keys: ["financial_result_view"] },
+    { title: "Oylar bo'yicha foyda", text: "Oxirgi 3 oyda oylar bo'yicha tushum va xarajatni grafikda ko'rsat", keys: ["financial_result_view", "finance_view"] },
+    { title: "Tejamkor haydovchilar", text: "Shu oy 100 km ga eng kam yoqilg'i sarflagan haydovchilar reytingi", keys: ["hr_drivers_view"] },
+    { title: "Haydovchilar reytingi", text: "Shu oy eng ko'p reys qilgan va eng ko'p tushum keltirgan haydovchilar", keys: ["hr_drivers_view"] },
+    { title: "Texnik ko'rik", text: "Qaysi mashinalarning texnik ko'rigi yoki hujjati yaqinda tugaydi?", keys: ["manager_tech_check_view", "tech_base_view"] },
+    { title: "Ombor qoldig'i", text: "Omborda qaysi ehtiyot qismlar kam qoldi?", keys: ["warehouse_view"] },
+    { title: "Bajarilgan reyslar", text: "Shu oy bajarilgan reyslarni firmalar bo'yicha jamlab ber", keys: ["accounting_view"] },
+    { title: "Taklif berish", text: "Tizimda bir narsani yaxshilashni taklif qilmoqchiman", keys: [] },
 ]
+
+const pickStarters = (allowed: (keys: string[]) => boolean, seed: number) => {
+    const ok = STARTER_POOL.filter((s) => s.keys.length > 0 && allowed(s.keys))
+    const shuffled = ok
+        .map((s, i) => ({ s, r: Math.sin(seed * 9301 + i * 49297) }))
+        .sort((a, b) => a.r - b.r)
+        .map((x) => x.s)
+    const out = shuffled.slice(0, 3)
+    out.push(STARTER_POOL[STARTER_POOL.length - 1])
+    return out
+}
 
 const groupLabel = (iso: string) => {
     const d = new Date(iso)
@@ -52,6 +76,12 @@ const errText = (e: any) => e?.response?.data?.detail || "Xatolik yuz berdi"
 export default function AiAssistant() {
     const { data: user } = useUser()
     const firstName = user?.first_name || ""
+    const [starterSeed, setStarterSeed] = useState(() => Date.now() % 1000)
+    const starters = useMemo(() => {
+        const actions: string[] = Array.isArray(user?.actions) ? (user?.actions as string[]) : []
+        const allowed = (keys: string[]) => !!user?.is_superuser || keys.some((k) => actions.includes(k))
+        return pickStarters(allowed, starterSeed)
+    }, [user, starterSeed])
     const [convs, setConvs] = useState<Conversation[]>([])
     const [activeId, setActiveId] = useState<string | null>(null)
     const [query, setQuery] = useState("")
@@ -69,6 +99,7 @@ export default function AiAssistant() {
     const taRef = useRef<HTMLTextAreaElement>(null)
 
     const active = convs.find((c) => c.id === activeId) ?? null
+    const lastAssistantId = active?.messages.length ? active.messages[active.messages.length - 1].id : null
 
     useEffect(() => {
         source
@@ -227,10 +258,10 @@ export default function AiAssistant() {
         return () => window.removeEventListener("paste", onPaste)
     }, [])
 
-    const send = async (textArg?: string) => {
+    const send = async (textArg?: string, filesArg?: Attachment[]) => {
         const text = (textArg ?? input).trim()
-        if ((!text && !files.length) || busy || uploading) return
-        const sentFiles = files
+        const sentFiles = filesArg ?? files
+        if ((!text && !sentFiles.length) || busy || (!filesArg && uploading)) return
         let convId = activeId
         setInput("")
         setFiles([])
@@ -260,6 +291,28 @@ export default function AiAssistant() {
         } finally {
             pendingIdRef.current = null
             setBusy(false)
+        }
+    }
+
+    // 🎙 diktovka: ovoz → matn YOZISH MAYDONIGA (darrov yuborilmaydi — xodim tahrirlab o'zi yuboradi)
+    const [voiceUploading, setVoiceUploading] = useState(false)
+    const dictate = async (file: File) => {
+        setVoiceUploading(true)
+        try {
+            const saved = await source.upload(file)
+            const text = (await source.transcribe(saved.id)).trim()
+            if (!text) return toast("Ovozdan matn chiqmadi — aniqroq gapirib qayta urinib ko'ring")
+            setInput((prev) => (prev.trim() ? prev.replace(/\s+$/, "") + " " + text : text))
+            requestAnimationFrame(() => {
+                const ta = taRef.current
+                if (!ta) return
+                ta.focus()
+                ta.setSelectionRange(ta.value.length, ta.value.length)
+            })
+        } catch (e) {
+            toast.error(e instanceof Error && !(e as any).response ? e.message : "Ovozni matnga aylantirib bo'lmadi: " + errText(e))
+        } finally {
+            setVoiceUploading(false)
         }
     }
 
@@ -358,6 +411,7 @@ export default function AiAssistant() {
         setActiveId(null)
         setInput("")
         setFiles([])
+        setStarterSeed((x) => x + 1)
         setTimeout(() => taRef.current?.focus(), 0)
     }
     const composer = (
@@ -396,7 +450,7 @@ export default function AiAssistant() {
                         addFiles(e.clipboardData.files)
                     }
                 }}
-                placeholder={dragging ? "Faylni shu yerga tashlang" : "Savol yozing yoki fayl tashlang…"}
+                placeholder={dragging ? "Faylni shu yerga tashlang" : voiceUploading ? "🎙 Ovoz matnga aylantirilmoqda…" : "Savol yozing, 🎙 gapiring yoki fayl tashlang…"}
                 className="block w-full resize-none bg-transparent px-4 pb-2 pt-3.5 text-[15px] outline-none placeholder:text-muted-foreground"
             />
             <div className="flex items-center justify-between px-2 pb-2">
@@ -422,6 +476,7 @@ export default function AiAssistant() {
                     >
                         <Paperclip className="h-[18px] w-[18px]" />
                     </Button>
+                    <VoiceButton disabled={voiceUploading} busy={voiceUploading} onRecorded={dictate} />
                     <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
                         <ShieldCheck className="h-3.5 w-3.5" /> Faqat sizning ruxsatlaringiz doirasida
                     </span>
@@ -547,7 +602,7 @@ export default function AiAssistant() {
                             </div>
                             {composer}
                             <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                {SUGGESTIONS.map((s) => (
+                                {starters.map((s) => (
                                     <button
                                         key={s.title}
                                         type="button"
@@ -633,6 +688,12 @@ export default function AiAssistant() {
                                                             return <div key={i}><FileCard file={p.file} onDownload={() => download(p.file)} /></div>
                                                         case "denied":
                                                             return <Denied key={i} text={p.text} permission={p.permission} />
+                                                        case "chart":
+                                                            return <Chart key={i} chart={p.chart} />
+                                                        case "suggestions":
+                                                            return m.id === lastAssistantId && !m.pending && !busy ?
+                                                                    <SuggestionChips key={i} items={p.items} onPick={(q) => send(q)} />
+                                                                :   null
                                                         case "proposal":
                                                             return (
                                                                 <ProposalCard
