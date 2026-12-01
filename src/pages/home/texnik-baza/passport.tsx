@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import Image from "@/components/custom/image"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -22,7 +23,8 @@ const PassportPage = () => {
     const { id } = useParams({ strict: false }) as { id: string }
     const [mode, setMode] = useState<CoupleMode | null>(null)
 
-    const { data, isLoading } = useGet<Passport>(`${TECH_BASE}/${id}`)
+    const { data, isLoading, error } = useGet<Passport>(`${TECH_BASE}/${id}`)
+    if (isForbidden(error)) return null
 
     if (isLoading || !data) {
         return (

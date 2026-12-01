@@ -1,3 +1,4 @@
+import { isForbidden } from "@/lib/forbidden"
 import { Button } from "@/components/ui/button"
 import {
     Popover,
@@ -33,7 +34,7 @@ const ISSUE_ORDER: IssueCode[] = [
 
 export default function SummaryLine({ params, ready }: Props) {
     const { t } = useTranslation()
-    const { data, isLoading, isError } = useGet<RouteNormSummary>(
+    const { data, isLoading, isError, error } = useGet<RouteNormSummary>(
         MONITORING_ROUTE_NORMS_SUMMARY,
         {
             params,
@@ -44,6 +45,8 @@ export default function SummaryLine({ params, ready }: Props) {
             },
         },
     )
+
+    if (isForbidden(error)) return null
 
     if (isError) {
         return (

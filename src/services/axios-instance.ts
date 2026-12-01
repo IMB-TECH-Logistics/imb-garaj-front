@@ -200,6 +200,8 @@ axiosInstance.interceptors.response.use(
         }
         if (status === 403) {
             console.warn("403:", error?.config?.method, error?.config?.url)
+            // GET (o'qish) 403: bo'lim o'zi yashirinadi (G-57), xabar chiqarilmaydi; yozish amallarida xabar qoladi
+            if ((error?.config?.method ?? "get").toLowerCase() === "get") return Promise.reject(error)
             toast.error(i18n.t("page.forbidden_title"), {
                 id: "forbidden",
                 description: i18n.t("core.errors.forbidden_desc"),
