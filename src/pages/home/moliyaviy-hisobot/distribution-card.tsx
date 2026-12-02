@@ -201,18 +201,20 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                     —
                                 </td>
                             </tr>
-                            <tr className="border-b">
-                                <td className="py-2 pr-2 font-medium">
-                                    {t("fin_report.dist.investors")}
-                                </td>
-                                <td className="py-2 px-2 text-right tabular-nums">
-                                    {investorsPct}%
-                                </td>
-                                <td className="py-2 px-2 text-right">
-                                    <Money value={roundEven(pool)} strong />
-                                </td>
-                                <td colSpan={2} />
-                            </tr>
+                            {(report.shares.length > 0 || num(firm) === 100) && (
+                                <tr className="border-b">
+                                    <td className="py-2 pr-2 font-medium">
+                                        {t("fin_report.dist.investors")}
+                                    </td>
+                                    <td className="py-2 px-2 text-right tabular-nums">
+                                        {investorsPct}%
+                                    </td>
+                                    <td className="py-2 px-2 text-right">
+                                        <Money value={roundEven(pool)} strong />
+                                    </td>
+                                    <td colSpan={2} />
+                                </tr>
+                            )}
                             {report.shares.map((s) => {
                                 const o = owner(s.kontragent)
                                 const pct = shares[s.kontragent] ?? "0"
