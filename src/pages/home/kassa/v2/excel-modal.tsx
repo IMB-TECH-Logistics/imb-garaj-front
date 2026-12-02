@@ -8,7 +8,7 @@ import { format } from "date-fns"
 import { useEffect, useState } from "react"
 import { DateRange } from "react-day-picker"
 import { useTranslation } from "react-i18next"
-import { KV2_EXCEL, usePeriod } from "./api"
+import { KV2_EXCEL, KV2_EXPORTS, usePeriod } from "./api"
 
 export const EXCEL_MODAL = "kassa-v2-excel"
 
@@ -28,7 +28,7 @@ export const ExcelModal = () => {
         from_date: range?.from ? format(range.from, "yyyy-MM-dd") : undefined,
         to_date: range?.to ? format(range.to, "yyyy-MM-dd") : range?.from ? format(range.from, "yyyy-MM-dd") : undefined,
     }
-    const excel = useDownloadAsExcel({ url: KV2_EXCEL, name: `kassa_${params.from_date ?? t("fin.kv2.file_from_start")}_${params.to_date ?? t("fin.kv2.file_until_today")}`, params })
+    const excel = useDownloadAsExcel({ url: KV2_EXCEL, name: `kassa_${params.from_date ?? t("fin.kv2.file_from_start")}_${params.to_date ?? t("fin.kv2.file_until_today")}`, params, asyncJobs: KV2_EXPORTS })
     return (
         <Modal modalKey={EXCEL_MODAL} title={`Excel ${t("actions.download")}`} size="max-w-md">
             <div className="flex flex-col gap-3">

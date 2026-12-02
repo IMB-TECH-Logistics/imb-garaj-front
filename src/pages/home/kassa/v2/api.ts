@@ -17,6 +17,7 @@ export const KV2_OVERVIEW = `${KV2}/overview`
 export const KV2_DRIVER_EXPENSES = `${KV2}/driver-expenses`
 export const KV2_TRANSACTIONS = `${KV2}/transactions`
 export const KV2_EXCEL = `${KV2}/transactions/excel`
+export const KV2_EXPORTS = `${KV2}/exports`
 export const KV2_INCOME = `${KV2}/income`
 export const KV2_EXPENSE = `${KV2}/expense`
 export const KV2_REQUESTS = `${KV2}/requests`
