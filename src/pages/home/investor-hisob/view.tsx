@@ -142,9 +142,13 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={rows.map((r) => ({ ...r, label: label(r.month) }))} barGap={4}>
                                 <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border" />
-                                <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} />
-                                <YAxis tickLine={false} axisLine={false} fontSize={12} width={60} tickFormatter={(v) => amountText(v / 1_000_000)} />
-                                <Tooltip formatter={(v: number) => amountText(v)} />
+                                <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} tick={{ fill: "hsl(var(--muted-foreground))" }} />
+                                <YAxis tickLine={false} axisLine={false} fontSize={12} tick={{ fill: "hsl(var(--muted-foreground))" }} width={60} tickFormatter={(v) => amountText(v / 1_000_000)} />
+                                <Tooltip
+                                    formatter={(v: number) => amountText(v)}
+                                    cursor={{ fill: "hsl(var(--muted))", opacity: 0.5 }}
+                                    contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 8, color: "hsl(var(--popover-foreground))", fontSize: 12 }}
+                                />
                                 <Legend />
                                 {series.map((s) => (
                                     <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={[4, 4, 0, 0]} maxBarSize={40} isAnimationActive={false} />
