@@ -15,36 +15,12 @@ import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
-export const GPS_SEQUENCE_MODAL_KEY = `${MANAGERS_TRIPS}-gps-sequence`
 export const GPS_REBUILD_MODAL_KEY = `${MANAGERS_TRIPS}-gps-rebuild`
 export const LOGISTICS_IMPORT_MODAL_KEY = `${MANAGERS_ORDERS}-import-logistics`
 
 const COMPLETED = 2
 const REYS = 1
 const BUSY = 1
-
-type SequenceRow = {
-    order: number
-    route: string
-    moved: boolean
-    will_change: boolean
-    old_loading: string | null
-    old_completed: string | null
-    new_loading: string
-    new_completed: string
-}
-
-type SequencePlan = {
-    trusted: boolean
-    locked: boolean
-    breaks_before: number
-    breaks_after: number
-    moved: number[]
-    rows: SequenceRow[]
-    unresolved: { order: number; route: string }[]
-    skipped: { order: number; route: string; reason: string }[]
-    applied: number
-}
 
 const fmt = (value?: string | null) => {
     if (!value) return "—"
@@ -67,143 +43,6 @@ function useRefreshTrip() {
 export const isSwappable = (r: ManagerOrders) => {
     const row = r as any
     return !row.__leg && !row.__idle && !row.__garage && r.activity === REYS && r.type === BUSY && r.status === COMPLETED
-}
-
-export function GpsSequenceModal({ tripId }: { tripId?: string }) {
-    const { t } = useTranslation()
-    const refresh = useRefreshTrip()
-    const { closeModal, isOpen } = useModal(GPS_SEQUENCE_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
-    const [plan, setPlan] = useState<SequencePlan | null>(null)
-    const [error, setError] = useState<string | null>(null)
-
-    const run = (apply: boolean) => {
-        if (!tripId) return
-        setError(null)
-        mutate(
-            `${MANAGERS_TRIPS}/${tripId}/gps-sequence`,
-            { apply },
-            {
-                onSuccess: (data: SequencePlan) => {
-                    setPlan(data)
-                    if (apply) {
-                        toast.success(t("reys_order.applied", { count: data.applied }))
-                        refresh()
-                        closeModal()
-                    }
-                },
-                onError: (e: any) => setError(errorText(e, t("reys_order.gps_error"))),
-            },
-        )
-    }
-
-    useEffect(() => {
-        if (isOpen) {
-            setPlan(null)
-            run(false)
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isOpen, tripId])
-
-    const canApply = !!plan && plan.trusted && plan.rows.some((r) => r.will_change)
-
-    return (
-        <Modal size="max-w-3xl" modalKey={GPS_SEQUENCE_MODAL_KEY} titleInChildren>
-            <div className="flex flex-col gap-4">
-                <DialogHeader>
-                    <DialogTitle className="font-normal">{t("reys_order.gps_title")}</DialogTitle>
-                    <DialogDescription>{t("reys_order.gps_hint")}</DialogDescription>
-                </DialogHeader>
-
-                {isPending && !plan && <p className="text-sm text-muted-foreground">{t("reys_order.gps_loading")}</p>}
-                {error && <p className="text-sm text-destructive">{error}</p>}
-
-                {plan && (
-                    <>
-                        <div className="flex flex-wrap items-center gap-2 text-sm">
-                            {plan.moved.length === 0 ? (
-                                <Badge variant="secondary">{t("reys_order.gps_ok")}</Badge>
-                            ) : plan.trusted ? (
-                                <Badge className="bg-green-600 text-white">{t("reys_order.gps_trusted")}</Badge>
-                            ) : (
-                                <Badge variant="destructive">{t("reys_order.gps_untrusted")}</Badge>
-                            )}
-                            <span className="text-muted-foreground">
-                                {t("reys_order.breaks", { before: plan.breaks_before, after: plan.breaks_after })}
-                            </span>
-                            {plan.locked && <Badge variant="outline">{t("trips.reys_cols.trip_locked")}</Badge>}
-                        </div>
-
-                        <div className="max-h-[50vh] overflow-auto rounded border">
-                            <table className="w-full text-sm">
-                                <thead className="bg-muted/50 text-left">
-                                    <tr>
-                                        <th className="p-2">#</th>
-                                        <th className="p-2">{t("reys_order.route")}</th>
-                                        <th className="p-2">{t("reys_order.loading")}</th>
-                                        <th className="p-2">{t("reys_order.completed")}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {plan.rows.map((row, i) => (
-                                        <tr key={row.order} className={row.moved ? "bg-amber-500/10 font-medium" : ""}>
-                                            <td className="p-2">{i + 1}</td>
-                                            <td className="p-2">
-                                                {row.route} <span className="text-muted-foreground">#{row.order}</span>
-                                            </td>
-                                            <td className="p-2 whitespace-nowrap">
-                                                {row.will_change ? (
-                                                    <>
-                                                        <s className="text-muted-foreground">{fmt(row.old_loading)}</s> → {fmt(row.new_loading)}
-                                                    </>
-                                                ) : (
-                                                    fmt(row.old_loading)
-                                                )}
-                                            </td>
-                                            <td className="p-2 whitespace-nowrap">
-                                                {row.will_change ? (
-                                                    <>
-                                                        <s className="text-muted-foreground">{fmt(row.old_completed)}</s> → {fmt(row.new_completed)}
-                                                    </>
-                                                ) : (
-                                                    fmt(row.old_completed)
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        {plan.unresolved.length + plan.skipped.length > 0 && (
-                            <div className="text-xs text-muted-foreground">
-                                <p className="font-medium">{t("reys_order.not_checked")}</p>
-                                {plan.unresolved.map((r) => (
-                                    <p key={r.order}>
-                                        #{r.order} {r.route} — {t("reys_order.no_gps_match")}
-                                    </p>
-                                ))}
-                                {plan.skipped.map((r) => (
-                                    <p key={r.order}>
-                                        #{r.order} {r.route} — {r.reason}
-                                    </p>
-                                ))}
-                            </div>
-                        )}
-                    </>
-                )}
-
-                <DialogFooter>
-                    <Button type="button" variant="outline" onClick={closeModal}>
-                        {t("actions.cancel")}
-                    </Button>
-                    <Button type="button" disabled={!canApply || isPending} loading={isPending && !!plan} onClick={() => run(true)}>
-                        {t("reys_order.apply")}
-                    </Button>
-                </DialogFooter>
-            </div>
-        </Modal>
-    )
 }
 
 type ImportResult = { created: boolean; other_vehicle?: boolean; order: number; trip: number | null; vehicle: string | null; route: string; date: string | null }
@@ -441,6 +280,7 @@ type RebuildRow = {
     found: boolean
     reason: string | null
     will_change: boolean
+    moved: boolean
     km: number | null
     set_load: boolean
     set_unload: boolean
@@ -454,7 +294,14 @@ type RebuildRow = {
     new_completed: string | null
 }
 
-type RebuildPlan = { locked: boolean; rows: RebuildRow[]; applied: number; found: number; total: number }
+type RebuildPlan = {
+    locked: boolean
+    rows: RebuildRow[]
+    applied: number
+    found: number
+    total: number
+    sequence: { trusted: boolean; moved: number[]; breaks_before: number; breaks_after: number; error: string | null }
+}
 
 /** GPS to'xtash joylari bo'yicha aylanmani qayta tiklash: ko'rish → qo'llash. */
 export function GpsRebuildModal({ tripId }: { tripId?: string }) {
@@ -520,6 +367,20 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
                 {plan && (
                     <>
                         <div className="flex flex-wrap items-center gap-2 text-sm">
+                            {plan.sequence.error ? (
+                                <Badge variant="outline">{plan.sequence.error}</Badge>
+                            ) : plan.sequence.trusted ? (
+                                <>
+                                    <Badge className="bg-green-600 text-white">{t("reys_order.gps_trusted")}</Badge>
+                                    <span className="text-muted-foreground">
+                                        {t("reys_order.breaks", { before: plan.sequence.breaks_before, after: plan.sequence.breaks_after })}
+                                    </span>
+                                </>
+                            ) : plan.sequence.moved.length > 0 ? (
+                                <Badge variant="destructive">{t("reys_order.gps_untrusted")}</Badge>
+                            ) : (
+                                <Badge variant="secondary">{t("reys_order.gps_ok")}</Badge>
+                            )}
                             <Badge variant="secondary">{t("reys_order.rebuild_found", { found: plan.found, total: plan.total })}</Badge>
                             <span className="text-muted-foreground">{t("reys_order.rebuild_changes", { count: changes })}</span>
                             {plan.locked && <Badge variant="outline">{t("trips.reys_cols.trip_locked")}</Badge>}
@@ -541,6 +402,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
                                         <tr key={row.order} className={!row.found ? "bg-destructive/5" : row.will_change ? "bg-amber-500/10" : ""}>
                                             <td className="p-2">
                                                 {row.route} <span className="text-muted-foreground">#{row.order}</span>
+                                                {row.moved && <div className="text-xs text-green-600">{t("reys_order.rebuild_moved")}</div>}
                                                 {!row.found && <div className="text-xs text-destructive">{row.reason}</div>}
                                                 {(row.set_load || row.set_unload) && (
                                                     <div className="text-xs text-muted-foreground">{t("reys_order.rebuild_point")}</div>

@@ -33,9 +33,7 @@ import EmptyLegPayModal, { EMPTY_LEG_PAY_MODAL_KEY, type EmptyLeg } from "./empt
 import ExtraPayModal, { EXTRA_PAY_MODAL_KEY, type ExtraPayTarget } from "./extra-pay-modal"
 import {
     GPS_REBUILD_MODAL_KEY,
-    GPS_SEQUENCE_MODAL_KEY,
     GpsRebuildModal,
-    GpsSequenceModal,
     isSwappable,
     LOGISTICS_IMPORT_MODAL_KEY,
     LogisticsImportModal,
@@ -109,7 +107,6 @@ export default function ManagerReys() {
     const [moveOrder, setMoveOrder] = useState<ManagerOrders | null>(null)
     const { openModal: openMoveModal } = useModal(MOVE_TRIP_MODAL_KEY)
     const canReorder = useHasAction("manager_flights_control")
-    const { openModal: openGpsSequence } = useModal(GPS_SEQUENCE_MODAL_KEY)
     const { openModal: openGpsRebuild } = useModal(GPS_REBUILD_MODAL_KEY)
     const { openModal: openLogisticsImport } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
     const { swap, isPending: swapping } = useSwapOrders(tripId)
@@ -361,12 +358,6 @@ export default function ManagerReys() {
                                     hasControl && tripId ? (
                                         <div className="flex flex-wrap items-center gap-2">
                                             {canReorder && (
-                                                <Button variant="outline" title={t("reys_order.gps_title")} onClick={openGpsSequence}>
-                                                    <Route size={16} />
-                                                    {t("reys_order.gps_button")}
-                                                </Button>
-                                            )}
-                                            {canReorder && (
                                                 <Button variant="outline" title={t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
                                                     <Route size={16} />
                                                     {t("reys_order.rebuild_button")}
@@ -409,7 +400,6 @@ export default function ManagerReys() {
             <ApproveTripModal order={approveOrder} />
             <MoveTripModal order={moveOrder} vehicle={trip?.vehicle} />
 
-            <GpsSequenceModal tripId={tripId} />
             <GpsRebuildModal tripId={tripId} />
             <LogisticsImportModal tripId={tripId} />
             <EmptyLegPayModal leg={payLeg} />
