@@ -12,6 +12,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import FormInput from "@/components/form/input"
 import { useGet } from "@/hooks/useGet"
 import { useTranslation } from "react-i18next"
+import type { DriversType } from '@/types/settings'
+import type { TrailerType, TruckCreate } from '@/types/finance'
+import type { TruckType } from '@/types/orders'
 
 //    const params = useParams({ strict: false })
 //     const id = params.id

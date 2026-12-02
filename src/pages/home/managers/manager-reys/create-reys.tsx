@@ -24,6 +24,7 @@ import { ReysImagePreviewDialog } from "./reys-image-preview-dialog"
 import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys-fields"
 import { parsePoint, pointText } from "./order-point"
 import { useReysImages, useReysLookups } from "./use-create-reys"
+import type { TripOrdersRow } from '@/types/trip'
 
 
 const AddTripOrders = () => {

@@ -18,6 +18,7 @@ import { Transaction, useTransactionCols } from "./transaction-cols"
 import { DriverRow, PendingCounts, KassaSidebar } from "./kassa-sidebar"
 import { TransactionsHead } from "./transactions-head"
 import { KassaModals } from "./kassa-modals"
+import type { ListResponse } from '@/types/others'
 
 const KassaContent = () => {
     const { t } = useTranslation()

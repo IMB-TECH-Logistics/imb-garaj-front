@@ -11,6 +11,8 @@ import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import { useColumnsUsersTable } from "./users-cols"
+import type { ListResponse } from '@/types/others'
+import type { UserType } from '@/types/settings'
 
 const UsersPage = () => {
     const search = useSearch({ strict: false })

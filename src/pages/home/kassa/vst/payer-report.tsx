@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import DecisionRejectModal from "../decision-reject-modal"
 import { formatDateTime, type PayerReportData, type PayerReportListRow, type PayerReportRow } from "./types"
+import type { ListResponse } from '@/types/others'
 
 type Props = { switcher: ReactNode }
 

@@ -1,3 +1,4 @@
+import type { ListResponse } from '@/types/others'
 export type AlertKind = "unassigned_drive" | "long_drive" | "oil_change" | "tire_change"
 
 export type AlertSeverity = "info" | "warning" | "overdue"

@@ -12,6 +12,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import DistributorLocationModal, { DISTRIBUTOR_LOCATION_KEY } from "./distributor-location"
 import { useColumnsDistributorsTable } from "./distributors-cols"
+import type { DistributorType } from '@/types/settings'
+import type { ListResponse } from '@/types/others'
 
 const Distributors = () => {
     const { t } = useTranslation()

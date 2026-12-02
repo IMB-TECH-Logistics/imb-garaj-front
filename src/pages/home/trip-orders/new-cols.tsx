@@ -3,6 +3,7 @@ import { useMemo } from "react"
 
 import { formatDate } from "@/lib/format-date"
 import { useTranslation } from "react-i18next"
+import type { TripOrdersRow } from '@/types/trip'
 
 
 export const useTripOrdersCols = () => {

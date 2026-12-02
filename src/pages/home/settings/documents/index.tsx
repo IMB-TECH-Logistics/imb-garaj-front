@@ -32,6 +32,7 @@ import {
     VehicleDocumentsRow,
     VehicleDocumentType,
 } from "./types"
+import type { ListResponse } from '@/types/others'
 
 const CountBadge = ({ count }: { count: number }) =>
     count > 0 && (

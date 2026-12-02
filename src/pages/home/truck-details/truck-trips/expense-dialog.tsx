@@ -18,6 +18,7 @@ import ExpenseEditForm, {
     EXPENSE_EDIT_MODAL_KEY,
     EXPENSE_EDIT_STORE_KEY,
 } from "./expense-edit-form"
+import type { ListResponse } from '@/types/others'
 
 const PAGE_PARAM = "expense_page"
 const PAGE_SIZE_PARAM = "expense_page_size"

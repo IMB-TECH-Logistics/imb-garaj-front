@@ -17,6 +17,7 @@ import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { WhProduct } from "./types"
+import type { ListResponse } from '@/types/others'
 
 export const SALE_MODAL_KEY = "wh-sale"
 

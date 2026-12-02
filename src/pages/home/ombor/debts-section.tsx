@@ -34,6 +34,7 @@ import type {
     WhMyDebt,
 } from "./types"
 import { collectErrors, fmtDate, toNumber, todayISO } from "./utils"
+import type { ListResponse } from '@/types/others'
 
 const PAYMENT_MODAL_KEY = "wh-debt-payment"
 const PAYMENT_DELETE_KEY = "wh-debt-payment-delete"

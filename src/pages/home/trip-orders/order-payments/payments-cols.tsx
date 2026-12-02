@@ -1,6 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { OrderPaymentType } from '@/types/trip'
 import { formatIntUz } from "@/lib/number-format"
 
 export const useColumnsOrderPayment = () => {

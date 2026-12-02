@@ -1,6 +1,6 @@
 
 
-type PaginationProps = {
+export type PaginationProps = {
     totalPages?: number | undefined
     paramName?: string
     disabled?: boolean
@@ -10,7 +10,7 @@ type PaginationProps = {
     PageSize?: number
 }
 
-type User = {
+export type User = {
     id: number
     username: string
     first_name: string
@@ -35,29 +35,8 @@ type User = {
     tenant?: { schema_name: string; name: string; is_warehouse_owner?: boolean }
 }
 
-type MonthCalProps = {
-    selectedMonth?: Date
-    onMonthSelect?: (date: Date) => void
-    onYearForward?: () => void
-    onYearBackward?: () => void
-    callbacks?: {
-        yearLabel?: (year: number) => string
-        monthLabel?: (month: Month) => string
-    }
-    variant?: {
-        calendar?: {
-            main?: ButtonVariant
-            selected?: ButtonVariant
-        }
-        chevrons?: ButtonVariant
-    }
-    minDate?: Date
-    maxDate?: Date
-    disabledDates?: Date[]
-    disabled?: boolean
-}
 
-type ButtonVariant =
+export type ButtonVariant =
     | "default"
     | "outline"
     | "ghost"
@@ -66,38 +45,14 @@ type ButtonVariant =
     | "secondary"
     | null
     | undefined
-type Month = {
-    number: number
-    name: string
-}
 
 
 
-type NotificationItem = {
-    id: number
-    title: string
-    description: string
-    image?: string
-    file?: string
-    creator?: {
-        id: number
-        first_name: string
-        last_name: string
-        profile_photo: string
-    }
-    date: string
-    is_read: boolean
-    created_at: string
-}
 
 
-type ListResponse<T> = {
+export type ListResponse<T> = {
     page_size: number
     total_pages: number
     count: number
     results: T[]
-}
-
-type SelectableResponse<T> = {
-    data?:T[]
 }

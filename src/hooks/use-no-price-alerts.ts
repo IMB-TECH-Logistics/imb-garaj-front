@@ -1,6 +1,7 @@
 import { COMMON_DIRECTIONS } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
+import type { ListResponse } from '@/types/others'
 
 export const useNoPriceAlerts = () => {
     const canSee = useHasAction("settings_directions_view")

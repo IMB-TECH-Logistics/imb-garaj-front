@@ -1,11 +1,5 @@
-type VehicleType = {
-    id: 1
-    number: string
-    trailer_number: string
-    type?:string|number
-}
 
-type VehicleRoleType = {
+export type VehicleRoleType = {
     id: number
     name: string
     type: string
@@ -15,18 +9,8 @@ type VehicleRoleType = {
     for_trailer?: boolean
 }
 
-type VehicleCashflowsType = {
-    id: number
-    vehicle_number: string
-    category_name: string
-    comment: string
-    vehicle: number
-    executor: number
-    transaction: number
-    category: number
-}
 
-type VehicleDetailType = {
+export type VehicleDetailType = {
     trailer_capacity_tons?: number | null
     id: number
     note?: string
@@ -57,11 +41,4 @@ type VehicleDetailType = {
     license_back: string | File | null
     trailer_front: string | File | null
     trailer_back: string | File | null
-}
-type VehicleCashFlowAdd = {
-    id: number
-    vehicle: number
-    amount: number
-    category: number
-    comment:string
 }

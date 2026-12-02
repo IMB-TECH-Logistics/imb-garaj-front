@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import AddVehicleModal from "./add-vehicle"
 import { useColumnsVehicleTable } from "./vehicle-cols"
+import type { ListResponse } from '@/types/others'
+import type { VehicleRoleType } from '@/types/vehicle'
 
 const VehicleTypePage = () => {
     const { t } = useTranslation()

@@ -3,6 +3,7 @@ import { FormCombobox } from "@/components/form/combobox"
 import { useGet } from "@/hooks/useGet"
 import { SETTINGS_PETROL_STATIONS } from "@/constants/api-endpoints"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 // ──── Petrol station picker (used in fuel expense) ────
 

@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { useKontragents } from "@/pages/home/kontragent/api"
 import { type IncomeType, useIncomeTypeOptions } from "./income-modal"
+import type { ListResponse } from '@/types/others'
 
 export const BANK_IMPORT_MODAL = "bank-import"
 const PREVIEW_URL = "checkout/bank/import/preview/"

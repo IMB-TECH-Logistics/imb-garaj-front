@@ -27,6 +27,7 @@ import {
 import { useLineCheck } from "./use-line-check"
 import WarehouseLines from "./warehouse-lines"
 import ServiceLines from "./service-lines"
+import type { ListResponse } from '@/types/others'
 
 type SelectItem = { id: number | string; name: string }
 

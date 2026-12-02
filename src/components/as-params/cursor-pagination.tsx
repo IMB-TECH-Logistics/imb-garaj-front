@@ -4,6 +4,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "../ui/button"
 import Select from "../ui/select"
+import type { PaginationProps } from '@/types/others'
 
 const CursorPagination: React.FC<
     PaginationProps & {

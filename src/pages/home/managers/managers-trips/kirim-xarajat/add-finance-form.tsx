@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next"
 import { isWithinMoneyLimit } from "@/lib/money-limit"
 import { FinanceRow } from "./types"
 import { PetrolStationField } from "./petrol-station-field"
+import type { ListResponse } from '@/types/others'
 
 const dayOf = (value?: string | null) => (value ? format(new Date(value), "yyyy-MM-dd") : "")
 

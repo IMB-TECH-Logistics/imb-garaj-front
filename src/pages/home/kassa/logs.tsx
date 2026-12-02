@@ -13,6 +13,7 @@ import { useSearch } from "@tanstack/react-router"
 import { ColumnDef } from "@tanstack/react-table"
 import { ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 type CheckoutLogEvent = "created" | "updated" | "deleted"
 

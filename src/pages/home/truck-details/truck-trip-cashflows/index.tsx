@@ -7,6 +7,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useSearch } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
 import { useCostCols } from "./cols"
+import type { CashflowRow } from '@/types/trip'
+import type { ListResponse } from '@/types/others'
 
 const TruckTripCashflowRow = () => {
     const { t } = useTranslation()

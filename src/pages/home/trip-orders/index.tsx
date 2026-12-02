@@ -14,6 +14,8 @@ import { useTripOrdersCols } from "./new-cols"
 import AddExpenses from "./create/expense"
 import AddCashflow from "./cashfow/add-cashflow"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { TripOrdersRow, TripsOrders } from '@/types/trip'
 
 const TripOrderMain = () => {
     const { t } = useTranslation()

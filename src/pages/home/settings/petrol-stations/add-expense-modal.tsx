@@ -25,6 +25,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { formatDate } from "@/lib/format-date"
+import type { ListResponse } from '@/types/others'
 
 type VehicleOption = {
     id: number

@@ -16,6 +16,8 @@ import { useSearch } from "@tanstack/react-router"
 import { Key } from "react"
 import { useColumnsCountriesTable } from "./country-cols"
 import { CountryRowTable } from "./country-row"
+import type { ListResponse } from '@/types/others'
+import type { RolesType } from '@/types/settings/roles'
 
 const CountriesTable = () => {
     const search = useSearch({ strict: false })

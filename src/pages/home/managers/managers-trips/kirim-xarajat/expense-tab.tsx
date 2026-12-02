@@ -15,6 +15,7 @@ import { FinanceRow, Category } from "./types"
 import { CategoryTabs } from "./category-tabs"
 import { AddCategoryForm } from "./add-category-form"
 import { noReceiptRow, useExpenseCols } from "./columns"
+import type { ListResponse } from '@/types/others'
 
 export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { tripId?: number; onCategoryChange: (name: string | null) => void; onCategoryIdChange: (id: number | null) => void }) {
     const { t } = useTranslation()

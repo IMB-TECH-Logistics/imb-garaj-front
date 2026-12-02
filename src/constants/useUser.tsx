@@ -1,6 +1,7 @@
 import { PROFILE } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import type { TPermissions } from "@/types/common/permissions"
+import type { User } from '@/types/others'
 
 export const moduleOfCode = (code: string) =>
     code.replace(/_(view|control)$/, "")

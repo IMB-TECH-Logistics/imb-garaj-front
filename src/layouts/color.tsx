@@ -2,6 +2,7 @@ import setGlobalColorTheme, { themes } from "@/lib/theme-colors"
 import { ThemeProviderProps } from "next-themes/dist/types"
 import { createContext, useContext, useEffect, useState } from "react"
 import { useTheme } from "./theme"
+import type { ThemeColorStateParams, ThemeColors } from '@/types/theme-types'
 
 const ThemeContext = createContext<ThemeColorStateParams>(
     {} as ThemeColorStateParams,

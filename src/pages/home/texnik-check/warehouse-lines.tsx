@@ -21,6 +21,7 @@ import { positionsOf } from "../texnik-baza/utils"
 import { usePositionLabel } from "../texnik-baza/tire-schema"
 import type { ExpenseForm, LineValues, SerialLot, SerialProduct } from "./types"
 import type { LineCheckResult } from "./use-line-check"
+import type { ListResponse } from '@/types/others'
 
 const GRID =
     "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px_auto] gap-2 items-center"

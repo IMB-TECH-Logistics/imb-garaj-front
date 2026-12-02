@@ -1,6 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { RegionsType } from '@/types/settings'
 
 export const useColumnsRegionsTable = () => {
     const { t } = useTranslation()

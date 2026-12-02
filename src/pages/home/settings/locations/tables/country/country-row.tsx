@@ -14,6 +14,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ChevronDown, MoreVertical, Pencil, Trash2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { CountriesDetailRow } from "../table-detail"
+import type { RolesType } from '@/types/settings/roles'
 
 interface CountryRowTableType {
     countries: RolesType

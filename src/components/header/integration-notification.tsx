@@ -22,6 +22,8 @@ import { Bell, ArrowRight, Boxes, Check, Package, TriangleAlert } from "lucide-r
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { ListResponse } from '@/types/others'
+import type { ManagerOrders } from '@/types/managers'
 
 export function IntegrationNotification() {
     const { t } = useTranslation()

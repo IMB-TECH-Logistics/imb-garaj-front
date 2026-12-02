@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { DistributorType } from '@/types/settings'
 
 export const DISTRIBUTOR_LOCATION_KEY = "distributor-location"
 

@@ -2,6 +2,7 @@ import CoordinatesCell from "@/components/custom/coordinates-cell"
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { CustomersType } from '@/types/settings'
 
 export const useColumnsCustomersTable = () => {
     const { t } = useTranslation()

@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/format-money"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import type { TripOrdersRow } from '@/types/trip'
 
 type Props = {
     order: TripOrdersRow

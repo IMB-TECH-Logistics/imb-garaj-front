@@ -25,6 +25,7 @@ import AddTrailer from "./add-trailer"
 import StatusDot from "./status-dot"
 import type { TechKind, TechRow } from "./types"
 import { fmtTons } from "./utils"
+import type { ListResponse } from '@/types/others'
 
 const pctLabel = (pct: number | null) =>
     pct === null ? "—" : `${Math.round(pct)}%`

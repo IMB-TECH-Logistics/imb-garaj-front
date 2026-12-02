@@ -3,6 +3,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { FlowTypeEnum, useExpenseTypeOptions, useFlowTypeOptions, useReportLineOptions } from "./add-expenses"
 import { useTranslation } from "react-i18next"
+import type { VehicleRoleType } from '@/types/vehicle'
 
 export const useColumnsExpensesTable = () => {
     const { t } = useTranslation()

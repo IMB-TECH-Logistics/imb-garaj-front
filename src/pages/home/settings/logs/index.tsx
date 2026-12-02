@@ -13,6 +13,8 @@ import { useLogsCols } from "./cols"
 import LogDetailSheet from "./log-detail"
 import { getSectionLabel } from "./sections"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { LogItem, LogSection } from '@/types/settings/logs'
 
 const useActionOptions = () => {
     const { t } = useTranslation()

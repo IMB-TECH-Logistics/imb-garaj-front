@@ -7,6 +7,7 @@ import { formatPhoneNumber } from "../customers/phone-number"
 import { useTranslation } from "react-i18next"
 import { formatExperience } from "@/lib/format-experience"
 import { formatDriverLicense, formatPassportSerial } from "@/lib/format-driver-docs"
+import type { DriversType } from '@/types/settings'
 export const useColumnsDriverTable = () => {
     const { t } = useTranslation()
     const canEdit = useHasAction("settings_drivers_control")

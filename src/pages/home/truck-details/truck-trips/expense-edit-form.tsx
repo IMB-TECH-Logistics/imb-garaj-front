@@ -17,6 +17,9 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import type { ExpenseCategory } from '@/types/trip'
+import type { ListResponse } from '@/types/others'
+import type { RolesType } from '@/types/settings/roles'
 
 export const EXPENSE_EDIT_MODAL_KEY = "trip-expense-edit"
 export const EXPENSE_EDIT_STORE_KEY = "trip-expense-edit-row"

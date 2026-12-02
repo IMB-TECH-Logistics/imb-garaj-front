@@ -4,6 +4,8 @@ import { useGet } from "@/hooks/useGet"
 import { useMemo, useRef, useState } from "react"
 import { Control, useController } from "react-hook-form"
 import { Direction } from "./create-reys-options"
+import type { ListResponse } from '@/types/others'
+import type { TripOrdersRow } from '@/types/trip'
 
 export const useReysLookups = (id: string | undefined) => {
     const { data: directionsResponse } = useGet<ListResponse<Direction>>(

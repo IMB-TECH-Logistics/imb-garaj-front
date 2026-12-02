@@ -34,6 +34,7 @@ import {
     TAB_DOC_TYPES,
     VehicleDocumentType,
 } from "./types"
+import type { ListResponse } from '@/types/others'
 
 const PHOTO_FIELDS = ["photo_front", "photo_back"] as const
 

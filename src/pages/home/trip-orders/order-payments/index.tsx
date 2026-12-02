@@ -10,6 +10,8 @@ import TableHeaderTripsOrders from "../trip-table-header"
 import AddPayment from "./add-payments"
 import { useColumnsOrderPayment } from "./payments-cols"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { OrderPaymentType } from '@/types/trip'
 const TripDetailPayment = () => {
     const { t } = useTranslation()
     const { getData, setData, clearKey } = useGlobalStore()

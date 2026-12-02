@@ -17,6 +17,7 @@ import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { OverviewState } from "../kassa/v2/overview-state"
 import AddVehicleExpenseModal, { VEHICLE_EXPENSE_MODAL, type VehicleExpense } from "./add-expense"
+import type { ListResponse } from '@/types/others'
 
 type SelectItem = { id: number | string; name: string }
 

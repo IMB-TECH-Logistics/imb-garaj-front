@@ -17,6 +17,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import AddCargoModal from "./add-cargo"
 import { useColumnsCargoTable } from "./cargo-cols"
+import type { ListResponse } from '@/types/others'
+import type { RolesType } from '@/types/settings/roles'
 
 const CargoPage = () => {
     const { t } = useTranslation()

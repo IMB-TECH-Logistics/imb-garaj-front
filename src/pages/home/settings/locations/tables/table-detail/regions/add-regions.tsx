@@ -14,6 +14,9 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import ZoneMap, { type ZonePoint, viloyatCenter } from "./zone-map"
+import type { ListResponse } from '@/types/others'
+import type { RegionsType } from '@/types/settings'
+import type { RolesType } from '@/types/settings/roles'
 
 const DEFAULT_RADIUS = 1000
 

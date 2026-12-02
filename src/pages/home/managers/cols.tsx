@@ -6,6 +6,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { formatDateTime } from "@/lib/format-date"
 import NoLocationBadge from "./no-location-badge"
+import type { ManagerVehicles } from '@/types/managers'
 
 const ACTIVITY_LABELS: Record<number, string> = {
     1: "trips.managers.on_trip",

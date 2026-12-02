@@ -3,6 +3,7 @@ import { useDownloadAsExcel } from "@/hooks/useDownloadAsExcel"
 import { Download } from "lucide-react"
 import type { ReactNode } from "react"
 import { Button } from "../ui/button"
+import type { ButtonVariant } from '@/types/others'
 
 type Props = {
     url: string

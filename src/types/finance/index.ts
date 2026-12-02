@@ -1,4 +1,4 @@
-type TruckCreate = {
+export type TruckCreate = {
   truck_number: string;
   truck_passport: string;
   trailer_number: string;
@@ -7,7 +7,7 @@ type TruckCreate = {
   trailer_type: number;
   driver: number;
 };
-type TrailerType = {
+export type TrailerType = {
     id: number
     name: string
 }

@@ -14,6 +14,7 @@ import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import TransferModal, { TRANSFER_MODAL_KEY } from "./transfer-modal"
 import type { OmborSearchParams, WhOtherStock } from "./types"
+import type { ListResponse } from '@/types/others'
 
 const OtherStockSection = () => {
     const { t } = useTranslation()

@@ -1,3 +1,4 @@
+import type { ListResponse } from '@/types/others'
 export type FuelType = "diesel" | "methane"
 
 export type FuelState = "ok" | "pending" | "no_data" | "unreliable"

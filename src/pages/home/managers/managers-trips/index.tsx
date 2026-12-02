@@ -23,6 +23,8 @@ import ExpensesModal from "./create-expenses"
 import FinishedManagerTrips from "./finished"
 import KirimXarajatContent from "./kirim-xarajat-modal"
 import VehicleAlertSettingsContent, { VEHICLE_ALERT_SETTINGS_MODAL } from "./vehicle-alert-settings"
+import type { ListResponse } from '@/types/others'
+import type { ManagerTrips, ManagerVehicles } from '@/types/managers'
 
 export default function ManagersTrips() {
     const { t } = useTranslation()

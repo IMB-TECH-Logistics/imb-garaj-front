@@ -13,6 +13,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import AddCustomersModal from "./add-customers"
 import { useColumnsCustomersTable } from "./customers-cols"
+import type { CustomersType } from '@/types/settings'
+import type { ListResponse } from '@/types/others'
 
 const Customers = () => {
     const { t } = useTranslation()

@@ -12,6 +12,8 @@ import { startOfDay } from "date-fns"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { TripFormData, Truck } from '@/types/trip'
 
 const AddTrip = () => {
     const { t } = useTranslation()

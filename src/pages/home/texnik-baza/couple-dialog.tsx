@@ -19,6 +19,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { Passport, TechRow } from "./types"
+import type { ListResponse } from '@/types/others'
 
 export type CoupleMode = "couple" | "uncouple"
 

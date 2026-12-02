@@ -4,6 +4,7 @@ import { Control } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { FormValues, PhotoField } from "./vehicle-documents-form"
 import { VehicleDocumentsRow } from "./types"
+import type { ListResponse } from '@/types/others'
 
 type VehicleOption = {
     id: number

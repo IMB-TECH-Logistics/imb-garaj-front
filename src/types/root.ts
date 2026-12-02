@@ -1,4 +1,4 @@
-type SearchParams = {
+export type SearchParams = {
     page?: number
     code?: number
     filter?: string

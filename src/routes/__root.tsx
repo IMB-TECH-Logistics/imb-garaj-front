@@ -17,6 +17,7 @@ import { ViewProvider } from "@/layouts/view"
 import { ModalProvider } from "@/providers/modal-provider"
 import { useTranslation } from "react-i18next"
 import { useTableArrowScroll } from "@/hooks/use-table-arrow-scroll"
+import type { SearchParams } from '@/types/root'
 
 function NotFound() {
     const { t } = useTranslation()

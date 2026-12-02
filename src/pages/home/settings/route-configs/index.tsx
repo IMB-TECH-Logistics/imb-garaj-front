@@ -19,6 +19,7 @@ import AddRouteConfigModal from "./add-route"
 import { ImportDirectionsButton } from "./import-directions"
 import { type DirectionPrice, type DirectionRow, useDirectionColumns } from "./cols"
 import { type PendingProposal, ProposalEditModal, ProposalHistoryModal } from "./proposal"
+import type { ListResponse } from '@/types/others'
 
 const DEFAULT_ORDERING = "-price_amount"
 

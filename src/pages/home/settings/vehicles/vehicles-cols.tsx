@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/format-date"
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { VehicleDetailType } from '@/types/vehicle'
 
 const FUEL_KEYS: Record<string, string> = {
     methane: "settings.vehicles.fuel_methane",

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { formatFuel } from "@/pages/home/route-norms/format"
+import type { TripFuelState } from '@/types/managers'
 
 export type TripFuel = {
     fuel_type: "diesel" | "methane" | null

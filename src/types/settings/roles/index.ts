@@ -1,4 +1,4 @@
-type RolesType = {
+export type RolesType = {
     id: string
     name: string
     actions: string[]

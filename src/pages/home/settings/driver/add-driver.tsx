@@ -23,6 +23,7 @@ import { Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { validateUsername } from "@/lib/reserved-username"
+import type { DriverInfoType, DriversType } from '@/types/settings'
 
 const YesNo = ({
     control,

@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { DriversType } from '@/types/settings'
 
 export const DISMISS_MODAL = "driver-dismiss"
 

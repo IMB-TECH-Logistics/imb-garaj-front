@@ -25,6 +25,7 @@ import AddPetrolStationModal from "./add-petrol"
 import VehicleFuelTable, { VEHICLE_FUEL } from "./vehicle-fuel"
 import { formatQuantity } from "./cashflow-cols"
 import { type FuelType, type PetrolStationRow, usePetrolStationColumns } from "./cols"
+import type { ListResponse } from '@/types/others'
 
 type PetrolStats = {
     total_balance: number

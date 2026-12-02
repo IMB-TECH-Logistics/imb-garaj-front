@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import DecisionRejectModal from "../decision-reject-modal"
 import { formatDateTime, type PaymentRequest } from "./types"
+import type { ListResponse } from '@/types/others'
 
 const STATUS_VARIANT: Record<number, "secondary" | "default" | "destructive" | "orange"> = {
     10: "orange",

@@ -25,6 +25,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { todayIso } from "@/lib/today-iso"
+import type { ManagerTrips } from '@/types/managers'
 
 type TripOrder = {
     id: number

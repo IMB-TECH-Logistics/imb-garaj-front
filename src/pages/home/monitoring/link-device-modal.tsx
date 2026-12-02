@@ -19,6 +19,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 const LINK_MODAL = "gps-link"
 const ADD_DEVICE_MODAL = "gps-add-device"

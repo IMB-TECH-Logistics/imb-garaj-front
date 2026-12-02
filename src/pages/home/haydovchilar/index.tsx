@@ -18,6 +18,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { DriversType } from '@/types/settings'
 
 type DriverRow = {
     id: number

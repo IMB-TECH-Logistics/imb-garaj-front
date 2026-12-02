@@ -10,6 +10,8 @@ import TableHeaderTripsOrders from "../trip-table-header"
 import AddCashflow from "./add-cashflow"
 import { useCostCols } from "./cols"
 import { useTranslation } from "react-i18next"
+import type { CashflowRow } from '@/types/trip'
+import type { ListResponse } from '@/types/others'
 
 const TripOrderDetailRow = () => {
     const { t } = useTranslation()

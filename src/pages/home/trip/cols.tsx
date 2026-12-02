@@ -2,6 +2,7 @@ import { formatDate } from "@/lib/format-date"
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { TripRow } from '@/types/trip'
 
 export const useCostCols = () => {
     const { t } = useTranslation()

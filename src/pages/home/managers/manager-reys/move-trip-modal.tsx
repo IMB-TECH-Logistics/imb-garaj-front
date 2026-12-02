@@ -12,6 +12,8 @@ import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { ListResponse } from '@/types/others'
+import type { ManagerOrders, ManagerTrips } from '@/types/managers'
 
 export const MOVE_TRIP_MODAL_KEY = `${MANAGERS_ORDERS}-move-trip`
 

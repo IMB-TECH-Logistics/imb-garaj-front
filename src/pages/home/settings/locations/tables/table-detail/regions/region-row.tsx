@@ -16,6 +16,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { ChevronDown, CirclePlus, MoreVertical, Pencil, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { RegionsType } from '@/types/settings'
 
 interface RegionRowActionsProps {
     onEdit: () => void

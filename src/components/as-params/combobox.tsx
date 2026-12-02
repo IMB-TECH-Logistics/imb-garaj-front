@@ -20,6 +20,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { CheckIcon, ChevronDown, X } from "lucide-react"
 import { ReactNode, useEffect, useState } from "react"
 import { Skeleton } from "../ui/skeleton"
+import type { SearchParams } from '@/types/root'
 
 type ParamComboboxProps<T extends Record<string, any>> = {
     options: T[]

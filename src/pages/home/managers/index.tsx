@@ -13,6 +13,8 @@ import { useTranslation } from "react-i18next"
 import { useColumnsManagersVehicles } from "./cols"
 import VehicleLocationDialog from "./vehicle-location-dialog"
 import NoLocationBadge from "./no-location-badge"
+import type { ListResponse } from '@/types/others'
+import type { ManagerOrders, ManagerTrips, ManagerVehicles } from '@/types/managers'
 export default function Managers() {
     const { t } = useTranslation()
     const search = useSearch({strict:false})

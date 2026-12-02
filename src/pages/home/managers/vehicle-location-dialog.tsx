@@ -8,6 +8,7 @@ import { GpsLiveVehicle, isRussiaTruck, truckStatusOf } from "@/pages/home/monit
 import { Loader2, MapPinOff } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { ManagerVehicles } from '@/types/managers'
 
 const REFRESH_MS = 15_000
 

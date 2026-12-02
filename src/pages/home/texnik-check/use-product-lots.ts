@@ -3,6 +3,7 @@ import { buildQueryKey, getRequest } from "@/hooks/useGet"
 import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 import { useQueries } from "@tanstack/react-query"
 import type { SerialLot } from "./types"
+import type { ListResponse } from '@/types/others'
 
 const STALE_TIME = 1000 * 30
 

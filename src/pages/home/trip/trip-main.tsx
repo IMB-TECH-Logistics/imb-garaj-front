@@ -14,6 +14,8 @@ import { useCostCols } from "./cols"
 import AddTrip from "./create"
 import { formatMoney } from "@/lib/format-money"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
+import type { TripRow } from '@/types/trip'
 
 const ShiftStatisticMain = () => {
     const { t } = useTranslation()

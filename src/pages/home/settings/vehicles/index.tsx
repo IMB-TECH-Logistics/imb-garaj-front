@@ -19,6 +19,8 @@ import {
     useColumnsTrailersTable,
     useColumnsVehiclesTable,
 } from "./vehicles-cols"
+import type { ListResponse } from '@/types/others'
+import type { VehicleDetailType } from '@/types/vehicle'
 
 const VehiclesPage = () => {
     const { t } = useTranslation()

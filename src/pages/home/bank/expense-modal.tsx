@@ -19,6 +19,7 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { BANK_TRANSACTION, type BankEditRow } from "./types"
+import type { ListResponse } from '@/types/others'
 
 export const BANK_EXPENSE = "checkout/bank/expense"
 export const BANK_EXPENSE_MODAL = "bank-expense"

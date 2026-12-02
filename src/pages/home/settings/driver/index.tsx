@@ -23,6 +23,8 @@ import DismissDriverModal, { DISMISS_MODAL } from "./dismiss-modal"
 import { useTranslation } from "react-i18next"
 import AddDriverModal from "./add-driver"
 import { useColumnsDriverTable } from "./driver-cols"
+import type { DriversType } from '@/types/settings'
+import type { ListResponse } from '@/types/others'
 
 const Drivers = () => {
     const { t } = useTranslation()

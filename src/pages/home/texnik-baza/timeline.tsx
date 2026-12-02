@@ -9,6 +9,7 @@ import { type UIEvent, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { fmtDate } from "../ombor/utils"
 import type { TimelineItem, TimelineKind } from "./types"
+import type { ListResponse } from '@/types/others'
 
 type Filter = "all" | TimelineKind
 
