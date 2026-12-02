@@ -24,6 +24,8 @@ export type DuePayment = {
 
 export type DueAuto = { date: string; amount: string; source: "kassa" | "bank" | "expense" | "withheld"; label: string }
 
+export type DuePart = { amount: string; deducted: string; paid: string; left: string }
+
 export type Due = {
     report: number
     month: string
@@ -32,8 +34,8 @@ export type Due = {
     kontragent: number | null
     kontragent_name: string
     amount: string
-    auto_paid: string
     auto: DueAuto[]
+    parts: { cash: DuePart; bank: DuePart } | null
     paid: string
     deducted: string
     left: string

@@ -3755,6 +3755,9 @@
             "pick_tx": "Yozuvni tanlang",
             "no_tx": "Mos yozuv yo'q",
             "no_payments": "To'lov kiritilmagan",
+            "part_all": "jami",
+            "part_cash": "naqd",
+            "part_bank": "bank",
             "deducted_sum": "Ayirildi",
             "withheld": "Ushlab qolindi (naqd qilish haqi)",
             "expense": "Hisobidan xarajat",
@@ -3767,8 +3770,6 @@
                 "paid": "To'landi"
             },
             "keys": {
-                "trip_bank": "Reys puli (bank)",
-                "trip_cash": "Reys puli (naqd)",
                 "trip_money": "Reys puli",
                 "vat_pay": "QQS",
                 "tax_vat": "QQS",

@@ -3742,6 +3742,9 @@
             "pick_tx": "記録を選択",
             "no_tx": "該当する記録なし",
             "no_payments": "支払いなし",
+            "part_all": "合計",
+            "part_cash": "現金",
+            "part_bank": "銀行",
             "deducted_sum": "控除",
             "withheld": "控除（現金化手数料）",
             "expense": "相手負担の費用",
@@ -3754,8 +3757,6 @@
                 "paid": "支払済み"
             },
             "keys": {
-                "trip_bank": "運賃（銀行）",
-                "trip_cash": "運賃（現金）",
                 "trip_money": "運賃",
                 "vat_pay": "付加価値税",
                 "tax_vat": "付加価値税",

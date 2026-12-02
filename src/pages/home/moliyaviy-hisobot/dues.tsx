@@ -133,7 +133,33 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
     const [open, setOpen] = useState<string | null>(null)
     const sum = (k: "amount" | "paid" | "deducted") => rows.reduce((s, r) => s + num(r[k]), 0)
     const left = rows.reduce((s, r) => s + Math.max(num(r.left), 0), 0)
-    const cols = withMonth ? 8 : 7
+    const split = rows.some((r) => r.parts)
+    const part = (r: Due, p: "cash" | "bank", k: "amount" | "paid" | "left") => num(r.parts?.[p][k] ?? "0")
+    const show = (v: number) => (v > 0 ? amountText(v) : "—")
+    const partSum = (p: "cash" | "bank", k: "amount" | "paid" | "left") => rows.reduce((s, r) => s + Math.max(part(r, p, k), 0), 0)
+    const partHead = (k: string) =>
+        (["cash", "bank"] as const).map((p) => (
+            <th key={p} className={th}>
+                {t(`fin_report.dues.${k}`)}: {t(`fin_report.dues.part_${p}`)}
+            </th>
+        ))
+    const partCells = (r: Due, k: "amount" | "paid" | "left") =>
+        r.parts ?
+            (["cash", "bank"] as const).map((p) => (
+                <td key={p} className={td}>
+                    {show(part(r, p, k))}
+                </td>
+            ))
+        :   <td colSpan={2} className={td}>
+                {k === "paid" ? show(num(r.paid)) : "—"}
+            </td>
+    const partTotals = (k: "amount" | "paid" | "left") =>
+        (["cash", "bank"] as const).map((p) => (
+            <td key={p} className={cn(td, "font-semibold")}>
+                {show(partSum(p, k))}
+            </td>
+        ))
+    const cols = (withMonth ? 8 : 7) + (split ? 5 : 0)
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
@@ -143,10 +169,12 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                         <tr>
                             <th className={th}>{t("fin_report.dues.what")}</th>
                             {withMonth && <th className={th}>{t("fin_report.month")}</th>}
-                            <th className={th}>{t("fin_report.dues.amount")}</th>
+                            <th className={th}>{split ? `${t("fin_report.dues.amount")}: ${t("fin_report.dues.part_all")}` : t("fin_report.dues.amount")}</th>
+                            {split && partHead("amount")}
                             <th className={th}>{t("fin_report.dues.deducted_sum")}</th>
-                            <th className={th}>{t("fin_report.dues.paid_sum")}</th>
-                            <th className={th}>{t("fin_report.dues.left")}</th>
+                            {split ? partHead("paid_sum") : <th className={th}>{t("fin_report.dues.paid_sum")}</th>}
+                            <th className={th}>{split ? `${t("fin_report.dues.left")}: ${t("fin_report.dues.part_all")}` : t("fin_report.dues.left")}</th>
+                            {split && partHead("left")}
                             <th className={th}>{t("fin_report.dues.status")}</th>
                             <th className={th} />
                         </tr>
@@ -178,9 +206,13 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                         </td>
                                         {withMonth && <td className={td}>{label(r.month)}</td>}
                                         <td className={td}>{amountText(r.amount)}</td>
+                                        {split && partCells(r, "amount")}
                                         <td className={td}>{num(r.deducted) ? amountText(r.deducted) : "—"}</td>
-                                        <td className={td}>{num(r.paid) ? amountText(r.paid) : "—"}</td>
+                                        {split ?
+                                            partCells(r, "paid")
+                                        :   <td className={td}>{num(r.paid) ? amountText(r.paid) : "—"}</td>}
                                         <td className={cn(td, "font-semibold")}>{num(r.left) > 0 ? amountText(r.left) : "—"}</td>
+                                        {split && partCells(r, "left")}
                                         <td className={td}>
                                             <Badge variant="outline" className={TONE[r.status]}>
                                                 {t(`fin_report.dues.statuses.${r.status}`)}
@@ -228,9 +260,13 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                     {t("investor_hisob.total")}
                                 </td>
                                 <td className={cn(td, "font-semibold")}>{amountText(sum("amount"))}</td>
+                                {split && partTotals("amount")}
                                 <td className={cn(td, "font-semibold")}>{sum("deducted") ? amountText(sum("deducted")) : "—"}</td>
-                                <td className={cn(td, "font-semibold")}>{sum("paid") ? amountText(sum("paid")) : "—"}</td>
+                                {split ?
+                                    partTotals("paid")
+                                :   <td className={cn(td, "font-semibold")}>{sum("paid") ? amountText(sum("paid")) : "—"}</td>}
                                 <td className={cn(td, "font-semibold")}>{left ? amountText(left) : "—"}</td>
+                                {split && partTotals("left")}
                                 <td colSpan={2} />
                             </tr>
                         </tfoot>

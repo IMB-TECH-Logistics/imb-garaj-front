@@ -3758,6 +3758,9 @@
             "pick_tx": "Choose an entry",
             "no_tx": "No matching entries",
             "no_payments": "No payments entered",
+            "part_all": "total",
+            "part_cash": "cash",
+            "part_bank": "bank",
             "deducted_sum": "Deducted",
             "withheld": "Withheld (cash-out fee)",
             "expense": "Expense on their account",
@@ -3770,8 +3773,6 @@
                 "paid": "Paid"
             },
             "keys": {
-                "trip_bank": "Trip money (bank)",
-                "trip_cash": "Trip money (cash)",
                 "trip_money": "Trip money",
                 "vat_pay": "VAT",
                 "tax_vat": "VAT",
