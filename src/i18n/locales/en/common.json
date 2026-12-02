@@ -3758,16 +3758,20 @@
             "pick_tx": "Choose an entry",
             "no_tx": "No matching entries",
             "no_payments": "No payments entered",
-            "split": "By tax model: bank {{bank}}, cash {{cash}}",
+            "deducted_sum": "Deducted",
+            "withheld": "Withheld (cash-out fee)",
             "expense": "Expense on their account",
             "auto": "automatic",
             "empty": "No payments",
             "statuses": {
                 "unpaid": "Unpaid",
                 "partial": "Partial",
+                "deducted": "Closed by offset",
                 "paid": "Paid"
             },
             "keys": {
+                "trip_bank": "Trip money (bank)",
+                "trip_cash": "Trip money (cash)",
                 "trip_money": "Trip money",
                 "vat_pay": "VAT",
                 "tax_vat": "VAT",

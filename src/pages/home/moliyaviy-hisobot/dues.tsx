@@ -22,9 +22,10 @@ import { DUE_DELETE_MODAL, DUE_PAYMENTS, DUE_PAY_MODAL, Due, DueDirection, DuePa
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
 const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
 const select = "h-9 rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-const STATUSES: DueStatus[] = ["unpaid", "partial", "paid"]
+const STATUSES: DueStatus[] = ["unpaid", "partial", "paid", "deducted"]
 const TONE: Record<DueStatus, string> = {
     paid: "border-green-600/40 text-green-600",
+    deducted: "border-sky-500/40 text-sky-600",
     partial: "border-amber-500/40 text-amber-600",
     unpaid: "border-destructive/40 text-destructive",
 }
@@ -68,11 +69,6 @@ const Payments = ({ due, editable, onDelete }: PaymentsProps) => {
     const empty = !due.payments.length && !due.auto.length
     return (
         <div className="flex flex-col divide-y">
-            {due.split && (
-                <p className="py-1.5 text-left text-xs text-muted-foreground">
-                    {t("fin_report.dues.split", { bank: amountText(due.split.bank ?? "0"), cash: amountText(due.split.cash ?? "0") })}
-                </p>
-            )}
             {empty && <p className="py-1.5 text-left text-xs text-muted-foreground">{t("fin_report.dues.no_payments")}</p>}
             {due.auto.map((a, i) => (
                 <div key={`auto-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs">
@@ -135,9 +131,9 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
     const { t } = useTranslation()
     const label = useMonthLabel()
     const [open, setOpen] = useState<string | null>(null)
-    const sum = (k: "amount" | "paid") => rows.reduce((s, r) => s + num(r[k]), 0)
+    const sum = (k: "amount" | "paid" | "deducted") => rows.reduce((s, r) => s + num(r[k]), 0)
     const left = rows.reduce((s, r) => s + Math.max(num(r.left), 0), 0)
-    const cols = withMonth ? 7 : 6
+    const cols = withMonth ? 8 : 7
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
@@ -148,6 +144,7 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                             <th className={th}>{t("fin_report.dues.what")}</th>
                             {withMonth && <th className={th}>{t("fin_report.month")}</th>}
                             <th className={th}>{t("fin_report.dues.amount")}</th>
+                            <th className={th}>{t("fin_report.dues.deducted_sum")}</th>
                             <th className={th}>{t("fin_report.dues.paid_sum")}</th>
                             <th className={th}>{t("fin_report.dues.left")}</th>
                             <th className={th}>{t("fin_report.dues.status")}</th>
@@ -181,6 +178,7 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                         </td>
                                         {withMonth && <td className={td}>{label(r.month)}</td>}
                                         <td className={td}>{amountText(r.amount)}</td>
+                                        <td className={td}>{num(r.deducted) ? amountText(r.deducted) : "—"}</td>
                                         <td className={td}>{num(r.paid) ? amountText(r.paid) : "—"}</td>
                                         <td className={cn(td, "font-semibold")}>{num(r.left) > 0 ? amountText(r.left) : "—"}</td>
                                         <td className={td}>
@@ -230,6 +228,7 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                     {t("investor_hisob.total")}
                                 </td>
                                 <td className={cn(td, "font-semibold")}>{amountText(sum("amount"))}</td>
+                                <td className={cn(td, "font-semibold")}>{sum("deducted") ? amountText(sum("deducted")) : "—"}</td>
                                 <td className={cn(td, "font-semibold")}>{sum("paid") ? amountText(sum("paid")) : "—"}</td>
                                 <td className={cn(td, "font-semibold")}>{left ? amountText(left) : "—"}</td>
                                 <td colSpan={2} />
