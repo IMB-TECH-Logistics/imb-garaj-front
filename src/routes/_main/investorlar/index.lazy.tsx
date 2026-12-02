@@ -8,7 +8,8 @@ const InvestorDashboardRoute = () => {
     const { t } = useTranslation()
     const { data: me } = useUser()
     if (!me) return null
-    if (me.investor_version === 1 || import.meta.env.VITE_INVESTORS_V1 === "1") return <InvestorHisob />
+    const investorsV1 = me.investor_version === 1 || import.meta.env.VITE_INVESTORS_V1 === "1"
+    if (!investorsV1 && me.kontragent_enabled) return <InvestorHisob />
     return (
         <>
             <h1 className="sr-only">{t("nav.investor_dashboard")}</h1>
