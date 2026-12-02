@@ -362,7 +362,7 @@ export const useItems = () => {
                         label: t("nav.investor_results"),
                         path: "/investorlar",
                         ...(finReportOn
-                            ? { allowKeys: ["kontragent_view", "kontragent_control", "fin_report_view", "fin_report_control"] }
+                            ? { allowKeys: ["fin_report_view", "fin_report_control"] }
                             : { allowKey: "investor_view" }),
                     },
                     ...(investorsV1 ?
