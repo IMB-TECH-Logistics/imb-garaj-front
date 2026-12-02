@@ -15,6 +15,7 @@ import { FinanceRow, Category } from "./types"
 import { CategoryTabs } from "./category-tabs"
 import { AddCategoryForm } from "./add-category-form"
 import { useIncomeCols } from "./columns"
+import type { ListResponse } from '@/types/others'
 
 // ──── Tab content components ────
 

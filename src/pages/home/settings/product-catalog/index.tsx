@@ -14,6 +14,7 @@ import TableHeader from "../table-header"
 import AddProductModal from "./add-product"
 import { useColumnsCatalogTable } from "./catalog-cols"
 import SerializeDialog from "./serialize-dialog"
+import type { ListResponse } from '@/types/others'
 
 const ProductCatalogPage = () => {
     const { t } = useTranslation()

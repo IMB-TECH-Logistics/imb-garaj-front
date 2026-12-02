@@ -22,6 +22,8 @@ import TableHeaderLocation from "../../table-header"
 import AddRegionsModal from "./add-regions"
 import { RegionRowTable } from "./region-row"
 import { useColumnsRegionsTable } from "./regions-cols"
+import type { ListResponse } from '@/types/others'
+import type { RegionsType } from '@/types/settings'
 const REGION_PAGE_KEY = "region_page"
 const REGION_PAGE_SIZE_KEY = "region_page_size"
 

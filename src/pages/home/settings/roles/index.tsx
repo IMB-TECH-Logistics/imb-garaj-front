@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import AddRolesModal from "./add-roles"
 import { useColumnsRolesTable } from "./roles-cols"
+import type { ListResponse } from '@/types/others'
+import type { RolesType } from '@/types/settings/roles'
 
 const RolesPage = () => {
     const { t } = useTranslation()

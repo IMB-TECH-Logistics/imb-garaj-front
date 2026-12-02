@@ -11,6 +11,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { getFieldLabel, isHiddenField } from "./fields"
 import { getSectionLabel } from "./sections"
+import type { LogItem } from '@/types/settings/logs'
 
 type Props = {
     log: LogItem | null

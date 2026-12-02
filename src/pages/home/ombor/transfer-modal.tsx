@@ -28,6 +28,7 @@ import {
     toNumber,
     todayISO,
 } from "./utils"
+import type { ListResponse } from '@/types/others'
 
 export const TRANSFER_MODAL_KEY = "wh-transfer"
 

@@ -5,6 +5,7 @@ import { Control, UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import VehicleImagePicker from "../vehicles/vehicle-image-picker"
 import { MAX_PHOTO_MB, VehicleDocumentType } from "./types"
+import type { ListResponse } from '@/types/others'
 export type FormValues = Partial<
     Omit<VehicleDocumentType, "photo_front" | "photo_back">
 > & {

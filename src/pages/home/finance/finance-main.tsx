@@ -21,6 +21,7 @@ import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
 import { useTranslation } from "react-i18next"
+import type { TripRow } from '@/types/trip'
 
 type StatisticPage = {
     results: OwnerStatistic[]

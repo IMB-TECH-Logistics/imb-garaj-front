@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import type { VehicleRoleType } from '@/types/vehicle'
 
 export enum ExpenseTypeEnum {
     TRUCK = 1,

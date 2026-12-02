@@ -22,6 +22,7 @@ import BankImportModal, { BANK_IMPORT_MODAL } from "./import-modal"
 import BankIncomeModal, { BANK_INCOME_MODAL } from "./income-modal"
 import BankRequestsTab, { useBankRequests } from "./requests-tab"
 import type { BankEditRow } from "./types"
+import type { ListResponse } from '@/types/others'
 
 export const BANK_OVERVIEW = "checkout/bank/overview"
 export const BANK_TRANSACTIONS = "checkout/bank/transactions"

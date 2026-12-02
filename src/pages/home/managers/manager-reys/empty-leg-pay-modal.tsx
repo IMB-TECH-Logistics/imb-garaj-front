@@ -12,6 +12,7 @@ import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { TripFuelState } from '@/types/managers'
 
 export const EMPTY_LEG_PAY_MODAL_KEY = "empty-leg-pay"
 

@@ -1,4 +1,4 @@
-type ManagerVehicles = {
+export type ManagerVehicles = {
     id: number
     truck_number: string
     model_name?: string | null
@@ -21,9 +21,9 @@ type ManagerVehicles = {
     no_location_orders?: number | null
 }
 
-type ImageField = File | string | null
+export type ImageField = File | string | null
 
-interface ManagerTrips {
+export interface ManagerTrips {
     cash_close_status?: number | null
     income_uzs: string
     pending_order_count: string
@@ -48,16 +48,10 @@ interface ManagerTrips {
     close_balance?: { closed_at: string; at_close: number; now: number; diff: number } | null
 }
 
-type TripFuelState = "ok" | "pending" | "no_data" | "unreliable"
+export type TripFuelState = "ok" | "pending" | "no_data" | "unreliable"
 
-type ManagerOrdersPayments = {
-    id: number
-    order: number
-    amount: string
-    payment_type: number
-}
 
-type ManagerOrders = {
+export type ManagerOrders = {
     distance_km?: number | null
     fuel_amount?: number | null
     fuel_state?: TripFuelState | null
@@ -123,10 +117,3 @@ type ManagerOrders = {
     vehicle_open_trips?: number
 }
 
-type ManagerExpenses = {
-    trip: number
-    amount: number
-    category: number
-    comment: string
-    payment_type: number
-}

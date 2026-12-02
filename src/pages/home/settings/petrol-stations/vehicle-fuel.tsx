@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import { formatQuantity } from "./cashflow-cols"
 import type { FuelType } from "./cols"
+import type { ListResponse } from '@/types/others'
 
 export const VEHICLE_FUEL = `${SETTINGS_PETROL_STATIONS}/vehicle-fuel`
 

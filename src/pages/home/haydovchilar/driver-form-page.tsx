@@ -5,6 +5,7 @@ import { DriverForm } from "@/pages/home/settings/driver/add-driver"
 import { useQuery } from "@tanstack/react-query"
 import { ArrowLeft } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import type { DriversType } from '@/types/settings'
 
 export default function DriverFormPage({
     driverId,

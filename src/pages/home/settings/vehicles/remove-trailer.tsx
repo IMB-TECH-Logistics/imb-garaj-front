@@ -12,6 +12,7 @@ import { usePatch } from "@/hooks/usePatch"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import type { VehicleDetailType } from '@/types/vehicle'
 
 const RemoveTrailerModal = ({ item }: { item?: VehicleDetailType }) => {
     const { t } = useTranslation()

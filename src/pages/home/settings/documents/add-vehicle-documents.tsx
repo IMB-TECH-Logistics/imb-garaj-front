@@ -22,6 +22,7 @@ import VehicleImagePicker from "../vehicles/vehicle-image-picker"
 import { MAX_PHOTO_MB, VehicleDocumentsRow } from "./types"
 import { TrailerSection, TruckSection } from "./vehicle-documents-sections"
 import { FormValues, getDefaults, PhotoField, TRAILER_FIELDS, TRUCK_FIELDS } from "./vehicle-documents-form"
+import type { ListResponse } from '@/types/others'
 const toApiDate = (value?: string | Date | null) =>
     value ? format(new Date(value), "yyyy-MM-dd") : ""
 

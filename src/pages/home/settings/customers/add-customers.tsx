@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next"
 import axiosInstance from "@/services/axios-instance"
 import CoordinatesFields from "@/components/custom/coordinates-fields"
 import { formatCoordinates, parseCoordinates } from "@/lib/coordinates"
+import type { CustomersType } from '@/types/settings'
 
 type CustomerForm = Omit<CustomersType, "percent"> & {
     coordinates: string

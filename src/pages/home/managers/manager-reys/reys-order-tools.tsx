@@ -14,6 +14,7 @@ import { ArrowDown, ArrowUp } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { ManagerOrders } from '@/types/managers'
 
 export const GPS_SEQUENCE_MODAL_KEY = `${MANAGERS_TRIPS}-gps-sequence`
 export const GPS_REBUILD_MODAL_KEY = `${MANAGERS_TRIPS}-gps-rebuild`

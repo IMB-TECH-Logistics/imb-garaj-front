@@ -13,6 +13,8 @@ import { CirclePlus } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import CountriesTable from "./tables/country"
 import AddCountriesModal from "./tables/country/add-country"
+import type { ListResponse } from '@/types/others'
+import type { RolesType } from '@/types/settings/roles'
 
 const Locations = () => {
     const { t } = useTranslation()

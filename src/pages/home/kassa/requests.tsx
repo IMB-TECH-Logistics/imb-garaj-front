@@ -27,6 +27,7 @@ import { ReactNode, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import DecisionRejectModal from "./decision-reject-modal"
+import type { ListResponse } from '@/types/others'
 
 type CheckoutRequest = {
     id: number

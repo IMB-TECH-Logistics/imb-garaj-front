@@ -18,6 +18,8 @@ import { Switch } from "@/components/ui/switch"
 import PermissionField from "./permission-field"
 import { useTranslation } from "react-i18next"
 import { validateUsername } from "@/lib/reserved-username"
+import type { RolesType } from '@/types/settings/roles'
+import type { UserType } from '@/types/settings'
 
 const UserFormPage = () => {
     const { t } = useTranslation()

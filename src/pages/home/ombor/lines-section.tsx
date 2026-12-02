@@ -35,6 +35,7 @@ import type {
 } from "./types"
 import { useCatalog } from "./use-catalog"
 import { useOmborSearch } from "./use-ombor-search"
+import type { ListResponse } from '@/types/others'
 
 const highlight = (selected: boolean) => (selected ? "!bg-primary/10" : "")
 

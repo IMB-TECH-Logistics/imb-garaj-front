@@ -1,4 +1,4 @@
-type LogItem = {
+export type LogItem = {
     id: number
     created: string
     updated: string
@@ -23,7 +23,7 @@ type LogItem = {
     action_label: string | null
 }
 
-type LogSection = {
+export type LogSection = {
     section: string
     count: number
 }

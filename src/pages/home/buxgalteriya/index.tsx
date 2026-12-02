@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Download } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 const BuxgalteriyaPage = () => {
     const search: any = useSearch({ strict: false })

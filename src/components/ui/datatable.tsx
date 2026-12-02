@@ -36,6 +36,7 @@ import ParamPagination from "../as-params/pagination"
 import EmptyBox from "../custom/empty-box"
 import TableActions from "../custom/table-actions"
 import { Checkbox } from "./checkbox"
+import type { PaginationProps } from '@/types/others'
 
 interface DataTableProps<TData> {
     data: TData[] | undefined

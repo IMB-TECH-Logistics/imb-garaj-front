@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next"
 import { ReactNode } from "react"
 import { Transaction } from "./transaction-cols"
 import { DriverRow } from "./kassa-sidebar"
+import type { ListResponse } from '@/types/others'
 
 type TransactionsHeadProps = {
     viewSwitcher: ReactNode

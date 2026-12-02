@@ -12,6 +12,7 @@ import {
     PaginationLink,
 } from "../ui/pagination2"
 import Select from "../ui/select"
+import type { PaginationProps } from '@/types/others'
 
 const ParamPagination: React.FC<PaginationProps> = ({
     totalPages = 1,

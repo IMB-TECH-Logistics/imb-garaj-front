@@ -14,6 +14,7 @@ import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { fmtDate, toNumber } from "../ombor/utils"
 import type { VehicleExpenseRow } from "./cols"
+import type { ListResponse } from '@/types/others'
 
 type SpendRow = {
     id: string

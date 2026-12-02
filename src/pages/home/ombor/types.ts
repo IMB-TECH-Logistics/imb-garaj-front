@@ -1,3 +1,4 @@
+import type { ListResponse } from '@/types/others'
 export const OMBOR_SECTIONS = ["moves", "others", "transfers", "debts", "suppliers", "catalog", "units"] as const
 export type OmborSection = (typeof OMBOR_SECTIONS)[number]
 

@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next"
 import TableHeader from "../table-header"
 import AddExpensesModal from "./add-expenses"
 import { useColumnsExpensesTable } from "./expenses-cols"
+import type { ListResponse } from '@/types/others'
+import type { VehicleRoleType } from '@/types/vehicle'
 
 const ExpensesTypePage = () => {
     const { t } = useTranslation()

@@ -1,3 +1,4 @@
+import type { ThemeColors } from '@/types/theme-types'
 export const themes = {
     Telegram: {
         light: {

@@ -18,6 +18,7 @@ import BuxgalteriyaExcelModal, {
 import { useRunFilterOptions } from "../buxgalteriya/loading-options"
 import { ReysOrder, useFlightsColumns } from "./columns"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 export default function FlightsPage() {
     const { t } = useTranslation()

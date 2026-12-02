@@ -20,6 +20,7 @@ import { toast } from "sonner"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Plus, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import type { DistrictType, TripOrdersRow } from '@/types/trip'
 
 type ClientType = {
     id: number | string

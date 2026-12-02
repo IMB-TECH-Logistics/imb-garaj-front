@@ -1,6 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { VehicleRoleType } from '@/types/vehicle'
 
 const VEHICLE_TYPE_KEYS: Record<string, string> = {
     model: "settings.vehicle_types.type_model",

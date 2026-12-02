@@ -6,6 +6,7 @@ import { Eye, Laptop, MapPin, Smartphone, Tablet } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { getSectionLabel } from "./sections"
+import type { LogItem } from '@/types/settings/logs'
 
 type BadgeVariant = "default" | "secondary" | "destructive" | "outline" | "orange"
 

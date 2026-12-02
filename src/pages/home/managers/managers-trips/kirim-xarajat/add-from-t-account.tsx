@@ -5,6 +5,7 @@ import { MANAGERS_EXPENSE_CATEGORIES } from "@/constants/api-endpoints"
 import { useTranslation } from "react-i18next"
 import { Category } from "./types"
 import { AddFinanceForm } from "./add-finance-form"
+import type { ListResponse } from '@/types/others'
 
 // ──── Returnable breakdown ────
 

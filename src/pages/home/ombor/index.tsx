@@ -24,6 +24,7 @@ import { ShoppingCart } from "lucide-react"
 import { useSuppliersOn } from "@/hooks/use-vst-finance"
 import type { OmborSearchParams, WhProduct } from "./types"
 import { useOmborSearch } from "./use-ombor-search"
+import type { ListResponse } from '@/types/others'
 
 const Stock = () => {
     const { t } = useTranslation()

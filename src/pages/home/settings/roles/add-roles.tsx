@@ -11,6 +11,7 @@ import { FormProvider, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import PermissionField from "../users/permission-field"
 import { useTranslation } from "react-i18next"
+import type { RolesType } from '@/types/settings/roles'
 
 const AddRolesModal = () => {
     const { t } = useTranslation()

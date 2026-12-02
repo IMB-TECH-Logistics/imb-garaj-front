@@ -17,6 +17,8 @@ import { useGet } from "@/hooks/useGet"
 import { SETTINTS_PAYMENT_TYPE } from "@/constants/api-endpoints"
 import { formatFuel } from "@/pages/home/route-norms/format"
 import { OrderPointButton, type PointSide } from "./order-point"
+import type { ListResponse } from '@/types/others'
+import type { ManagerOrders } from '@/types/managers'
 
 const HOLAT_COLORS: Record<number, string> = {
     1: "bg-green-500/10 text-green-600 border-transparent",

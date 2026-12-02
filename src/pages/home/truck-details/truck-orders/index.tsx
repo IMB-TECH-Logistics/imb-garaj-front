@@ -19,6 +19,8 @@ import { formatDate } from "@/lib/format-date"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import TruckTripCashflowRow from "../truck-trip-cashflows"
+import type { ListResponse } from '@/types/others'
+import type { TripOrdersRow } from '@/types/trip'
 
 const TruckTripOrderMain = () => {
     const { t } = useTranslation()

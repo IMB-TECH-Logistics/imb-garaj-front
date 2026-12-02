@@ -43,6 +43,7 @@ import EditCashFlowModal, {
     useEditCashFlowStore,
 } from "./edit-cashflow-modal"
 import TopUpModal from "./top-up-modal"
+import type { ListResponse } from '@/types/others'
 
 type StationStats = {
     balance: number

@@ -45,6 +45,7 @@ import { expenseNote, lifespanHint, type VehicleExpenseRow } from "./cols"
 import { ExpenseBreakdown } from "./expense-breakdown"
 import ExpenseDetailSheet from "./detail-sheet"
 import { TexnikTabs } from "./spend-tab"
+import type { ListResponse } from '@/types/others'
 
 type ItemStatus = "expired" | "soon" | "ok" | null
 

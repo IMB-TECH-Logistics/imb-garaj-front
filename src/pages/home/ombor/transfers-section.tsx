@@ -16,6 +16,7 @@ import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { OmborSearchParams, WhTransfer } from "./types"
 import { fmtDate } from "./utils"
+import type { ListResponse } from '@/types/others'
 
 const DETAIL_MODAL_KEY = "wh-transfer-detail"
 const DELETE_MODAL_KEY = "wh-transfer-delete"

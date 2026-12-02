@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils"
 import { useNavigate } from "@tanstack/react-router"
 import { EllipsisVertical, Globe, LogOut } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import type { User } from '@/types/others'
 
 const LANGS = [
     { code: "uz", label: "O'zbek", flag: "🇺🇿" },

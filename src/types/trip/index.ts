@@ -1,4 +1,4 @@
-interface TripFormData {
+export interface TripFormData {
     driver: number | string
     vehicle: number | string
     start: Date
@@ -6,18 +6,8 @@ interface TripFormData {
     end: Date
 }
 
-type CardMain = {
-    current_balance: number
-    current_balance_perc: number
-    difference: number
-    difference_perc: number
-    expenses: number
-    expense_perc: number
-    incomes: number
-    income_perc: number
-}
 
-type TripRow = {
+export type TripRow = {
     vehicle_number: string | number
     driver_name: string | number
     orders_count: string | number
@@ -35,7 +25,7 @@ type TripRow = {
     vehicle: number
 }
 
-type Truck = {
+export type Truck = {
     truck_type_name: string
     status: number
     driver_name: string
@@ -52,26 +42,20 @@ type Truck = {
     page: string
 }
 
-type CargoItem = {
-    id: number
-    created: string
-    updated: string
-    name: string
-}
 
-type TripsOrders = {
+export type TripsOrders = {
     id?: string | number
     loading: number
     unloading: number
     trip: number
 }
 
-type DistrictType = {
+export type DistrictType = {
     name: string
     id: number | number
 }
 
-type TripOrdersRow = {
+export type TripOrdersRow = {
     pending_time?: string | null
     started_time?: string | null
     completed_time?: string | null
@@ -123,7 +107,7 @@ type TripOrdersRow = {
     extra_pay_paid_at?: string | null
 }
 
-type CashflowRow = {
+export type CashflowRow = {
     amount?: number | string
     id?: number
     created?: string
@@ -137,12 +121,12 @@ type CashflowRow = {
     end_time?: string | number
 }
 
-type ExpenseCategory = {
+export type ExpenseCategory = {
     id?: number | string
     name?: string
 }
 
-type OrderPaymentType = {
+export type OrderPaymentType = {
     id: number
     payment_type_name: string
     amount: string
@@ -150,22 +134,3 @@ type OrderPaymentType = {
     payment_type: number
 }
 
-type TruckInfo = {
-    driver_name: string
-    fuel_consumed: number
-    fuel_cost: number
-    fuel_type: string
-    mileage: number
-    other_expense: number
-    owner: string
-    phone: string
-    primary_truck: string
-    profit: number
-    repair: number
-    revenue: number
-    salary: number
-    secondary_trucks: []
-    total_expense: number
-    trip_count: number
-    vehicle_type: string
-}

@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next"
 import { CheckCircle, HandCoins, SquarePen, Trash2 } from "lucide-react"
 import AdvanceBadge from "./advance-badge"
 import NoLocationBadge from "../no-location-badge"
+import type { ManagerTrips } from '@/types/managers'
 
 export const STATUS_TRIP: Record<number, string> = {
     0: "trips.status.pending",

@@ -22,6 +22,7 @@ import { toast } from "sonner"
 import { ReysOrder } from "./cols"
 import TushumList from "./tushum-list"
 import { useTranslation } from "react-i18next"
+import type { ListResponse } from '@/types/others'
 
 type Option = { id: number; name: string }
 

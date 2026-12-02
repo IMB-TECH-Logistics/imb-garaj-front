@@ -1,6 +1,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { RolesType } from '@/types/settings/roles'
 
 const METHOD_KEYS: Record<number, string> = {
     1: "settings.payment.method_cash",

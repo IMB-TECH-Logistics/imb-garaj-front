@@ -42,6 +42,8 @@ import {
     SwapArrows,
     useSwapOrders,
 } from "./reys-order-tools"
+import type { ListResponse } from '@/types/others'
+import type { ManagerOrders, ManagerTrips, ManagerVehicles } from '@/types/managers'
 
 export default function ManagerReys() {
     const { t } = useTranslation()

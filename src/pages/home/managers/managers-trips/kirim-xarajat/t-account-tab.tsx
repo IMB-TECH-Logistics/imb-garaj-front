@@ -35,6 +35,7 @@ import { ModeToggle } from "./mode-toggle"
 import { SummaryCard } from "./summary-card"
 import { AddFromTAccount } from "./add-from-t-account"
 import { CloseBalanceStrip } from "./close-balance"
+import type { ListResponse } from '@/types/others'
 
 // ──── T hisob tab ────
 

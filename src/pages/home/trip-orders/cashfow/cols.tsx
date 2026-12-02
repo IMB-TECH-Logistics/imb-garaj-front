@@ -3,6 +3,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import type { CashflowRow } from '@/types/trip'
 
 export const useCostCols = () => {
     const { t } = useTranslation()
