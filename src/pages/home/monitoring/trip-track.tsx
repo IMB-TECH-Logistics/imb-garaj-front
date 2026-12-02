@@ -69,6 +69,8 @@ export default function TripTrackPage() {
                 <Button
                     variant="ghost"
                     size="icon"
+                    aria-label={t("page.back_to_list")}
+                    title={t("page.back_to_list")}
                     onClick={() => navigate({ to: "/monitoring" })}
                     icon={<ArrowLeft className="h-4 w-4" />}
                 />

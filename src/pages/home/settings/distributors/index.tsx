@@ -63,6 +63,7 @@ const Distributors = () => {
                             <div className="flex items-center gap-2">
                                 <Switch
                                     id="distributors-missing"
+                                    aria-label={t("coordinates.only_missing")}
                                     checked={onlyMissing}
                                     onCheckedChange={(checked) =>
                                         navigate({

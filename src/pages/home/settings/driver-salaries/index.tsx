@@ -182,7 +182,7 @@ const DriverSalariesPage = () => {
                         extraRight={
                             <>
                                 <label className="flex items-center gap-2 text-sm whitespace-nowrap">
-                                    <Switch checked={onlyUnpriced} onCheckedChange={setOnlyUnpriced} />
+                                    <Switch aria-label={t("page.vt_only_unpriced")} checked={onlyUnpriced} onCheckedChange={setOnlyUnpriced} />
                                     {t("page.vt_only_unpriced")}
                                     {unpricedTotal > 0 && (
                                         <Badge variant="destructive" className="text-xs">
