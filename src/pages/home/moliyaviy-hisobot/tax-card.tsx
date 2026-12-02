@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { MonthlyReport, OverheadItem, OverheadKey, TaxParams, reportUrl } from "./api"
 import { Money } from "./index"
+import { groupDigits } from "@/lib/number-format"
 
 type Field = Exclude<keyof TaxParams, "enabled">
 
@@ -39,7 +40,6 @@ const AMOUNTS: Field[] = ["bank_income", "salary_official", "bank_service"]
 // Stavka: "12", "12.5", "12." — "1.2.3" va "." jimgina 0 bo'lmasin (GARAJ-03-BIZ-84)
 const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v)
 
-const groupDigits = (v: string) => v.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 
 export const InfoTip = ({ text }: { text?: ReactNode }) =>
     text ?

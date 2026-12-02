@@ -11,6 +11,7 @@ import TransactionLedger from "./transaction-ledger"
 import { DebtorCard, CreditorCard } from "./debtor-creditor"
 import CashflowForecast from "./cashflow-forecast"
 import ParamDateRange, { isReversedRange } from "@/components/as-params/date-picker-range"
+import { formatIntUz } from "@/lib/number-format"
 
 function ExpandIcon({ expanded }: { expanded: boolean }) {
     if (expanded) {
@@ -173,7 +174,7 @@ function ChartPanel({
     )
 }
 
-const fmt = (v: number) => new Intl.NumberFormat("uz-UZ").format(Math.round(v))
+const fmt = formatIntUz
 
 function WalletIcon() {
     return (

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { useGet } from "@/hooks/useGet"
 import { FINANCE_CATEGORIES } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
+import { formatCompact, MK_TIERS } from "@/lib/number-format"
 
 type NodeData = {
     id: string
@@ -31,11 +32,7 @@ function mapNode(node: ApiNode, isRoot: boolean): NodeData {
     }
 }
 
-const formatSum = (v: number) => {
-    if (v >= 1_000_000) return (v / 1_000_000).toFixed(1) + "M"
-    if (v >= 1_000) return (v / 1_000).toFixed(0) + "K"
-    return String(v)
-}
+const formatSum = (v: number) => formatCompact(v, { abs: false, fallback: "string", tiers: MK_TIERS })
 
 function curvePath(x1: number, y1: number, x2: number, y2: number) {
     const cx = (x1 + x2) / 2

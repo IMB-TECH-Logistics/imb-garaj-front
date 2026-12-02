@@ -10,6 +10,7 @@ import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { formatGrouped } from "@/lib/number-format"
 
 type OrderRow = {
     id: number
@@ -29,7 +30,7 @@ type OrderRow = {
 
 const num = (v: unknown) => Number(v ?? 0) || 0
 const plainMoney = (v: number) =>
-    Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+    formatGrouped(v)
 
 const ORDER_STATUS_KEY: Record<number, string> = {
     0: "status.pending",

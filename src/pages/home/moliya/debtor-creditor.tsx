@@ -4,6 +4,7 @@ import { useGet } from "@/hooks/useGet"
 import { FINANCE_DEBTORS, FINANCE_CREDITORS } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
 import { useTranslation } from "react-i18next"
+import { formatIntUz } from "@/lib/number-format"
 
 type Entry = { name: string; amount: number; days: number; note?: string }
 
@@ -28,7 +29,7 @@ function usePartners(url: string) {
     return { entries, isLoading, isError }
 }
 
-const fmt = (v: number) => new Intl.NumberFormat("uz-UZ").format(Math.round(v))
+const fmt = formatIntUz
 
 function StatusDot({ days }: { days: number }) {
     const { t } = useTranslation()

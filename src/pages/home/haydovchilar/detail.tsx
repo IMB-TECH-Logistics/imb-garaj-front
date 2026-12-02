@@ -39,6 +39,7 @@ import {
 } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { formatGrouped } from "@/lib/number-format"
 
 type DriverOverview = {
     id: number
@@ -129,12 +130,8 @@ const num = (v: unknown) => Number(v ?? 0) || 0
 
 
 function formatMoneyText(n: number): string {
-    const negative = n < 0
     // Round doubles to at most two figures after the comma.
-    const abs = Math.round(Math.abs(n) * 100) / 100
-    const [int, dec] = abs.toString().split(".")
-    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
-    return (negative ? "-" : "") + grouped + (dec && Number(dec) > 0 ? `.${dec}` : "")
+    return formatGrouped(n, { decimals: 2, roundOrder: "abs" })
 }
 
 function formatDate(s?: string | null) {

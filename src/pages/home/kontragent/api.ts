@@ -1,6 +1,7 @@
 import { useGet } from "@/hooks/useGet"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
+import { formatGrouped, groupDigits } from "@/lib/number-format"
 
 export const KONTRAGENT = "kontragent"
 export const KONTRAGENT_SUMMARY = "kontragent/summary"
@@ -75,14 +76,14 @@ export type Summary = {
 
 export const num = (v: string | number | null | undefined) => Number(v) || 0
 
-export const amountText = (v: number | string) => Math.round(num(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+export const amountText = (v: number | string) => formatGrouped(num(v))
 export const som = (v: number | string) => `${amountText(v)} so'm`
 
 // Dollar tiyin bilan: $12 345,60 ($ 12 346 emas); butun bo'lsa tiyinsiz (GARAJ-02-BIZ-165)
 export const usd = (v: number | string) => {
     const cents = Math.round(num(v) * 100)
     const abs = Math.abs(cents)
-    const whole = Math.floor(abs / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+    const whole = groupDigits(Math.floor(abs / 100).toString())
     const frac = abs % 100
     return `${cents < 0 ? "−" : ""}$ ${whole}${frac ? `,${String(frac).padStart(2, "0")}` : ""}`
 }
