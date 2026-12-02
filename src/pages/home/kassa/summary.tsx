@@ -9,6 +9,7 @@ import { useSearch } from "@tanstack/react-router"
 import { endOfDay, startOfMonth } from "date-fns"
 import { ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { OverviewState } from "./v2/overview-state"
 
 export type KassaSummaryGroup =
     | "income"
@@ -106,7 +107,7 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
         return { from: startOfMonth(now), to: endOfDay(now) }
     }, [])
     const rangeReady = useDefaultRangeApplied()
-    const { data, isLoading } = useGet<KassaSummaryData>(CHECKOUT_SUMMARY, {
+    const { data, isLoading, isError, error, refetch } = useGet<KassaSummaryData>(CHECKOUT_SUMMARY, {
         enabled: rangeReady,
         params: { from_date: search.from_date, to_date: search.to_date },
     })
@@ -121,7 +122,9 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
                 defaultValue={defaultRange}
                 className="w-full min-w-0"
             />
-            {isLoading || !data ?
+            {isError && !data ?
+                <OverviewState bare error status={(error as any)?.response?.status} onRetry={() => refetch()} />
+            : isLoading || !data ?
                 <div className="flex flex-col gap-2">
                     {[0, 1, 2, 3].map((i) => (
                         <Skeleton key={i} className="h-11 w-full" />
