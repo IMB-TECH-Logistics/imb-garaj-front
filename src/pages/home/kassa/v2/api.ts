@@ -20,6 +20,7 @@ export const KV2_INCOME = `${KV2}/income`
 export const KV2_EXPENSE = `${KV2}/expense`
 export const KV2_REQUESTS = `${KV2}/requests`
 export const KV2_TRIPS = `${KV2}/trips`
+export const KV2_TRIPS_SUMMARY = `${KV2}/trips/summary`
 export const KV2_DRIVERS = `${KV2}/drivers`
 export const KV2_CATEGORIES = `${KV2}/expense-categories`
 export const VEHICLES_LIST = "vehicles"
@@ -123,12 +124,9 @@ export type KassaTx = {
     kontragent?: number | null
 }
 
-export const looseRequests = (reqs: KassaRequest[] | undefined, trips: KassaTrip[] | undefined) => {
-    const onTrips = new Set<number>()
-    ;(trips ?? []).forEach((tr) => {
-        if (tr.avans_request) onTrips.add(tr.avans_request.id)
-        if (tr.close_request) onTrips.add(tr.close_request.id)
-    })
+// Aylanmaga bog'liq so'rovlar `trips/summary/` dagi `request_ids` dan olinadi (to'liq aylanmalar ro'yxati yuklanmaydi).
+export const looseRequests = (reqs: KassaRequest[] | undefined, tripRequestIds: number[] | undefined) => {
+    const onTrips = new Set<number>(tripRequestIds ?? [])
     return (reqs ?? []).filter((q) => !onTrips.has(q.id) && (q.status === STATUS.PENDING || q.can_unreject))
 }
 
@@ -180,6 +178,23 @@ export type KassaTrip = {
     salary_paid?: number | string
     carried?: number | string
     left_after_close?: number | string | null
+}
+
+// `kassa-v2/trips/summary/` — aylanmalar jadvali uchun yengil ma'lumot (to'liq ro'yxatsiz)
+export type TripSummary = {
+    count: number
+    by_status: Partial<Record<TripStatus, number>>
+    plates: string[]
+    request_ids: number[]
+    open?: { id: number; driver: number | null; driver_name: string | null; plate: string | null; status: TripStatus }[]
+}
+
+export const useTripSummary = (opts?: { period?: boolean; open?: boolean; include?: number | null; enabled?: boolean }) => {
+    const period = usePeriod()
+    return useGet<TripSummary>(KV2_TRIPS_SUMMARY, {
+        params: { ...(opts?.period === false ? {} : period), open: opts?.open ? 1 : undefined, include: opts?.include ?? undefined },
+        enabled: opts?.enabled ?? true,
+    })
 }
 
 export type CloseBreakdown = {
