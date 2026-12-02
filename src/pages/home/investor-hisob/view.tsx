@@ -27,12 +27,17 @@ const Line = ({ label, children }: { label: string; children: ReactNode }) => (
 
 const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"] as const
 
+export const useMonthLabel = () => {
+    const { t } = useTranslation()
+    return (m: string) => `${t(`fin.months_full.${MONTH_KEYS[Number(m.slice(5)) - 1]}`)} ${m.slice(0, 4)}`
+}
+
 type Props = { name: string; info: InvestmentInfo; rows: InvestorMonth[] }
 
 export const InvestorView = ({ name, info, rows }: Props) => {
     const { t } = useTranslation()
     const sum = totals(rows)
-    const label = (m: string) => `${t(`fin.months_full.${MONTH_KEYS[Number(m.slice(5)) - 1]}`)} ${m.slice(0, 4)}`
+    const label = useMonthLabel()
     const series = [
         { key: "expense", name: t("investor_hisob.expense"), color: "hsl(var(--destructive))" },
         { key: "rent", name: t("investor_hisob.rent"), color: "hsl(var(--primary))" },
