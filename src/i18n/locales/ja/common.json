@@ -3501,7 +3501,6 @@
         "paid": "{{name}}への支払",
         "left": "残高",
         "total": "合計",
-        "draft": "下書き",
         "investment": "投資",
         "vehicles": "トラック価額（{{count}}台）",
         "cash": "運転資金",

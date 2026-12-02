@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { amountText } from "@/pages/home/kontragent/api"
@@ -73,7 +72,6 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                 <tr key={r.month} className="h-12">
                                     <td className={td}>
                                         <span className="font-medium">{label(r.month)}</span>
-                                        {r.draft && <Badge variant="outline" className="ml-2">{t("investor_hisob.draft")}</Badge>}
                                     </td>
                                     <Cell value={r.rent} />
                                     <Cell value={r.dividend} />

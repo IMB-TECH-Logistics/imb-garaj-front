@@ -3,7 +3,6 @@ import { SummaryMonth } from "./api"
 
 export type InvestorMonth = {
     month: string
-    draft: boolean
     rent: number
     dividend: number
     income: number
@@ -13,12 +12,11 @@ export type InvestorMonth = {
     left: number
 }
 
-type Totals = Omit<InvestorMonth, "month" | "draft">
+type Totals = Omit<InvestorMonth, "month">
 
 export const toMonths = (months: SummaryMonth[]): InvestorMonth[] =>
     months.map((m) => ({
         month: m.month,
-        draft: m.status === "draft",
         rent: num(m.rent),
         dividend: num(m.dividend),
         income: num(m.income),

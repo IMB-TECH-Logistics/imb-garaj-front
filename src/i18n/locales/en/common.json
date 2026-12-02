@@ -3517,7 +3517,6 @@
         "paid": "Paid to {{name}}",
         "left": "Balance",
         "total": "TOTAL",
-        "draft": "Draft",
         "investment": "Investment",
         "vehicles": "Truck value ({{count}})",
         "cash": "Working capital given",
