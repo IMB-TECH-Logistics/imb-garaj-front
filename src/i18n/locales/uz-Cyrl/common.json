@@ -1870,6 +1870,7 @@
             "unreject_done": "Рад этиш бекор қилинди, сўров яна кутилмоқда",
             "return_btn": "Қайтариш",
             "pending_n": "{{count}} та сўров кутилмоқда",
+            "requests_more": "Яна {{count}} та сўров",
             "filter_in_out": "Кирим ва чиқим",
             "filter_only_in": "Фақат кирим",
             "filter_only_out": "Фақат чиқим",

@@ -1887,6 +1887,7 @@
             "unreject_done": "却下を取り消しました。申請は再び保留中です",
             "return_btn": "返却",
             "pending_n": "保留中の申請: {{count}}件",
+            "requests_more": "さらに{{count}}件の申請",
             "filter_in_out": "入金と出金",
             "filter_only_in": "入金のみ",
             "filter_only_out": "出金のみ",

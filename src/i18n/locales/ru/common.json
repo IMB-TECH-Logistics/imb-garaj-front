@@ -1901,6 +1901,7 @@
             "unreject_done": "Отклонение отменено, запрос снова в ожидании",
             "return_btn": "Вернуть",
             "pending_n": "Запросов в ожидании: {{count}}",
+            "requests_more": "Ещё запросов: {{count}}",
             "filter_in_out": "Приход и расход",
             "filter_only_in": "Только приход",
             "filter_only_out": "Только расход",

@@ -1892,6 +1892,7 @@
             "unreject_done": "Rad etish bekor qilindi, so'rov yana kutilmoqda",
             "return_btn": "Qaytarish",
             "pending_n": "{{count}} ta so'rov kutilmoqda",
+            "requests_more": "Yana {{count}} ta so'rov",
             "filter_in_out": "Kirim va chiqim",
             "filter_only_in": "Faqat kirim",
             "filter_only_out": "Faqat chiqim",

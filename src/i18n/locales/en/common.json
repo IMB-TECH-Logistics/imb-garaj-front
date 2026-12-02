@@ -1893,6 +1893,7 @@
             "unreject_done": "Rejection undone, the request is pending again",
             "return_btn": "Return",
             "pending_n": "{{count}} requests pending",
+            "requests_more": "{{count}} more requests",
             "filter_in_out": "Income and expense",
             "filter_only_in": "Income only",
             "filter_only_out": "Expense only",
