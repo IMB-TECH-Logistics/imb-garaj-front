@@ -10,6 +10,28 @@ export default defineConfig({
             "@": path.resolve(__dirname, "./src"),
         },
     },
+    build: {
+        rolldownOptions: {
+            output: {
+                // Barqaror vendor chunklar: ilova kodi o'zgarganda (har deploy) React/router/query qayta yuklanmasin.
+                // Faqat har sahifada kerak bo'ladigan yadro kutubxonalar; maplibre/recharts va b. og'ir paketlar tegilmaydi (lazy qoladi).
+                codeSplitting: {
+                    groups: [
+                        {
+                            name: "vendor-react",
+                            test: /node_modules[\\/](\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(react|react-dom|scheduler)[\\/]/,
+                            priority: 30,
+                        },
+                        {
+                            name: "vendor-core",
+                            test: /node_modules[\\/](\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(@tanstack[\\/](react-router|router-core|history|react-query|query-core|react-store|store)|axios|i18next|react-i18next|i18next-browser-languagedetector|zustand)[\\/]/,
+                            priority: 20,
+                        },
+                    ],
+                },
+            },
+        },
+    },
     server: {
         host: true,
         port: 3001,
