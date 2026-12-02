@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next"
 import type { FuelType } from "./types"
+import { groupDigits } from "@/lib/number-format"
 
 export const EMPTY_VALUE = "—"
 
@@ -9,7 +10,7 @@ const MINUTES_IN_HOUR = 60
 const MINUTES_IN_DAY = 24 * 60
 
 const groupThousands = (integer: string) =>
-    integer.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+    groupDigits(integer)
 
 export const formatNumber = (value: number | null | undefined, digits = 1) => {
     if (value === null || value === undefined || Number.isNaN(value)) {

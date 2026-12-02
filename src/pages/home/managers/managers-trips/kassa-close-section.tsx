@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import PendingAdvances from "./pending-advances"
 import SplitPreview from "./split-preview"
+import { formatGrouped } from "@/lib/number-format"
 
 type Expense = { id: number; amount: number; category: number | null; category_name: string | null; comment: string | null; date: string }
 
@@ -86,7 +87,7 @@ const SALARY_MODAL = "kassa-close-salary-edit"
 const ORDER_STATUS: Record<number, string> = { [-1]: "status.draft", 0: "trips.status.pending", 1: "trips.status.started", 5: "trips.status.loading", 6: "trips.status.on_road", 7: "trips.status.unloading", 2: "trips.status.finished", 3: "trips.status.cancelled", 4: "trips.status.archived" }
 
 const COMPACT = "min-w-0"
-const money = (v: number) => (v < 0 ? "−" : "") + Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+const money = (v: number) => formatGrouped(v, { minus: "−", signOn: "raw" })
 // Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
 const minus = (v: number) => (Math.round(v) === 0 ? "0" : `−${money(v)}`)
 

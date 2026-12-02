@@ -1,4 +1,5 @@
 import type { Axle, TechStatus } from "./types"
+import { formatIntRu } from "@/lib/number-format"
 
 export const STATUS_DOT: Record<TechStatus, string> = {
     ok: "bg-emerald-500",
@@ -35,7 +36,7 @@ export const positionsOf = (axles: Axle[]): string[] =>
 export const fmtKm = (value: number | null | undefined) =>
     value === null || value === undefined ?
         "—"
-    :   Math.round(value).toLocaleString("ru-RU").replace(/\u00a0/g, " ")
+    :   formatIntRu(value)
 
 export const statusOf = (pct: number | null | undefined): TechStatus =>
     pct === null || pct === undefined ? "none"

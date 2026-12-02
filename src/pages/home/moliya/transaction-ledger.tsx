@@ -6,6 +6,7 @@ import { useGet } from "@/hooks/useGet"
 import { FINANCE_LEDGER } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
 import { useTheme } from "@/layouts/theme"
+import { formatIntUz } from "@/lib/number-format"
 
 type Transaction = {
     date: string
@@ -52,7 +53,7 @@ const TYPE_TEXT = {
     avans: "text-amber-500",
 } as const
 
-const fmt = (v: number) => new Intl.NumberFormat("uz-UZ").format(Math.round(v))
+const fmt = formatIntUz
 
 const formatDate = (iso: string) => {
     const d = new Date(iso)

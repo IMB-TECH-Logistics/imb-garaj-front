@@ -4,6 +4,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
+import { formatGrouped } from "@/lib/number-format"
 
 export type StationCashFlowRow = {
     id: number
@@ -50,12 +51,7 @@ export const formatQuantity = (
                 i18n.t(UNIT_LABEL_KEYS[unit])
             :   unit
         :   ""
-    const n = Math.round(Number(v) * 100) / 100
-    const [int, dec] = Math.abs(n).toString().split(".")
-    const formatted =
-        (n < 0 ? "-" : "") +
-        int.replace(/\B(?=(\d{3})+(?!\d))/g, " ") +
-        (dec ? `.${dec}` : "")
+    const formatted = formatGrouped(Number(v), { decimals: 2 })
     return `${formatted}${label ? ` ${label}` : ""}`
 }
 

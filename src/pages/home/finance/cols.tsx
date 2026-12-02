@@ -2,6 +2,7 @@ import { formatMoney, formatMoneyText, formatNumber } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { roundTo } from "@/lib/number-format"
 
 export interface OwnerStatistic {
     id: number
@@ -34,7 +35,7 @@ const toNum = (v: string | number | null | undefined): number =>
     Number(v ?? 0) || 0
 
 const round3 = (v: string | number | null | undefined): number =>
-    Math.round(toNum(v) * 1000) / 1000
+    roundTo(toNum(v), 3)
 
 // Har bir mashinaning yagona `fuel` turi bor — o'lchov birligi doim shu qiymatdan
 // kelib chiqib aniqlanadi, hardcoded "litr" ishlatilmaydi.

@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next"
 import { useGet } from "@/hooks/useGet"
 import { FINANCE_FORECAST } from "@/constants/api-endpoints"
 import { todayIso } from "@/lib/today-iso"
+import { formatCompact, formatIntUz, MK_TIERS } from "@/lib/number-format"
 
 type ForecastPoint = {
     month: string
@@ -23,14 +24,9 @@ type ForecastPoint = {
     net: string | number
 }
 
-const fmt = (v: number) => {
-    const abs = Math.abs(v)
-    if (abs >= 1_000_000) return (v / 1_000_000).toFixed(1) + "M"
-    if (abs >= 1_000) return (v / 1_000).toFixed(0) + "K"
-    return String(v)
-}
+const fmt = (v: number) => formatCompact(v, { abs: true, fallback: "string", tiers: MK_TIERS })
 
-const fmtFull = (v: number, unit: string) => new Intl.NumberFormat("uz-UZ").format(Math.round(v)) + " " + unit
+const fmtFull = (v: number, unit: string) => formatIntUz(v) + " " + unit
 
 // Server faqat oy nomini beradi (bugundan keyingi 1..N oy) — yilni Toshkent sanasidan hisoblaymiz
 const forecastYear = (index: number) => {
