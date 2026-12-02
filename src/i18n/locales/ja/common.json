@@ -1528,6 +1528,8 @@
             "excel_failed": "Excelファイルをダウンロードできませんでした。もう一度お試しください",
             "select_tenant_first": "先にテナントを選択してください",
             "forbidden_desc": "お客様のロールにはこの操作の権限がありません。管理者にお問い合わせください。",
+            "partial_result_title": "結果が不完全です",
+            "partial_result_desc": "応答しなかった会社があります: {{tenants}}。表示されたデータは不完全な可能性があります。",
             "image_compress": "画像サイズの縮小に失敗しました。もう一度試すか、小さい画像をアップロードしてください。",
             "ws_error": "WebSocketエラーが発生しました",
             "ws_failed": "複数回の再試行後、WebSocket接続に失敗しました",

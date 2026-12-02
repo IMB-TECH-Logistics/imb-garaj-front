@@ -172,8 +172,25 @@ const fillPages = async (response: AxiosResponse): Promise<AxiosResponse> => {
     return response
 }
 
+// "Barcha firmalar" rejimida ba'zi firma javob bermasa backend X-Partial-Result: 1 qaytaradi (08-PERF-10):
+// natija to'liq emasligini jimgina o'tkazib yubormaymiz, foydalanuvchiga ogohlantirish ko'rsatamiz.
+const warnIfPartial = (response: AxiosResponse) => {
+    if (String(response.headers?.["x-partial-result"] ?? "") !== "1") return
+    const failed = String(response.headers?.["x-failed-tenants"] ?? "").split(",").map((x) => x.trim()).filter(Boolean)
+    toast.warning(i18n.t("core.errors.partial_result_title"), {
+        id: "partial-result",
+        duration: 15_000,
+        description: i18n.t("core.errors.partial_result_desc", { tenants: failed.join(", ") || "—" }),
+    })
+}
+
 axiosInstance.interceptors.response.use(
-    (response) => fillPages(response),
+    (response) => {
+        const filled = fillPages(response)
+        // fillPages Promise qaytarishi mumkin — sarlavha asl javobdan o'qiladi
+        warnIfPartial(response)
+        return filled
+    },
 
     async (error) => {
         const status = error.response?.status
