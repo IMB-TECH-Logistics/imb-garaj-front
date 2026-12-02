@@ -3485,6 +3485,25 @@
         "month": "Month",
         "year": "Year"
     },
+    "investor_hisob": {
+        "month": "Month",
+        "rent": "Rent",
+        "dividend": "Dividend",
+        "income": "Total income",
+        "expense": "Expense",
+        "profit": "Net profit",
+        "paid": "Paid to {{name}}",
+        "left": "Balance",
+        "total": "TOTAL",
+        "draft": "Draft",
+        "investment": "Investment",
+        "vehicles": "Truck value ({{count}})",
+        "cash": "Working capital given",
+        "not_set": "Not set",
+        "empty": "No reports",
+        "no_access": "No access to this data",
+        "chart": "Expense, rent and dividend by month"
+    },
     "investors": {
         "title": "Investors",
         "not_found": "Investor not found",

@@ -3469,6 +3469,25 @@
         "month": "月",
         "year": "年"
     },
+    "investor_hisob": {
+        "month": "月",
+        "rent": "賃料",
+        "dividend": "配当",
+        "income": "収入合計",
+        "expense": "費用",
+        "profit": "純利益",
+        "paid": "{{name}}への支払",
+        "left": "残高",
+        "total": "合計",
+        "draft": "下書き",
+        "investment": "投資",
+        "vehicles": "トラック価額（{{count}}台）",
+        "cash": "運転資金",
+        "not_set": "未入力",
+        "empty": "レポートなし",
+        "no_access": "閲覧権限がありません",
+        "chart": "月別の費用・賃料・配当"
+    },
     "investors": {
         "title": "投資家",
         "not_found": "投資家が見つかりません",

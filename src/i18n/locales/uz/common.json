@@ -3482,6 +3482,25 @@
         "month": "Oy",
         "year": "Yil"
     },
+    "investor_hisob": {
+        "month": "Oy",
+        "rent": "Ijara",
+        "dividend": "Dividend",
+        "income": "Jami tushum",
+        "expense": "Xarajat",
+        "profit": "Sof foyda",
+        "paid": "{{name}}ga to'langan",
+        "left": "Qoldiq",
+        "total": "JAMI",
+        "draft": "Qoralama",
+        "investment": "Investitsiya",
+        "vehicles": "Yuk mashinalari qiymati ({{count}} ta)",
+        "cash": "Aylanmaga berilgan pul",
+        "not_set": "Kiritilmagan",
+        "empty": "Hisobot yo'q",
+        "no_access": "Ma'lumotni ochishga ruxsat yo'q",
+        "chart": "Oylar bo'yicha xarajat, ijara va dividend"
+    },
     "investors": {
         "title": "Investorlar",
         "not_found": "Investor topilmadi",
