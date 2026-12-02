@@ -137,15 +137,16 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
     const part = (r: Due, p: "cash" | "bank", k: "amount" | "paid" | "left") => num(r.parts?.[p][k] ?? "0")
     const show = (v: number) => (v > 0 ? amountText(v) : "—")
     const partSum = (p: "cash" | "bank", k: "amount" | "paid" | "left") => rows.reduce((s, r) => s + Math.max(part(r, p, k), 0), 0)
+    const order = (k: string) => (k === "left" ? (["bank", "cash"] as const) : (["cash", "bank"] as const))
     const partHead = (k: string) =>
-        (["cash", "bank"] as const).map((p) => (
+        order(k).map((p) => (
             <th key={p} className={th}>
                 {t(`fin_report.dues.${k}`)}: {t(`fin_report.dues.part_${p}`)}
             </th>
         ))
     const partCells = (r: Due, k: "amount" | "paid" | "left") =>
         r.parts ?
-            (["cash", "bank"] as const).map((p) => (
+            order(k).map((p) => (
                 <td key={p} className={td}>
                     {show(part(r, p, k))}
                 </td>
@@ -154,7 +155,7 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                 {k === "paid" ? show(num(r.paid)) : "—"}
             </td>
     const partTotals = (k: "amount" | "paid" | "left") =>
-        (["cash", "bank"] as const).map((p) => (
+        order(k).map((p) => (
             <td key={p} className={cn(td, "font-semibold")}>
                 {show(partSum(p, k))}
             </td>
