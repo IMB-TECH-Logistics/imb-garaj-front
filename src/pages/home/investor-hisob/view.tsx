@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils"
 import { amountText } from "@/pages/home/kontragent/api"
 import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { InvestorMonth, totals } from "./rows"
 
 export type InvestmentInfo = { vehicles: string[]; vehicleValue: string; cash: string }
@@ -37,11 +36,6 @@ export const InvestorView = ({ name, info, rows }: Props) => {
     const { t } = useTranslation()
     const sum = totals(rows)
     const label = useMonthLabel()
-    const series = [
-        { key: "expense", name: t("investor_hisob.expense"), color: "hsl(var(--destructive))" },
-        { key: "rent", name: t("investor_hisob.rent"), color: "hsl(var(--primary))" },
-        { key: "dividend", name: t("investor_hisob.dividend"), color: "hsl(var(--success))" },
-    ]
     return (
         <div className="flex flex-col gap-4">
             <Card>
@@ -107,30 +101,6 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                     </table>
                 </CardContent>
             </Card>
-
-            {!!rows.length && (
-                <Card>
-                    <CardContent className="p-4 h-[300px]">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={rows.map((r) => ({ ...r, label: label(r.month) }))} barGap={4}>
-                                <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border" />
-                                <XAxis dataKey="label" tickLine={false} axisLine={false} fontSize={12} tick={{ fill: "hsl(var(--muted-foreground))" }} />
-                                <YAxis tickLine={false} axisLine={false} fontSize={12} tick={{ fill: "hsl(var(--muted-foreground))" }} width={60} tickFormatter={(v) => amountText(v / 1_000_000)} />
-                                <Tooltip
-                                    formatter={(v: number) => amountText(v)}
-                                    cursor={{ fill: "hsl(var(--muted))", opacity: 0.5 }}
-                                    contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 8, color: "hsl(var(--popover-foreground))", fontSize: 12 }}
-                                />
-                                <Legend />
-                                {series.map((s) => (
-                                    <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={[4, 4, 0, 0]} maxBarSize={40} isAnimationActive={false} />
-                                ))}
-                            </BarChart>
-                        </ResponsiveContainer>
-                        <p className="sr-only">{t("investor_hisob.chart")}</p>
-                    </CardContent>
-                </Card>
-            )}
         </div>
     )
 }
