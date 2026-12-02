@@ -15,5 +15,5 @@ export type Asset = {
 
 export type Owner = { id: number; name: string; trucks: string; trailers: string; value: string; share: string }
 export type ShareCell = { kontragent: number; share: string; amount: string; given: boolean }
-export type ShareMonth = { month: string; income: string; finished: boolean; cells: ShareCell[] }
+export type ShareMonth = { month: string; income: string; profit: string; finished: boolean; cells: ShareCell[] }
 export type Shares = { owners: Owner[]; months: ShareMonth[] }

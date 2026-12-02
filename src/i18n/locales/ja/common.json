@@ -3477,6 +3477,7 @@
         "empty": "データなし",
         "month": "月",
         "income": "総売上",
+        "profit": "純利益（事務費控除後）",
         "given": "支払済み",
         "not_given": "未払い",
         "model": "型式",

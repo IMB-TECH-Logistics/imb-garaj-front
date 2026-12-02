@@ -3493,6 +3493,7 @@
         "empty": "No data",
         "month": "Month",
         "income": "Total revenue",
+        "profit": "Net profit (after office)",
         "given": "Paid",
         "not_given": "Not paid",
         "model": "Model",
