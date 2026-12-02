@@ -34,7 +34,7 @@ export const VehicleExpenses = () => {
 
     const { data: vehicles } = useGet<SelectItem[]>("selectable/vehicle", { params: { model_name: "vehicle" } })
     const { data: categories } = useGet<SelectItem[]>(SETTINGS_SELECTABLE_EXPENSE_CATEGORY, { params: { type: 1 } })
-    const { data, isLoading } = useGet<ListResponse<VehicleExpense>>(VEHICLES_CASHFLOWS, {
+    const { data, isLoading } = useGet<ListResponse<VehicleExpense> & { total?: string | number }>(VEHICLES_CASHFLOWS, {
         params: {
             vehicle: search.vehicle,
             category: search.category,
@@ -44,7 +44,8 @@ export const VehicleExpenses = () => {
             page_size: search.page_size,
         },
     })
-    const total = useMemo(() => (data?.results ?? []).reduce((s, r) => s + Number(r.amount || 0), 0), [data])
+    // Jami — backend `total` (filtrlangan butun ro'yxat, sahifadan mustaqil); GARAJ-02-BIZ-169
+    const total = Number(data?.total ?? 0) || 0
 
     const columns = useMemo<ColumnDef<VehicleExpense>[]>(
         () => [
@@ -89,7 +90,7 @@ export const VehicleExpenses = () => {
                         <div className="flex items-center gap-3">
                             <h1 className="text-lg font-semibold">{t("nav.vehicle_expenses")}</h1>
                             <span className="text-sm text-muted-foreground">
-                                {t("fin.vehicle_expenses.total")}: <b className="tabular-nums text-foreground">{formatMoney(total)} {t("page.som")}</b>
+                                {t("fin.vehicle_expenses.total")}: <b className="tabular-nums text-foreground" data-testid="vehicle-cashflows-total">{formatMoney(total)} {t("page.som")}</b>
                             </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
