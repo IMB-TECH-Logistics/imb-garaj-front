@@ -11,10 +11,11 @@ import { usePost } from "@/hooks/usePost"
 import { cn } from "@/lib/utils"
 import { Kontragent, kontragentUrl, num, onApiError, som, useKontragents, useRefreshFinance } from "@/pages/home/kontragent/api"
 import { AddContragentForm } from "@/pages/home/kontragent/forms"
-import { LedgerTable, useLedger } from "@/pages/home/kontragent/ledger-table"
+import { LedgerTable, useLedgerPage } from "@/pages/home/kontragent/ledger-table"
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpRight, Plus } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -81,7 +82,15 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
 const SupplierDetail = ({ supplier }: { supplier: Kontragent }) => {
     const { t } = useTranslation()
     const { openModal: openPay } = useModal(SUPPLIER_PAY)
-    const { data: ledger, isLoading } = useLedger(supplier.id)
+    // 02-PERF-152: daftar sahifalab olinadi (URL: sup_page / sup_page_size — suppliers jadvalining o'z sahifasi bilan to'qnashmasin)
+    const navigate = useNavigate()
+    const { sup_page, sup_page_size } = useSearch({ strict: false }) as { sup_page?: number; sup_page_size?: number }
+    useEffect(() => {
+        // Boshqa yetkazib beruvchi (yoki oyna qayta ochilganda) 1-sahifadan boshlanadi
+        if (sup_page) navigate({ search: ((prev: any) => ({ ...prev, sup_page: undefined })) as any, replace: true })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [supplier.id])
+    const { data: ledger, isLoading } = useLedgerPage(supplier.id, { page: sup_page, page_size: sup_page_size })
 
     return (
         <div className="flex flex-col gap-3">
@@ -106,7 +115,7 @@ const SupplierDetail = ({ supplier }: { supplier: Kontragent }) => {
                     {t("suppliers.actions.pay")}
                 </Button>
             </div>
-            <LedgerTable rows={ledger} loading={isLoading} />
+            <LedgerTable rows={ledger?.results} loading={isLoading} totalPages={ledger?.total_pages} pageParam="sup_page" pageSizeParam="sup_page_size" />
         </div>
     )
 }

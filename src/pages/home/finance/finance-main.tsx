@@ -10,15 +10,24 @@ import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, TrendingDown, TrendingUp, Wrench } from "lucide-react"
-import { useMemo } from "react"
+import { keepPreviousData } from "@tanstack/react-query"
+import { useEffect, useMemo, useRef } from "react"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import ParamYearMonth from "@/components/as-params/year-month-range"
 import { useCostCols, OwnerStatistic } from "./cols"
+
 import { MonthlyReport, VehicleExpenses, useInvestors } from "./investor-report"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
 import { useTranslation } from "react-i18next"
+
+type StatisticPage = {
+    results: OwnerStatistic[]
+    count: number
+    total_pages: number
+    totals: Record<"income" | "expense" | "vehicle_expense" | "investor_expense" | "unpriced_count", string | number>
+}
 
 const FinanceStatisticMain = () => {
     const { t } = useTranslation()
@@ -43,7 +52,10 @@ const FinanceStatisticMain = () => {
 
     const rangeReady = useDefaultRangeApplied()
 
-    const { data: statisticsData, isLoading, isError } = useGet<OwnerStatistic[]>(
+    // 02-PERF-152: ro'yxat sahifalab olinadi (st_page / st_page_size), tartib serverda (`ordering`);
+    // kartalardagi jamilar butun tanlov bo'yicha serverdan keladi (`totals`) — sahifadagi qatorlardan emas.
+    const filterKey = [search?.search, search?.from_date, search?.to_date, search?.owner, search?.ordering].join("|")
+    const { data: statisticsPage, isLoading, isError } = useGet<StatisticPage>(
         OWNER_MAIN_STATISTIC,
         {
             params: {
@@ -51,10 +63,25 @@ const FinanceStatisticMain = () => {
                 from_date: search?.from_date,
                 to_date: search?.to_date,
                 owner: search?.owner,
+                ordering: search?.ordering,
+                page: search?.st_page ?? 1,
+                page_size: search?.st_page_size,
             },
             enabled: isValidRange && rangeReady,
+            options: { placeholderData: keepPreviousData },
         },
     )
+    const statisticsData = statisticsPage?.results
+    // Filtr o'zgarsa 1-sahifaga qaytamiz (tartib o'zgarishini DataTable o'zi qaytaradi)
+    const firstFilterRun = useRef(true)
+    useEffect(() => {
+        if (firstFilterRun.current) {
+            firstFilterRun.current = false
+            return
+        }
+        navigate({ search: ((prev: any) => ({ ...prev, st_page: undefined })) as any, replace: true })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [filterKey])
 
     const handleCreate = () => {
         clearKey(VEHICLES)
@@ -89,16 +116,15 @@ const FinanceStatisticMain = () => {
     }
 
     const totals = useMemo(() => {
-        const data = statisticsData || []
+        const sums = statisticsPage?.totals
         const round3 = (v: number) => Math.round(v * 1000) / 1000
         const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
-        const totalIncome = data.reduce((sum, item) => sum + toNum(item.income), 0)
-        const totalExpense = data.reduce((sum, item) => sum + toNum(item.expense), 0)
-        const totalInvestorExpense = data.reduce((sum, item) => sum + toNum(item.investor_expense), 0)
-        const totalVehicleExpense =
-            data.reduce((sum, item) => sum + toNum(item.vehicle_expense), 0) - totalInvestorExpense
+        const totalIncome = toNum(sums?.income)
+        const totalExpense = toNum(sums?.expense)
+        const totalInvestorExpense = toNum(sums?.investor_expense)
+        const totalVehicleExpense = toNum(sums?.vehicle_expense) - totalInvestorExpense
         const totalProfit = totalIncome - totalExpense
-        const totalUnpriced = data.reduce((sum, item) => sum + toNum(item.unpriced_count), 0)
+        const totalUnpriced = toNum(sums?.unpriced_count)
         return {
             totalUnpriced,
             totalIncome: round3(totalIncome),
@@ -108,7 +134,7 @@ const FinanceStatisticMain = () => {
             totalNet: round3(totalProfit - totalVehicleExpense),
             totalInvestorExpense: round3(totalInvestorExpense),
         }
-    }, [statisticsData])
+    }, [statisticsPage?.totals])
 
     const columns = useCostCols()
     const investors = useInvestors()
@@ -191,7 +217,8 @@ const FinanceStatisticMain = () => {
                                 loading={isLoading}
                                 data={statisticsData || []}
                                 numeration
-                                viewAll
+                                manualSorting
+                                paginationProps={{ totalPages: statisticsPage?.total_pages, paramName: "st_page", pageSizeParamName: "st_page_size" }}
                                 onRowClick={handleRowClick}
                             />
                         ),

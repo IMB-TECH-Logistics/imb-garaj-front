@@ -6,9 +6,10 @@ import {
 } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { formatMoney } from "@/lib/format-money"
-import { useSearch } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
+import { keepPreviousData } from "@tanstack/react-query"
 import { ColumnDef } from "@tanstack/react-table"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useTranslation } from "react-i18next"
@@ -33,11 +34,16 @@ type VehicleExpenseGroup = {
     total: number
 }
 
-type ExpenseResponse = {
+type VehicleGroupRow = { vehicle: number; truck_number: string; total: string; count: number }
+
+// 02-PERF-152: sahifalangan javob. `total` / `by_category` — butun tanlov bo'yicha; `results` — xarajat qatorlari
+// (vehicle_id berilsa yoki oddiy rejimda) yoki `group=vehicle` bo'lsa mashina jamilari (har birida xarajat soni).
+type ExpensePage<T> = {
     total: string
     by_category: { category: string; amount: string }[]
-    by_vehicle?: { vehicle: number; truck_number: string; total: string }[]
-    items: ExpenseItem[]
+    count: number
+    total_pages: number
+    results: T[]
 }
 
 type MonthRow = {
@@ -101,12 +107,38 @@ const useReportParams = (vehicleId?: string | number) => {
 export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) => {
     const { t } = useTranslation()
     const params = useReportParams(vehicleId)
-    const { data, isLoading } = useGet<ExpenseResponse>(OWNER_VEHICLE_EXPENSES, {
-        params,
-        enabled: !!params.from_date && !!params.to_date,
+    const search: any = useSearch({ strict: false })
+    const navigate = useNavigate()
+    const ready = !!params.from_date && !!params.to_date
+    const [openVehicle, setOpenVehicle] = useState<VehicleExpenseGroup | null>(null)
+
+    // Davr/egasi o'zgarsa jadval 1-sahifaga qaytadi
+    const filterKey = [params.from_date, params.to_date, params.owner, params.vehicle_id].join("|")
+    const firstFilterRun = useRef(true)
+    useEffect(() => {
+        if (firstFilterRun.current) {
+            firstFilterRun.current = false
+            return
+        }
+        navigate({ search: ((prev: any) => ({ ...prev, vx_page: undefined, vxd_page: undefined })) as any, replace: true })
+        setOpenVehicle(null)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [filterKey])
+
+    // Bitta mashina (mashina sahifasi): xarajat qatorlari sahifalab; umumiy ko'rinish: mashina jamilari sahifalab
+    const { data: listPage, isLoading } = useGet<ExpensePage<ExpenseItem | VehicleGroupRow>>(OWNER_VEHICLE_EXPENSES, {
+        params: { ...params, group: vehicleId ? undefined : "vehicle", page: search?.vx_page ?? 1, page_size: search?.vx_page_size },
+        enabled: ready,
+        options: { placeholderData: keepPreviousData },
+    })
+    // Tanlangan mashinaning xarajatlari — faqat oyna ochilganda, sahifalab
+    const { data: detailPage, isLoading: detailLoading } = useGet<ExpensePage<ExpenseItem>>(OWNER_VEHICLE_EXPENSES, {
+        params: { ...params, vehicle_id: openVehicle?.id, page: search?.vxd_page ?? 1, page_size: search?.vxd_page_size },
+        enabled: ready && !vehicleId && !!openVehicle,
+        options: { placeholderData: keepPreviousData },
     })
 
-    const items = data?.items ?? []
+    const items = vehicleId ? ((listPage?.results ?? []) as ExpenseItem[]) : []
 
     const columns = useMemo<ColumnDef<ExpenseItem>[]>(
         () => [
@@ -147,33 +179,19 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
         [vehicleId, t],
     )
 
-    const [openVehicle, setOpenVehicle] = useState<number | null>(null)
-
-    const vehicles = useMemo(() => {
-        const counts = new Map<number, number>()
-        for (const item of items) counts.set(item.vehicle_id, (counts.get(item.vehicle_id) ?? 0) + 1)
-        // Mashina jami — backend `by_vehicle` (brauzerda qayta yig'ilmaydi; GARAJ-02-BIZ-169 / 03-BIZ-90)
-        let rows: VehicleExpenseGroup[]
-        if (data?.by_vehicle) {
-            rows = data.by_vehicle.map((v) => ({
-                id: v.vehicle,
-                truck_number: v.truck_number,
-                count: counts.get(v.vehicle) ?? 0,
-                total: toNum(v.total),
-            }))
-        } else {
-            // Zaxira (R-1): eski backend `by_vehicle` bermasa — `items` dan yig'iladi
-            const acc = new Map<number, VehicleExpenseGroup>()
-            for (const item of items) {
-                const g = acc.get(item.vehicle_id) ?? { id: item.vehicle_id, truck_number: item.truck_number, count: 0, total: 0 }
-                g.count += 1
-                g.total += toNum(item.amount)
-                acc.set(item.vehicle_id, g)
-            }
-            rows = [...acc.values()]
-        }
-        return rows.sort((a, b) => b.total - a.total)
-    }, [items, data?.by_vehicle])
+    // Mashina jami — backend `group=vehicle` (brauzerda qayta yig'ilmaydi; GARAJ-02-BIZ-169 / 03-BIZ-90)
+    const vehicles = useMemo<VehicleExpenseGroup[]>(
+        () =>
+            vehicleId ?
+                []
+            :   ((listPage?.results ?? []) as VehicleGroupRow[]).map((v) => ({
+                    id: v.vehicle,
+                    truck_number: v.truck_number,
+                    count: v.count,
+                    total: toNum(v.total),
+                })),
+        [listPage?.results, vehicleId],
+    )
 
     const vehicleColumns = useMemo<ColumnDef<VehicleExpenseGroup>[]>(
         () => [
@@ -200,14 +218,13 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
                     data={items}
                     loading={isLoading}
                     numeration
-                    viewAll
+                    paginationProps={{ totalPages: listPage?.total_pages, paramName: "vx_page", pageSizeParamName: "vx_page_size" }}
                 />
             </div>
         )
     }
 
-    const opened = vehicles.find((v) => v.id === openVehicle) ?? null
-    const openedItems = opened ? items.filter((i) => i.vehicle_id === opened.id) : []
+    const openedItems = detailPage?.results ?? []
     const detailColumns = columns.filter(
         (c) => (c as { accessorKey?: string }).accessorKey !== "truck_number",
     )
@@ -219,26 +236,35 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
                 data={vehicles}
                 loading={isLoading}
                 numeration
-                viewAll
-                onRowClick={(row: VehicleExpenseGroup) => setOpenVehicle(row.id)}
+                paginationProps={{ totalPages: listPage?.total_pages, paramName: "vx_page", pageSizeParamName: "vx_page_size" }}
+                onRowClick={(row: VehicleExpenseGroup) => {
+                    navigate({ search: ((prev: any) => ({ ...prev, vxd_page: undefined })) as any, replace: true })
+                    setOpenVehicle(row)
+                }}
             />
             {/* Jami — backend `total` (brauzerda qayta yig'ilmaydi; GARAJ-02-BIZ-169) */}
-            {data?.total != null && (
+            {listPage?.total != null && (
                 <div className="flex items-center justify-end gap-3 px-2 text-sm font-semibold" data-testid="vehicle-expenses-total">
                     <span>{t("page.total")}</span>
-                    <Money value={toNum(data.total)} tone="expense" />
+                    <Money value={toNum(listPage.total)} tone="expense" />
                 </div>
             )}
-            <Sheet open={!!opened} onOpenChange={(open) => !open && setOpenVehicle(null)}>
+            <Sheet open={!!openVehicle} onOpenChange={(open) => !open && setOpenVehicle(null)}>
                 <SheetContent side="right" className="w-full sm:max-w-3xl overflow-y-auto">
                     <SheetHeader>
                         <SheetTitle className="flex items-center gap-3">
-                            {opened?.truck_number}
-                            {opened && <Money value={opened.total} tone="expense" />}
+                            {openVehicle?.truck_number}
+                            {openVehicle && <Money value={openVehicle.total} tone="expense" />}
                         </SheetTitle>
                     </SheetHeader>
                     <div className="mt-4">
-                        <DataTable columns={detailColumns} data={openedItems} numeration viewAll />
+                        <DataTable
+                            columns={detailColumns}
+                            data={openedItems}
+                            loading={detailLoading}
+                            numeration
+                            paginationProps={{ totalPages: detailPage?.total_pages, paramName: "vxd_page", pageSizeParamName: "vxd_page_size" }}
+                        />
                     </div>
                 </SheetContent>
             </Sheet>

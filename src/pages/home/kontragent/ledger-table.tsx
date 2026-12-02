@@ -24,7 +24,23 @@ export type LedgerQuery = { page?: number; page_size?: number; dir?: string; kin
 export const useLedgerPage = (id: number, params: LedgerQuery) =>
     useGet<LedgerPage>(kontragentUrl(id, "ledger"), { params: { ...params, page: params.page ?? 1 }, options: { placeholderData: keepPreviousData } })
 
-export const LedgerTable = ({ rows, loading, onlyCash = false, hideBalance = false, totalPages }: { rows: LedgerRow[] | undefined; loading?: boolean; onlyCash?: boolean; hideBalance?: boolean; totalPages?: number }) => {
+export const LedgerTable = ({
+    rows,
+    loading,
+    onlyCash = false,
+    hideBalance = false,
+    totalPages,
+    pageParam = "page",
+    pageSizeParam = "page_size",
+}: {
+    rows: LedgerRow[] | undefined
+    loading?: boolean
+    onlyCash?: boolean
+    hideBalance?: boolean
+    totalPages?: number
+    pageParam?: string
+    pageSizeParam?: string
+}) => {
     const { t } = useTranslation()
     const refresh = useRefreshFinance()
     const data = useMemo(() => (rows ?? []).filter((r) => !onlyCash || r.kind === "cash"), [rows, onlyCash])
@@ -125,7 +141,7 @@ export const LedgerTable = ({ rows, loading, onlyCash = false, hideBalance = fal
                 loading={loading}
                 numeration
                 wrapperClassName="p-0"
-                paginationProps={totalPages ? { totalPages, paramName: "page", pageSizeParamName: "page_size" } : undefined}
+                paginationProps={totalPages ? { totalPages, paramName: pageParam, pageSizeParamName: pageSizeParam } : undefined}
                 rowAction={(row: LedgerRow) =>
                     (row.editable ?? row.is_manual) ?
                         <TableActions

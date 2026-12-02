@@ -8,8 +8,8 @@ import { useModal } from "@/hooks/useModal"
 import { Investment, kontragentUrl, num, som, usd } from "@/pages/home/kontragent/api"
 import { CashForm } from "@/pages/home/kontragent/forms"
 import { EditDeleteActions } from "@/pages/home/kontragent/edit-actions"
-import { LedgerTable, useLedger } from "@/pages/home/kontragent/ledger-table"
-import { useNavigate } from "@tanstack/react-router"
+import { LedgerTable, useLedgerPage } from "@/pages/home/kontragent/ledger-table"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight, Plus } from "lucide-react"
@@ -27,12 +27,15 @@ const InvestorDetail = ({ id }: { id: number }) => {
     const { rows, isLoading, refetch } = useInvestorRows()
     const row = rows.find((r) => r.id === id)
     const { data: investments = [], isLoading: invLoading } = useGet<Investment[]>(kontragentUrl(id, "investments"))
-    const { data: ledger, isLoading: ledgerLoading } = useLedger(id)
+    // 02-PERF-152: qarz daftari serverda `kind=cash` bilan filtrlanadi va sahifalanadi (URL: loan_page / loan_page_size)
+    const { loan_page, loan_page_size } = useSearch({ strict: false }) as { loan_page?: number; loan_page_size?: number }
+    const { data: ledger, isLoading: ledgerLoading } = useLedgerPage(id, { kind: "cash", page: loan_page, page_size: loan_page_size })
     const { openModal: openInvestment } = useModal(INVESTMENT_CREATE)
     const { openModal: openLoanIn } = useModal(LOAN_IN)
     const { openModal: openLoanOut } = useModal(LOAN_OUT)
     const [tab, setTab] = useState<"investments" | "loans">("investments")
-    const loans = (ledger ?? []).filter((r) => r.kind === "cash")
+    const loans = ledger?.results ?? []
+    const loansCount = ledger?.count ?? 0
 
     const investmentCols = useMemo<ColumnDef<Investment>[]>(
         () => [
@@ -106,7 +109,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                         <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
                             <TabsList>
                                 <TabsTrigger value="investments">{t("investors.sections.investments")} ({investments.length})</TabsTrigger>
-                                <TabsTrigger value="loans">{t("investors.sections.loans")} ({loans.length})</TabsTrigger>
+                                <TabsTrigger value="loans">{t("investors.sections.loans")} ({loansCount})</TabsTrigger>
                             </TabsList>
                         </Tabs>
                         {tab === "investments" ?
@@ -128,7 +131,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                     </div>
                     {tab === "investments" ?
                         <DataTable columns={investmentCols} data={investments} loading={invLoading} numeration wrapperClassName="p-0" />
-                    :   <LedgerTable rows={loans} loading={ledgerLoading} />}
+                    :   <LedgerTable rows={loans} loading={ledgerLoading} totalPages={ledger?.total_pages} pageParam="loan_page" pageSizeParam="loan_page_size" />}
                 </CardContent>
             </Card>
 

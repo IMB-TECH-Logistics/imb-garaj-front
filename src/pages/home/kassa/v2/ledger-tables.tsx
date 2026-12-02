@@ -60,17 +60,28 @@ export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number 
 export const DriverExpensesTable = ({ head, kind }: { head: (total: number | null, filters: ReactNode) => ReactNode; kind: "fuel" | "other" | "trip_cash" | "salary" }) => {
     const { t } = useTranslation()
     const period = usePeriod()
-    const { data, isLoading } = useGet<DriverExpense[]>(KV2_DRIVER_EXPENSES, { params: { ...period, kind } })
+    const navigate = useNavigate()
+    const paging = usePaging()
     const [who, setWho] = useState<string | null>(null)
     const [plate, setPlate] = useState<string | null>(null)
-    const uniq = (list: (string | null)[]) => [...new Set(list.map((v) => v || "—"))].sort((a, b) => a.localeCompare(b))
-    const drivers = useMemo(() => uniq((data ?? []).filter((r) => !plate || (r.plate || "—") === plate).map((r) => r.driver)), [data, plate])
-    const plates = useMemo(() => uniq((data ?? []).filter((r) => !who || (r.driver || "—") === who).map((r) => r.plate)), [data, who])
-    const rows = useMemo(
-        () => (who || plate ? (data ?? []).filter((r) => (!who || (r.driver || "—") === who) && (!plate || (r.plate || "—") === plate)) : data),
-        [data, who, plate],
-    )
-    const total = (rows ?? []).reduce((sum, r) => sum + n(r.amount), 0)
+    // 02-PERF-152: ro'yxat sahifalab olinadi, haydovchi/mashina filtri va jami serverda (butun tanlov bo'yicha)
+    const { data, isLoading } = useGet<{ results: DriverExpense[]; count: number; total_pages: number; total: number | string; drivers: string[]; plates: string[] }>(KV2_DRIVER_EXPENSES, {
+        params: { ...period, kind, driver: who ?? undefined, plate: plate ?? undefined, page: paging.page ?? 1, page_size: paging.page_size },
+        options: { placeholderData: keepPreviousData },
+    })
+    const firstRun = useRef(true)
+    useEffect(() => {
+        if (firstRun.current) {
+            firstRun.current = false
+            return
+        }
+        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [who, plate, period.from_date, period.to_date])
+    const drivers = data?.drivers ?? []
+    const plates = data?.plates ?? []
+    const rows = data?.results
+    const total = n(data?.total ?? 0)
     const columns = useMemo<ColumnDef<DriverExpense>[]>(
         () => [
             { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <DateCell v={(kind === "trip_cash" && row.original.order_date) || row.original.date} /> },
@@ -94,6 +105,7 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
             data={rows}
             wrapperClassName="md:h-full flex flex-col"
             tableWrapperClassName="flex-1 min-h-0 overflow-auto"
+            paginationProps={paginationProps(data?.total_pages)}
             head={head(
                 who || plate ? (kind === "trip_cash" ? total : -total) : null,
                 <>
