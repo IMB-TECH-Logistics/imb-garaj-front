@@ -66,7 +66,7 @@ export type Overview = {
         drivers_opening?: number
         drivers_closing?: number
         income: { total: number; external: number; trip_cash: number; reversals: number; loans?: number; vst_trips?: number }
-        expense: { total: number; cash: number; fuel?: number; other?: number; salary_cash?: number; by_category?: ExpenseByCategory[]; oylik: number; garaj: number; reversals: number }
+        expense: { total: number; cash: number; fuel?: number; other?: number; salary_cash?: number; by_category?: ExpenseByCategory[]; oylik?: number; garaj: number; reversals: number }
         other_expense?: { total: number; garaj: number; chiqim: number; ombor?: number; ofis?: number; kontragent?: number; ofis_by_category?: { id: number; name: string; amount: number }[] }
         income_by_type?: { vst: number; investor: number; other: number } | null
         income_by_kontragent?: { id: number; name: string; amount: number }[] | null
@@ -76,7 +76,7 @@ export type Overview = {
     start_balance: number | null
     started_at: string | null
     income: { total: number; external: number; trips: number; drivers: number; reversals: number }
-    outcome: { total: number; avans: number; farq: number; oylik: number; garaj: number; reversals: number }
+    outcome: { total: number; avans: number; farq: number; oylik?: number; garaj: number; reversals: number }
     drivers: {
         id: number
         name: string

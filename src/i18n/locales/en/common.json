@@ -3815,6 +3815,7 @@
         "rate_source": "Central Bank",
         "rate_manual": "manual",
         "rate_missing": "Could not get the dollar rate — enter it to calculate rent",
+        "rate_missing_x1": "Rate not retrieved — calculated as 1",
         "for_trailer": "For trailer",
         "for_trailer_hint": "Repairs of this type go to the trailer owner (otherwise to the tractor owner).",
         "status": {

@@ -127,7 +127,7 @@ export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, li
                                 {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
                             />
                             {l.kind === "fuel" && (
-                                <Line sub label={t("table.monthly_salary")} value={M.trip.salary.cash} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />
+                                {(sm?.expense.oylik !== undefined || sm?.expense.salary_cash !== undefined) && <Line sub label={t("table.monthly_salary")} value={M.trip.salary.cash} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />}
                             )}
                         </Fragment>
                     ))}
