@@ -36,16 +36,6 @@ interface OHLCInfo {
   changePercent: number;
 }
 
-interface Transaction {
-  id: string;
-  type: 'income' | 'expense';
-  category: string;
-  description: string;
-  amount: number;
-  time: string;
-  date: string;
-}
-
 type TimeframeKey = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y' | 'ALL';
 
 const TIMEFRAMES: { key: TimeframeKey; label: string; days: number }[] = [
@@ -59,134 +49,6 @@ const TIMEFRAMES: { key: TimeframeKey; label: string; days: number }[] = [
   { key: 'ALL', label: 'ALL', days: 9999 },
 ];
 
-const EXPENSE_CATEGORIES = [
-  { category: 'Yoqilg\'i', descriptions: ['Diesel yoqilg\'i', 'Benzin AI-92', 'Gaz LPG', 'Yoqilg\'i kartasi to\'ldirish'] },
-  { category: 'Ta\'mirlash', descriptions: ['Dvigatel ta\'miri', 'Tormoz kolodkalari', 'Moy almashtirish', 'Shinalar almashtirish', 'Filtr almashtirish'] },
-  { category: 'Ish haqi', descriptions: ['Haydovchilar ish haqi', 'Dispetcherlar ish haqi', 'Mexaniklar ish haqi', 'Buxgalteriya ish haqi'] },
-  { category: 'Ijara', descriptions: ['Ofis ijarasi', 'Garaj ijarasi', 'Ombor ijarasi'] },
-  { category: 'Sug\'urta', descriptions: ['OSAGO sug\'urta', 'KASKO sug\'urta', 'Yuk sug\'urtasi'] },
-  { category: 'Soliq', descriptions: ['QQS to\'lov', 'Foyda solig\'i', 'Mol-mulk solig\'i', 'Yo\'l solig\'i'] },
-  { category: 'Aloqa', descriptions: ['Mobil aloqa', 'Internet xizmati', 'GPS monitoring'] },
-  { category: 'Boshqa xarajat', descriptions: ['Ofis jihozlari', 'Kanselyariya', 'Choy-poy xarajatlari'] },
-];
-
-const INCOME_CATEGORIES = [
-  { category: 'Yuk tashish', descriptions: ['Toshkent-Samarqand yuk', 'Buxoro-Navoiy yuk', 'Farg\'ona-Toshkent yuk', 'Xorazm-Toshkent yuk', 'Shahrisabz yuk tashish'] },
-  { category: 'Logistika xizmati', descriptions: ['Ombor xizmati', 'Yuk saqlash', 'Buyurtma yetkazish', 'Express yetkazish'] },
-  { category: 'Ijaraga berish', descriptions: ['Yuk mashinasi ijarasi', 'Furgon ijarasi', 'Tirkama ijarasi'] },
-  { category: 'Shartnoma', descriptions: ['Oylik shartnoma — Artel', 'Oylik shartnoma — Nestle', 'Oylik shartnoma — Coca-Cola', 'Davlat buyurtmasi'] },
-];
-
-function seededRandom(seed: number) {
-  let s = seed;
-  return () => {
-    s = (s * 16807 + 0) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-function hashDateString(date: string): number {
-  let hash = 0;
-  for (let i = 0; i < date.length; i++) {
-    hash = (hash * 31 + date.charCodeAt(i)) | 0;
-  }
-  return Math.abs(hash);
-}
-
-function generateTransactionsForDate(dateStr: string): Transaction[] {
-  const seed = hashDateString(dateStr);
-  const rng = seededRandom(seed);
-  const transactions: Transaction[] = [];
-
-  const numExpenses = Math.floor(rng() * 5) + 2;
-  for (let i = 0; i < numExpenses; i++) {
-    const catIdx = Math.floor(rng() * EXPENSE_CATEGORIES.length);
-    const cat = EXPENSE_CATEGORIES[catIdx];
-    const descIdx = Math.floor(rng() * cat.descriptions.length);
-    const amount = Math.round((rng() * 8000000 + 500000) / 1000) * 1000;
-    const hour = Math.floor(rng() * 10) + 8;
-    const min = Math.floor(rng() * 60);
-    transactions.push({
-      id: `exp-${dateStr}-${i}`,
-      type: 'expense',
-      category: cat.category,
-      description: cat.descriptions[descIdx],
-      amount,
-      time: `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`,
-      date: dateStr,
-    });
-  }
-
-  const numIncomes = Math.floor(rng() * 4) + 1;
-  for (let i = 0; i < numIncomes; i++) {
-    const catIdx = Math.floor(rng() * INCOME_CATEGORIES.length);
-    const cat = INCOME_CATEGORIES[catIdx];
-    const descIdx = Math.floor(rng() * cat.descriptions.length);
-    const amount = Math.round((rng() * 25000000 + 2000000) / 1000) * 1000;
-    const hour = Math.floor(rng() * 10) + 8;
-    const min = Math.floor(rng() * 60);
-    transactions.push({
-      id: `inc-${dateStr}-${i}`,
-      type: 'income',
-      category: cat.descriptions[descIdx],
-      description: cat.descriptions[descIdx],
-      amount,
-      time: `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`,
-      date: dateStr,
-    });
-  }
-
-  transactions.sort((a, b) => a.time.localeCompare(b.time));
-  return transactions;
-}
-
-function generateTransactionsForRange(from: string, to: string, allDates: string[]): Transaction[] {
-  const dates = allDates.filter((d) => d >= from && d <= to);
-  // Cap at 60 days to avoid freezing on huge ranges
-  const capped = dates.slice(0, 60);
-  const all: Transaction[] = [];
-  for (const d of capped) {
-    all.push(...generateTransactionsForDate(d));
-  }
-  all.sort((a, b) => a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date));
-  return all;
-}
-
-function generateHistoricalData(days: number = 1825): CandlestickData[] {
-  const data: CandlestickData[] = [];
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
-  let basePrice = 245_000_000;
-
-  for (let i = days; i >= 0; i--) {
-    const date = new Date(now);
-    date.setDate(date.getDate() - i);
-    if (date.getDay() === 0 || date.getDay() === 6) continue;
-
-    const volatility = basePrice * 0.03;
-    const trend = Math.sin(i / 60) * basePrice * 0.005;
-    const open = basePrice + trend + (Math.random() - 0.5) * volatility;
-    const close = open + (Math.random() - 0.48) * volatility;
-    const high = Math.max(open, close) + Math.random() * volatility * 0.5;
-    const low = Math.min(open, close) - Math.random() * volatility * 0.5;
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-
-    data.push({
-      time: `${year}-${month}-${day}` as Time,
-      open: Math.round(open),
-      high: Math.round(high),
-      low: Math.round(low),
-      close: Math.round(close),
-    });
-    basePrice = close;
-  }
-  return data;
-}
-
-
 function timeToString(t: Time): string {
   if (typeof t === 'string') return t;
   if (typeof t === 'number') {
@@ -195,15 +57,6 @@ function timeToString(t: Time): string {
   }
   const bd = t as { year: number; month: number; day: number };
   return `${bd.year}-${String(bd.month).padStart(2, '0')}-${String(bd.day).padStart(2, '0')}`;
-}
-
-function getNextBusinessDay(dateStr: string): string {
-  const date = new Date(dateStr + 'T00:00:00');
-  date.setDate(date.getDate() + 1);
-  while (date.getDay() === 0 || date.getDay() === 6) {
-    date.setDate(date.getDate() + 1);
-  }
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 function getTodayStr(): string {
@@ -244,9 +97,7 @@ export default function CandlestickChart() {
   const highlightSeriesRef = useRef<ISeriesApi<'Area'> | null>(null);
   const dataRef = useRef<CandlestickData[]>([]);
   const allDatesRef = useRef<string[]>([]);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const [isLive, setIsLive] = useState(false);
   const [lastPrice, setLastPrice] = useState(0);
   const [priceChange, setPriceChange] = useState(0);
   const [priceChangePercent, setPriceChangePercent] = useState(0);
@@ -282,14 +133,6 @@ export default function CandlestickChart() {
   );
 
   const isRange = dateFrom !== dateTo;
-
-  const transactions = useMemo(() => {
-    if (!isRange) return generateTransactionsForDate(dateFrom);
-    return generateTransactionsForRange(dateFrom, dateTo, allDates);
-  }, [dateFrom, dateTo, isRange, allDates]);
-
-  const totalIncome = useMemo(() => transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0), [transactions]);
-  const totalExpense = useMemo(() => transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0), [transactions]);
 
   const rangeBalanceInfo = useMemo(() => {
     if (candleData.length === 0 || allDates.length === 0) return null;
@@ -459,42 +302,6 @@ export default function CandlestickChart() {
   useEffect(() => {
     updateHighlight();
   }, [updateHighlight]);
-
-  // Real-time updates
-  useEffect(() => {
-    if (!isLive) {
-      if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
-      return;
-    }
-    intervalRef.current = setInterval(() => {
-      if (!candleSeriesRef.current || dataRef.current.length === 0) return;
-      const lastCandle = dataRef.current[dataRef.current.length - 1];
-      const shouldCreateNew = Math.random() > 0.85;
-
-      if (shouldCreateNew) {
-        const newTime = getNextBusinessDay(timeToString(lastCandle.time));
-        const volatility = lastCandle.close * 0.015;
-        const open = lastCandle.close + (Math.random() - 0.5) * volatility * 0.3;
-        const close = open + (Math.random() - 0.48) * volatility;
-        const high = Math.max(open, close) + Math.random() * volatility * 0.3;
-        const low = Math.min(open, close) - Math.random() * volatility * 0.3;
-        const newCandle: CandlestickData = { time: newTime as Time, open: Math.round(open), high: Math.round(high), low: Math.round(low), close: Math.round(close) };
-        dataRef.current.push(newCandle);
-        allDatesRef.current.push(newTime);
-        candleSeriesRef.current.update(newCandle);
-        updatePriceState(dataRef.current);
-      } else {
-        const volatility = lastCandle.close * 0.004;
-        const tick = (Math.random() - 0.48) * volatility;
-        const newClose = lastCandle.close + tick;
-        const updated: CandlestickData = { ...lastCandle, close: Math.round(newClose), high: Math.round(Math.max(lastCandle.high, newClose)), low: Math.round(Math.min(lastCandle.low, newClose)) };
-        dataRef.current[dataRef.current.length - 1] = updated;
-        candleSeriesRef.current.update(updated);
-        updatePriceState(dataRef.current);
-      }
-    }, 800);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [isLive, updatePriceState]);
 
   useEffect(() => {
     initChart();
