@@ -3742,7 +3742,7 @@
             "pick_tx": "記録を選択",
             "no_tx": "該当する記録なし",
             "no_payments": "支払いなし",
-            "auto": "現金から",
+            "auto": "自動",
             "empty": "支払いなし",
             "statuses": {
                 "unpaid": "未払い",

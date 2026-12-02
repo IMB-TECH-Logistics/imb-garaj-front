@@ -3755,7 +3755,7 @@
             "pick_tx": "Yozuvni tanlang",
             "no_tx": "Mos yozuv yo'q",
             "no_payments": "To'lov kiritilmagan",
-            "auto": "Kassadan olingan",
+            "auto": "avtomatik",
             "empty": "To'lov yo'q",
             "statuses": {
                 "unpaid": "To'lanmadi",

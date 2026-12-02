@@ -22,6 +22,8 @@ export type DuePayment = {
     created_by_name: string
 }
 
+export type DueAuto = { date: string; amount: string; source: "kassa" | "bank"; label: string }
+
 export type Due = {
     report: number
     month: string
@@ -31,6 +33,7 @@ export type Due = {
     kontragent_name: string
     amount: string
     auto_paid: string
+    auto: DueAuto[]
     paid: string
     left: string
     status: DueStatus

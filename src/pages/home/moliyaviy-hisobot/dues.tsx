@@ -65,16 +65,19 @@ type PaymentsProps = { due: Due; editable: boolean; onDelete: (p: DuePayment) =>
 
 const Payments = ({ due, editable, onDelete }: PaymentsProps) => {
     const { t } = useTranslation()
-    if (!due.payments.length && !num(due.auto_paid))
+    if (!due.payments.length && !due.auto.length)
         return <p className="text-left text-xs text-muted-foreground">{t("fin_report.dues.no_payments")}</p>
     return (
         <div className="flex flex-col divide-y">
-            {num(due.auto_paid) > 0 && (
-                <div className="flex flex-wrap items-center gap-3 py-1.5 text-xs">
-                    <span className="font-medium tabular-nums">{amountText(due.auto_paid)}</span>
+            {due.auto.map((a, i) => (
+                <div key={`auto-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs">
+                    <span className="tabular-nums text-muted-foreground">{format(new Date(a.date), "dd.MM.yyyy")}</span>
+                    <span className="font-medium tabular-nums">{amountText(a.amount)}</span>
+                    <span>{t(`fin_report.dues.${a.source}`)}</span>
+                    {a.label && <span className="text-muted-foreground">{a.label}</span>}
                     <span className="text-muted-foreground">{t("fin_report.dues.auto")}</span>
                 </div>
-            )}
+            ))}
             {due.payments.map((p) => (
                 <div key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs">
                     <span className="tabular-nums text-muted-foreground">{format(new Date(p.date), "dd.MM.yyyy")}</span>

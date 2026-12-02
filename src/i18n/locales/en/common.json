@@ -3758,7 +3758,7 @@
             "pick_tx": "Choose an entry",
             "no_tx": "No matching entries",
             "no_payments": "No payments entered",
-            "auto": "From cash desk",
+            "auto": "automatic",
             "empty": "No payments",
             "statuses": {
                 "unpaid": "Unpaid",
