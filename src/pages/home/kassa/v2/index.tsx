@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useModal } from "@/hooks/useModal"
 import { useTranslation } from "react-i18next"
+import { useNavigate } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import {
@@ -39,6 +40,9 @@ const KassaV2 = () => {
     const { t } = useTranslation()
     const { cashier } = useKassaRoles()
     const period = usePeriod()
+    const navigate = useNavigate()
+    // Guruh/yorliq o'zgarganda jadval 1-sahifadan boshlansin
+    const firstPage = () => navigate({ search: ((s: Record<string, unknown>) => ({ ...s, page: undefined })) as never })
     const { from_date } = period
     const { data: tripsData, error: tripsErr } = useTripSummary()
     const tripsForbidden = isForbidden(tripsErr)
@@ -58,6 +62,7 @@ const KassaV2 = () => {
     const sm = ov?.summary
     const [group, setGroup] = useState<string | null>(null)
     const pick = (g: string, labelKey: string) => () => {
+        firstPage()
         setDriver(null)
         setView("kassa")
         setGroup(group === g ? null : g)
@@ -97,7 +102,7 @@ const KassaV2 = () => {
     const reverseM = useModal(M.reverse)
 
     const switcher = (
-        <Tabs value={view === "trips" ? "trips" : "kassa"} onValueChange={(v) => { setDriver(null); setGroup(null); setView(v as View) }}>
+        <Tabs value={view === "trips" ? "trips" : "kassa"} onValueChange={(v) => { firstPage(); setDriver(null); setGroup(null); setView(v as View) }}>
             <TabsList>
                 {TABS.filter(([v]) => !(v === "trips" && tripsForbidden)).map(([v, labelKey]) => (
                     <TabsTrigger key={v} value={v}>{t(labelKey)}{counts[v] != null ? ` (${counts[v]})` : ""}</TabsTrigger>
@@ -143,7 +148,7 @@ const KassaV2 = () => {
                         switcher={switcher}
                         group={group}
                         groupLabel={groupLabel ? t(groupLabel) : ""}
-                        onClearGroup={() => setGroup(null)}
+                        onClearGroup={() => { firstPage(); setGroup(null) }}
                         onEdit={(r) => { setIncomeRow(r); setIncomeOut(r.kind === "chiqim"); income.openModal() }}
                         onDelete={(r) => { setIncomeRow(r); setIncomeOut(r.kind === "chiqim"); delIncome.openModal() }}
                         onReverse={(r) => { setReverseRow(r); reverseM.openModal() }}
