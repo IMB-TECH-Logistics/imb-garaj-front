@@ -40,6 +40,7 @@ const BuxgalteriyaPage = () => {
         unloadingOptions,
         clientOptions,
         cargoTypeOptions,
+        paymentTypeOptions,
     } = useRunFilterOptions({
         from_date: search?.from_date,
         to_date: search?.to_date,
@@ -61,6 +62,7 @@ const BuxgalteriyaPage = () => {
                 loading: search?.loading,
                 unloading: search?.unloading,
                 cargo_type: search?.cargo_type,
+                payment_type: search?.payment_type,
                 ordering: search?.ordering,
             },
         },
@@ -129,6 +131,12 @@ const BuxgalteriyaPage = () => {
                                 paramName="cargo_type"
                                 options={cargoTypeOptions}
                                 label={t("form.cargo_type")}
+                                addButtonProps={comboStyle}
+                            />
+                            <ParamCombobox
+                                paramName="payment_type"
+                                options={paymentTypeOptions}
+                                label={t("form.payment_type")}
                                 addButtonProps={comboStyle}
                             />
                             <ParamDateRange
