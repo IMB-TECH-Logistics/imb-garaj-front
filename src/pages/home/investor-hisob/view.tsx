@@ -50,7 +50,6 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                 </CardContent>
             </Card>
 
-            <div className="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
             <Card className="min-w-0">
                 <CardContent className="p-0 overflow-x-auto">
                     <table className="w-full min-w-[680px]">
@@ -131,7 +130,6 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                     </CardContent>
                 </Card>
             )}
-            </div>
 
             {!!rows.length && (
                 <Card>
