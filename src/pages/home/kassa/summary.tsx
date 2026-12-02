@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { useSearch } from "@tanstack/react-router"
 import { endOfDay, startOfMonth } from "date-fns"
 import { ReactNode, useMemo } from "react"
+import { TriangleAlert } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { OverviewState } from "./v2/overview-state"
 
@@ -131,6 +132,17 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
                     ))}
                 </div>
             :   <>
+                    {isError && (
+                        <div
+                            role="status"
+                            data-testid="kassa-summary-stale"
+                            className="flex items-center gap-1.5 text-xs text-amber-600"
+                            title={t("messages.stale_data", { status: (error as any)?.response?.status ?? "—" })}
+                        >
+                            <TriangleAlert size={14} />
+                            <span>{t("messages.stale_data", { status: (error as any)?.response?.status ?? "—" })}</span>
+                        </div>
+                    )}
                     <Block>
                         <Row label={t("kassa.summary_start_balance")} value={data.start_balance} />
                     </Block>

@@ -293,6 +293,7 @@
         "request_timeout": "The request did not receive a response in time. Please try again.",
         "load_error": "Could not load data — a server error occurred. Figures shown may be incomplete; please refresh later. ({{status}})",
         "not_loaded": "Not loaded",
+        "stale_data": "Data may be out of date — refresh failed ({{status}})",
         "payment_unavailable": "The payment could not be saved — this action is not available on the server (endpoint not found). Please contact the administrator.",
         "session_expired": "Your session has expired. Please sign in again."
     },

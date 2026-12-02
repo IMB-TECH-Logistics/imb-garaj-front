@@ -153,12 +153,25 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
         const counts = new Map<number, number>()
         for (const item of items) counts.set(item.vehicle_id, (counts.get(item.vehicle_id) ?? 0) + 1)
         // Mashina jami — backend `by_vehicle` (brauzerda qayta yig'ilmaydi; GARAJ-02-BIZ-169 / 03-BIZ-90)
-        const rows: VehicleExpenseGroup[] = (data?.by_vehicle ?? []).map((v) => ({
-            id: v.vehicle,
-            truck_number: v.truck_number,
-            count: counts.get(v.vehicle) ?? 0,
-            total: toNum(v.total),
-        }))
+        let rows: VehicleExpenseGroup[]
+        if (data?.by_vehicle) {
+            rows = data.by_vehicle.map((v) => ({
+                id: v.vehicle,
+                truck_number: v.truck_number,
+                count: counts.get(v.vehicle) ?? 0,
+                total: toNum(v.total),
+            }))
+        } else {
+            // Zaxira (R-1): eski backend `by_vehicle` bermasa — `items` dan yig'iladi
+            const acc = new Map<number, VehicleExpenseGroup>()
+            for (const item of items) {
+                const g = acc.get(item.vehicle_id) ?? { id: item.vehicle_id, truck_number: item.truck_number, count: 0, total: 0 }
+                g.count += 1
+                g.total += toNum(item.amount)
+                acc.set(item.vehicle_id, g)
+            }
+            rows = [...acc.values()]
+        }
         return rows.sort((a, b) => b.total - a.total)
     }, [items, data?.by_vehicle])
 
