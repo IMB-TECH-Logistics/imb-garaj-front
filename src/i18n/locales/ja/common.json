@@ -3757,7 +3757,9 @@
                 "given": "当社債務：現金入金分",
                 "total_they": "合計残高：{{name}}が当社に支払う",
                 "total_we": "合計残高：当社が{{name}}に支払う",
-                "should": "支払予定"
+                "should": "支払予定",
+                "paid": "支払済み",
+                "left": "残り"
             },
             "statuses": {
                 "unpaid": "未払い",

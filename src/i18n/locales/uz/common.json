@@ -3770,7 +3770,9 @@
                 "given": "Biz qarzmiz: kassaga bergan puli",
                 "total_they": "Umumiy qoldi: {{name}} bizga beradi",
                 "total_we": "Umumiy qoldi: biz {{name}} ga beramiz",
-                "should": "berishi kerak"
+                "should": "Berishi kerak",
+                "paid": "To'ladi",
+                "left": "Qoldi"
             },
             "statuses": {
                 "unpaid": "To'lanmadi",
