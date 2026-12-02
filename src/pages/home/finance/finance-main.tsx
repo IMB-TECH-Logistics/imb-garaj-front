@@ -21,6 +21,7 @@ import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
 import { useTranslation } from "react-i18next"
+import { roundTo } from "@/lib/number-format"
 
 type StatisticPage = {
     results: OwnerStatistic[]
@@ -117,7 +118,7 @@ const FinanceStatisticMain = () => {
 
     const totals = useMemo(() => {
         const sums = statisticsPage?.totals
-        const round3 = (v: number) => Math.round(v * 1000) / 1000
+        const round3 = (v: number) => roundTo(v, 3)
         const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
         const totalIncome = toNum(sums?.income)
         const totalExpense = toNum(sums?.expense)

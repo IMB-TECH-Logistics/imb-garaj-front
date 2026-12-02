@@ -17,6 +17,7 @@ import { useGet } from "@/hooks/useGet"
 import { FINANCE_INCOME_EXPENSE } from "@/constants/api-endpoints"
 import { useGlobalStore } from "@/store/global-store"
 import { PALETTES, PALETTE_STORE_KEY } from "./palettes"
+import { formatCompact as formatCompactNumber, formatIntUz } from "@/lib/number-format"
 
 type IncomeExpensePoint = {
     date: string
@@ -27,16 +28,19 @@ type IncomeExpensePoint = {
 
 type CompactUnits = { bn: string; mn: string; k: string }
 
-const formatCompact = (v: number, u: CompactUnits) => {
-    const abs = Math.abs(v)
-    if (abs >= 1_000_000_000) return (v / 1_000_000_000).toFixed(1) + " " + u.bn
-    if (abs >= 1_000_000) return (v / 1_000_000).toFixed(1) + " " + u.mn
-    if (abs >= 1_000) return (v / 1_000).toFixed(0) + " " + u.k
-    return v.toFixed(0)
-}
+const formatCompact = (v: number, u: CompactUnits) =>
+    formatCompactNumber(v, {
+        abs: true,
+        fallback: "fixed0",
+        tiers: [
+            { min: 1_000_000_000, div: 1_000_000_000, decimals: 1, suffix: " " + u.bn },
+            { min: 1_000_000, div: 1_000_000, decimals: 1, suffix: " " + u.mn },
+            { min: 1_000, div: 1_000, decimals: 0, suffix: " " + u.k },
+        ],
+    })
 
 const formatFull = (v: number, unit: string) =>
-    new Intl.NumberFormat("uz-UZ").format(Math.round(v)) + " " + unit
+    formatIntUz(v) + " " + unit
 
 const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"] as const
 

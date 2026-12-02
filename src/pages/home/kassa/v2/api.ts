@@ -10,6 +10,7 @@ import { useMemo } from "react"
 import { useSearch } from "@tanstack/react-router"
 import i18n from "@/i18n/i18n"
 import { isReversedRange } from "@/components/as-params/date-picker-range"
+import { formatGrouped } from "@/lib/number-format"
 
 export const KV2 = "checkout/kassa-v2"
 export const KV2_OVERVIEW = `${KV2}/overview`
@@ -238,8 +239,7 @@ export type Paged<T> = { results: T[]; total_pages?: number; count?: number; pen
 export const n = (v: string | number | null | undefined) => Number(v ?? 0)
 
 export const money = (v: number | string | null | undefined) => {
-    const x = Math.round(n(v))
-    return (x < 0 ? "−" : "") + Math.abs(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+    return formatGrouped(n(v), { minus: "−" })
 }
 
 export const fmtDate = (iso: string | null | undefined) => {

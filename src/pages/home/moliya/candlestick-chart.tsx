@@ -17,6 +17,7 @@ import i18n from '@/i18n/i18n';
 import { useGet } from '@/hooks/useGet';
 import { FINANCE_BALANCE } from '@/constants/api-endpoints';
 import './candlestick-chart.css';
+import { formatCompact, formatIntUz } from '@/lib/number-format';
 
 interface ApiCandle {
   time: string;
@@ -64,16 +65,19 @@ function getTodayStr(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
-const formatSum = (v: number) => {
-  const abs = Math.abs(v);
-  if (abs >= 1_000_000_000) return (v / 1_000_000_000).toFixed(2) + ' ' + i18n.t('fin.units.billion_short');
-  if (abs >= 1_000_000) return (v / 1_000_000).toFixed(1) + ' ' + i18n.t('fin.units.million_short');
-  if (abs >= 1_000) return (v / 1_000).toFixed(0) + ' ' + i18n.t('fin.units.thousand_short');
-  return v.toFixed(0);
-};
+const formatSum = (v: number) =>
+  formatCompact(v, {
+    abs: true,
+    fallback: 'fixed0',
+    tiers: [
+      { min: 1_000_000_000, div: 1_000_000_000, decimals: 2, suffix: ' ' + i18n.t('fin.units.billion_short') },
+      { min: 1_000_000, div: 1_000_000, decimals: 1, suffix: ' ' + i18n.t('fin.units.million_short') },
+      { min: 1_000, div: 1_000, decimals: 0, suffix: ' ' + i18n.t('fin.units.thousand_short') },
+    ],
+  });
 
 const formatSumFull = (v: number) =>
-  new Intl.NumberFormat('uz-UZ').format(Math.round(v)) + ' ' + i18n.t('page.som');
+  formatIntUz(v) + ' ' + i18n.t('page.som');
 
 
 function formatDateShort(dateStr: string): string {

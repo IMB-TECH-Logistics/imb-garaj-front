@@ -26,6 +26,7 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { Kontragent, kontragentUrl, num, onApiError } from "./api"
+import { formatIntRu } from "@/lib/number-format"
 
 export const VEHICLE_RENTS = "kontragent/vehicle-rents"
 const RENT_ADD = "vehicle-rent-add"
@@ -57,7 +58,7 @@ type RentPeriod = {
 type VehicleOption = { id: number; truck_number: string }
 
 const usd = (v: string | number) =>
-    `$${Math.round(num(v)).toLocaleString("ru-RU").replace(/ /g, " ")}`
+    `$${formatIntRu(num(v))}`
 
 const refreshKontragent = (qc: ReturnType<typeof useQueryClient>) =>
     qc.invalidateQueries({

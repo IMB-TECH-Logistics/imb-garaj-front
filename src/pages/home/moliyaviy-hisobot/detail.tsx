@@ -48,11 +48,12 @@ import { DistributionCard } from "./distribution-card"
 import { Money } from "./index"
 import { RateEditor } from "./rate-editor"
 import { TaxReport, TaxToggle } from "./tax-card"
+import { formatIntRu, groupDigits } from "@/lib/number-format"
 
 const USD_RE = /^\d{0,6}(\.\d{0,2})?$/
 
 const usd = (v: string | number) =>
-    `$${Math.round(num(v)).toLocaleString("ru-RU").replace(/ /g, " ")}`
+    `$${formatIntRu(num(v))}`
 
 const Line = ({
     label,
@@ -165,7 +166,6 @@ type ManualTaxKey =
     | "tax_payroll_manual"
     | "tax_cash_manual"
 
-const groupDigits = (v: string) => v.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
 
 const TaxLine = ({
     label,

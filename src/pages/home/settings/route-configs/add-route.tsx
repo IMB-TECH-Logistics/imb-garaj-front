@@ -12,6 +12,7 @@ import { formatDate } from "./cols"
 import { CargoClientSection, LoadSection, PriceSection, UnloadSection } from "./route-form-sections"
 import { Direction } from "./route-form-utils"
 import { useRouteOptions } from "./use-route-options"
+import { formatGrouped } from "@/lib/number-format"
 const AddRouteConfigModal = () => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
@@ -51,10 +52,7 @@ const AddRouteConfigModal = () => {
             toast.warning(
                 t("messages.direction_price_not_current", {
                     date: formatDate(sentDate),
-                    price: String(Math.round(Number(active.price))).replace(
-                        /\B(?=(\d{3})+(?!\d))/g,
-                        " ",
-                    ),
+                    price: formatGrouped(Number(active.price)),
                     active_date: formatDate(active.valid_from),
                 }),
                 { duration: 10000 },
