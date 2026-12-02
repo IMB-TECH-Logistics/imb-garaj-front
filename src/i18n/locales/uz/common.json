@@ -3814,6 +3814,7 @@
         "rate_source": "Markaziy bank",
         "rate_manual": "qo'lda",
         "rate_missing": "Dollar kursini olib bo'lmadi — ijarani hisoblash uchun kursni kiriting",
+        "rate_missing_x1": "Kurs olinmadi — 1 deb hisoblandi",
         "for_trailer": "Tirkama uchun",
         "for_trailer_hint": "Bu tur bilan yozilgan ta'mir tirkama egasiga tushadi (belgilanmasa — golova egasiga).",
         "status": {

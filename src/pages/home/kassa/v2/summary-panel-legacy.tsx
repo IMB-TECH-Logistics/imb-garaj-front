@@ -77,7 +77,7 @@ export const LegacySummaryPanel = ({ sm, ov, drivers, from_date, view, driver, l
                             {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
                         />
                     ))}
-                    <Line sub label={t("table.monthly_salary")} value={-(n(sm?.expense.oylik) + n(sm?.expense.salary_cash))} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />
+                    {(sm?.expense.oylik !== undefined || sm?.expense.salary_cash !== undefined) && <Line sub label={t("table.monthly_salary")} value={-(n(sm?.expense.oylik) + n(sm?.expense.salary_cash))} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />}
                     {!!n(sm?.expense.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(sm?.expense.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
                 </Box>
                 <Box className="bg-orange-500/5 border-orange-500/30">

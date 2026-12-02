@@ -60,6 +60,7 @@ export type MonthlyReport = {
     approved_at: string | null
     approved_by_name: string | null
     usd_rate: string | null
+    rate_missing?: boolean
     rate_date: string | null
     owners: OwnerRow[]
     posted_at: string | null

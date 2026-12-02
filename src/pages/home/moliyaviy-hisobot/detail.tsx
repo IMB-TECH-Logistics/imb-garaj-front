@@ -415,7 +415,7 @@ const FinanceReportDetail = ({ id }: { id: number }) => {
                 </div>
             </div>
 
-            {(r.fleet > 0 || !!r.usd_rate) && <RateEditor report={r} />}
+            {(r.fleet > 0 || !!r.usd_rate || !!r.rate_missing) && <RateEditor report={r} />}
 
             {r.unpriced_count > 0 && (
                 <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 px-4 py-3 text-sm text-amber-700 dark:text-amber-400">

@@ -41,6 +41,11 @@ export const RateEditor = ({ report }: { report: MonthlyReport }) => {
         >
             {missing ?
                 <span className="text-destructive">
+                    {report.rate_missing && (
+                        <strong data-testid="rate-missing-x1" className="mr-2">
+                            {t("fin_report.rate_missing_x1")}.
+                        </strong>
+                    )}
                     {t("fin_report.rate_missing")}
                 </span>
             :   <span>

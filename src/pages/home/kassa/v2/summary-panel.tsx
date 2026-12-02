@@ -88,7 +88,7 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                             {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
                         />
                     ))}
-                    <Line sub label={t("table.monthly_salary")} value={-(n(sm?.expense.oylik) + n(sm?.expense.salary_cash))} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />
+                    {(sm?.expense.oylik !== undefined || sm?.expense.salary_cash !== undefined) && <Line sub label={t("table.monthly_salary")} value={-(n(sm?.expense.oylik) + n(sm?.expense.salary_cash))} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />}
                     {expenseLines.filter((l) => l.kind !== "fuel").map((l) => (
                         <Line
                             key={l.key}
