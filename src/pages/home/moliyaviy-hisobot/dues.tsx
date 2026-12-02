@@ -1,0 +1,304 @@
+import DeleteModal from "@/components/custom/delete-modal"
+import Modal from "@/components/custom/modal"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { useHasAction } from "@/constants/useUser"
+import { useGet } from "@/hooks/useGet"
+import { useModal } from "@/hooks/useModal"
+import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
+import { cn } from "@/lib/utils"
+import { useMonthLabel } from "@/pages/home/investor-hisob/view"
+import { amountText, num, onApiError } from "@/pages/home/kontragent/api"
+import axiosInstance from "@/services/axios-instance"
+import { useQueryClient } from "@tanstack/react-query"
+import { format } from "date-fns"
+import { ChevronDown, ExternalLink, Paperclip, Plus, Trash2 } from "lucide-react"
+import { Fragment, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { DuePaymentForm } from "./due-payment-form"
+import { DUE_DELETE_MODAL, DUE_PAYMENTS, DUE_PAY_MODAL, Due, DueDirection, DuePayment, DueStatus, REPORT_DUES, dueId } from "./dues-api"
+
+const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
+const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
+const select = "h-9 rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+const STATUSES: DueStatus[] = ["unpaid", "partial", "paid"]
+const TONE: Record<DueStatus, string> = {
+    paid: "border-green-600/40 text-green-600",
+    partial: "border-amber-500/40 text-amber-600",
+    unpaid: "border-destructive/40 text-destructive",
+}
+const INLINE = /\.(pdf|jpe?g|png|webp)$/i
+
+const FileButton = ({ payment }: { payment: DuePayment }) => {
+    const { t } = useTranslation()
+    const url = `${DUE_PAYMENTS}/${payment.id}/file`
+    const { scope } = useTenantRequest(url)
+    const open = async () => {
+        const inline = INLINE.test(payment.file_name)
+        const tab = inline ? window.open("", "_blank") : null
+        try {
+            const res = await axiosInstance.get(`/${url}/`, { ...withReadTenant(scope), responseType: "blob" })
+            const href = URL.createObjectURL(res.data)
+            if (tab) tab.location.href = href
+            else {
+                const a = document.createElement("a")
+                a.href = href
+                a.download = payment.file_name
+                a.click()
+            }
+            setTimeout(() => URL.revokeObjectURL(href), 60_000)
+        } catch (e) {
+            tab?.close()
+            onApiError(t("messages.error"))(e)
+        }
+    }
+    return (
+        <button type="button" className="inline-flex max-w-56 items-center gap-1 text-primary hover:underline" onClick={open}>
+            <Paperclip className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{payment.file_name}</span>
+        </button>
+    )
+}
+
+type PaymentsProps = { due: Due; editable: boolean; onDelete: (p: DuePayment) => void }
+
+const Payments = ({ due, editable, onDelete }: PaymentsProps) => {
+    const { t } = useTranslation()
+    if (!due.payments.length && !num(due.auto_paid))
+        return <p className="text-left text-xs text-muted-foreground">{t("fin_report.dues.no_payments")}</p>
+    return (
+        <div className="flex flex-col divide-y">
+            {num(due.auto_paid) > 0 && (
+                <div className="flex flex-wrap items-center gap-3 py-1.5 text-xs">
+                    <span className="font-medium tabular-nums">{amountText(due.auto_paid)}</span>
+                    <span className="text-muted-foreground">{t("fin_report.dues.auto")}</span>
+                </div>
+            )}
+            {due.payments.map((p) => (
+                <div key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs">
+                    <span className="tabular-nums text-muted-foreground">{format(new Date(p.date), "dd.MM.yyyy")}</span>
+                    <span className="font-medium tabular-nums">{amountText(p.amount)}</span>
+                    {p.transaction && (
+                        <span>
+                            {t("fin_report.dues.source_kassa")}: {p.transaction_label}
+                        </span>
+                    )}
+                    {p.link && (
+                        <a
+                            href={p.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex max-w-56 items-center gap-1 text-primary hover:underline"
+                        >
+                            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">{p.link}</span>
+                        </a>
+                    )}
+                    {p.file_name && <FileButton payment={p} />}
+                    {p.comment && <span className="text-muted-foreground">{p.comment}</span>}
+                    {p.created_by_name && <span className="text-muted-foreground">{p.created_by_name}</span>}
+                    {editable && (
+                        <button
+                            type="button"
+                            aria-label={t("actions.delete")}
+                            className="ml-auto text-muted-foreground hover:text-destructive"
+                            onClick={() => onDelete(p)}
+                        >
+                            <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                    )}
+                </div>
+            ))}
+        </div>
+    )
+}
+
+type TableProps = {
+    direction: DueDirection
+    rows: Due[]
+    withMonth: boolean
+    editable: boolean
+    onPay: (d: Due) => void
+    onDelete: (p: DuePayment) => void
+}
+
+const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: TableProps) => {
+    const { t } = useTranslation()
+    const label = useMonthLabel()
+    const [open, setOpen] = useState<string | null>(null)
+    const sum = (k: "amount" | "paid") => rows.reduce((s, r) => s + num(r[k]), 0)
+    const left = rows.reduce((s, r) => s + Math.max(num(r.left), 0), 0)
+    const cols = withMonth ? 7 : 6
+    return (
+        <Card className="min-w-0">
+            <CardContent className="overflow-x-auto p-0">
+                <h2 className="px-3 pb-2 pt-3 text-base font-semibold">{t(`fin_report.dues.${direction}`)}</h2>
+                <table className="w-full min-w-[760px]">
+                    <thead className="border-y bg-muted/50">
+                        <tr>
+                            <th className={th}>{t("fin_report.dues.what")}</th>
+                            {withMonth && <th className={th}>{t("fin_report.month")}</th>}
+                            <th className={th}>{t("fin_report.dues.amount")}</th>
+                            <th className={th}>{t("fin_report.dues.paid_sum")}</th>
+                            <th className={th}>{t("fin_report.dues.left")}</th>
+                            <th className={th}>{t("fin_report.dues.status")}</th>
+                            <th className={th} />
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y">
+                        {rows.map((r) => {
+                            const id = dueId(r)
+                            return (
+                                <Fragment key={id}>
+                                    <tr>
+                                        <td className={td}>
+                                            <button
+                                                type="button"
+                                                aria-expanded={open === id}
+                                                className="inline-flex items-center gap-1.5 text-left font-medium hover:underline"
+                                                onClick={() => setOpen(open === id ? null : id)}
+                                            >
+                                                <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 transition-transform", open === id && "rotate-180")} />
+                                                {t(`fin_report.dues.keys.${r.key}`)}
+                                                {r.kontragent_name && (
+                                                    <span className="font-normal text-muted-foreground">· {r.kontragent_name}</span>
+                                                )}
+                                                {r.payments.some((p) => p.file_name || p.link) && (
+                                                    <Paperclip className="h-3.5 w-3.5 text-muted-foreground" />
+                                                )}
+                                            </button>
+                                        </td>
+                                        {withMonth && <td className={td}>{label(r.month)}</td>}
+                                        <td className={td}>{amountText(r.amount)}</td>
+                                        <td className={td}>{num(r.paid) ? amountText(r.paid) : "—"}</td>
+                                        <td className={cn(td, "font-semibold")}>{num(r.left) > 0 ? amountText(r.left) : "—"}</td>
+                                        <td className={td}>
+                                            <Badge variant="outline" className={TONE[r.status]}>
+                                                {t(`fin_report.dues.statuses.${r.status}`)}
+                                            </Badge>
+                                        </td>
+                                        <td className={td}>
+                                            {editable && num(r.left) > 0 && (
+                                                <Button size="sm" variant="outline" className="h-8" onClick={() => onPay(r)}>
+                                                    <Plus className="h-3.5 w-3.5" />
+                                                    {t("fin_report.dues.add")}
+                                                </Button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                    {open === id && (
+                                        <tr className="bg-muted/20">
+                                            <td colSpan={cols} className="px-9 py-2">
+                                                <Payments due={r} editable={editable} onDelete={onDelete} />
+                                            </td>
+                                        </tr>
+                                    )}
+                                </Fragment>
+                            )
+                        })}
+                        {!rows.length && (
+                            <tr>
+                                <td colSpan={cols} className="p-6 text-center text-sm text-muted-foreground">
+                                    {t("fin_report.dues.empty")}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                    {!!rows.length && (
+                        <tfoot className="border-t bg-muted/50">
+                            <tr>
+                                <td className={cn(td, "font-semibold")} colSpan={withMonth ? 2 : 1}>
+                                    {t("investor_hisob.total")}
+                                </td>
+                                <td className={cn(td, "font-semibold")}>{amountText(sum("amount"))}</td>
+                                <td className={cn(td, "font-semibold")}>{sum("paid") ? amountText(sum("paid")) : "—"}</td>
+                                <td className={cn(td, "font-semibold")}>{left ? amountText(left) : "—"}</td>
+                                <td colSpan={2} />
+                            </tr>
+                        </tfoot>
+                    )}
+                </table>
+            </CardContent>
+        </Card>
+    )
+}
+
+export const DuesList = ({ report }: { report?: number }) => {
+    const { t } = useTranslation()
+    const label = useMonthLabel()
+    const qc = useQueryClient()
+    const editable = useHasAction("fin_report_control")
+    const { data = [], isLoading } = useGet<Due[]>(REPORT_DUES, { params: report ? { report } : undefined })
+    const [month, setMonth] = useState("all")
+    const [status, setStatus] = useState<DueStatus | "all">("all")
+    const [due, setDue] = useState<Due | null>(null)
+    const [payment, setPayment] = useState<DuePayment | null>(null)
+    const { openModal: openPay } = useModal(DUE_PAY_MODAL)
+    const { openModal: openDelete } = useModal(DUE_DELETE_MODAL)
+    const months = [...new Set(data.map((d) => d.month))].sort().reverse()
+    const rows = data.filter((d) => (month === "all" || d.month === month) && (status === "all" || d.status === status))
+
+    if (isLoading) return <p className="text-sm text-muted-foreground">{t("fin_report.loading")}</p>
+    return (
+        <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-2">
+                {!report && (
+                    <select aria-label={t("fin_report.month")} className={select} value={month} onChange={(e) => setMonth(e.target.value)}>
+                        <option value="all">{t("investor_hisob.all_months")}</option>
+                        {months.map((m) => (
+                            <option key={m} value={m}>
+                                {label(m)}
+                            </option>
+                        ))}
+                    </select>
+                )}
+                <select
+                    aria-label={t("fin_report.dues.status")}
+                    className={select}
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value as DueStatus | "all")}
+                >
+                    <option value="all">{t("fin_report.dues.all_statuses")}</option>
+                    {STATUSES.map((s) => (
+                        <option key={s} value={s}>
+                            {t(`fin_report.dues.statuses.${s}`)}
+                        </option>
+                    ))}
+                </select>
+            </div>
+            {(["pay", "receive"] as const).map((dir) => (
+                <DuesTable
+                    key={dir}
+                    direction={dir}
+                    rows={rows.filter((r) => r.direction === dir)}
+                    withMonth={!report}
+                    editable={editable}
+                    onPay={(d) => {
+                        setDue(d)
+                        openPay()
+                    }}
+                    onDelete={(p) => {
+                        setPayment(p)
+                        openDelete()
+                    }}
+                />
+            ))}
+            <Modal
+                modalKey={DUE_PAY_MODAL}
+                size="max-w-md"
+                title={due ? [t(`fin_report.dues.keys.${due.key}`), due.kontragent_name, label(due.month)].filter(Boolean).join(" · ") : ""}
+            >
+                {due && <DuePaymentForm key={dueId(due)} due={due} />}
+            </Modal>
+            <DeleteModal
+                path={DUE_PAYMENTS}
+                id={payment?.id}
+                name={payment ? `${format(new Date(payment.date), "dd.MM.yyyy")} · ${amountText(payment.amount)}` : ""}
+                modalKey={DUE_DELETE_MODAL}
+                disableRefetch
+                onSuccessAction={() => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith("kontragent") })}
+            />
+        </div>
+    )
+}
