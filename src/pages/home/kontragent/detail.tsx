@@ -16,13 +16,14 @@ import { EntryDir, Kontragent, TYPE_STYLE, kontragentUrl, num, som } from "./api
 import { EditDeleteActions } from "./edit-actions"
 import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedger } from "./ledger-table"
-import { DuesCard } from "./dues-card"
+import { DuesCard, DuesSummary, useKontragentDues } from "./dues-card"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 
 const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
     const { data: owned = [] } = useOwnedVehicles(id)
+    const hasDues = useKontragentDues(id).rows.length > 0
     const navigate = useNavigate()
     const { data: row, isLoading } = useGet<Kontragent>(kontragentUrl(id))
     const { data: ledger, isLoading: ledgerLoading } = useLedger(id)
@@ -99,7 +100,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className={cn("grid grid-cols-1 gap-3", hasDues ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
                 <Card>
                     <CardContent className="p-4 flex flex-col gap-1">
                         <span className="text-sm text-muted-foreground">{t("contragent.tx.in_total")}</span>
@@ -113,7 +114,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                         {num(row.pending) > 0 && <span className="text-xs text-muted-foreground">{t("contragent.pending_sum", { amount: som(row.pending) })}</span>}
                     </CardContent>
                 </Card>
-                <Card className={cn(balance > 0 && "border-destructive/40", balance < 0 && "border-green-600/40")}>
+                {!hasDues && <Card className={cn(balance > 0 && "border-destructive/40", balance < 0 && "border-green-600/40")}>
                     <CardContent className="p-4 flex flex-col gap-1">
                         <span className="text-sm text-muted-foreground">
                             {balance ? t(balance > 0 ? "contragent.we_owe" : "contragent.they_owe") : t("contragent.fields.balance")}
@@ -122,9 +123,10 @@ const ContragentDetail = ({ id }: { id: number }) => {
                             {balance ? som(Math.abs(balance)) : t("contragent.settled")}
                         </span>
                     </CardContent>
-                </Card>
+                </Card>}
             </div>
 
+            <DuesSummary kontragentId={id} />
             <DuesCard kontragentId={id} />
 
             {owned.length > 0 ?

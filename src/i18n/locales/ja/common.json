@@ -3757,6 +3757,9 @@
                 "given": "当社債務：現金入金分",
                 "total_they": "合計残高：{{name}}が当社に支払う",
                 "total_we": "合計残高：当社が{{name}}に支払う",
+                "card_plus": "相手から受け取る",
+                "card_minus": "相手に支払う",
+                "diff": "差額合計",
                 "should": "支払予定",
                 "paid": "支払済み",
                 "left": "残り"

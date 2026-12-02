@@ -3773,6 +3773,9 @@
                 "given": "We owe: money given to the cash desk",
                 "total_they": "Total left: {{name}} pays us",
                 "total_we": "Total left: we pay {{name}}",
+                "card_plus": "They pay us",
+                "card_minus": "We pay them",
+                "diff": "Total difference",
                 "should": "Should pay",
                 "paid": "Paid",
                 "left": "Left"

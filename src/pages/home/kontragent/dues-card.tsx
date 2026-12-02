@@ -8,7 +8,7 @@ import { DUE_GIVEN, Due, DueGiven, REPORT_DUES } from "@/pages/home/moliyaviy-hi
 import { netGroups } from "@/pages/home/moliyaviy-hisobot/dues"
 import { Fragment } from "react"
 import { useTranslation } from "react-i18next"
-import { amountText, num } from "./api"
+import { amountText, num, som } from "./api"
 
 const cell = "px-4 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
 const head = cn(cell, "font-medium text-muted-foreground")
@@ -29,16 +29,57 @@ const toMonths = (rows: Due[]): Month[] => {
     })
 }
 
-export const DuesCard = ({ kontragentId }: { kontragentId: number }) => {
-    const { t } = useTranslation()
-    const label = useMonthLabel()
+export const useKontragentDues = (kontragentId: number) => {
     const vst = useVstFinance()
     const allowed = useHasAction(["fin_report_view", "fin_report_control"]) && !vst
     const { data: dues = [] } = useGet<Due[]>(REPORT_DUES, { enabled: allowed })
     const { data: given = [] } = useGet<DueGiven[]>(DUE_GIVEN, { enabled: allowed })
     const own = dues.filter((d) => d.kontragent === kontragentId)
     const rows = toMonths(own.filter((d) => d.direction === "receive"))
-    if (!allowed || !rows.length) return null
+    return { rows: allowed ? rows : [], groups: netGroups(own, given) }
+}
+
+export const DuesSummary = ({ kontragentId }: { kontragentId: number }) => {
+    const { t } = useTranslation()
+    const { rows, groups } = useKontragentDues(kontragentId)
+    if (!rows.length) return null
+    const plus = rows.reduce((s, r) => s + r.left, 0)
+    const minus = groups.reduce((s, g) => s + g.minus.reduce((a, m) => a + m.amount, 0), 0)
+    const total = plus - minus
+    return (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Card>
+                <CardContent className="flex flex-col gap-1 p-4">
+                    <span className="text-sm text-muted-foreground">{t("fin_report.dues.net.card_plus")}</span>
+                    <span className="text-2xl font-semibold tabular-nums">{som(plus)}</span>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardContent className="flex flex-col gap-1 p-4">
+                    <span className="text-sm text-muted-foreground">{t("fin_report.dues.net.card_minus")}</span>
+                    <span className="text-2xl font-semibold tabular-nums">{som(minus)}</span>
+                </CardContent>
+            </Card>
+            <Card className={cn(total < 0 && "border-destructive/40", total > 0 && "border-green-600/40")}>
+                <CardContent className="flex flex-col gap-1 p-4">
+                    <span className="text-sm text-muted-foreground">
+                        {t("fin_report.dues.net.diff")}
+                        {total !== 0 && ` · ${t(total < 0 ? "contragent.we_owe" : "contragent.they_owe")}`}
+                    </span>
+                    <span className={cn("text-2xl font-semibold tabular-nums", total < 0 && "text-destructive", total > 0 && "text-green-600")}>
+                        {total ? som(Math.abs(total)) : t("contragent.settled")}
+                    </span>
+                </CardContent>
+            </Card>
+        </div>
+    )
+}
+
+export const DuesCard = ({ kontragentId }: { kontragentId: number }) => {
+    const { t } = useTranslation()
+    const label = useMonthLabel()
+    const { rows, groups } = useKontragentDues(kontragentId)
+    if (!rows.length) return null
     const total = (k: "should" | "paid" | "left") => rows.reduce((s, r) => s + r[k], 0)
     const show = (v: number) => (v > 0 ? amountText(v) : "—")
     return (
@@ -71,7 +112,7 @@ export const DuesCard = ({ kontragentId }: { kontragentId: number }) => {
                             <td className={cn(cell, "font-semibold")}>{show(total("paid"))}</td>
                             <td className={cn(cell, "font-semibold")}>{show(total("left"))}</td>
                         </tr>
-                        {netGroups(own, given).map((g) => (
+                        {groups.map((g) => (
                             <Fragment key={g.id}>
                                 {g.minus.map((m) => (
                                     <tr key={m.key}>

@@ -3770,6 +3770,9 @@
                 "given": "Biz qarzmiz: kassaga bergan puli",
                 "total_they": "Umumiy qoldi: {{name}} bizga beradi",
                 "total_we": "Umumiy qoldi: biz {{name}} ga beramiz",
+                "card_plus": "U bizga beradi",
+                "card_minus": "Biz unga beramiz",
+                "diff": "Umumiy farq",
                 "should": "Berishi kerak",
                 "paid": "To'ladi",
                 "left": "Qoldi"
