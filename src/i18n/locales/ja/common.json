@@ -3743,6 +3743,7 @@
             "no_tx": "該当する記録なし",
             "no_payments": "支払いなし",
             "split": "税モデル：銀行 {{bank}}、現金 {{cash}}",
+            "expense": "相手負担の費用",
             "auto": "自動",
             "empty": "支払いなし",
             "statuses": {

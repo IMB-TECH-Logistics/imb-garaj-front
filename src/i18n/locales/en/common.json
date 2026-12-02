@@ -3759,6 +3759,7 @@
             "no_tx": "No matching entries",
             "no_payments": "No payments entered",
             "split": "By tax model: bank {{bank}}, cash {{cash}}",
+            "expense": "Expense on their account",
             "auto": "automatic",
             "empty": "No payments",
             "statuses": {

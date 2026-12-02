@@ -22,7 +22,7 @@ export type DuePayment = {
     created_by_name: string
 }
 
-export type DueAuto = { date: string; amount: string; source: "kassa" | "bank"; label: string }
+export type DueAuto = { date: string; amount: string; source: "kassa" | "bank" | "expense"; label: string }
 
 export type Due = {
     report: number
