@@ -27,6 +27,16 @@ export default defineConfig({
                             test: /node_modules[\\/](\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(@tanstack[\\/](react-router|router-core|history|react-query|query-core|react-store|store)|axios|i18next|react-i18next|i18next-browser-languagedetector|zustand)[\\/]/,
                             priority: 20,
                         },
+                        {
+                            name: "vendor-ui",
+                            test: /node_modules[\\/](\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(@radix-ui|@floating-ui|class-variance-authority|clsx|tailwind-merge|sonner|react-remove-scroll|react-remove-scroll-bar|react-style-singleton|use-callback-ref|use-sidecar|aria-hidden|get-nonce|tslib)[\\/]/,
+                            priority: 10,
+                        },
+                        {
+                            name: "app-ui",
+                            test: /[\\/]src[\\/]components[\\/]ui[\\/]/,
+                            priority: 5,
+                        },
                     ],
                 },
             },
