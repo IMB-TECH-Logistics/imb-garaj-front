@@ -24,7 +24,7 @@ const LOAN_OUT = "investor-loan-out"
 const InvestorDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const { rows, isLoading } = useInvestorRows()
+    const { rows, isLoading, refetch } = useInvestorRows()
     const row = rows.find((r) => r.id === id)
     const { data: investments = [], isLoading: invLoading } = useGet<Investment[]>(kontragentUrl(id, "investments"))
     const { data: ledger, isLoading: ledgerLoading } = useLedger(id)
@@ -119,7 +119,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                                     <ArrowDownLeft className="w-4 h-4" />
                                     {t("investors.actions.add_loan")}
                                 </Button>
-                                <Button variant="outline" onClick={openLoanOut} disabled={row.loanLeft <= 0}>
+                                <Button variant="outline" onClick={() => { void refetch(); openLoanOut() }} disabled={row.loanLeft <= 0}>
                                     <ArrowUpRight className="w-4 h-4" />
                                     {t("investors.actions.repay")}
                                 </Button>
@@ -139,7 +139,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                 <CashForm contragentId={id} dir="in" modalKey={LOAN_IN} />
             </Modal>
             <Modal title={t("investors.actions.repay_title")} modalKey={LOAN_OUT}>
-                <CashForm key={row.loanLeft} contragentId={id} dir="out" max={row.loanLeft} modalKey={LOAN_OUT} />
+                <CashForm key={`${row.loanLeft}-${row.pending}`} contragentId={id} dir="out" max={Math.max(row.loanLeft - num(row.pending), 0)} modalKey={LOAN_OUT} />
             </Modal>
         </div>
     )
