@@ -36,7 +36,7 @@ const Delta = ({ cur, prev, expense }: { cur: number; prev: number | undefined; 
     if (Math.abs(p) < 0.05) return null
     const good = expense ? p < 0 : p > 0
     return (
-        <div className={cn("text-[11px] tabular-nums", good ? "text-green-600 dark:text-green-500" : "text-destructive")}>
+        <div className={cn("text-[11px] tabular-nums", good ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-300")}>
             {p > 0 ? "▲" : "▼"} {Math.abs(p).toFixed(0)}%
         </div>
     )
