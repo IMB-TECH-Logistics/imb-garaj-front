@@ -1,6 +1,7 @@
 import { useGet } from "@/hooks/useGet"
-import { Investment, KONTRAGENT, kontragentUrl, LedgerRow, num, useKontragents, usd } from "@/pages/home/kontragent/api"
+import { KONTRAGENT, kontragentUrl, LedgerRow, num, som, useKontragents, usd } from "@/pages/home/kontragent/api"
 import { OwnedVehicle, VEHICLE_OWNERS } from "@/pages/home/kontragent/owned-vehicles-card"
+import { VEHICLE_RENTS, VehicleRent } from "@/pages/home/kontragent/rent-card"
 import { MONTHLY_REPORTS, MonthlyReport } from "@/pages/home/moliyaviy-hisobot/api"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -15,12 +16,17 @@ const InvestorHisob = () => {
     const [picked, setPicked] = useState<number | null>(null)
     const id = picked ?? investors[0]?.id ?? 0
     const { data: ledger } = useGet<LedgerRow[]>(id ? kontragentUrl(id, "ledger") : KONTRAGENT, { enabled: !!id })
-    const { data: investments = [] } = useGet<Investment[]>(id ? kontragentUrl(id, "investments") : KONTRAGENT, { enabled: !!id })
+    const { data: rents = [] } = useGet<VehicleRent[]>(VEHICLE_RENTS, { params: { kontragent: id }, enabled: !!id })
 
     const rows = useMemo(() => buildMonths(reports ?? [], ledger ?? [], id), [reports, ledger, id])
-    const invested = (kind: Investment["kind"]) =>
-        investments.filter((i) => i.kind === kind).reduce((s, i) => s + num(i.amount_usd), 0)
-    const value = (v: number) => (v ? usd(v) : t("investor_hisob.not_set"))
+    const price = rents.reduce((sum, r) => sum + num(r.price_usd), 0)
+    const cash = (ledger ?? [])
+        .filter((r) => r.dir === "in" && r.kind === "cash" && r.status === "done" && r.source.type !== "report")
+        .reduce((sum, r) => sum + num(r.amount), 0)
+    const plates = [
+        ...owned.filter((o) => o.kontragent === id).map((o) => o.plate),
+        ...rents.map((r) => r.plate),
+    ]
     const name = investors.find((i) => i.id === id)?.name ?? ""
 
     return (
@@ -45,9 +51,9 @@ const InvestorHisob = () => {
                         name={name}
                         rows={rows}
                         info={{
-                            vehicles: owned.filter((o) => o.kontragent === id).map((o) => o.plate),
-                            vehicleValue: value(invested("vehicle")),
-                            cash: value(invested("cash")),
+                            vehicles: [...new Set(plates)],
+                            vehicleValue: price ? usd(price) : t("investor_hisob.not_set"),
+                            cash: cash ? som(cash) : t("investor_hisob.not_set"),
                         }}
                     />
                 )

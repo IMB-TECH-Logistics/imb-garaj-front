@@ -31,7 +31,7 @@ const RENT_ADD = "vehicle-rent-add"
 const RENT_DELETE = "vehicle-rent-delete"
 const RENT_PRICE = "vehicle-rent-price"
 
-type VehicleRent = {
+export type VehicleRent = {
     id: number
     vehicle: number
     plate: string
