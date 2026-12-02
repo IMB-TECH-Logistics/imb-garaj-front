@@ -151,13 +151,15 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                             const id = dueId(r)
                             return (
                                 <Fragment key={id}>
-                                    <tr>
+                                    <tr
+                                        className={cn("cursor-pointer transition-colors hover:bg-muted/40", open === id && "bg-muted/20")}
+                                        onClick={() => setOpen(open === id ? null : id)}
+                                    >
                                         <td className={td}>
                                             <button
                                                 type="button"
                                                 aria-expanded={open === id}
-                                                className="inline-flex items-center gap-1.5 text-left font-medium hover:underline"
-                                                onClick={() => setOpen(open === id ? null : id)}
+                                                className="inline-flex items-center gap-1.5 text-left font-medium"
                                             >
                                                 <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 transition-transform", open === id && "rotate-180")} />
                                                 {t(`fin_report.dues.keys.${r.key}`)}
@@ -180,7 +182,15 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                         </td>
                                         <td className={td}>
                                             {editable && num(r.left) > 0 && (
-                                                <Button size="sm" variant="outline" className="h-8" onClick={() => onPay(r)}>
+                                                <Button
+                                                    size="sm"
+                                                    variant="outline"
+                                                    className="h-8"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation()
+                                                        onPay(r)
+                                                    }}
+                                                >
                                                     <Plus className="h-3.5 w-3.5" />
                                                     {t("fin_report.dues.add")}
                                                 </Button>
