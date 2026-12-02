@@ -16,6 +16,7 @@ import { EntryDir, Kontragent, TYPE_STYLE, kontragentUrl, num, som } from "./api
 import { EditDeleteActions } from "./edit-actions"
 import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedger } from "./ledger-table"
+import { DuesCard } from "./dues-card"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 
@@ -123,6 +124,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     </CardContent>
                 </Card>
             </div>
+
+            <DuesCard kontragentId={id} />
 
             {owned.length > 0 ?
                 <OwnedVehiclesCard rows={owned} />

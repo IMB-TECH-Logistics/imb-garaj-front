@@ -3750,6 +3750,15 @@
             "expense": "相手負担の費用",
             "auto": "自動",
             "empty": "支払いなし",
+            "net": {
+                "dividend": "当社支払：配当",
+                "rent": "当社支払：賃料",
+                "other": "当社支払：その他",
+                "given": "当社債務：現金入金分",
+                "total_they": "合計残高：{{name}}が当社に支払う",
+                "total_we": "合計残高：当社が{{name}}に支払う",
+                "should": "支払予定"
+            },
             "statuses": {
                 "unpaid": "未払い",
                 "partial": "一部",

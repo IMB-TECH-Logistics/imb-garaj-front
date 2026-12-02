@@ -17,7 +17,7 @@ import { ChevronDown, ExternalLink, Paperclip, Plus, Trash2 } from "lucide-react
 import { Fragment, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { DuePaymentForm } from "./due-payment-form"
-import { DUE_DELETE_MODAL, DUE_PAYMENTS, DUE_PAY_MODAL, Due, DueDirection, DuePayment, DueStatus, REPORT_DUES, dueId } from "./dues-api"
+import { DUE_DELETE_MODAL, DUE_GIVEN, DUE_PAYMENTS, DUE_PAY_MODAL, Due, DueDirection, DueGiven, DuePayment, DueStatus, REPORT_DUES, dueId } from "./dues-api"
 
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
 const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
@@ -118,6 +118,27 @@ const Payments = ({ due, editable, onDelete }: PaymentsProps) => {
     )
 }
 
+export type NetGroup = { id: number; name: string; plus: number; minus: { key: string; amount: number }[]; total: number }
+
+const NET_KEYS = ["dividend", "rent"]
+
+export const netGroups = (rows: Due[], given: DueGiven[]): NetGroup[] => {
+    const ids = [...new Set(rows.filter((r) => r.direction === "receive" && r.kontragent).map((r) => r.kontragent as number))]
+    return ids.flatMap((id) => {
+        const own = rows.filter((r) => r.kontragent === id)
+        const left = (f: (r: Due) => boolean) => own.filter(f).reduce((s, r) => s + Math.max(num(r.left), 0), 0)
+        const pay = (r: Due) => r.direction === "pay"
+        const minus = [
+            ...NET_KEYS.map((key) => ({ key, amount: left((r) => pay(r) && r.key === key) })),
+            { key: "other", amount: left((r) => pay(r) && !NET_KEYS.includes(r.key)) },
+            { key: "given", amount: num(given.find((g) => g.kontragent === id)?.amount ?? "0") },
+        ].filter((m) => m.amount > 0)
+        const plus = left((r) => r.direction === "receive")
+        if (!minus.length) return []
+        return [{ id, name: own[0].kontragent_name, plus, minus, total: plus - minus.reduce((s, m) => s + m.amount, 0) }]
+    })
+}
+
 type TableProps = {
     direction: DueDirection
     rows: Due[]
@@ -125,9 +146,10 @@ type TableProps = {
     editable: boolean
     onPay: (d: Due) => void
     onDelete: (p: DuePayment) => void
+    net?: NetGroup[]
 }
 
-const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: TableProps) => {
+export const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete, net = [] }: TableProps) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
     const [open, setOpen] = useState<string | null>(null)
@@ -161,6 +183,7 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
             </td>
         ))
     const cols = (withMonth ? 8 : 7) + (split ? 5 : 0)
+    const beforeLeft = (withMonth ? 5 : 4) + (split ? 3 : 0)
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
@@ -270,6 +293,29 @@ const DuesTable = ({ direction, rows, withMonth, editable, onPay, onDelete }: Ta
                                 {split && partTotals("left")}
                                 <td colSpan={2} />
                             </tr>
+                            {net.map((g) => (
+                                <Fragment key={g.id}>
+                                    {g.minus.map((m) => (
+                                        <tr key={m.key}>
+                                            <td className={cn(td, "text-muted-foreground")} colSpan={beforeLeft}>
+                                                {t(`fin_report.dues.net.${m.key}`)} · {g.name}
+                                            </td>
+                                            <td className={cn(td, "text-destructive")}>−{amountText(m.amount)}</td>
+                                            <td colSpan={cols - beforeLeft - 1} />
+                                        </tr>
+                                    ))}
+                                    <tr className="border-t">
+                                        <td className={cn(td, "font-semibold")} colSpan={beforeLeft}>
+                                            {t(`fin_report.dues.net.${g.total < 0 ? "total_we" : "total_they"}`, { name: g.name })}
+                                        </td>
+                                        <td className={cn(td, "font-semibold", g.total < 0 ? "text-destructive" : "text-green-600")}>
+                                            {g.total < 0 ? "−" : "+"}
+                                            {amountText(Math.abs(g.total))}
+                                        </td>
+                                        <td colSpan={cols - beforeLeft - 1} />
+                                    </tr>
+                                </Fragment>
+                            ))}
                         </tfoot>
                     )}
                 </table>
@@ -284,6 +330,7 @@ export const DuesList = ({ report }: { report?: number }) => {
     const qc = useQueryClient()
     const editable = useHasAction("fin_report_control")
     const { data = [], isLoading } = useGet<Due[]>(REPORT_DUES, { params: report ? { report } : undefined })
+    const { data: given = [] } = useGet<DueGiven[]>(DUE_GIVEN, { enabled: !report })
     const [month, setMonth] = useState("all")
     const [status, setStatus] = useState<DueStatus | "all">("all")
     const [due, setDue] = useState<Due | null>(null)
@@ -328,6 +375,7 @@ export const DuesList = ({ report }: { report?: number }) => {
                     rows={rows.filter((r) => r.direction === dir)}
                     withMonth={!report}
                     editable={editable}
+                    net={dir === "receive" && status === "all" ? netGroups(rows, report || month !== "all" ? [] : given) : []}
                     onPay={(d) => {
                         setDue(d)
                         openPay()

@@ -1,6 +1,7 @@
 export const REPORT_DUES = "kontragent/report-dues"
 export const DUE_PAYMENTS = `${REPORT_DUES}/payments`
 export const DUE_TRANSACTIONS = `${REPORT_DUES}/transactions`
+export const DUE_GIVEN = `${REPORT_DUES}/given`
 export const DUE_PAY_MODAL = "report-due-pay"
 export const DUE_DELETE_MODAL = "report-due-payment-delete"
 
@@ -42,6 +43,8 @@ export type Due = {
     status: DueStatus
     payments: DuePayment[]
 }
+
+export type DueGiven = { kontragent: number; amount: string }
 
 export type DueTransaction = {
     id: number

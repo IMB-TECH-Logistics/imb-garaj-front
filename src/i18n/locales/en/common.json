@@ -3766,6 +3766,15 @@
             "expense": "Expense on their account",
             "auto": "automatic",
             "empty": "No payments",
+            "net": {
+                "dividend": "We pay: dividend",
+                "rent": "We pay: rent",
+                "other": "We pay: other",
+                "given": "We owe: money given to the cash desk",
+                "total_they": "Total left: {{name}} pays us",
+                "total_we": "Total left: we pay {{name}}",
+                "should": "should pay"
+            },
             "statuses": {
                 "unpaid": "Unpaid",
                 "partial": "Partial",

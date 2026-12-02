@@ -3763,6 +3763,15 @@
             "expense": "Hisobidan xarajat",
             "auto": "avtomatik",
             "empty": "To'lov yo'q",
+            "net": {
+                "dividend": "Biz beramiz: dividend",
+                "rent": "Biz beramiz: ijara",
+                "other": "Biz beramiz: boshqa",
+                "given": "Biz qarzmiz: kassaga bergan puli",
+                "total_they": "Umumiy qoldi: {{name}} bizga beradi",
+                "total_we": "Umumiy qoldi: biz {{name}} ga beramiz",
+                "should": "berishi kerak"
+            },
             "statuses": {
                 "unpaid": "To'lanmadi",
                 "partial": "Qisman",
