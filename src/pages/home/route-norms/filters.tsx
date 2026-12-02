@@ -12,6 +12,7 @@ import { subDays } from "date-fns"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { useRunFilterOptions } from "../buxgalteriya/loading-options"
+import { useHasAction } from "@/constants/useUser"
 
 export type RouteNormFilterParams = {
     from_date?: string
@@ -64,11 +65,14 @@ type Props = {
 export default function RouteNormFilters({ params, ordering, ready }: Props) {
     const { t } = useTranslation()
 
-    const { vehicleOptions, driverOptions, forbidden: optionsForbidden } = useRunFilterOptions({
+    // RunOrderFilterOptionsView GET: manager_flights_* yoki accounting_* — monitoring/route_norms rolida yo'q, so'rov yuborilmaydi
+    const canLoadOptions = useHasAction(["manager_flights_view", "manager_flights_control", "accounting_view", "accounting_control"])
+    const { vehicleOptions, driverOptions, forbidden } = useRunFilterOptions({
         from_date: params.from_date,
         to_date: params.to_date,
-        enabled: ready,
+        enabled: ready && canLoadOptions,
     })
+    const optionsForbidden = forbidden || !canLoadOptions
 
     const fuelOptions = useMemo(
         () => [
