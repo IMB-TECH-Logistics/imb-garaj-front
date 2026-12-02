@@ -5,7 +5,8 @@ import { useDelete } from "@/hooks/useDelete"
 import { buildQueryKey, getRequest, useGet } from "@/hooks/useGet"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
-import { useQueries, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, useQueries, useQueryClient } from "@tanstack/react-query"
+import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 import { useMemo } from "react"
 import { useSearch } from "@tanstack/react-router"
 import i18n from "@/i18n/i18n"
@@ -126,12 +127,6 @@ export type KassaTx = {
     kontragent?: number | null
 }
 
-// Aylanmaga bog'liq so'rovlar `trips/summary/` dagi `request_ids` dan olinadi (to'liq aylanmalar ro'yxati yuklanmaydi).
-export const looseRequests = (reqs: KassaRequest[] | undefined, tripRequestIds: number[] | undefined) => {
-    const onTrips = new Set<number>(tripRequestIds ?? [])
-    return (reqs ?? []).filter((q) => !onTrips.has(q.id) && (q.status === STATUS.PENDING || q.can_unreject))
-}
-
 export type KassaRequest = {
     id: number
     kind: RequestKind
@@ -235,7 +230,7 @@ export type LedgerRow = {
     reversed?: boolean
 }
 
-export type Paged<T> = { results: T[]; total_pages?: number; count?: number; pending_ids?: number[]; totals?: { income: string | number; outcome: string | number; net: string | number } }
+export type Paged<T> = { results: T[]; total_pages?: number; count?: number; pending_ids?: number[]; pending_count?: number; totals?: { income: string | number; outcome: string | number; net: string | number } }
 
 export const n = (v: string | number | null | undefined) => Number(v ?? 0)
 
@@ -304,26 +299,51 @@ export const useTxTabCount = (period: { from_date?: string; to_date?: string }, 
     return (total.count ?? 0) - closed.length + closes.size
 }
 
-const REQ_PAGE_SIZE = 1000
+/** Kassa jadvalida bir martada ko'rsatiladigan "erkin" (kutilayotgan / qaytarish mumkin) so'rovlar soni; qolgani «Yana» tugmasi bilan. */
+export const LOOSE_PAGE_SIZE = 100
 
-/** Kutilayotgan/rad etilgan so'rovlarning HAMMASI (1000 da kesilmaydi): birinchi sahifa + qolgan sahifalar (GARAJ-02-UI-161 / 05-UI-66). */
-export const useAllRequests = (): { results: KassaRequest[] } | undefined => {
-    const params = { status: `${STATUS.PENDING},${STATUS.REJECTED}`, page_size: REQ_PAGE_SIZE }
-    const { data: first } = useGet<Paged<KassaRequest>>(KV2_REQUESTS, { params })
-    const extraPages = Math.max((first?.total_pages ?? 1) - 1, 0)
-    const rest = useQueries({
-        queries: Array.from({ length: extraPages }, (_, i) => {
-            const pageParams = { ...params, page: i + 2 }
+/**
+ * Kassa jadvalidagi "erkin" so'rovlar (aylanmaga biriktirilmagan kutilayotgan + o'zim rad etgan): serverda sahifalanadi
+ * (`requests/?loose=1`, GARAJ-02-UI-161 / 05-UI-66 qoldig'i). Oldin hammasi (1000 talik sahifalar) yuklanardi: 20 000 so'rovda 21 so'rov,
+ * 15 050 DOM qator. Endi `pages` ta sahifa (har biri LOOSE_PAGE_SIZE); jami son va kutilayotganlar soni serverdan (`count`, `pending_count`).
+ * `kinds` — so'rov turlari bo'yicha filtr (server `kind=`); bo'sh massiv = hech narsa (so'rov yuborilmaydi).
+ */
+export const useLooseRequests = (opts?: { kinds?: string[]; pages?: number }) => {
+    const period = usePeriod()
+    const { scope, pending } = useTenantRequest(KV2_REQUESTS)
+    const pages = opts?.pages ?? 1
+    const kinds = opts?.kinds
+    const none = !!kinds && kinds.length === 0
+    const results = useQueries({
+        queries: Array.from({ length: pages }, (_, i) => {
+            const params = { ...period, loose: 1, page_size: LOOSE_PAGE_SIZE, page: i > 0 ? i + 1 : undefined, kind: kinds?.join(",") }
+            const base = buildQueryKey(KV2_REQUESTS, params)
             return {
-                queryKey: buildQueryKey(KV2_REQUESTS, pageParams),
-                queryFn: (): Promise<Paged<KassaRequest>> => getRequest(KV2_REQUESTS, { params: pageParams }),
+                queryKey: scope ? [...base, scope] : base,
+                queryFn: (): Promise<Paged<KassaRequest>> => getRequest(KV2_REQUESTS, { ...withReadTenant(scope), params }),
                 staleTime: 1000 * 5 * 60,
+                enabled: !pending && !none,
+                placeholderData: keepPreviousData,
             }
         }),
-        combine: (results) => (results.every((r) => r.data) ? results.flatMap((r) => r.data!.results) : undefined),
     })
-    const memo = useMemo(() => (first && rest ? { results: [...first.results, ...rest] } : undefined), [first, rest])
-    return memo
+    const datas = results.map((r) => r.data as Paged<KassaRequest> | undefined)
+    const loaded = datas.every((d) => d)
+    // Qatorlar massivi faqat ma'lumot haqiqatan o'zgarganda yangilanadi (jadval qatorlari qayta hisoblanmasin)
+    const dataKey = results.map((r) => `${r.dataUpdatedAt}${r.isPlaceholderData ? "p" : ""}`).join("|") + (none ? "|none" : "")
+    const rows = useMemo<KassaRequest[] | undefined>(() => {
+        if (none) return []
+        return datas.every((d) => d) ? datas.flatMap((d) => d!.results) : undefined
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataKey])
+    const first = datas[0]
+    return {
+        rows,
+        loaded: none || loaded,
+        count: none ? 0 : first?.count,
+        pendingCount: none ? 0 : first?.pending_count,
+        hasMore: !none && loaded && !!first && rows !== undefined && rows.length < (first.count ?? 0),
+    }
 }
 
 export type ExpenseByCategory = { id: number | null; name: string | null; code: string | null; amount: number | string }

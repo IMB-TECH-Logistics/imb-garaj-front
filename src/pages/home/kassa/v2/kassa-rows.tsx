@@ -40,6 +40,16 @@ export const requestKindFilter = (r: KassaRequest) => {
     return "avans"
 }
 
+// So'rov turlarining HAMMASI (backend PaymentRequest.Kind): server filtri `kind=` uchun requestKindFilter/KIND_DIR bilan bir xil bo'lishi shart
+const ALL_REQUEST_KINDS = ["avans", "qoshimcha", "qaytarish", "berish", "oylik", "garaj_xarajat", "avans_tuzatish", "avans_bekor", "avans_qaytarish", "naqd_reys_kassa"]
+const BUCKET_OF: Record<string, string> = { qaytarish: "yopish", berish: "yopish", oylik: "yopish", naqd_reys_kassa: "yopish", garaj_xarajat: "garaj" }
+
+/** Jadval filtri (tur + yo'nalish) bo'yicha ko'rinadigan so'rov turlari; filtrsiz — undefined (hammasi). Bo'sh massiv = hech qaysi. */
+export const requestKindsFor = (kindF: string, dir: string): string[] | undefined => {
+    if (kindF === "all" && dir === "all") return undefined
+    return ALL_REQUEST_KINDS.filter((k) => (kindF === "all" || (BUCKET_OF[k] ?? "avans") === kindF) && (dir === "all" || (KIND_DIR[k as keyof typeof KIND_DIR] ?? "out") === dir))
+}
+
 export const mergeCloses = (list: KassaRow[], closeLabel: string): KassaRow[] => {
     const seen = new Set<number>()
     const out: KassaRow[] = []
