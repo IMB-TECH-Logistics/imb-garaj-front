@@ -65,10 +65,15 @@ type PaymentsProps = { due: Due; editable: boolean; onDelete: (p: DuePayment) =>
 
 const Payments = ({ due, editable, onDelete }: PaymentsProps) => {
     const { t } = useTranslation()
-    if (!due.payments.length && !due.auto.length)
-        return <p className="text-left text-xs text-muted-foreground">{t("fin_report.dues.no_payments")}</p>
+    const empty = !due.payments.length && !due.auto.length
     return (
         <div className="flex flex-col divide-y">
+            {due.split && (
+                <p className="py-1.5 text-left text-xs text-muted-foreground">
+                    {t("fin_report.dues.split", { bank: amountText(due.split.bank ?? "0"), cash: amountText(due.split.cash ?? "0") })}
+                </p>
+            )}
+            {empty && <p className="py-1.5 text-left text-xs text-muted-foreground">{t("fin_report.dues.no_payments")}</p>}
             {due.auto.map((a, i) => (
                 <div key={`auto-${i}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-xs">
                     <span className="tabular-nums text-muted-foreground">{format(new Date(a.date), "dd.MM.yyyy")}</span>

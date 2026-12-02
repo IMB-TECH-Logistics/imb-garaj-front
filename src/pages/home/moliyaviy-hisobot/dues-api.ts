@@ -34,6 +34,7 @@ export type Due = {
     amount: string
     auto_paid: string
     auto: DueAuto[]
+    split: { bank: string | null; cash: string | null } | null
     paid: string
     left: string
     status: DueStatus

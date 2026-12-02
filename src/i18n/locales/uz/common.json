@@ -3755,6 +3755,7 @@
             "pick_tx": "Yozuvni tanlang",
             "no_tx": "Mos yozuv yo'q",
             "no_payments": "To'lov kiritilmagan",
+            "split": "Soliq modeli bo'yicha: bank {{bank}}, naqd {{cash}}",
             "auto": "avtomatik",
             "empty": "To'lov yo'q",
             "statuses": {
@@ -3763,6 +3764,7 @@
                 "paid": "To'landi"
             },
             "keys": {
+                "trip_money": "Reys puli",
                 "vat_pay": "QQS",
                 "tax_vat": "QQS",
                 "pit": "JShDS",

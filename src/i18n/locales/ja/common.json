@@ -3742,6 +3742,7 @@
             "pick_tx": "記録を選択",
             "no_tx": "該当する記録なし",
             "no_payments": "支払いなし",
+            "split": "税モデル：銀行 {{bank}}、現金 {{cash}}",
             "auto": "自動",
             "empty": "支払いなし",
             "statuses": {
@@ -3750,6 +3751,7 @@
                 "paid": "支払済み"
             },
             "keys": {
+                "trip_money": "運賃",
                 "vat_pay": "付加価値税",
                 "tax_vat": "付加価値税",
                 "pit": "所得税",
