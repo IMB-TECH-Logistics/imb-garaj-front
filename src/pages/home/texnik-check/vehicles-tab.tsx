@@ -311,6 +311,12 @@ const VehicleItemsSheet = ({
     )
 }
 
+type InstalledPage = {
+    count: number
+    total_pages: number
+    results: VehicleRow[]
+}
+
 const VehiclesTab = () => {
     const { t } = useTranslation()
     const navigate = useNavigate()
@@ -345,10 +351,14 @@ const VehiclesTab = () => {
 
     const itemId = typeof search.item === "number" ? search.item : search.item ? Number(search.item) : undefined
 
-    const { data, isLoading } = useGet<VehicleRow[]>(TECHNICAL_INSPECT_INSTALLED, {
+    // Sahifalash serverda: `kind` ham serverda filtrlanadi (butun park bir so'rovda kelmaydi).
+    const { data, isLoading } = useGet<InstalledPage>(TECHNICAL_INSPECT_INSTALLED, {
         params: {
             vehicle_search: search.vehicle_search || undefined,
             status,
+            kind,
+            page: search.page || 1,
+            page_size: search.page_size || 50,
         },
     })
 
@@ -401,8 +411,8 @@ const VehiclesTab = () => {
         [t, canControl],
     )
 
-    const rows = useMemo(() => (data ?? []).filter((r) => (r.kind ?? "truck") === kind), [data, kind])
-    const openRow = data?.find((r) => r.id === openId) ?? null
+    const rows = useMemo(() => data?.results ?? [], [data])
+    const openRow = rows.find((r) => r.id === openId) ?? null
 
     const setItem = (lot?: number) =>
         navigate({
@@ -416,6 +426,11 @@ const VehiclesTab = () => {
                 loading={isLoading}
                 columns={columns}
                 data={rows}
+                paginationProps={{
+                    totalPages: data?.total_pages,
+                    paramName: "page",
+                    pageSizeParamName: "page_size",
+                }}
                 onRowClick={(row) => setOpenId(row.id)}
                 head={
                     <div className="mb-3 flex items-center justify-end gap-3 flex-wrap">

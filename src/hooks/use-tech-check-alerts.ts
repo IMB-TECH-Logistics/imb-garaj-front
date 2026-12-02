@@ -15,6 +15,8 @@ export type TechCheckAlerts = {
 export const useTechCheckAlerts = () => {
     const canSee = useHasAction("manager_tech_check_view")
     const query = useGet<TechCheckAlerts>(TECHNICAL_INSPECT_ALERTS, {
+        // Sarlavhadagi ro'yxatga eng shoshilinch 50 tasi yetadi; jami son (count/expired/...) to'liq qoladi.
+        params: { page: 1, page_size: 50 },
         enabled: canSee,
         options: { refetchInterval: 60_000, staleTime: 55_000 },
     })
