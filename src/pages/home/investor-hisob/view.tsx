@@ -25,12 +25,14 @@ const Line = ({ label, children }: { label: string; children: ReactNode }) => (
     </div>
 )
 
+const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"] as const
+
 type Props = { name: string; info: InvestmentInfo; rows: InvestorMonth[] }
 
 export const InvestorView = ({ name, info, rows }: Props) => {
     const { t } = useTranslation()
     const sum = totals(rows)
-    const label = (m: string) => `${m.slice(5)}.${m.slice(0, 4)}`
+    const label = (m: string) => `${t(`fin.months_full.${MONTH_KEYS[Number(m.slice(5)) - 1]}`)} ${m.slice(0, 4)}`
     const series = [
         { key: "expense", name: t("investor_hisob.expense"), color: "hsl(var(--destructive))" },
         { key: "rent", name: t("investor_hisob.rent"), color: "hsl(var(--primary))" },
@@ -48,9 +50,10 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                 </CardContent>
             </Card>
 
+            <div className="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
             <Card className="min-w-0">
                 <CardContent className="p-0 overflow-x-auto">
-                    <table className="w-full min-w-[820px]">
+                    <table className="w-full min-w-[680px]">
                         <thead className="border-b bg-muted/50">
                             <tr>
                                 <th className={th}>{t("investor_hisob.month")}</th>
@@ -59,13 +62,11 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                 <th className={th}>{t("investor_hisob.income")}</th>
                                 <th className={th}>{t("investor_hisob.expense")}</th>
                                 <th className={th}>{t("investor_hisob.profit")}</th>
-                                <th className={cn(th, "border-l")}>{t("investor_hisob.paid", { name })}</th>
-                                <th className={th}>{t("investor_hisob.left")}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y">
                             {rows.map((r) => (
-                                <tr key={r.month}>
+                                <tr key={r.month} className="h-12">
                                     <td className={td}>
                                         <span className="font-medium">{label(r.month)}</span>
                                         {r.draft && <Badge variant="outline" className="ml-2">{t("investor_hisob.draft")}</Badge>}
@@ -75,13 +76,11 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                     <Cell value={r.income} />
                                     <Cell value={r.expense} />
                                     <Cell value={r.profit} strong />
-                                    <Cell value={r.paid} />
-                                    <Cell value={r.left} strong />
                                 </tr>
                             ))}
                             {!rows.length && (
                                 <tr>
-                                    <td colSpan={8} className="p-6 text-center text-sm text-muted-foreground">{t("investor_hisob.empty")}</td>
+                                    <td colSpan={6} className="p-6 text-center text-sm text-muted-foreground">{t("investor_hisob.empty")}</td>
                                 </tr>
                             )}
                         </tbody>
@@ -94,14 +93,45 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                     <Cell value={sum.income} strong />
                                     <Cell value={sum.expense} strong />
                                     <Cell value={sum.profit} strong />
-                                    <Cell value={sum.paid} strong />
-                                    <Cell value={sum.left} strong />
                                 </tr>
                             </tfoot>
                         )}
                     </table>
                 </CardContent>
             </Card>
+
+            {!!rows.length && (
+                <Card className="min-w-0">
+                    <CardContent className="p-0 overflow-x-auto">
+                        <table className="w-full min-w-[420px]">
+                            <thead className="border-b bg-muted/50">
+                                <tr>
+                                    <th className={th}>{t("investor_hisob.month")}</th>
+                                    <th className={th}>{t("investor_hisob.paid", { name })}</th>
+                                    <th className={th}>{t("investor_hisob.left")}</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y">
+                                {rows.map((r) => (
+                                    <tr key={r.month} className="h-12">
+                                        <td className={cn(td, "font-medium")}>{label(r.month)}</td>
+                                        <Cell value={r.paid} />
+                                        <Cell value={r.left} strong />
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot className="border-t bg-muted/50">
+                                <tr>
+                                    <td className={cn(td, "font-semibold")}>{t("investor_hisob.total")}</td>
+                                    <Cell value={sum.paid} strong />
+                                    <Cell value={sum.left} strong />
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </CardContent>
+                </Card>
+            )}
+            </div>
 
             {!!rows.length && (
                 <Card>
