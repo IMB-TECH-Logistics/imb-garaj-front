@@ -193,6 +193,7 @@ const RouteConfigsPage = () => {
                             <div className="flex items-center gap-2">
                                 <Switch
                                     id="route-configs-no-price"
+                                    aria-label={t("form.dm_no_price_filter")}
                                     checked={onlyNoPrice}
                                     onCheckedChange={(checked) =>
                                         navigate({
@@ -209,6 +210,7 @@ const RouteConfigsPage = () => {
                                 </Label>
                                 <Switch
                                     id="route-configs-pending"
+                                    aria-label={t("form.dm_proposal_filter")}
                                     className="ml-3"
                                     checked={onlyPending}
                                     onCheckedChange={(checked) =>

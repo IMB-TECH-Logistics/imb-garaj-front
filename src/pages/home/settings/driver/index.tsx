@@ -149,6 +149,7 @@ const Drivers = () => {
                             <div className="ml-2 flex items-center gap-2">
                                 <Switch
                                     id="drivers-archive"
+                                    aria-label={t("status.archive")}
                                     checked={dismissedView}
                                     onCheckedChange={(checked) => setView(checked ? "dismissed" : "active")}
                                 />

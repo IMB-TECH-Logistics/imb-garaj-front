@@ -229,6 +229,7 @@ export const useColumnsManagersTrips = (opts?: {
                                     title={row.original.cash_close_status === 20 ? t("trips.reys_cols.trip_locked") : undefined}
                                 >
                                     <Button
+                                        aria-label={t("actions.edit")}
                                         icon={<SquarePen className="text-primary" size={16} />}
                                         size="sm"
                                         className="p-0 h-3"
@@ -246,6 +247,7 @@ export const useColumnsManagersTrips = (opts?: {
                                     title={row.original.cash_close_status != null ? t("trips.reys_cols.trip_locked") : undefined}
                                 >
                                     <Button
+                                        aria-label={t("actions.delete")}
                                         icon={<Trash2 className="text-red-500" size={16} />}
                                         size="sm"
                                         className="p-0 h-3"

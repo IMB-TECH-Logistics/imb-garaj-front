@@ -237,7 +237,7 @@ const BankPage = () => {
                             <span className="inline-flex items-center gap-1.5">
                                 {t("bank_page.req.tab")}
                                 {pendingCount > 0 && (
-                                    <Badge className="h-5 min-w-5 px-1.5 bg-amber-500 text-white hover:bg-amber-500">{pendingCount}</Badge>
+                                    <Badge className="h-5 min-w-5 px-1.5 bg-amber-700 text-white hover:bg-amber-700">{pendingCount}</Badge>
                                 )}
                             </span>
                         ),

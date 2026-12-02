@@ -169,7 +169,7 @@ const DocumentsPage = () => {
             count={data?.count}
             extraLeft={
                 <div className="flex items-center gap-2 shrink-0">
-                    <Switch id="doc-alert-switch" checked={onlyAlerts} onCheckedChange={toggleAlerts} />
+                    <Switch id="doc-alert-switch" aria-label={t("documents_page.expired_only")} checked={onlyAlerts} onCheckedChange={toggleAlerts} />
                     <Label htmlFor="doc-alert-switch" className="cursor-pointer text-sm">
                         {t("documents_page.expired_only")}
                     </Label>

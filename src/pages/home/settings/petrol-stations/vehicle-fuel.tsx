@@ -26,8 +26,8 @@ type VehicleFuelRow = {
 }
 
 const FUEL_CLASS: Record<FuelType, string> = {
-    methane: "bg-sky-500/10 text-sky-600 border-transparent",
-    diesel: "bg-amber-500/10 text-amber-600 border-transparent",
+    methane: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-transparent",
+    diesel: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-transparent",
 }
 
 export const unitOf = (fuel: FuelType | null) => (fuel === "diesel" ? "liter" : "m3")
