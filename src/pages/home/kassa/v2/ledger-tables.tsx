@@ -3,14 +3,32 @@ import { DataTable } from "@/components/ui/datatable"
 import { useGet } from "@/hooks/useGet"
 import { cn } from "@/lib/utils"
 import { ColumnDef } from "@tanstack/react-table"
-import { ReactNode, useMemo, useState } from "react"
+import { keepPreviousData } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { DriverExpense, KV2_DRIVERS, KV2_DRIVER_EXPENSES, LedgerRow, n, usePeriod } from "./api"
+import { paginationProps, usePaging } from "./table-utils"
 import { Money, Party, Note, DateCell } from "./table-cells"
 
 export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number }) => {
     const { t } = useTranslation()
-    const { data, isLoading } = useGet<{ balance: number; rows: LedgerRow[] }>(`${KV2_DRIVERS}/${driver}/ledger`)
+    const navigate = useNavigate()
+    const paging = usePaging()
+    // 02-PERF-61 / 08-PERF-52: daftar sahifalab olinadi; `balance` butun daftar bo'yicha keladi
+    const { data, isLoading } = useGet<{ balance: number; rows: LedgerRow[]; count?: number; total_pages?: number }>(`${KV2_DRIVERS}/${driver}/ledger`, {
+        params: { page: paging.page ?? 1, page_size: paging.page_size },
+        options: { placeholderData: keepPreviousData },
+    })
+    const firstRun = useRef(true)
+    useEffect(() => {
+        if (firstRun.current) {
+            firstRun.current = false
+            return
+        }
+        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [driver])
     const columns = useMemo<ColumnDef<LedgerRow>[]>(
         () => [
             {
@@ -34,6 +52,7 @@ export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number 
             wrapperClassName="md:h-full flex flex-col"
             tableWrapperClassName="flex-1 min-h-0 overflow-auto"
             head={head}
+            paginationProps={paginationProps(data?.total_pages)}
         />
     )
 }

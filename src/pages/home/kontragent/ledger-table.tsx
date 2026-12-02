@@ -7,6 +7,7 @@ import { useGet } from "@/hooks/useGet"
 import { cn } from "@/lib/utils"
 import axiosInstance from "@/services/axios-instance"
 import { Link } from "@tanstack/react-router"
+import { keepPreviousData } from "@tanstack/react-query"
 import { ColumnDef } from "@tanstack/react-table"
 import { format } from "date-fns"
 import { useMemo, useState } from "react"
@@ -17,7 +18,13 @@ import { CONTRAGENT_ENTRY_EDIT, EntryEditForm } from "./forms"
 
 export const useLedger = (id: number) => useGet<LedgerRow[]>(kontragentUrl(id, "ledger"))
 
-export const LedgerTable = ({ rows, loading, onlyCash = false, hideBalance = false }: { rows: LedgerRow[] | undefined; loading?: boolean; onlyCash?: boolean; hideBalance?: boolean }) => {
+// 02-PERF-152: sahifalangan daftar — filtrlar serverda, `balance` esa butun daftar bo'yicha hisoblangan holda keladi
+export type LedgerPage = { results: LedgerRow[]; count: number; total_pages: number }
+export type LedgerQuery = { page?: number; page_size?: number; dir?: string; kind?: string; from_date?: string; to_date?: string; search?: string }
+export const useLedgerPage = (id: number, params: LedgerQuery) =>
+    useGet<LedgerPage>(kontragentUrl(id, "ledger"), { params: { ...params, page: params.page ?? 1 }, options: { placeholderData: keepPreviousData } })
+
+export const LedgerTable = ({ rows, loading, onlyCash = false, hideBalance = false, totalPages }: { rows: LedgerRow[] | undefined; loading?: boolean; onlyCash?: boolean; hideBalance?: boolean; totalPages?: number }) => {
     const { t } = useTranslation()
     const refresh = useRefreshFinance()
     const data = useMemo(() => (rows ?? []).filter((r) => !onlyCash || r.kind === "cash"), [rows, onlyCash])
@@ -118,6 +125,7 @@ export const LedgerTable = ({ rows, loading, onlyCash = false, hideBalance = fal
                 loading={loading}
                 numeration
                 wrapperClassName="p-0"
+                paginationProps={totalPages ? { totalPages, paramName: "page", pageSizeParamName: "page_size" } : undefined}
                 rowAction={(row: LedgerRow) =>
                     (row.editable ?? row.is_manual) ?
                         <TableActions

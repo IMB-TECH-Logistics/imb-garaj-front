@@ -5,9 +5,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Input } from "@/components/ui/input"
 import Select from "@/components/ui/select"
 import { YearMonthRange } from "@/components/custom/year-month-range"
@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"
 import { EntryDir, Kontragent, TYPE_STYLE, kontragentUrl, num, som } from "./api"
 import { EditDeleteActions } from "./edit-actions"
 import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
-import { LedgerTable, useLedger } from "./ledger-table"
+import { LedgerTable, useLedgerPage } from "./ledger-table"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 
@@ -24,23 +24,37 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const { data: owned = [] } = useOwnedVehicles(id)
     const navigate = useNavigate()
     const { data: row, isLoading } = useGet<Kontragent>(kontragentUrl(id))
-    const { data: ledger, isLoading: ledgerLoading } = useLedger(id)
     const [dirFilter, setDirFilter] = useState("all")
     const [kindFilter, setKindFilter] = useState("all")
     const [fromDate, setFromDate] = useState("")
     const [toDate, setToDate] = useState("")
     const [query, setQuery] = useState("")
-    const filtered = dirFilter !== "all" || kindFilter !== "all" || !!fromDate || !!toDate || !!query.trim()
-    const filteredLedger = useMemo(() => {
-        const q = query.trim().toLowerCase()
-        return (ledger ?? []).filter((r) =>
-            (dirFilter === "all" || r.dir === dirFilter)
-            && (kindFilter === "all" || r.kind === kindFilter)
-            && (!fromDate || r.date.slice(0, 10) >= fromDate)
-            && (!toDate || r.date.slice(0, 10) <= toDate)
-            && (!q || (r.comment ?? "").toLowerCase().includes(q) || String(num(r.amount)).includes(q.replace(/\s/g, ""))),
-        )
-    }, [ledger, dirFilter, kindFilter, fromDate, toDate, query])
+    const [search, setSearch] = useState("")
+    useEffect(() => {
+        const timer = setTimeout(() => setSearch(query.trim()), 300)
+        return () => clearTimeout(timer)
+    }, [query])
+    const filtered = dirFilter !== "all" || kindFilter !== "all" || !!fromDate || !!toDate || !!search
+    // Filtr o'zgarsa 1-sahifaga qaytamiz (02-PERF-152: filtrlar serverda)
+    const { page, page_size } = useSearch({ strict: false }) as { page?: number; page_size?: number }
+    const firstRun = useRef(true)
+    useEffect(() => {
+        if (firstRun.current) {
+            firstRun.current = false
+            return
+        }
+        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dirFilter, kindFilter, fromDate, toDate, search])
+    const { data: ledger, isLoading: ledgerLoading } = useLedgerPage(id, {
+        page,
+        page_size,
+        dir: dirFilter === "all" ? undefined : dirFilter,
+        kind: kindFilter === "all" ? undefined : kindFilter,
+        from_date: fromDate || undefined,
+        to_date: toDate || undefined,
+        search: search || undefined,
+    })
     const { openModal: openTx } = useModal(CONTRAGENT_TX)
     const [dir, setDir] = useState<EntryDir>("in")
 
@@ -133,7 +147,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
             <Card>
                 <CardContent className="p-4 flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({filteredLedger.length})</h2>
+                        <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({ledger?.count ?? 0})</h2>
                         <Select
                             className="w-36"
                             value={dirFilter}
@@ -166,7 +180,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                         />
                         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("contragent.filter.search")} className="w-52" />
                     </div>
-                    <LedgerTable rows={filteredLedger} loading={ledgerLoading} hideBalance={filtered} />
+                    <LedgerTable rows={ledger?.results} loading={ledgerLoading} hideBalance={filtered} totalPages={ledger?.total_pages} />
                 </CardContent>
             </Card>
 
