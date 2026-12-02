@@ -373,6 +373,9 @@ export const TaxReport = ({
             >
                 <Row hint={t("fin_report.tf.i.income_total")} label={t("fin_report.tf.income_total")} value={r.income} />
                 <Row hint={t("fin_report.tf.i.bank_income")} sub label={t("fin_report.tf.bank_income")} value={c.bank_income} />
+                {num(c.cash_orders ?? "0") > 0 && (
+                    <Row hint={t("fin_report.tf.i.cash_orders")} sub label={t("fin_report.tf.cash_orders")} value={c.cash_orders} />
+                )}
                 <Row hint={t("fin_report.tf.i.cash_income_gross")} sub label={t("fin_report.tf.cash_income_gross")} value={c.cash_income_gross} />
                 <Row hint={t("fin_report.tf.i.cash_fee")}
                     sub

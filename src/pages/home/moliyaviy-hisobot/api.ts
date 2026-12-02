@@ -146,6 +146,7 @@ export type TaxCalc = Partial<
     Record<
         | "bank_income"
         | "bank_income_suggested"
+        | "cash_orders"
         | "cash_income_gross"
         | "cash_fee"
         | "cash_income"
