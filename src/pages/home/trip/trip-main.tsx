@@ -22,6 +22,8 @@ const ShiftStatisticMain = () => {
     const { getData, setData, clearKey } = useGlobalStore()
     // TripsViewSet/TripsUpdateView: apps.manager -> manager_flights_control (yozish)
     const hasControl = useHasAction("manager_flights_control")
+    // CashFlowServiceView (apps.checkout -> manager_cashflow): ruxsatsiz rolga so'rov yuborilmaydi va kartalar ko'rsatilmaydi
+    const canSeeCashflow = useHasAction(["manager_cashflow_view", "manager_cashflow_control"])
     const { openModal: openCreateModal } = useModal("create")
     const { openModal: openDeleteModal } = useModal("delete")
 
@@ -36,6 +38,7 @@ const ShiftStatisticMain = () => {
         },
     })
     const { data: cashflowData } = useGet<any>(CASHFLOW_STATISTICS, {
+        enabled: canSeeCashflow,
         params: {
             page: search.page,
             page_size: search.page_size,
@@ -71,7 +74,7 @@ const ShiftStatisticMain = () => {
 
     return (
         <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-4 mb-2">
+            {canSeeCashflow && <div className="grid grid-cols-2 gap-4 mb-2">
                 <div
                     className="relative rounded-xl p-5 overflow-hidden"
                     style={{ background: "linear-gradient(135deg, #3d1a0a 0%, #5c2a10 100%)" }}
@@ -115,7 +118,7 @@ const ShiftStatisticMain = () => {
                         </span>
                     </div>
                 </div>
-            </div>
+            </div>}
 
             <div className="flex justify-between items-center mb-3 gap-4">
                 <ParamInput

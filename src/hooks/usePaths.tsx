@@ -187,7 +187,21 @@ const GUARDED_EXTRA: Record<string, string | string[] | string[][]> = {
         ["manager_flights_view", "manager_flights_control"],
         ["monitoring_view", "monitoring_control"],
     ],
+    // RouteNorm* viewlar apps.monitoring.api.v1.route_norms -> route_norms_view/control (faqat monitoring_view yetmaydi) (GARAJ-05-UI-41)
+    "/route-norms": ["route_norms_view", "route_norms_control"],
 }
+
+// Prefiks emas, shakl bo'yicha: /trip/<reys>/<buyurtma> sahifasi ikkala tabida ham checkout/order-cashflows/ ni o'qiydi
+// (OrderCashFlowViewSet GET: manager_cashflow_* yoki accounting_*), /trip/<reys> esa faqat manager_flights.
+const GUARDED_PATTERNS: Array<[RegExp, string[][]]> = [
+    [
+        /^\/trip\/[^/]+\/[^/]+(\/|$)/,
+        [
+            ["manager_flights_view", "manager_flights_control"],
+            ["manager_cashflow_view", "manager_cashflow_control", "accounting_view", "accounting_control"],
+        ],
+    ],
+]
 
 export const usePaths = () => {
     const { pathname } = useLocation()
@@ -261,12 +275,15 @@ export const usePaths = () => {
             const extra = Object.entries(GUARDED_EXTRA).find(([path]) =>
                 matches(pathname, path),
             )
-            if (extra) {
-                const raw = extra[1]
-                const groups: string[][] =
-                    Array.isArray(raw) ?
-                        Array.isArray(raw[0]) ? (raw as string[][]) : [raw as string[]]
-                    :   [[raw]]
+            const toGroups = (raw: string | string[] | string[][]): string[][] =>
+                Array.isArray(raw) ?
+                    Array.isArray(raw[0]) ? (raw as string[][]) : [raw as string[]]
+                :   [[raw]]
+            const groups: string[][] = [
+                ...(extra ? toGroups(extra[1]) : []),
+                ...GUARDED_PATTERNS.filter(([re]) => re.test(pathname)).flatMap(([, g]) => g),
+            ]
+            if (groups.length > 0) {
                 const groupDisabled = (codes: string[]) =>
                     codes.every((c) => disabledModules?.includes(moduleOfCode(c)))
                 if (groups.some(groupDisabled)) return true
