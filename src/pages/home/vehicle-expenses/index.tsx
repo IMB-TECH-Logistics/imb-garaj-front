@@ -15,6 +15,7 @@ import { format } from "date-fns"
 import { Plus } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { OverviewState } from "../kassa/v2/overview-state"
 import AddVehicleExpenseModal, { VEHICLE_EXPENSE_MODAL, type VehicleExpense } from "./add-expense"
 
 type SelectItem = { id: number | string; name: string }
@@ -34,7 +35,7 @@ export const VehicleExpenses = () => {
 
     const { data: vehicles } = useGet<SelectItem[]>("selectable/vehicle", { params: { model_name: "vehicle" } })
     const { data: categories } = useGet<SelectItem[]>(SETTINGS_SELECTABLE_EXPENSE_CATEGORY, { params: { type: 1 } })
-    const { data, isLoading } = useGet<ListResponse<VehicleExpense> & { total?: string | number }>(VEHICLES_CASHFLOWS, {
+    const { data, isLoading, isError, error, refetch } = useGet<ListResponse<VehicleExpense> & { total?: string | number }>(VEHICLES_CASHFLOWS, {
         params: {
             vehicle: search.vehicle,
             category: search.category,
@@ -45,6 +46,8 @@ export const VehicleExpenses = () => {
         },
     })
     // Jami — backend `total` (filtrlangan butun ro'yxat, sahifadan mustaqil); GARAJ-02-BIZ-169
+    // Yuklanayotganda yoki xatoda «0 so'm» ko'rsatilmaydi (R-2)
+    const hasTotal = data?.total != null
     const total = Number(data?.total ?? 0) || 0
 
     const columns = useMemo<ColumnDef<VehicleExpense>[]>(
@@ -90,8 +93,14 @@ export const VehicleExpenses = () => {
                         <div className="flex items-center gap-3">
                             <h1 className="text-lg font-semibold">{t("nav.vehicle_expenses")}</h1>
                             <span className="text-sm text-muted-foreground">
-                                {t("fin.vehicle_expenses.total")}: <b className="tabular-nums text-foreground" data-testid="vehicle-cashflows-total">{formatMoney(total)} {t("page.som")}</b>
+                                {t("fin.vehicle_expenses.total")}:{" "}
+                                {hasTotal ?
+                                    <b className="tabular-nums text-foreground" data-testid="vehicle-cashflows-total">{formatMoney(total)} {t("page.som")}</b>
+                                :   <b className="text-foreground" data-testid="vehicle-cashflows-total-pending">—</b>}
                             </span>
+                            {isError && !data && (
+                                <OverviewState bare error status={(error as any)?.response?.status} onRetry={() => refetch()} />
+                            )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                             <ParamCombobox paramName="vehicle" label={t("form.truck_number")} options={vehicles ?? []} valueKey="id" labelKey="name" addButtonProps={filterButtonProps} />
