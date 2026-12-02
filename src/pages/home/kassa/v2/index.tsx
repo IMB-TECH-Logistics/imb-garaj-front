@@ -15,7 +15,7 @@ import {
     n,
     Paged,
     STATUS,
-    useAllPeriodTx,
+    useTxTabCount,
     useAllRequests,
     useKassaRoles,
     useOverview,
@@ -46,16 +46,13 @@ const KassaV2 = () => {
     useEffect(() => {
         if (tripsForbidden && view === "trips") setView("kassa")
     }, [tripsForbidden, view])
-    // Barcha sahifalarni faqat «Tranzaksiyalar» yorlig'i ochiq bo'lganda yuklaymiz (GARAJ-02-PERF-150)
-    const txAll = useAllPeriodTx(period, view === "kassa")
+    // Yorlik soni: jadvalning o'zi sahifalanadi; son uchun faqat `count` va aylanma yozuvlari yuklanadi (GARAJ-02-PERF-150)
+    const txCountBase = useTxTabCount(period, view === "kassa")
     const reqData = useAllRequests()
     const txCount = useMemo(() => {
-        if (!txAll) return undefined
-        const closes = new Set(txAll.filter((t) => t.close).map((t) => t.close!.id))
-        const plain = txAll.filter((t) => !t.close).length
-        const reqs = looseRequests(reqData?.results, tripsData?.request_ids).length
-        return plain + closes.size + reqs
-    }, [txAll, reqData, tripsData])
+        if (txCountBase === undefined) return undefined
+        return txCountBase + looseRequests(reqData?.results, tripsData?.request_ids).length
+    }, [txCountBase, reqData, tripsData])
     const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.count, kassa: txCount }
     const { data: ov, isError: ovError, error: ovErr, refetch: refetchOv } = useOverview()
     const sm = ov?.summary

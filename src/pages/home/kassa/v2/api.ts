@@ -271,14 +271,19 @@ export const useRefreshKassa = () => {
         })
 }
 
-// Backend sahifani 1000 qatorga kesadi (HeavyListPagination), shuning uchun davr tranzaksiyalari
-// bitta so'rovga sig'masligi mumkin: 1-sahifa (total_pages bilan) + qolgan sahifalar. Hammasi
-// kelmaguncha `undefined` qaytadi (yorliqda noto'liq son ko'rinmasin).
+// Backend sahifani 1000 qatorga kesadi (HeavyListPagination).
 const TX_PAGE_SIZE = 1000
 
-// `enabled=false` bo'lsa hech narsa yuklanmaydi (faqat tranzaksiyalar yorlig'i ochiq bo'lganda kerak — GARAJ-02-PERF-150).
-export const useAllPeriodTx = (period: { from_date?: string; to_date?: string }, enabled = true): KassaTx[] | undefined => {
-    const params = { ...period, page_size: TX_PAGE_SIZE }
+/**
+ * «Tranzaksiyalar» yorlig'idagi son uchun davr tranzaksiyalarining HAMMASINI yuklamaymiz (72 500 yozuvda 74 so'rov, ~46 s).
+ * Jadvalning o'zi serverdan sahifalab oladi. Son = server `count` − (aylanma yozuvlari) + (aylanmalar soni):
+ * aylanma qatorlari jadvalda bittaga birlashtiriladi (mergeCloses), shuning uchun faqat `kind=yopish` yozuvlari
+ * (barcha tranzaksiyaning kichik qismi) yuklanadi. Natija avvalgi hisob (oddiy + aylanmalar) bilan aynan teng.
+ * `enabled=false` bo'lsa hech narsa yuklanmaydi (faqat tranzaksiyalar yorlig'i ochiq bo'lganda kerak — GARAJ-02-PERF-150).
+ */
+export const useTxTabCount = (period: { from_date?: string; to_date?: string }, enabled = true): number | undefined => {
+    const { data: total } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params: { ...period, page_size: 1 }, enabled })
+    const params = { ...period, kind: "yopish", page_size: TX_PAGE_SIZE }
     const { data: first } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params, enabled })
     const extraPages = enabled ? Math.max((first?.total_pages ?? 1) - 1, 0) : 0
     const rest = useQueries({
@@ -293,8 +298,10 @@ export const useAllPeriodTx = (period: { from_date?: string; to_date?: string },
         }),
         combine: (results) => (results.every((r) => r.data) ? results.flatMap((r) => r.data!.results) : undefined),
     })
-    if (!enabled || !first || !rest) return undefined
-    return [...first.results, ...rest]
+    if (!enabled || !total || !first || !rest) return undefined
+    const closed = [...first.results, ...rest].filter((t) => t.close)
+    const closes = new Set(closed.map((t) => t.close!.id))
+    return (total.count ?? 0) - closed.length + closes.size
 }
 
 const REQ_PAGE_SIZE = 1000
