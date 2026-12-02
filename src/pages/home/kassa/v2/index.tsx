@@ -1,7 +1,6 @@
 import Modal from "@/components/custom/modal"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { useTranslation } from "react-i18next"
 import { ArrowDownCircle, ArrowUpCircle } from "lucide-react"
@@ -12,7 +11,6 @@ import {
     KassaTx,
     KIND_DIR,
     KV2_REQUESTS,
-    KV2_TRIPS,
     looseRequests,
     n,
     Paged,
@@ -21,6 +19,7 @@ import {
     useAllRequests,
     useKassaRoles,
     useOverview,
+    useTripSummary,
     usePeriod,
 } from "./api"
 import { CloseTripModal, DeleteIncomeModal, IncomeModal, M, PayModal, RejectModal, RequestModal, ReverseModal } from "./modals"
@@ -41,7 +40,7 @@ const KassaV2 = () => {
     const { cashier } = useKassaRoles()
     const period = usePeriod()
     const { from_date } = period
-    const { data: tripsData, error: tripsErr } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
+    const { data: tripsData, error: tripsErr } = useTripSummary()
     const tripsForbidden = isForbidden(tripsErr)
     const [view, setView] = useState<View>("trips")
     useEffect(() => {
@@ -54,10 +53,10 @@ const KassaV2 = () => {
         if (!txAll) return undefined
         const closes = new Set(txAll.filter((t) => t.close).map((t) => t.close!.id))
         const plain = txAll.filter((t) => !t.close).length
-        const reqs = looseRequests(reqData?.results, tripsData).length
+        const reqs = looseRequests(reqData?.results, tripsData?.request_ids).length
         return plain + closes.size + reqs
     }, [txAll, reqData, tripsData])
-    const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.length, kassa: txCount }
+    const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.count, kassa: txCount }
     const { data: ov, isError: ovError, error: ovErr, refetch: refetchOv } = useOverview()
     const sm = ov?.summary
     const [group, setGroup] = useState<string | null>(null)

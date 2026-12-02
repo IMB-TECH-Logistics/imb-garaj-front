@@ -20,12 +20,11 @@ import {
     KassaRequest,
     KassaTx,
     KIND_DIR,
-    KassaTrip,
     KV2_REQUESTS,
     KV2_TRANSACTIONS,
-    KV2_TRIPS,
     VEHICLES_LIST,
     looseRequests,
+    useTripSummary,
     Paged,
     n,
     STATUS,
@@ -84,8 +83,8 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     const vst = useVstFinance()
     const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle
     const reqData = useAllRequests()
-    const { data: tripsData } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
-    const reqs = useMemo(() => looseRequests(reqData?.results, tripsData), [reqData, tripsData])
+    const { data: tripsData } = useTripSummary()
+    const reqs = useMemo(() => looseRequests(reqData?.results, tripsData?.request_ids), [reqData, tripsData])
     const pendingCount = reqs.filter((q) => q.status === STATUS.PENDING).length
     const { mutate: post, isPending } = useKassaPost()
     const act = (url: string, ok: string) =>

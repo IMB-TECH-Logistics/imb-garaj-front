@@ -11,14 +11,13 @@ import {
     EXPENSE_TYPE_LABEL_KEY,
     ExpenseType,
     KassaRequest,
-    KassaTrip,
     KIND_LABEL_KEY,
     KV2_REQUESTS,
-    KV2_TRIPS,
     n,
     RequestKind,
     STATUS,
     useKassaPost,
+    useTripSummary,
     VEHICLES_LIST,
     WAREHOUSES,
 } from "./api"
@@ -47,7 +46,9 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
     ]
     const { closeModal, isOpen } = useModal(M.request)
     const post = useKassaPost(closeModal)
-    const { data: trips } = useGet<KassaTrip[]>(KV2_TRIPS, { enabled: isOpen })
+    // To'liq aylanmalar ro'yxati o'rniga yengil `trips/summary/?open=1` (faqat yo'lda / avans kutilayotgan aylanmalar + tahrirlanayotgan so'rov aylanmasi)
+    const { data: tripSummary } = useTripSummary({ period: false, open: true, include: editing?.trip, enabled: isOpen })
+    const trips = tripSummary?.open
     const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
         params: { page_size: 10000 },
         enabled: isOpen,

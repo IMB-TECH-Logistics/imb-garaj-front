@@ -8,8 +8,10 @@ import { useModal } from "@/hooks/useModal"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { ColumnDef } from "@tanstack/react-table"
+import { keepPreviousData } from "@tanstack/react-query"
+import { useNavigate } from "@tanstack/react-router"
 import { Check, RotateCcw, X } from "lucide-react"
-import { ReactNode, useEffect, useMemo, useState } from "react"
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import {
@@ -21,24 +23,18 @@ import {
     KV2_TRIPS,
     money,
     n,
+    Paged,
     STATUS,
     TripStatus,
     useKassaPost,
     useKassaRoles,
     usePeriod,
+    useTripSummary,
 } from "./api"
+import { paginationProps, usePaging } from "./table-utils"
 import { Money, Head, Part } from "./table-cells"
 import { KassaRow, requestRow, tripPeriod, advanceFrom } from "./kassa-rows"
 import { DETAIL_MODAL, TRIP_EXP_MODAL, TripExpensesModal, CloseDetailModal } from "./close-detail-modal"
-
-const STATUS_ORDER: Record<string, number> = {
-    avans_kutilmoqda: 0,
-    avans_rad_etildi: 1,
-    yopilmoqda: 2,
-    rad_etildi: 3,
-    yolda: 4,
-    yopildi: 5,
-}
 
 const TRIP_STATUS: Record<TripStatus, [string, "orange" | "default" | "secondary" | "destructive"]> = {
     avans_kutilmoqda: ["fin.kv2.trip_st_advance_pending", "orange"],
@@ -74,18 +70,30 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
     const { cashier } = useKassaRoles()
     const wideTable = useMinWidth(1024)
     const period = usePeriod()
-    const { data, isLoading } = useGet<KassaTrip[]>(KV2_TRIPS, { params: period })
+    const navigate = useNavigate()
+    const paging = usePaging()
     const [plate, setPlate] = useState<string | null>(null)
-    const plates = useMemo(
-        () => [...new Set((data ?? []).map((tr) => tr.plate).filter((v): v is string => !!v))].sort().map((v) => ({ id: v, name: v })),
-        [data],
-    )
-    const trips = useMemo(
-        () => (data ?? [])
-            .filter((tr) => !plate || tr.plate === plate)
-            .sort((a, b) => (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9)),
-        [data, plate],
-    )
+    // 02-PERF-61 / 08-PERF-52: jadval sahifalab olinadi; holat tartibi va mashina filtri serverda
+    const { data, isLoading } = useGet<Paged<KassaTrip>>(KV2_TRIPS, {
+        params: { ...period, page: paging.page ?? 1, page_size: paging.page_size, ordering: "status", plate: plate ?? undefined },
+        options: { placeholderData: keepPreviousData },
+    })
+    const { data: summary } = useTripSummary()
+    const plates = useMemo(() => (summary?.plates ?? []).map((v) => ({ id: v, name: v })), [summary?.plates])
+    const trips = data?.results
+    // Davr yoki mashina filtri o'zgarsa 1-sahifaga qaytamiz (birinchi yuklanish va davr URL ga birinchi marta yozilishi — emas:
+    // `?page=2` havolasi saqlanadi)
+    const filterKey = `${plate ?? ""}|${period.from_date ?? ""}|${period.to_date ?? ""}`
+    const prevKey = useRef(filterKey)
+    useEffect(() => {
+        const prev = prevKey.current
+        prevKey.current = filterKey
+        const [prevPlate, prevFrom, prevTo] = prev.split("|")
+        // faqat davr birinchi marta URL ga yozilgan bo'lsa (bo'sh -> qiymat) sahifa saqlanadi
+        if (prev === filterKey || (prevPlate === (plate ?? "") && prevFrom === "" && prevTo === "")) return
+        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [filterKey])
     const { mutate: postReq, isPending: posting } = useKassaPost()
     const unreject = (q: KassaRequest) =>
         postReq(`${KV2_REQUESTS}/${q.id}/unreject`, {}, {
@@ -214,6 +222,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
             loading={isLoading}
             columns={columns}
             data={trips}
+            paginationProps={paginationProps(data?.total_pages)}
             onRowClick={(tr: KassaTrip) => openDetail(tr)}
             stickyActions={wideTable}
             wrapperClassName="md:h-full flex flex-col"
