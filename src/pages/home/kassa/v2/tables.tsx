@@ -23,12 +23,11 @@ import {
     KV2_REQUESTS,
     KV2_TRANSACTIONS,
     VEHICLES_LIST,
-    looseRequests,
-    useTripSummary,
+    useLooseRequests,
+    LOOSE_PAGE_SIZE,
     Paged,
     n,
     STATUS,
-    useAllRequests,
     useKassaPost,
     useKassaRoles,
     usePeriod,
@@ -36,7 +35,7 @@ import {
 import { Money, Party, DateCell, Head, Filter, KindWithFrom } from "./table-cells"
 import { EXCEL_MODAL, ExcelModal } from "./excel-modal"
 import { usePaging, paginationProps } from "./table-utils"
-import { KassaRow, requestRow, kindFilters, requestKindFilter, mergeCloses, advanceFrom } from "./kassa-rows"
+import { KassaRow, requestRow, kindFilters, requestKindFilter, requestKindsFor, mergeCloses, advanceFrom } from "./kassa-rows"
 import { DETAIL_MODAL, CloseDetailModal } from "./close-detail-modal"
 export { CloseLines } from "./table-cells"
 export { RequestsTable } from "./requests-table"
@@ -96,15 +95,20 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     }, [filterKey])
     const vst = useVstFinance()
     const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle
-    const reqData = useAllRequests()
-    const { data: tripsData } = useTripSummary()
-    const reqs = useMemo(() => looseRequests(reqData?.results, tripsData?.request_ids), [reqData, tripsData])
-    const pendingCount = reqs.filter((q) => q.status === STATUS.PENDING).length
+    // "Erkin" so'rovlar serverda sahifalanadi: filtrsiz so'rov (son va kutilayotganlar soni; yorliq bilan bir xil kalit) + filtrlangan qatorlar
+    // «Yana» bosilgan sahifalar soni filtr (tur/yo'nalish/guruh) o'zgarganda darhol 1 ga qaytadi (ortiqcha so'rovsiz)
+    const looseKey = `${group ?? ""}|${dir}|${kindF}`
+    const [more, setMore] = useState({ key: looseKey, pages: 1 })
+    const loosePages = more.key === looseKey ? more.pages : 1
+    const { pendingCount: pendingTotal } = useLooseRequests()
+    const loose = useLooseRequests({ kinds: group ? [] : requestKindsFor(kindF, dir), pages: loosePages })
+    const reqs = loose.rows
+    const pendingCount = pendingTotal ?? 0
     const { mutate: post, isPending } = useKassaPost()
     const act = (url: string, ok: string) =>
         post(url, {}, { onSuccess: () => toast.success(ok), onError: (e: unknown) => toast.error(errorText(e)) })
     const rows = useMemo<KassaRow[]>(() => {
-        const pend = group ? [] : reqs
+        const pend = group ? [] : (reqs ?? [])
             .filter((q) => kindF === "all" || requestKindFilter(q) === kindF)
             .map(requestRow)
             .filter((r) => dir === "all" || r.dir === dir)
@@ -258,7 +262,11 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                             {groupLabel}
                             <X size={12} />
                         </Badge>
-                    )}{!!pendingCount && <Badge variant="orange">{t("fin.kv2.pending_n", { count: pendingCount })}</Badge>}</>}
+                    )}{!!pendingCount && <Badge variant="orange">{t("fin.kv2.pending_n", { count: pendingCount })}</Badge>}{loose.hasMore && (
+                        <Button size="sm" variant="outline" onClick={() => setMore({ key: looseKey, pages: loosePages + 1 })}>
+                            {t("fin.kv2.requests_more", { defaultValue: "Yana {{count}} ta so'rov", count: Math.min(LOOSE_PAGE_SIZE, (loose.count ?? 0) - (reqs?.length ?? 0)) })} ({(loose.count ?? 0) - (reqs?.length ?? 0)})
+                        </Button>
+                    )}</>}
                     right={<>
                         {byVehicle && (
                             <Combobox

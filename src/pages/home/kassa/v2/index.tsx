@@ -5,19 +5,18 @@ import { useModal } from "@/hooks/useModal"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import {
     KassaRequest,
     KassaTrip,
     KassaTx,
     KIND_DIR,
     KV2_REQUESTS,
-    looseRequests,
     n,
     Paged,
     STATUS,
     useTxTabCount,
-    useAllRequests,
+    useLooseRequests,
     useKassaRoles,
     useOverview,
     useTripSummary,
@@ -52,11 +51,8 @@ const KassaV2 = () => {
     }, [tripsForbidden, view])
     // Yorlik soni: jadvalning o'zi sahifalanadi; son uchun faqat `count` va aylanma yozuvlari yuklanadi (GARAJ-02-PERF-150)
     const txCountBase = useTxTabCount(period, view === "kassa")
-    const reqData = useAllRequests()
-    const txCount = useMemo(() => {
-        if (txCountBase === undefined) return undefined
-        return txCountBase + looseRequests(reqData?.results, tripsData?.request_ids).length
-    }, [txCountBase, reqData, tripsData])
+    const { count: looseCount } = useLooseRequests()
+    const txCount = txCountBase === undefined || looseCount === undefined ? undefined : txCountBase + looseCount
     const counts: Partial<Record<View, number | undefined>> = { trips: tripsData?.count, kassa: txCount }
     const { data: ov, isError: ovError, error: ovErr, refetch: refetchOv } = useOverview()
     const sm = ov?.summary
