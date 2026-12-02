@@ -9,7 +9,8 @@ import axiosInstance from "@/services/axios-instance"
 import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { FileSpreadsheet } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { newIdempotencyKey, withIdempotencyKey } from "@/lib/idempotency"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { useKontragents } from "@/pages/home/kontragent/api"
@@ -143,6 +144,7 @@ const BankImportModal = ({ refetchKeys }: { refetchKeys: string[] }) => {
     const fresh = lines.filter((l) => !l.duplicate)
     const toSave = fresh.filter((l) => choices[l.key]?.action !== "skip")
 
+    const idemKey = useRef<{ sig: string; key: string } | null>(null)
     const submit = async () => {
         if (!file) return
         setSaving(true)
@@ -153,7 +155,11 @@ const BankImportModal = ({ refetchKeys }: { refetchKeys: string[] }) => {
                 "choices",
                 JSON.stringify(toSave.map((l) => ({ key: l.key, ...choices[l.key] }))),
             )
-            const { data } = await axiosInstance.post(CONFIRM_URL, form)
+            // bir yuborish = bitta kalit; fayl/tanlov o'zgarsa yangi kalit (aks holda server 422 beradi)
+            const sig = `${file.name}:${file.size}:${form.get("choices")}`
+            if (idemKey.current?.sig !== sig) idemKey.current = { sig, key: newIdempotencyKey() }
+            const { data } = await axiosInstance.post(CONFIRM_URL, form, withIdempotencyKey({}, idemKey.current.key))
+            idemKey.current = null
             const total = Object.values(data.created as Record<string, number>).reduce((a, b) => a + b, 0)
             toast.success(t("bank_page.import.saved", { count: total }))
             refetchKeys.forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }))

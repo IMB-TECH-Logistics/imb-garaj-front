@@ -7,6 +7,11 @@ import {
 } from "@tanstack/react-query"
 import { AxiosRequestConfig } from "axios"
 import { useRef } from "react"
+import {
+    isIdempotentUrl,
+    newIdempotencyKey,
+    withIdempotencyKey,
+} from "@/lib/idempotency"
 
 /**
  * S-E3-02: bir xil so'rov (yo'l + tana) javobi kelmasidan qayta yuborilmaydi.
@@ -51,9 +56,26 @@ export const usePost = <P = any, D = any>(
 ) => {
     const { scope } = useTenantRequest("")
     const inFlight = useRef(new Map<string, Promise<D>>())
+    // Idempotency-Key: bitta forma yuborishi = bitta kalit. Xato/uzilishdan keyingi qayta urinish
+    // (bir xil yo'l + tana) o'sha kalit bilan ketadi; muvaffaqiyatdan keyin kalit unutiladi.
+    const idemKeys = useRef(new Map<string, string>())
     const mutation = useMutation<D, any, { url: string; payload: P }>({
-        mutationFn: ({ url, payload }) =>
-            postRequest(url, payload, withWriteTenant(url, scope, config)),
+        mutationFn: ({ url, payload }) => {
+            const base = withWriteTenant(url, scope, config)
+            if (!isIdempotentUrl(url)) return postRequest(url, payload, base)
+            const sk = submitKey(url, payload)
+            let key = idemKeys.current.get(sk)
+            if (!key) {
+                key = newIdempotencyKey()
+                idemKeys.current.set(sk, key)
+            }
+            return postRequest(url, payload, withIdempotencyKey(base, key)).then(
+                (data) => {
+                    idemKeys.current.delete(sk)
+                    return data
+                },
+            )
+        },
         ...(options || {}),
     })
     const release = (key: string) => () => {
