@@ -1531,6 +1531,8 @@
             "excel_failed": "Excel faylni yuklab bo'lmadi. Qayta urinib ko'ring",
             "select_tenant_first": "Avval tenantni tanlang",
             "forbidden_desc": "Bu amal uchun rolingizda ruxsat yo‘q. Administratorga murojaat qiling.",
+            "partial_result_title": "Natija to‘liq emas",
+            "partial_result_desc": "Ba’zi firmalar javob bermadi: {{tenants}}. Ko‘rsatilgan ma’lumot to‘liq bo‘lmasligi mumkin.",
             "image_compress": "Rasm hajmini kichraytirishda muammo yuzaga keldi. Qayta urinib ko'ring yoki kichkina hajmli rasm yuklang!",
             "ws_error": "WebSocket xatosi yuz berdi",
             "ws_failed": "WebSocket ulanishi bir necha urinishdan keyin ham amalga oshmadi",

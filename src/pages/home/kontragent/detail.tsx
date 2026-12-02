@@ -23,7 +23,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
     const { data: owned = [] } = useOwnedVehicles(id)
     const navigate = useNavigate()
-    const { data: row, isLoading } = useGet<Kontragent>(kontragentUrl(id))
+    const { data: row, isLoading, refetch: refetchRow } = useGet<Kontragent>(kontragentUrl(id))
     const [dirFilter, setDirFilter] = useState("all")
     const [kindFilter, setKindFilter] = useState("all")
     const [fromDate, setFromDate] = useState("")
@@ -103,6 +103,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     <Button
                         onClick={() => {
                             setDir("out")
+                            // chiqim limiti keshdagi (5 daqiqa) balansdan emas, modal ochilganda yangilanadi (BIZ-170/91)
+                            void refetchRow()
                             openTx()
                         }}
                     >
@@ -189,7 +191,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     key={dir}
                     contragentId={id}
                     dir={dir}
-                    max={dir === "out" && (row.type === "investor" || row.type === "supplier") ? Math.max(balance, 0) : undefined}
+                    max={dir === "out" && (row.type === "investor" || row.type === "supplier") ? Math.max(balance - num(row.pending), 0) : undefined}
                 />
             </Modal>
         </div>
