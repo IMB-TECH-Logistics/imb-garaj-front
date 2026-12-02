@@ -169,7 +169,8 @@ const matches = (pathname: string, path: string) =>
     pathname === path || pathname.startsWith(path + "/")
 
 // Menyuda yo'q yo'llar: kalitlardan biri bo'lsa ochiladi (backend permission_codes GET bilan bir xil).
-const GUARDED_EXTRA: Record<string, string | string[]> = {
+// Qiymat: bitta kalit | kalitlardan biri | [[guruh1], [guruh2]] — HAR guruhdan kamida bittasi kerak.
+const GUARDED_EXTRA: Record<string, string | string[] | string[][]> = {
     "/trip": "manager_flights_view",
     "/orders": "manager_flights_view",
     "/dashboard": "financial_result_view",
@@ -180,8 +181,12 @@ const GUARDED_EXTRA: Record<string, string | string[]> = {
     "/units": "warehouse_view",
     // VehicleCashFlowViewSet (apps.checkout -> manager_cashflow) + selectable/vehicle, selectable/expense-category (_KASSA_MODULES)
     "/vehicle-expenses": ["manager_cashflow_view", "manager_cashflow_control"],
-    // /manager/trips/<id>/ (apps.manager -> manager_flights)
-    "/monitoring/trips": ["manager_flights_view", "manager_flights_control"],
+    // Sahifa ikki manba o'qiydi: /manager/trips/<id>/ (manager_flights) va /monitoring/trips/<id>/track/ (monitoring) —
+    // ikkalasidan ruxsat kerak, aks holda bittasi 403 beradi (GARAJ-YANGI-D1).
+    "/monitoring/trips": [
+        ["manager_flights_view", "manager_flights_control"],
+        ["monitoring_view", "monitoring_control"],
+    ],
 }
 
 export const usePaths = () => {
@@ -257,9 +262,17 @@ export const usePaths = () => {
                 matches(pathname, path),
             )
             if (extra) {
-                const codes = Array.isArray(extra[1]) ? extra[1] : [extra[1]]
-                if (codes.every((c) => disabledModules?.includes(moduleOfCode(c)))) return true
-                if (!isSuperuser) return !codes.some((c) => safeActions.includes(c))
+                const raw = extra[1]
+                const groups: string[][] =
+                    Array.isArray(raw) ?
+                        Array.isArray(raw[0]) ? (raw as string[][]) : [raw as string[]]
+                    :   [[raw]]
+                const groupDisabled = (codes: string[]) =>
+                    codes.every((c) => disabledModules?.includes(moduleOfCode(c)))
+                if (groups.some(groupDisabled)) return true
+                if (!isSuperuser) {
+                    return groups.some((codes) => !codes.some((c) => safeActions.includes(c)))
+                }
             }
 
             if (allowedPaths.some((path) => matches(pathname, path))) return false
