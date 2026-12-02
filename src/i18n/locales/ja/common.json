@@ -3480,7 +3480,6 @@
         "orders": "運行",
         "km": "走行距離 (km)",
         "working_days": "稼働日数",
-        "idle_days": "停止日数",
         "revenue": "売上",
         "all_months": "すべて",
         "cost_title": "費用内訳",
