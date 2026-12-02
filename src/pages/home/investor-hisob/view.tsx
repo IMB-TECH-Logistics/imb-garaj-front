@@ -56,7 +56,7 @@ export const InvestorView = ({ name, info, rows }: Props) => {
 
             <Card className="min-w-0">
                 <CardContent className="p-0 overflow-x-auto">
-                    <table className="w-full min-w-[680px]">
+                    <table className="w-full min-w-[920px]">
                         <thead className="border-b bg-muted/50">
                             <tr>
                                 <th className={th}>{t("investor_hisob.month")}</th>
@@ -65,6 +65,8 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                 <th className={th}>{t("investor_hisob.income")}</th>
                                 <th className={th}>{t("investor_hisob.expense")}</th>
                                 <th className={th}>{t("investor_hisob.profit")}</th>
+                                <th className={th}>{t("investor_hisob.paid", { name })}</th>
+                                <th className={th}>{t("investor_hisob.left")}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y">
@@ -78,11 +80,13 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                     <Cell value={r.income} />
                                     <Cell value={r.expense} />
                                     <Cell value={r.profit} strong />
+                                    <Cell value={r.paid} />
+                                    <Cell value={r.left} strong />
                                 </tr>
                             ))}
                             {!rows.length && (
                                 <tr>
-                                    <td colSpan={6} className="p-6 text-center text-sm text-muted-foreground">{t("investor_hisob.empty")}</td>
+                                    <td colSpan={8} className="p-6 text-center text-sm text-muted-foreground">{t("investor_hisob.empty")}</td>
                                 </tr>
                             )}
                         </tbody>
@@ -95,44 +99,14 @@ export const InvestorView = ({ name, info, rows }: Props) => {
                                     <Cell value={sum.income} strong />
                                     <Cell value={sum.expense} strong />
                                     <Cell value={sum.profit} strong />
+                                    <Cell value={sum.paid} strong />
+                                    <Cell value={sum.left} strong />
                                 </tr>
                             </tfoot>
                         )}
                     </table>
                 </CardContent>
             </Card>
-
-            {!!rows.length && (
-                <Card className="min-w-0">
-                    <CardContent className="p-0 overflow-x-auto">
-                        <table className="w-full min-w-[420px]">
-                            <thead className="border-b bg-muted/50">
-                                <tr>
-                                    <th className={th}>{t("investor_hisob.month")}</th>
-                                    <th className={th}>{t("investor_hisob.paid", { name })}</th>
-                                    <th className={th}>{t("investor_hisob.left")}</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y">
-                                {rows.map((r) => (
-                                    <tr key={r.month} className="h-12">
-                                        <td className={cn(td, "font-medium")}>{label(r.month)}</td>
-                                        <Cell value={r.paid} />
-                                        <Cell value={r.left} strong />
-                                    </tr>
-                                ))}
-                            </tbody>
-                            <tfoot className="border-t bg-muted/50">
-                                <tr>
-                                    <td className={cn(td, "font-semibold")}>{t("investor_hisob.total")}</td>
-                                    <Cell value={sum.paid} strong />
-                                    <Cell value={sum.left} strong />
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </CardContent>
-                </Card>
-            )}
 
             {!!rows.length && (
                 <Card>

@@ -66,13 +66,13 @@ export const VehiclesTable = ({ rows }: { rows: NonNullable<InvestorSummary["veh
     const lines = plates.map((plate) => {
         const own = shown.filter((r) => r.plate === plate)
         const sum = (f: (r: (typeof rows)[number]) => number) => own.reduce((a, r) => a + f(r), 0)
-        return { name: plate, values: [sum((r) => r.orders), sum((r) => num(r.km)), sum((r) => r.working_days), sum((r) => r.idle_days), sum((r) => num(r.income)), sum((r) => num(r.expense)), sum((r) => num(r.rent)), sum((r) => num(r.net))] }
+        return { name: plate, values: [sum((r) => r.orders), sum((r) => num(r.km)), sum((r) => r.working_days), sum((r) => num(r.income)), sum((r) => num(r.expense)), sum((r) => num(r.rent)), sum((r) => num(r.net))] }
     })
     const period = month === "all" ? `${label(months[0])} – ${label(months[months.length - 1])}` : label(month)
     return (
         <SumTable
             title={`${t("investor_hisob.vehicles_title")} · ${period}`}
-            head={[t("investor_hisob.vehicle"), t("investor_hisob.orders"), t("investor_hisob.km"), t("investor_hisob.working_days"), t("investor_hisob.idle_days"), t("investor_hisob.revenue"), t("investor_hisob.expense"), t("investor_hisob.rent"), t("investor_hisob.profit")]}
+            head={[t("investor_hisob.vehicle"), t("investor_hisob.orders"), t("investor_hisob.km"), t("investor_hisob.working_days"), t("investor_hisob.revenue"), t("investor_hisob.expense"), t("investor_hisob.rent"), t("investor_hisob.profit")]}
             lines={lines}
             action={
                 <select

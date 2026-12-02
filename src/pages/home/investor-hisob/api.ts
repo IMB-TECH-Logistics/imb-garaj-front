@@ -30,5 +30,5 @@ export type InvestorSummary = {
         firm_share: Money
         firm_amount: Money
     }[]
-    vehicles?: { month: string; vehicle: number; plate: string; orders: number; km: Money; working_days: number; idle_days: number; income: Money; expense: Money; rent: Money; net: Money }[]
+    vehicles?: { month: string; vehicle: number; plate: string; orders: number; km: Money; working_days: number; income: Money; expense: Money; rent: Money; net: Money }[]
 }
