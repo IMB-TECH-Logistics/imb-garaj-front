@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { amountText, num } from "@/pages/home/kontragent/api"
+import { pct } from "@/pages/home/investors"
 import { ReactNode, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { InvestorSummary } from "./api"
@@ -9,7 +10,7 @@ import { useMonthLabel } from "./view"
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
 const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
 
-type Line = { name: string; values: number[] }
+type Line = { name: string; values: number[]; notes?: Record<number, string> }
 
 const SumTable = ({ title, head, lines, action }: { title: string; head: string[]; lines: Line[]; action?: ReactNode }) => {
     const { t } = useTranslation()
@@ -31,7 +32,10 @@ const SumTable = ({ title, head, lines, action }: { title: string; head: string[
                             <tr key={l.name}>
                                 <td className={cn(td, "font-medium")}>{l.name}</td>
                                 {l.values.map((v, i) => (
-                                    <td key={i} className={cn(td, v < 0 && "text-destructive", i === l.values.length - 1 && "font-semibold")}>{cell(v)}</td>
+                                    <td key={i} className={cn(td, v < 0 && "text-destructive", i === l.values.length - 1 && "font-semibold")}>
+                                        {cell(v)}
+                                        {l.notes?.[i] && <span className="ml-1.5 text-xs font-normal text-muted-foreground">{l.notes[i]}</span>}
+                                    </td>
                                 ))}
                             </tr>
                         ))}
@@ -105,8 +109,8 @@ export const CompanyTable = ({ rows, name }: { rows: CompanyRows; name: string }
     return (
         <SumTable
             title={t("investor_hisob.company_title")}
-            head={[t("investor_hisob.month"), t("investor_hisob.revenue"), t("investor_hisob.expense"), t("investor_hisob.rent"), t("investor_hisob.profit"), name, t("investor_hisob.firm_part")]}
-            lines={rows.map((r) => ({ name: label(r.month), values: [num(r.income), num(r.costs.total), num(r.rent), num(r.net), num(r.dividend), num(r.firm_amount)] }))}
+            head={[t("investor_hisob.month"), t("investor_hisob.revenue"), t("investor_hisob.expense"), t("investor_hisob.rent"), t("investor_hisob.profit"), name, t("investor_hisob.other_owners"), t("investor_hisob.firm_part")]}
+            lines={rows.map((r) => ({ name: label(r.month), values: [num(r.income), num(r.costs.total), num(r.rent), num(r.net), num(r.dividend), num(r.net) - num(r.dividend) - num(r.firm_amount), num(r.firm_amount)], notes: { 4: pct(num(r.pct)), 5: pct(100 - num(r.pct) - num(r.firm_share)), 6: pct(num(r.firm_share)) } }))}
         />
     )
 }

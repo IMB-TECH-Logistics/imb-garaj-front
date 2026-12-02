@@ -23,7 +23,8 @@ const InvestorHisob = () => {
     const vehicleUzs = num(investment.vehicle_uzs)
     const invested = vehicleUzs + num(investment.cash)
     const perMonth = rows.length ? sum.profit / rows.length : 0
-    const monthsLeft = invested > sum.paid && perMonth > 0 ? Math.ceil((invested - sum.paid) / perMonth) : null
+    const priced = vehicleUzs > 0 || investment.vehicle_count === 0
+    const monthsLeft = priced && invested > sum.paid && perMonth > 0 ? Math.ceil((invested - sum.paid) / perMonth) : null
     const none = t("investor_hisob.not_set")
 
     return (
@@ -46,7 +47,7 @@ const InvestorHisob = () => {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <StatCard label={t("investor_hisob.invested")} value={invested ? som(invested) : none} />
                 <StatCard label={t("investor_hisob.returned")} value={som(sum.paid)} />
-                <StatCard label={t("investor_hisob.returned_share")} value={invested ? pct((sum.paid / invested) * 100) : "—"} />
+                <StatCard label={t("investor_hisob.returned_share")} value={priced && invested ? pct((sum.paid / invested) * 100) : "—"} />
                 <StatCard
                     label={t("investor_hisob.payback")}
                     value={monthsLeft === null ? "—" : t("investor_hisob.months_left", { count: monthsLeft })}
