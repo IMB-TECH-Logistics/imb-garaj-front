@@ -219,6 +219,7 @@
         "fin_report": "Молиявий ҳисобот",
         "investor_results": "Натижалар",
         "investors_info": "Инвесторлар инфо",
+        "investor_shares": "Инвестор улуши",
         "vehicle_queue": "Машиналар ҳолати"
     },
     "actions": {
@@ -3451,6 +3452,27 @@
         "vehicle_owner": "Транспорт эгаси",
         "month": "Ой",
         "year": "Йил"
+    },
+    "investor_shares": {
+        "tab_months": "Ойлар",
+        "tab_settings": "Созламалар",
+        "not_finished": "Ой ҳали тугамаган",
+        "empty": "Маълумот йўқ",
+        "month": "Ой",
+        "income": "Умумий тушум",
+        "given": "Берилди",
+        "not_given": "Берилмади",
+        "model": "Русуми",
+        "year": "Йили",
+        "plate": "Рақами",
+        "km": "Умумий км",
+        "value": "Тахминий сумма, $",
+        "owner": "Эгаси",
+        "owners": "Инвесторлар улуши",
+        "trucks": "Машиналар",
+        "trailers": "Прицеплар",
+        "sum": "Жами, $",
+        "share": "Улуши"
     },
     "investor_hisob": {
         "invested": "Киритган пули",

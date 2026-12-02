@@ -219,6 +219,7 @@
         "fin_report": "Financial report",
         "investor_results": "Results",
         "investors_info": "Investors info",
+        "investor_shares": "Investor shares",
         "vehicle_queue": "Vehicle status"
     },
     "actions": {
@@ -3484,6 +3485,27 @@
         "vehicle_owner": "Vehicle owner",
         "month": "Month",
         "year": "Year"
+    },
+    "investor_shares": {
+        "tab_months": "Months",
+        "tab_settings": "Settings",
+        "not_finished": "The month is not over yet",
+        "empty": "No data",
+        "month": "Month",
+        "income": "Total revenue",
+        "given": "Paid",
+        "not_given": "Not paid",
+        "model": "Model",
+        "year": "Year",
+        "plate": "Plate",
+        "km": "Total km",
+        "value": "Estimated value, $",
+        "owner": "Owner",
+        "owners": "Investor shares",
+        "trucks": "Trucks",
+        "trailers": "Trailers",
+        "sum": "Total, $",
+        "share": "Share"
     },
     "investor_hisob": {
         "invested": "Invested",

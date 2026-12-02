@@ -219,6 +219,7 @@
         "fin_report": "財務報告",
         "investor_results": "結果",
         "investors_info": "投資家情報",
+        "investor_shares": "投資家の持分",
         "vehicle_queue": "車両の状況"
     },
     "actions": {
@@ -3468,6 +3469,27 @@
         "vehicle_owner": "車両所有者",
         "month": "月",
         "year": "年"
+    },
+    "investor_shares": {
+        "tab_months": "月別",
+        "tab_settings": "設定",
+        "not_finished": "月がまだ終了していません",
+        "empty": "データなし",
+        "month": "月",
+        "income": "総売上",
+        "given": "支払済み",
+        "not_given": "未払い",
+        "model": "型式",
+        "year": "年式",
+        "plate": "番号",
+        "km": "総走行距離 km",
+        "value": "概算額 $",
+        "owner": "所有者",
+        "owners": "投資家の持分",
+        "trucks": "車両",
+        "trailers": "トレーラー",
+        "sum": "合計 $",
+        "share": "持分"
     },
     "investor_hisob": {
         "invested": "投資額",

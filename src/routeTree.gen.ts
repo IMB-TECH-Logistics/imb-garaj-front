@@ -54,6 +54,9 @@ const MainKassaIndexLazyRouteImport = createFileRoute('/_main/kassa/')()
 const MainInvestorlarIndexLazyRouteImport = createFileRoute(
   '/_main/investorlar/',
 )()
+const MainInvestorUlushIndexLazyRouteImport = createFileRoute(
+  '/_main/investor-ulush/',
+)()
 const MainInvestorRoyxatiIndexLazyRouteImport = createFileRoute(
   '/_main/investor-royxati/',
 )()
@@ -271,6 +274,14 @@ const MainInvestorlarIndexLazyRoute =
     getParentRoute: () => MainRoute,
   } as any).lazy(() =>
     import('./routes/_main/investorlar/index.lazy').then((d) => d.Route),
+  )
+const MainInvestorUlushIndexLazyRoute =
+  MainInvestorUlushIndexLazyRouteImport.update({
+    id: '/investor-ulush/',
+    path: '/investor-ulush/',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-ulush/index.lazy').then((d) => d.Route),
   )
 const MainInvestorRoyxatiIndexLazyRoute =
   MainInvestorRoyxatiIndexLazyRouteImport.update({
@@ -716,6 +727,7 @@ export interface FileRoutesByFullPath {
   '/buxgalteriya/': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar/': typeof MainHaydovchilarIndexLazyRoute
   '/investor-royxati/': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/investor-ulush/': typeof MainInvestorUlushIndexLazyRoute
   '/investorlar/': typeof MainInvestorlarIndexLazyRoute
   '/kassa/': typeof MainKassaIndexLazyRoute
   '/kontragentlar/': typeof MainKontragentlarIndexLazyRoute
@@ -783,6 +795,7 @@ export interface FileRoutesByTo {
   '/buxgalteriya': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar': typeof MainHaydovchilarIndexLazyRoute
   '/investor-royxati': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/investor-ulush': typeof MainInvestorUlushIndexLazyRoute
   '/investorlar': typeof MainInvestorlarIndexLazyRoute
   '/kassa': typeof MainKassaIndexLazyRoute
   '/kontragentlar': typeof MainKontragentlarIndexLazyRoute
@@ -854,6 +867,7 @@ export interface FileRoutesById {
   '/_main/buxgalteriya/': typeof MainBuxgalteriyaIndexLazyRoute
   '/_main/haydovchilar/': typeof MainHaydovchilarIndexLazyRoute
   '/_main/investor-royxati/': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/_main/investor-ulush/': typeof MainInvestorUlushIndexLazyRoute
   '/_main/investorlar/': typeof MainInvestorlarIndexLazyRoute
   '/_main/kassa/': typeof MainKassaIndexLazyRoute
   '/_main/kontragentlar/': typeof MainKontragentlarIndexLazyRoute
@@ -924,6 +938,7 @@ export interface FileRouteTypes {
     | '/buxgalteriya/'
     | '/haydovchilar/'
     | '/investor-royxati/'
+    | '/investor-ulush/'
     | '/investorlar/'
     | '/kassa/'
     | '/kontragentlar/'
@@ -991,6 +1006,7 @@ export interface FileRouteTypes {
     | '/buxgalteriya'
     | '/haydovchilar'
     | '/investor-royxati'
+    | '/investor-ulush'
     | '/investorlar'
     | '/kassa'
     | '/kontragentlar'
@@ -1061,6 +1077,7 @@ export interface FileRouteTypes {
     | '/_main/buxgalteriya/'
     | '/_main/haydovchilar/'
     | '/_main/investor-royxati/'
+    | '/_main/investor-ulush/'
     | '/_main/investorlar/'
     | '/_main/kassa/'
     | '/_main/kontragentlar/'
@@ -1222,6 +1239,13 @@ declare module '@tanstack/react-router' {
       path: '/investorlar'
       fullPath: '/investorlar/'
       preLoaderRoute: typeof MainInvestorlarIndexLazyRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/investor-ulush/': {
+      id: '/_main/investor-ulush/'
+      path: '/investor-ulush'
+      fullPath: '/investor-ulush/'
+      preLoaderRoute: typeof MainInvestorUlushIndexLazyRouteImport
       parentRoute: typeof MainRoute
     }
     '/_main/investor-royxati/': {
@@ -1638,6 +1662,7 @@ interface MainRouteChildren {
   MainBuxgalteriyaIndexLazyRoute: typeof MainBuxgalteriyaIndexLazyRoute
   MainHaydovchilarIndexLazyRoute: typeof MainHaydovchilarIndexLazyRoute
   MainInvestorRoyxatiIndexLazyRoute: typeof MainInvestorRoyxatiIndexLazyRoute
+  MainInvestorUlushIndexLazyRoute: typeof MainInvestorUlushIndexLazyRoute
   MainInvestorlarIndexLazyRoute: typeof MainInvestorlarIndexLazyRoute
   MainKassaIndexLazyRoute: typeof MainKassaIndexLazyRoute
   MainKontragentlarIndexLazyRoute: typeof MainKontragentlarIndexLazyRoute
@@ -1704,6 +1729,7 @@ const MainRouteChildren: MainRouteChildren = {
   MainBuxgalteriyaIndexLazyRoute: MainBuxgalteriyaIndexLazyRoute,
   MainHaydovchilarIndexLazyRoute: MainHaydovchilarIndexLazyRoute,
   MainInvestorRoyxatiIndexLazyRoute: MainInvestorRoyxatiIndexLazyRoute,
+  MainInvestorUlushIndexLazyRoute: MainInvestorUlushIndexLazyRoute,
   MainInvestorlarIndexLazyRoute: MainInvestorlarIndexLazyRoute,
   MainKassaIndexLazyRoute: MainKassaIndexLazyRoute,
   MainKontragentlarIndexLazyRoute: MainKontragentlarIndexLazyRoute,

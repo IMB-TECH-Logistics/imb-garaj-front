@@ -219,6 +219,7 @@
         "fin_report": "Финансовый отчёт",
         "investor_results": "Результаты",
         "investors_info": "Инвесторы: инфо",
+        "investor_shares": "Доли инвесторов",
         "vehicle_queue": "Состояние машин"
     },
     "actions": {
@@ -3490,6 +3491,27 @@
         "vehicle_owner": "Владелец транспорта",
         "month": "Месяц",
         "year": "Год"
+    },
+    "investor_shares": {
+        "tab_months": "Месяцы",
+        "tab_settings": "Настройки",
+        "not_finished": "Месяц ещё не закончился",
+        "empty": "Нет данных",
+        "month": "Месяц",
+        "income": "Общая выручка",
+        "given": "Выдано",
+        "not_given": "Не выдано",
+        "model": "Марка",
+        "year": "Год",
+        "plate": "Номер",
+        "km": "Общий пробег, км",
+        "value": "Примерная сумма, $",
+        "owner": "Владелец",
+        "owners": "Доли инвесторов",
+        "trucks": "Машины",
+        "trailers": "Прицепы",
+        "sum": "Итого, $",
+        "share": "Доля"
     },
     "investor_hisob": {
         "invested": "Вложено",

@@ -219,6 +219,7 @@
         "fin_report": "Moliyaviy hisobot",
         "investor_results": "Natijalar",
         "investors_info": "Investorlar info",
+        "investor_shares": "Investor ulushi",
         "vehicle_queue": "Mashinalar holati"
     },
     "actions": {
@@ -3481,6 +3482,27 @@
         "vehicle_owner": "Transport egasi",
         "month": "Oy",
         "year": "Yil"
+    },
+    "investor_shares": {
+        "tab_months": "Oylar",
+        "tab_settings": "Sozlamalar",
+        "not_finished": "Oy hali tugamagan",
+        "empty": "Ma'lumot yo'q",
+        "month": "Oy",
+        "income": "Umumiy tushum",
+        "given": "Berildi",
+        "not_given": "Berilmadi",
+        "model": "Rusumi",
+        "year": "Yili",
+        "plate": "Raqami",
+        "km": "Umumiy km",
+        "value": "Taxminiy summa, $",
+        "owner": "Egasi",
+        "owners": "Investorlar ulushi",
+        "trucks": "Mashinalar",
+        "trailers": "Pritseplar",
+        "sum": "Jami, $",
+        "share": "Ulushi"
     },
     "investor_hisob": {
         "invested": "Kiritgan puli",

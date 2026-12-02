@@ -356,7 +356,7 @@ export const useItems = () => {
                 label: t("nav.investor_dashboard"),
                 icon: <BarChart3 width={18} />,
                 path: "/investorlar",
-                extraPaths: investorsV1 ? ["/investor-royxati"] : [],
+                extraPaths: investorsV1 ? ["/investor-royxati", "/investor-ulush"] : [],
                 items: [
                     {
                         label: t("nav.investor_results"),
@@ -370,6 +370,11 @@ export const useItems = () => {
                             {
                                 label: t("nav.investors_info"),
                                 path: "/investor-royxati",
+                                allowKey: "investor_view",
+                            },
+                            {
+                                label: t("nav.investor_shares"),
+                                path: "/investor-ulush",
                                 allowKey: "investor_view",
                             },
                         ]
