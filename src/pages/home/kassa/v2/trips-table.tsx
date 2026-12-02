@@ -81,16 +81,19 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
     const { data: summary } = useTripSummary()
     const plates = useMemo(() => (summary?.plates ?? []).map((v) => ({ id: v, name: v })), [summary?.plates])
     const trips = data?.results
-    // Davr yoki mashina filtri o'zgarsa 1-sahifaga qaytamiz
-    const firstRun = useRef(true)
+    // Davr yoki mashina filtri o'zgarsa 1-sahifaga qaytamiz (birinchi yuklanish va davr URL ga birinchi marta yozilishi — emas:
+    // `?page=2` havolasi saqlanadi)
+    const filterKey = `${plate ?? ""}|${period.from_date ?? ""}|${period.to_date ?? ""}`
+    const prevKey = useRef(filterKey)
     useEffect(() => {
-        if (firstRun.current) {
-            firstRun.current = false
-            return
-        }
+        const prev = prevKey.current
+        prevKey.current = filterKey
+        const [prevPlate, prevFrom, prevTo] = prev.split("|")
+        // faqat davr birinchi marta URL ga yozilgan bo'lsa (bo'sh -> qiymat) sahifa saqlanadi
+        if (prev === filterKey || (prevPlate === (plate ?? "") && prevFrom === "" && prevTo === "")) return
         navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [plate, period.from_date, period.to_date])
+    }, [filterKey])
     const { mutate: postReq, isPending: posting } = useKassaPost()
     const unreject = (q: KassaRequest) =>
         postReq(`${KV2_REQUESTS}/${q.id}/unreject`, {}, {
