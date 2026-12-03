@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import { FormInput } from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
@@ -24,7 +25,7 @@ const ServiceLines = ({ form }: Props) => {
         name: "services",
     })
     const lines = useWatch({ control, name: "services" }) ?? []
-    const total = lines.reduce((sum, l) => sum + (Number(l?.amount) || 0), 0)
+    const total = sumMoney(lines.map((l) => Number(l?.amount) || 0))
 
     return (
         <fieldset className="flex flex-col w-full col-span-2">

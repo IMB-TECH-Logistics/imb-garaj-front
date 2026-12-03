@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import DownloadAsExcel from "@/components/download-as-excel"
 import { DataTable } from "@/components/ui/datatable"
@@ -162,8 +163,8 @@ const CheckoutReport = ({ switcher }: Props) => {
             {
                 month: 0,
                 start_balance: rows[0].start_balance,
-                income: String(rows.reduce((s, r) => s + Number(r.income), 0)),
-                outcome: String(rows.reduce((s, r) => s + Number(r.outcome), 0)),
+                income: String(sumMoney(rows.map((r) => r.income))),
+                outcome: String(sumMoney(rows.map((r) => r.outcome))),
                 end_balance: rows[rows.length - 1].end_balance,
                 by_source: {},
                 isTotal: true,
