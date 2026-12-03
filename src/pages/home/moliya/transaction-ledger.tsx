@@ -74,7 +74,7 @@ export default function TransactionLedger() {
 
     const setFilter = (key: "ledger_desc" | "ledger_type", value: string) => {
         navigate({
-            search: (prev: any) => ({
+            search: (prev: Record<string, unknown>) => ({
                 ...prev,
                 [key]: value || undefined,
                 ledger_page: undefined,
@@ -101,7 +101,7 @@ export default function TransactionLedger() {
         previousRange.current = rangeKey
         if (search?.ledger_page) {
             navigate({
-                search: (prev: any) => ({ ...prev, ledger_page: undefined }),
+                search: (prev: Record<string, unknown>) => ({ ...prev, ledger_page: undefined }),
                 replace: true,
             } as never)
         }

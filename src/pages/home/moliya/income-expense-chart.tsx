@@ -52,13 +52,19 @@ function isMonthRange(from?: string, to?: string) {
     return fd.getFullYear() === td.getFullYear() && fd.getMonth() === td.getMonth()
 }
 
-function CustomTooltip({ active, payload, label }: any) {
+type TooltipArgs = {
+    active?: boolean
+    label?: string
+    payload?: { dataKey: string; name: string; value: number; color?: string; stroke?: string; payload?: { year?: number } }[]
+}
+
+function CustomTooltip({ active, payload, label }: TooltipArgs) {
     const { t } = useTranslation()
     if (!active || !payload?.length) return null
     return (
         <div className="bg-popover/95 backdrop-blur-sm border rounded-lg px-3 py-2 shadow-xl text-xs space-y-1">
             <p className="font-semibold text-foreground">{label}</p>
-            {payload.map((entry: any) => (
+            {payload.map((entry) => (
                 <div key={entry.dataKey} className="flex items-center gap-2">
                     <span className="size-2 rounded-full shrink-0" style={{ background: entry.color || entry.stroke }} />
                     <span className="text-muted-foreground">{entry.name}:</span>

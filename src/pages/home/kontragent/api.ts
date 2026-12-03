@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { useGet } from "@/hooks/useGet"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
@@ -115,8 +116,8 @@ export const useRefreshFinance = () => {
         })
 }
 
-export const errorText = (e: any, fallback: string) => {
-    const data = e?.response?.data
+export const errorText = (e: unknown, fallback: string) => {
+    const data = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | string | undefined
     if (!data) return fallback
     if (typeof data === "string") return data
     const first = Object.values(data)[0]

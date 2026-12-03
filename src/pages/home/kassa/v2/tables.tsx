@@ -220,7 +220,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                                 label={t("table.vehicle")}
                                 options={vehicleList.map((v) => ({ id: v.id, name: v.truck_number }))}
                                 value={vehicle}
-                                setValue={(v: any) => setVehicle(v ? Number(v) : null)}
+                                setValue={(v) => setVehicle(v ? Number(v) : null)}
                                 labelKey="name"
                                 valueKey="id"
                                 className="h-10 w-44"

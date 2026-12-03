@@ -46,4 +46,7 @@ export type StationOption = { id: number; name: string; fuel_type?: string }
 
 export const NEW_STATION = "new"
 
-export const errorText = (e: any) => e?.response?.data?.detail || e?.response?.data?.message || e?.message || "Error"
+export const errorText = (e: unknown) => {
+    const x = e as { response?: { data?: { detail?: string; message?: string } }; message?: string } | undefined
+    return x?.response?.data?.detail || x?.response?.data?.message || x?.message || "Error"
+}

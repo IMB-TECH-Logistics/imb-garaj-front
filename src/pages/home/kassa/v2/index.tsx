@@ -1,3 +1,4 @@
+import { errorStatus } from "@/lib/api-error"
 import Modal from "@/components/custom/modal"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -112,7 +113,7 @@ const KassaV2 = () => {
     return (
         <div className={izumi ? "grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-3 lg:h-full min-h-0" : "grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-3 lg:h-full min-h-0"}>
             {!ov ?
-                <OverviewState error={ovError} status={(ovErr as any)?.response?.status} onRetry={() => refetchOv()} />
+                <OverviewState error={ovError} status={errorStatus(ovErr)} onRetry={() => refetchOv()} />
             :   <Panel sm={sm} ov={ov} drivers={drivers} from_date={from_date} view={view} driver={driver} lineProps={lineProps} expProps={expProps} expenseLines={expenseLines} setDriver={setDriver} setView={setView} />
             }
 

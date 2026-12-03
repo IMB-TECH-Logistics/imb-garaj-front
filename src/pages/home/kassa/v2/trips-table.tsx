@@ -277,7 +277,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                             label={t("table.vehicle")}
                             options={plates}
                             value={plate}
-                            setValue={(v: any) => setPlate(v ? String(v) : null)}
+                            setValue={(v) => setPlate(v ? String(v) : null)}
                             labelKey="name"
                             valueKey="id"
                             className="h-10 w-44"

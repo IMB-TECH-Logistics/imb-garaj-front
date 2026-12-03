@@ -1,3 +1,4 @@
+import { errorStatus } from "@/lib/api-error"
 import { todayDate } from "@/lib/today-iso"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -125,7 +126,7 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
                 className="w-full min-w-0"
             />
             {isError && !data ?
-                <OverviewState bare error status={(error as any)?.response?.status} onRetry={() => refetch()} />
+                <OverviewState bare error status={errorStatus(error)} onRetry={() => refetch()} />
             : isLoading || !data ?
                 <div className="flex flex-col gap-2">
                     {[0, 1, 2, 3].map((i) => (
@@ -138,10 +139,10 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
                             role="status"
                             data-testid="kassa-summary-stale"
                             className="flex items-center gap-1.5 text-xs text-amber-600"
-                            title={t("messages.stale_data", { status: (error as any)?.response?.status ?? "—" })}
+                            title={t("messages.stale_data", { status: errorStatus(error) ?? "—" })}
                         >
                             <TriangleAlert size={14} />
-                            <span>{t("messages.stale_data", { status: (error as any)?.response?.status ?? "—" })}</span>
+                            <span>{t("messages.stale_data", { status: errorStatus(error) ?? "—" })}</span>
                         </div>
                     )}
                     <Block>

@@ -21,7 +21,7 @@ export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number }) =>
     const rows = useMemo<MonthRow[]>(() => {
         const list = (data ?? []).map((r) => ({ ...r, id: r.month }))
         if (list.length < 2) return list
-        const sum = (k: keyof MonthRow) => sumMoneyBy(list, (r) => toNum(r[k] as any))
+        const sum = (k: keyof MonthRow) => sumMoneyBy(list, (r) => toNum(r[k] as string | number))
         return [
             ...list,
             {
@@ -99,7 +99,7 @@ export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number }) =>
                 data={rows}
                 loading={isLoading}
                 viewAll
-                rowColor={(row: any) =>
+                rowColor={(row: { is_total?: boolean }) =>
                     row.is_total ? "!bg-slate-200 dark:!bg-slate-700 hover:!bg-slate-200 dark:hover:!bg-slate-700" : ""
                 }
             />
