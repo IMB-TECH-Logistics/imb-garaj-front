@@ -7,6 +7,7 @@ import { useRunFilterOptions } from "./loading-options"
 import { useModal } from "@/hooks/useModal"
 import { useGet } from "@/hooks/useGet"
 import { useDownloadAsExcel } from "@/hooks/useDownloadAsExcel"
+import { backgroundExcelJobs } from "@/lib/background-excel"
 import { useSearch } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 import { format } from "date-fns"
@@ -80,6 +81,7 @@ const BuxgalteriyaExcelModal = () => {
         url: `${MANAGERS_RUNS}/excel`,
         name: t("fin.buxgalteriya.excel_file_name"),
         params,
+        asyncJobs: backgroundExcelJobs(`${MANAGERS_RUNS}/excel`),
     })
 
     const handleDownload = async () => {

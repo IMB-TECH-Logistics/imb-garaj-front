@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { useDownloadAsExcel } from "@/hooks/useDownloadAsExcel"
+import { backgroundExcelJobs } from "@/lib/background-excel"
 import { Download } from "lucide-react"
 import type { ReactNode } from "react"
 import { Button } from "../ui/button"
@@ -32,6 +33,7 @@ const { t } = useTranslation()
         name,
         fileType,
         params,
+        asyncJobs: backgroundExcelJobs(url),
     })
     return (
         <Button
