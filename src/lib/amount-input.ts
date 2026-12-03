@@ -58,15 +58,14 @@ export function parseWholeAmount(raw: string, opts: { trailingSepIsFraction?: bo
 }
 
 /**
- * Maydon matni (state) uchun: toza butun son bo'lsa faqat raqamlar ("1 500" -> "1500"),
- * aks holda foydalanuvchi yozganini saqlaydi (yozib bo'lguncha, masalan "1500."),
- * lekin raqam/ajratgichdan boshqa belgi tashlanadi. Kasr xatosi saqlashda ushlanadi.
+ * Maydon matni (state) uchun. Faqat raqam/probel bo'lsa — faqat raqamlar ("1 500" -> "1500").
+ * Ajratgich (nuqta/vergul) bo'lsa — yozilgani o'zgarishsiz qoladi: "1,500,000" ni harfma-harf yozganda
+ * "1,500" oraliq qadamda "1500" ga aylanib qolmasin. Harflar tashlanadi. Kasr xatosi saqlashda ushlanadi.
  */
 export function sanitizeAmountDraft(raw: string): string {
     const kept = raw.replace(/[^\d\s.,]/g, "").slice(0, 24)
-    const p = parseWholeAmount(kept)
-    if (p.ok && !/[.,]$/.test(kept.trim())) return p.digits === "0" && !/\d/.test(kept) ? "" : p.digits
-    return kept
+    if (/[.,]/.test(kept)) return kept.replace(SPACES, "")
+    return kept.replace(SPACES, "").replace(/^0+(?=\d)/, "").slice(0, MAX_AMOUNT_DIGITS)
 }
 
 /** Maydonda ko'rsatiladigan matn: toza raqam bo'lsa minglik probel bilan, aks holda yozilgani. */
