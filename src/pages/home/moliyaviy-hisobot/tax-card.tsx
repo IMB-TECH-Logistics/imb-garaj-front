@@ -38,7 +38,10 @@ const RATES: Field[] = [
 const AMOUNTS: Field[] = ["bank_income", "salary_official", "bank_service"]
 
 // Stavka: "12", "12.5", "12." — "1.2.3" va "." jimgina 0 bo'lmasin (GARAJ-03-BIZ-84)
-const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v)
+// va 100% va undan yuqori stavka serverda ham rad etiladi (GARAJ-02-BIZ-162)
+const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v) && Number(v) < 100
+// Bo'sh maydon jimgina 0 bo'lmasin: summa uchun raqam kerak (bank_income bo'sh = avtomatik) (GARAJ-03-BIZ-85)
+const validAmount = (k: Field, v: string) => k === "bank_income" || /^\d+$/.test(v)
 
 
 export const InfoTip = ({ text }: { text?: ReactNode }) =>
@@ -227,6 +230,7 @@ export const TaxReport = ({
                 k,
                 k === "bank_income" && c.bank_income_auto ?
                     ""
+                : AMOUNTS.includes(k) ? String(Math.round(num(p?.[k] ?? "0")))
                 :   String(Math.round(num(p?.[k] ?? "0") * 100) / 100),
             ]),
         ) as Record<Field, string>
@@ -245,12 +249,16 @@ export const TaxReport = ({
             toast.error(t("fin_report.tf.rate_invalid"))
             return
         }
+        if (dirty.some((k) => AMOUNTS.includes(k) && !validAmount(k, draft[k]))) {
+            toast.error(t("fin_report.tf.amount_empty"))
+            return
+        }
         if (dirty.length)
             mutate(reportUrl(r.id), {
                 tax_params: Object.fromEntries(
                     dirty.map((k) => [
                         k,
-                        k === "bank_income" && draft[k] === "" ? null : num(draft[k] || "0"),
+                        k === "bank_income" && draft[k] === "" ? null : num(draft[k]),
                     ]),
                 ),
             })
@@ -275,7 +283,7 @@ export const TaxReport = ({
                     className={cn(
                         "h-7 text-right text-xs",
                         rate ? "w-16" : "w-36",
-                        rate && !validRate(draft[k]) && "border-destructive",
+                        ((rate && !validRate(draft[k])) || (!rate && !validAmount(k, draft[k]))) && "border-destructive",
                     )}
                     type="text"
                     inputMode="decimal"
