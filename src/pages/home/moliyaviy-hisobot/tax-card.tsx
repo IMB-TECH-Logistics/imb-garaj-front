@@ -1,205 +1,22 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipProvider,
-    TooltipTrigger,
-} from "@/components/ui/tooltip"
 import { useHasAction } from "@/constants/useUser"
-import { usePatch } from "@/hooks/usePatch"
 import { cn } from "@/lib/utils"
-import { amountText, num, onApiError } from "@/pages/home/kontragent/api"
-import { useQueryClient } from "@tanstack/react-query"
-import { format } from "date-fns"
-import { ChevronDown, Info, RotateCcw } from "lucide-react"
-import { ReactNode, useEffect, useState } from "react"
+import { amountText, num } from "@/pages/home/kontragent/api"
+import { RotateCcw } from "lucide-react"
+import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
-import { MonthlyReport, OverheadItem, OverheadKey, TaxParams, reportUrl } from "./api"
+import { MonthlyReport, OverheadItem, OverheadKey, reportUrl } from "./api"
 import { Money } from "./index"
 import { groupDigits, roundMoney } from "@/lib/number-format"
-import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
+import { displayAmountDraft, sanitizeAmountDraft } from "@/lib/amount-input"
 import { addMoney } from "@/lib/money-math"
+import { Field, RATES, AMOUNTS, validRate, validAmount, amountError, amountValue } from "./tax-fields"
+import { InfoTip, Row, Items, Section, useSave } from "./tax-card-parts"
 
-type Field = Exclude<keyof TaxParams, "enabled">
-
-const RATES: Field[] = [
-    "vat_rate",
-    "pit_rate",
-    "social_rate",
-    "profit_rate",
-    "dividend_rate",
-    "cash_fee_rate",
-    "salary_fee_rate",
-    "dividend_fee_rate",
-    "bank_markup",
-]
-const AMOUNTS: Field[] = ["bank_income", "salary_official", "bank_service"]
-
-// Stavka: "12", "12.5", "12." — "1.2.3" va "." jimgina 0 bo'lmasin (GARAJ-03-BIZ-84)
-// va 100% va undan yuqori stavka serverda ham rad etiladi (GARAJ-02-BIZ-162)
-const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v) && Number(v) < 100
-// Bo'sh maydon jimgina 0 bo'lmasin: summa uchun raqam kerak (bank_income bo'sh = avtomatik) (GARAJ-03-BIZ-85)
-// Kasr ("1500.5") jimgina 15005 bo'lmasin: butun so'm bo'lmasa rad (GARAJ F12 / YANGI-2)
-const amountResult = (k: Field, v: string) =>
-    k === "bank_income" && v.trim() === "" ? ({ ok: true, digits: "", value: 0 } as const) : parseWholeAmount(v)
-const validAmount = (k: Field, v: string) => amountResult(k, v).ok
-const amountError = (k: Field, v: string) => {
-    const r = amountResult(k, v)
-    if (r.ok) return null
-    return r.reason === "fraction" ? "fin_report.tf.amount_fraction"
-        : r.reason === "empty" ? "fin_report.tf.amount_empty"
-        : "fin_report.tf.amount_invalid"
-}
-const amountValue = (k: Field, v: string) => {
-    const r = amountResult(k, v)
-    return r.ok ? r.value : 0
-}
-
-
-export const InfoTip = ({ text }: { text?: ReactNode }) =>
-    text ?
-        <TooltipProvider delayDuration={100}>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <span
-                        role="img"
-                        aria-label="info"
-                        className="inline-flex shrink-0 cursor-help text-muted-foreground hover:text-foreground"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <Info className="h-3.5 w-3.5" />
-                    </span>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-xs text-xs leading-snug">{text}</TooltipContent>
-            </Tooltip>
-        </TooltipProvider>
-    :   null
-
-const Row = ({
-    label,
-    value,
-    strong,
-    tone,
-    sub,
-    hint,
-    open,
-    onClick,
-}: {
-    label: ReactNode
-    value: string | number | undefined
-    strong?: boolean
-    tone?: "total" | "head"
-    sub?: boolean
-    hint?: ReactNode
-    open?: boolean
-    onClick?: () => void
-}) => {
-    const Tag = onClick ? "button" : "div"
-    return (
-        <Tag
-            type={onClick ? "button" : undefined}
-            onClick={onClick}
-            className={cn(
-                "flex w-full items-center justify-between gap-4 px-4 border-b last:border-b-0 text-left",
-                sub ? "py-1.5 text-xs bg-muted/10" : "py-2 text-sm",
-                tone === "total" && "bg-green-500/10",
-                tone === "head" && "bg-muted/40",
-                onClick && "hover:bg-muted/30 transition-colors",
-            )}
-        >
-            <span
-                className={cn(
-                    "flex flex-col",
-                    sub && "pl-4 text-muted-foreground",
-                    strong && "font-semibold text-foreground",
-                )}
-            >
-                <span className="flex items-center gap-1.5">
-                    {label}
-                    <InfoTip text={hint} />
-                    {onClick && (
-                        <ChevronDown
-                            className={cn("w-3.5 h-3.5 transition-transform", open && "rotate-180")}
-                        />
-                    )}
-                </span>
-            </span>
-            {value !== undefined && <Money value={value} strong={strong} />}
-        </Tag>
-    )
-}
-
-const Items = ({ items }: { items: OverheadItem[] }) => {
-    const { t } = useTranslation()
-    if (!items.length)
-        return (
-            <p className="pl-12 pr-4 py-1.5 text-xs text-muted-foreground border-b">
-                {t("fin_report.tf.no_items")}
-            </p>
-        )
-    return (
-        <div className="border-b bg-muted/10">
-            {items.map((i) => (
-                <div
-                    key={i.id}
-                    className="flex items-center justify-between gap-3 pl-12 pr-4 py-1 text-xs"
-                >
-                    <span className="min-w-0 truncate text-muted-foreground">
-                        {format(new Date(i.date), "dd.MM.yyyy")} · {i.category}
-                        {i.comment ? ` · ${i.comment}` : ""}
-                    </span>
-                    <Money value={-num(i.amount)} />
-                </div>
-            ))}
-        </div>
-    )
-}
-
-const Section = ({
-    n,
-    title,
-    note,
-    right,
-    children,
-}: {
-    n?: number
-    title: ReactNode
-    note?: ReactNode
-    right?: ReactNode
-    children: ReactNode
-}) => (
-    <Card>
-        <CardContent className="p-0">
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b">
-                <span className="flex items-center gap-1.5 text-sm font-semibold">
-                    {n ? `${n}. ` : ""}
-                    {title}
-                    <InfoTip text={note} />
-                </span>
-                {right}
-            </div>
-            {children}
-        </CardContent>
-    </Card>
-)
-
-const useSave = () => {
-    const { t } = useTranslation()
-    const qc = useQueryClient()
-    return usePatch({
-        onSuccess: () => {
-            toast.success(t("fin_report.recalculated"))
-            qc.invalidateQueries({
-                predicate: (q) => String(q.queryKey[0]).startsWith("kontragent"),
-            })
-        },
-        onError: onApiError(t("messages.error")),
-    })
-}
+export { InfoTip } from "./tax-card-parts"
 
 export const TaxToggle = ({ report: r }: { report: MonthlyReport }) => {
     const { t } = useTranslation()
