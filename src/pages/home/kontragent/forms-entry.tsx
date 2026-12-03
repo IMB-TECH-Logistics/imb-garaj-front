@@ -42,7 +42,7 @@ export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
         <form
             className="flex flex-col gap-3"
             onSubmit={form.handleSubmit((v) =>
-                mutate(`/kontragent/entries/${row.id}/`, {
+                mutate(`kontragent/entries/${row.id}`, {
                     date: v.date,
                     amount: moneyPayload(v.amount),
                     comment: v.comment.trim(),
