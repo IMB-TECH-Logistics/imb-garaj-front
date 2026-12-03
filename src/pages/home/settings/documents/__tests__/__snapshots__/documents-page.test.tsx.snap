@@ -1,0 +1,139 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DocumentsPage render > haydovchilar, huquq bor, faqat muddati o'tganlar (doc_alert=1) 1`] = `
+[
+  "<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="false|[{&quot;header&quot;:&quot;driver-col&quot;}]|[]|true|true|{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;storeKey&quot;:&quot;vehicles/documents&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;,&quot;count&quot;:0}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|true|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>",
+  [
+    [
+      "vehicles/documents/drivers",
+      {
+        "enabled": true,
+        "params": {
+          "alert": 1,
+          "ordering": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+        },
+      },
+    ],
+    [
+      "vehicles/documents/trucks",
+      {
+        "enabled": false,
+        "params": {
+          "alert": 1,
+          "ordering": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+        },
+      },
+    ],
+  ],
+]
+`;
+
+exports[`DocumentsPage render > haydovchilar, huquq yo'q, ogohlantirishlar bilan 1`] = `
+[
+  "<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers<span class="ml-1 rounded-full bg-red-600 text-white text-[11px] font-bold min-w-5 h-5 px-1.5 inline-flex items-center justify-center">3</span></span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="false|[{&quot;header&quot;:&quot;driver-col&quot;}]|[{&quot;id&quot;:4,&quot;full_name&quot;:&quot;Ali Valiyev&quot;,&quot;documents&quot;:{&quot;driver_license&quot;:{&quot;id&quot;:90,&quot;number&quot;:&quot;AB123&quot;}}}]|true|true|{&quot;totalPages&quot;:2,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;,&quot;count&quot;:1}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|false|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>",
+  [
+    [
+      "vehicles/documents/drivers",
+      {
+        "enabled": true,
+        "params": {
+          "alert": undefined,
+          "ordering": "full_name",
+          "page": 2,
+          "page_size": 10,
+          "search": "ali",
+        },
+      },
+    ],
+    [
+      "vehicles/documents/trucks",
+      {
+        "enabled": false,
+        "params": {
+          "alert": undefined,
+          "ordering": "full_name",
+          "page": 2,
+          "page_size": 10,
+          "search": "ali",
+        },
+      },
+    ],
+  ],
+]
+`;
+
+exports[`DocumentsPage render > haydovchilar: yuklanmoqda 1`] = `"<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="true|[{&quot;header&quot;:&quot;driver-col&quot;}]|undefined|true|true|{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|false|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>"`;
+
+exports[`DocumentsPage render > mashinalar, huquq bor 1`] = `
+[
+  "<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles<span class="ml-1 rounded-full bg-red-600 text-white text-[11px] font-bold min-w-5 h-5 px-1.5 inline-flex items-center justify-center">7</span></span></div><div data-dt="false|[{&quot;header&quot;:&quot;vehicle-col&quot;}]|[{&quot;id&quot;:8,&quot;truck_number&quot;:&quot;01A123BC&quot;,&quot;docs&quot;:[]}]|true|true|{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;storeKey&quot;:&quot;vehicles/documents&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;,&quot;count&quot;:1}" data-hasadd="true"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|true|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>",
+  [
+    [
+      "vehicles/documents/drivers",
+      {
+        "enabled": false,
+        "params": {
+          "alert": 1,
+          "ordering": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+        },
+      },
+    ],
+    [
+      "vehicles/documents/trucks",
+      {
+        "enabled": true,
+        "params": {
+          "alert": 1,
+          "ordering": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+        },
+      },
+    ],
+  ],
+]
+`;
+
+exports[`DocumentsPage render > mashinalar, huquq yo'q (qo'shish yo'q), tab=boshqa -> haydovchilar 1`] = `
+[
+  "<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="false|[{&quot;header&quot;:&quot;vehicle-col&quot;}]|[]|true|true|{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;,&quot;count&quot;:0}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|false|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>",
+  "<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="false|[{&quot;header&quot;:&quot;driver-col&quot;}]|undefined|true|true|{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|false|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":""}</div><div data-modal="vehicle-docs|max-w-2xl|documents_page.add_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|documents_page.add_title"><i>AddDocument</i></div>",
+]
+`;
+
+exports[`DocumentsPage render > modal sarlavhalari store ma'lumotiga qarab 1`] = `"<div data-tabs="tab|false|mb-4"><span data-v="drivers">documents_page.tab_drivers</span><span data-v="vehicles">documents_page.tab_vehicles</span></div><div data-dt="false|[{&quot;header&quot;:&quot;driver-col&quot;}]|undefined|true|true|{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><div data-th="{&quot;fileName&quot;:&quot;nav.documents&quot;,&quot;url&quot;:&quot;excel&quot;,&quot;searchKey&quot;:&quot;documents_search&quot;,&quot;pageKey&quot;:&quot;page&quot;}" data-hasadd="false"><div class="flex items-center gap-2 shrink-0"><button data-switch="doc-alert-switch|false|documents_page.expired_only"></button><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer text-sm" >documents_page.expired_only</label></div></div></div><div data-del="true">{"path":"vehicles/documents","id":3,"refetchKeys":["vehicles/documents/drivers","vehicles/documents/trucks","vehicles/documents/alerts"],"name":"«Ali — documents_page.driver_license» "}</div><div data-modal="vehicle-docs|max-w-2xl|10B — documents_page.documents_title"><i>AddVehicleDocs</i></div><i>DeleteVehicleDocs</i><div data-modal="create|max-w-2xl|Ali — documents_page.driver_license"><i>AddDocument</i></div>"`;
+
+exports[`DocumentsPage xulq > haydovchi hujjatini ochish va o'chirish: store + modal 1`] = `
+[
+  true,
+  "{"id":90,"number":"AB123","driver":4,"owner_name":"Ali Valiyev","doc_type":"driver_license"}",
+  "{"driver":5,"owner_name":"Vali","doc_type":"driver_license"}",
+  [
+    "create",
+    "delete",
+  ],
+]
+`;
+
+exports[`DocumentsPage xulq > mashina hujjatlari: qo'shish, tahrir, o'chirish 1`] = `
+[
+  undefined,
+  "{"id":8,"truck_number":"01A123BC","docs":[]}",
+  "{"id":9,"truck_number":"01A123BC","docs":[]}",
+  [
+    "vehicle-docs",
+    "vehicle-docs",
+    "delete-vehicle-docs",
+  ],
+]
+`;
