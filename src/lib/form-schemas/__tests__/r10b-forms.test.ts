@@ -1,3 +1,4 @@
+import type { z } from "zod"
 import type { TFunction } from "i18next"
 import type { FieldValues, RegisterOptions } from "react-hook-form"
 import { describe, expect, it } from "vitest"
@@ -50,7 +51,7 @@ async function compare(rules: Rules, good: FieldValues, run: Runner, extra: Fiel
     // oracle haqiqatan ham xatolarni ushlayotganiga ishonch
     expect(withErrors).toBeGreaterThan(0)
 }
-const viaSchema = (schema: any): Runner => (v, names) => runZod(schema, v, names)
+const viaSchema = (schema: z.ZodTypeAny): Runner => (v, names) => runZod(schema, v, names)
 const viaResolver = (resolver: unknown): Runner => (v, names) => runZodResolver(resolver, v, names)
 
 const sel = (label?: string): RegisterOptions<FieldValues> => ({

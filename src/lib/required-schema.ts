@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod"
+import type { FieldValues, Resolver } from "react-hook-form"
 import type { TFunction } from "i18next"
 import { z } from "zod"
 
@@ -23,7 +24,7 @@ export function nameSchema(t: TFunction, label: string) {
  * `validate` — RHF `registerOptions.validate` kabi: required o'tgandan keyingina
  * ishlaydi; true o'tadi, string xato matni, false (matnsiz) xato.
  */
-export function requiredValue(message: string, validate?: (v: any) => true | string | boolean) {
+export function requiredValue(message: string, validate?: (v: unknown) => true | string | boolean) {
     return z.any().superRefine((v, ctx) => {
         const empty =
             v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)
@@ -41,7 +42,7 @@ export function requiredValue(message: string, validate?: (v: any) => true | str
 }
 
 /** required bo'lmagan maydon uchun validate (bo'sh qiymatda ham RHF validate ishlaydi). */
-export function optionalValidated(validate: (v: any) => true | string | boolean) {
+export function optionalValidated(validate: (v: unknown) => true | string | boolean) {
     return z.any().superRefine((v, ctx) => {
         const r = validate(v)
         if (r !== true) {
@@ -54,7 +55,7 @@ export function optionalValidated(validate: (v: any) => true | string | boolean)
 export function requiredField(
     t: TFunction,
     label: string,
-    validate?: (v: any) => true | string | boolean,
+    validate?: (v: unknown) => true | string | boolean,
 ) {
     return requiredValue(t("validation.required_field", { field: label }), validate)
 }
@@ -77,9 +78,13 @@ export function formSchema<S extends z.ZodRawShape>(shape: S) {
 }
 
 /** Sxema qiymatlarga bog'liq bo'lsa (shartli maydonlar): har yuborishda qayta quriladi. */
-export function dynamicResolver(build: (values: any) => z.ZodTypeAny): any {
-    return (values: any, ctx: any, options: any) =>
-        (zodResolver(build(values)) as any)(values, ctx, options)
+export type FormResolver = <V extends FieldValues>(
+    ...args: Parameters<Resolver<V>>
+) => ReturnType<Resolver<V>>
+
+export function dynamicResolver(build: (values: FieldValues) => z.ZodTypeAny): FormResolver {
+    return (values, ctx, options) =>
+        (zodResolver(build(values)) as unknown as Resolver<typeof values>)(values, ctx, options)
 }
 
 /** FormTextarea(required) + trim tekshiruvi (resolve-alert kabi): bo'sh joyli matn ham xato. */

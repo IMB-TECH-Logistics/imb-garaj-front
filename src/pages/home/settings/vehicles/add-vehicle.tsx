@@ -14,7 +14,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { vehicleSettingsSchema, MIN_VEHICLE_YEAR } from "@/lib/form-schemas/settings-simple"
-import { useForm } from "react-hook-form"
+import { useForm, type FieldValues } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 
@@ -36,7 +36,7 @@ const AddVehicleSettingsModal = () => {
     const queryClient = useQueryClient()
     const { closeModal } = useModal("create")
     const { getData, clearKey } = useGlobalStore()
-    const current = getData(VEHICLES) as any
+    const current = getData<Record<string, unknown> & { id?: number }>(VEHICLES)
 
     const { data: vehicleTypes } = useGet<ListResponse<{ id: number; name: string; type: string }>>(SETTINGS_VEHICLE_TYPE, {
         params: { page_size: 10000 },
@@ -58,7 +58,7 @@ const AddVehicleSettingsModal = () => {
         }))
         .filter((u) => u.full_name)
 
-    const form = useForm({
+    const form = useForm<FieldValues>({
         resolver: zodResolver(vehicleSettingsSchema(t)) as never,
         defaultValues: current || { fuel: "methane" },
     })
@@ -84,7 +84,7 @@ const AddVehicleSettingsModal = () => {
     const { mutate: updateMutate, isPending: isPendingUpdate } = usePatch({ onSuccess })
     const isPending = isPendingCreate || isPendingUpdate
 
-    const onSubmit = (values: any) => {
+    const onSubmit = (values: Record<string, unknown>) => {
         const formData = new FormData()
 
         Object.entries(values).forEach(([key, value]) => {

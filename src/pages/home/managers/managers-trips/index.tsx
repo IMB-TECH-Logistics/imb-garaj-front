@@ -72,7 +72,7 @@ export default function ManagersTrips() {
     const isNotFound =
         vehicleError?.response?.status === 404 ||
         (isError && [400, 404].includes(error?.response?.status as number))
-    const currentItem = getData("expense-id")
+    const currentItem = getData<{ id?: number }>("expense-id")
     const { data: expenses } = useGet<ListResponse<ExpensesManager>>(MANAGERS_CASHFLOW, {
         params: {
             trip: currentItem?.id,
@@ -82,7 +82,7 @@ export default function ManagersTrips() {
         enabled: !!currentItem?.id,
     })
 
-    const item = getData(MANAGERS_TRIPS)
+    const item = getData<ManagerTrips>(MANAGERS_TRIPS)
     const handleRowClick = (item: ManagerTrips) => {
         setData("manager-trips", item)
         setData("manager-trips-vehicle-id", id)

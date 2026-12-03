@@ -15,8 +15,8 @@ import {
  * xato matni va bir xil payload beradi — isboti __tests__/r10b-forms.test.ts.
  */
 
-type V = (v: any) => true | string | boolean
-type Line = Record<string, any>
+type V = (v: unknown) => true | string | boolean
+type Line = Record<string, unknown>
 
 const arr = (v: unknown): Line[] => (Array.isArray(v) ? (v as Line[]) : [])
 
@@ -221,7 +221,8 @@ export function createReysResolver(t: TFunction, get: () => CreateReysOpts) {
             if (!o.isLogisticsOrder) {
                 const pointRule = (label: string) => {
                     const validate: V = (v) =>
-                        !v?.trim() ||
+                        typeof v !== "string" ||
+                        !v.trim() ||
                         !!o.parsePoint(v) ||
                         t("trips.reys_cols.point_invalid")
                     return o.pointsRequired

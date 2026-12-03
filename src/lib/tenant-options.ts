@@ -1,6 +1,6 @@
 import { isAllTenantsMode } from "@/lib/tenant-scope"
 
-type Loose = Record<string, any>
+type Loose = Record<string, unknown>
 
 export type NameGroup = {
     key: string
@@ -26,21 +26,22 @@ const optionIds = (
     }
     const value = option[valueKey as string]
     if (option.tenant_schema && value !== undefined && value !== null) {
-        return { [option.tenant_schema]: [String(value)] }
+        return { [String(option.tenant_schema)]: [String(value)] }
     }
     return null
 }
 
 export const groupOptionsByName = (
-    options: Loose[] | undefined,
+    options: object[] | undefined,
     labelKey: PropertyKey,
     valueKey: PropertyKey,
 ): NameGroup[] | null => {
     if (!isAllTenantsMode() || !Array.isArray(options)) return null
-    if (!options.some(hasTenantInfo)) return null
+    const rows = options as Loose[]
+    if (!rows.some(hasTenantInfo)) return null
 
     const groups = new Map<string, NameGroup>()
-    options.forEach((option) => {
+    rows.forEach((option) => {
         if (!hasTenantInfo(option)) return
         const ids = optionIds(option, valueKey)
         const label = String(option[labelKey as string] ?? "").trim()

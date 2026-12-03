@@ -15,10 +15,10 @@ import {
 import { DEBOUNCETIME } from "@/constants/default"
 import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronDown, Plus, X } from "lucide-react"
-import { useMemo, useRef, useState } from "react"
+import { ReactNode, useMemo, useRef, useState } from "react"
 import { ClassNameValue } from "tailwind-merge"
 
-type ComboboxProps<T extends Record<string, any>> = {
+type ComboboxProps<T extends object> = {
     options: T[] | undefined
     values: (string | number | null)[]
     // method syntax: bivariant, callers pass setState of different element types
@@ -38,15 +38,15 @@ type ComboboxProps<T extends Record<string, any>> = {
     hideSort?: boolean
 }
 
-export function MultiCombobox<T extends Record<string, any>>({
+export function MultiCombobox<T extends object>({
     options,
     values,
     setValues,
     label,
     onAdd,
     isError,
-    labelKey = "label",
-    valueKey = "value",
+    labelKey = "label" as keyof T,
+    valueKey = "value" as keyof T,
     className,
     skeletonCount = 3,
     onSearchChange,
@@ -59,7 +59,7 @@ export function MultiCombobox<T extends Record<string, any>>({
     const [inputValue, setInputValue] = useState("")
 
     const handleSelect = (option: T) => {
-        const newValue = option[valueKey]
+        const newValue = option[valueKey] as string | number | null
         const updatedValues =
             values?.find((v) => v === newValue) ?
                 values?.filter((v) => v !== newValue)
@@ -82,8 +82,8 @@ export function MultiCombobox<T extends Record<string, any>>({
             return options
         } else
             return options?.slice().sort((a, b) => {
-                const aSelected = selectedSet.has(a[valueKey])
-                const bSelected = selectedSet.has(b[valueKey])
+                const aSelected = selectedSet.has(a[valueKey] as string | number | null)
+                const bSelected = selectedSet.has(b[valueKey] as string | number | null)
                 return (
                     aSelected === bSelected ? 0
                     : aSelected ? -1
@@ -124,7 +124,7 @@ export function MultiCombobox<T extends Record<string, any>>({
                             {values?.length && values?.length < skeletonCount ?
                                 options
                                     ?.filter((d) =>
-                                        values?.includes(d[valueKey]),
+                                        values?.includes(d[valueKey] as string | number | null),
                                     )
                                     .map((d) => d[labelKey])
                                     .join(", ")
@@ -210,11 +210,11 @@ export function MultiCombobox<T extends Record<string, any>>({
                                     key={i}
                                     onSelect={() => handleSelect(d)}
                                 >
-                                    {d[labelKey]}
+                                    {d[labelKey] as ReactNode}
                                     <CheckIcon
                                         className={cn(
                                             "ml-auto h-4 w-4",
-                                            values?.includes(d[valueKey]) ?
+                                            values?.includes(d[valueKey] as string | number | null) ?
                                                 "opacity-100"
                                             :   "opacity-0",
                                         )}

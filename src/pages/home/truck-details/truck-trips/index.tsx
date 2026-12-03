@@ -5,7 +5,7 @@ import { useGet } from "@/hooks/useGet"
 import { useParams, useSearch } from "@tanstack/react-router"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { useOrderCols, TripDailyStatisticType } from "./cols"
+import { useOrderCols, type TripDailyStatisticType, type TripRow, type TripOrderRow } from "./cols"
 import ExpenseDialog from "./expense-dialog"
 import { sumMoneyBy } from "@/lib/money-math"
 import { type UrlSearch } from "@/lib/router-search"
@@ -13,7 +13,7 @@ import { type UrlSearch } from "@/lib/router-search"
 const ORDER_TYPE_EMPTY = 2
 const ACTIVITY_REYS = 1
 
-const isUnpriced = (row: any) =>
+const isUnpriced = (row: TripRow) =>
     !row.is_leg && !row.is_residual && !row.is_summary && row.type !== ORDER_TYPE_EMPTY && (row.activity == null || row.activity === ACTIVITY_REYS) && !(Number(row.income) > 0)
 
 const VehicleTrips = () => {
@@ -39,7 +39,7 @@ const VehicleTrips = () => {
         let minDate = ""
         let maxDate = ""
 
-        const rows: any[] = []
+        const rows: TripRow[] = []
 
         const tripFuel = Number(trip.other_fuel) || 0
         const fuelLitres = (Number(trip.orders_fuel_consume) || 0) + (Number(trip.legs_fuel_consume) || 0)
@@ -103,9 +103,9 @@ const VehicleTrips = () => {
                 rest_expense: 0,
             })
         })
-        const sortKey = (r: any) => {
+        const sortKey = (r: TripRow) => {
             const dayStart = new Date(`${r.date}T06:00:00`).getTime()
-            const at = new Date(r.is_leg ? r.start : r.load_at).getTime()
+            const at = new Date((r.is_leg ? r.start : (r as TripOrderRow).load_at) as string).getTime()
             if (Number.isNaN(at)) return dayStart
             if (r.is_leg) return at
             const days = (at - dayStart) / 86400000
@@ -113,11 +113,11 @@ const VehicleTrips = () => {
         }
         rows.forEach((r) => {
             r._at = sortKey(r)
-            if (!r.is_leg && r.load_at && r._at !== new Date(`${r.date}T06:00:00`).getTime()) r.date = format(new Date(r._at), "yyyy-MM-dd")
+            if (!r.is_leg && (r as TripOrderRow).load_at && r._at !== new Date(`${r.date}T06:00:00`).getTime()) r.date = format(new Date(r._at), "yyyy-MM-dd")
         })
-        rows.sort((x, y) => x._at - y._at)
+        rows.sort((x, y) => (x._at as number) - (y._at as number))
 
-        const ordersIncome = sumMoneyBy((trip.orders_trip ?? []) as any[], (val: any) => Number(val.income) || 0) || 0
+        const ordersIncome = sumMoneyBy(trip.orders_trip ?? [], (val) => Number(val.income) || 0) || 0
         const residualIncome = Number(trip.other_income) || 0
         const residualFuel = spreadFuel ? 0 : tripFuel
         const reysRows = rows.filter((r) => !r.is_leg)
@@ -125,7 +125,7 @@ const VehicleTrips = () => {
         trip.other_items?.forEach((item) => {
             const at = new Date(item.at).getTime()
             const amount = Number(item.amount) || 0
-            const target = [...reysRows].reverse().find((r) => r._at <= at) ?? reysRows[0]
+            const target = [...reysRows].reverse().find((r) => (r._at as number) <= at) ?? reysRows[0]
             if (!target) {
                 unassigned += amount
                 return
@@ -151,7 +151,7 @@ const VehicleTrips = () => {
             })
         }
 
-        const sumOf = (key: string) => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
+        const sumOf = (key: "expense" | "salary_expense" | "fuel_expense" | "rest_expense") => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
         rows.push({
             is_summary: true,
             id: trip.id,
@@ -194,7 +194,7 @@ const VehicleTrips = () => {
     if (isLoading) {
         return (
             <div className="mt-4">
-                <DataTable loading columns={columns as any} data={[]} viewAll />
+                <DataTable loading columns={columns} data={[]} viewAll />
             </div>
         )
     }
@@ -213,10 +213,10 @@ const VehicleTrips = () => {
                         )}
                     </h3>
                     <DataTable
-                        columns={columns as any}
+                        columns={columns}
                         data={trip.rows}
                         viewAll
-                        rowColor={(row: any) =>
+                        rowColor={(row: TripRow) =>
                             row.is_summary ? "!bg-slate-200 dark:!bg-slate-700 hover:!bg-slate-200 dark:hover:!bg-slate-700 [&>td]:!py-1 [&>td]:!h-6"
                             : isUnpriced(row) ? "!bg-amber-100 dark:!bg-amber-900/40 hover:!bg-amber-100 dark:hover:!bg-amber-900/40"
                             : ""}

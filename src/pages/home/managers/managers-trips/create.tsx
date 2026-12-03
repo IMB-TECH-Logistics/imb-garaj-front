@@ -1,4 +1,5 @@
 import type { ListResponse } from "@/types/others"
+import type { ManagerTrips } from "@/types/managers"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -30,7 +31,7 @@ export default function CreateManagerTrips() {
     const { closeModal } = useModal(MANAGERS_TRIPS)
     const queryClient = useQueryClient()
     const { getData } = useGlobalStore()
-    const item = getData(MANAGERS_TRIPS)
+    const item = getData<ManagerTrips>(MANAGERS_TRIPS)
     const isEdit = !!item?.id
 
     const optsRef = useRef<TripCreateOpts>({ showStart: false, isEdit, startMileageLabel: "" })

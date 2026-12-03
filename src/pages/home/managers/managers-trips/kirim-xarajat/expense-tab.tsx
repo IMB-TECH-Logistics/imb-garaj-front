@@ -110,7 +110,7 @@ export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { t
             </div>
             <DeleteModal
                 path={MANAGERS_EXPENSES}
-                id={useGlobalStore.getState().getData(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-xarajat-delete`}
                 refetchKeys={[MANAGERS_CASHFLOW, MANAGERS_EXPENSE_CATEGORIES]}
             />

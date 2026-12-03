@@ -10,7 +10,7 @@ import {
 import { ClassNameValue } from "tailwind-merge"
 import { cn } from "@/lib/utils"
 
-export default function Select<T extends Record<string, any>>({
+export default function Select<T extends object>({
     value,
     setValue,
     options,
@@ -18,8 +18,8 @@ export default function Select<T extends Record<string, any>>({
     className,
     disabled,
     renderOption,
-    labelKey = "label",
-    valueKey = "value",
+    labelKey = "label" as keyof T,
+    valueKey = "value" as keyof T,
     placeholder,
     classNameItem,
     id,
@@ -55,7 +55,7 @@ export default function Select<T extends Record<string, any>>({
                     {options?.map((s, i) => (
                         <SelectItem
                             key={i}
-                            value={s[valueKey as keyof T]?.toString()}
+                            value={(s[valueKey] as string | number | null | undefined)?.toString() as string}
                             className={cn(
                                 renderOption && "p-0 bg-transparent",
                                 classNameItem,
@@ -63,7 +63,7 @@ export default function Select<T extends Record<string, any>>({
                         >
                             {renderOption ?
                                 renderOption(s)
-                            :   s[labelKey as keyof T]}
+                            :   (s[labelKey] as ReactNode)}
                         </SelectItem>
                     ))}
                 </SelectGroup>
@@ -72,7 +72,7 @@ export default function Select<T extends Record<string, any>>({
     )
 }
 
-interface thisProps<T extends Record<string, any>> {
+interface thisProps<T extends object> {
     value: string | number | null
     setValue: (value: string) => void
     options: T[]

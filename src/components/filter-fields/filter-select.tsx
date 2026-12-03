@@ -17,12 +17,13 @@ import Select, {
     Props,
     ValueContainerProps,
     components,
+    type MultiValue,
 } from "react-select"
 import { Checkbox } from "../ui/checkbox"
 import { Label } from "../ui/label"
 import { Separator } from "../ui/separator"
 
-type Option = Record<string, any>
+type Option = Record<string, unknown>
 
 interface IProps extends Props<Option> {
     filterKey: string
@@ -71,10 +72,10 @@ export default function FilterSelect({
             nameGroups ?
                 options.filter((o) =>
                     selectedGroupKeys(nameGroups, filterVal).includes(
-                        o[optValue],
+                        o[optValue] as string,
                     ),
                 )
-            :   options.filter((o) => filterVal?.includes(o[optValue]))
+            :   options.filter((o) => filterVal?.includes(o[optValue] as string))
         :   []
 
     useEffect(() => {
@@ -148,8 +149,8 @@ export default function FilterSelect({
                 </Label>
             )}
             <Select
-                getOptionLabel={(opt: Option) => opt[optLabel]}
-                getOptionValue={(opt: Option) => opt[optValue]}
+                getOptionLabel={(opt: Option) => opt[optLabel] as string}
+                getOptionValue={(opt: Option) => opt[optValue] as string}
                 value={props.isMulti ? multiCurrentVal : currentVal}
                 options={options}
                 components={{
@@ -161,7 +162,7 @@ export default function FilterSelect({
                 }}
                 isClearable
                 classNames={{ ...defaultSelectClassNames, ...classNames }}
-                onChange={handleOnChange}
+                onChange={(o) => handleOnChange(o as Option | Option[] | null)}
                 unstyled
                 noOptionsMessage={() => t("ui.common.no_options")}
                 hideSelectedOptions={false}
@@ -228,7 +229,7 @@ const MenuList = (props: MenuListProps<Option>) => {
                             onCheckedChange={(v) => {
                                 // eslint-disable-next-line @typescript-eslint/no-unused-expressions
                                 v ?
-                                    setValue(options, "select-option")
+                                    setValue(options as MultiValue<Option>, "select-option")
                                 :   setValue([], "deselect-option")
                             }}
                             checked={val.length === options.length}
@@ -263,7 +264,7 @@ const ValueContainer = ({
     )
 }
 
-const SelectOption = (props: OptionProps<any>) => (
+const SelectOption = (props: OptionProps<Option>) => (
     <components.Option {...props}>
         <span className="flex items-center gap-2">
             {props.isMulti && (

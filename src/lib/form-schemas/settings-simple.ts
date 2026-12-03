@@ -104,8 +104,9 @@ export const vehicleSettingsSchema = (t: TFunction) =>
         }),
         stir: optionalValidated((v) => {
             if (!v) return true
-            if (!/^\d+$/.test(v)) return t("validation.numbers_only")
-            if (v.length !== 9 && v.length !== 14) return t("settings.vehicles.stir_len")
+            const s = String(v)
+            if (!/^\d+$/.test(s)) return t("validation.numbers_only")
+            if (s.length !== 9 && s.length !== 14) return t("settings.vehicles.stir_len")
             return true
         }),
     })
