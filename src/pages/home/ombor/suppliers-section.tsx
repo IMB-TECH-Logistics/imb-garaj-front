@@ -22,6 +22,7 @@ import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { subMoney, sumMoneyBy } from "@/lib/money-math"
+import { looseSearch } from "@/lib/router-search"
 
 const SUPPLIER_CREATE = "supplier-create"
 const SUPPLIER_DETAIL = "supplier-detail"
@@ -96,7 +97,7 @@ const SupplierDetail = ({ supplier }: { supplier: Kontragent }) => {
     const { sup_page, sup_page_size } = useSearch({ strict: false }) as { sup_page?: number; sup_page_size?: number }
     useEffect(() => {
         // Boshqa yetkazib beruvchi (yoki oyna qayta ochilganda) 1-sahifadan boshlanadi
-        if (sup_page) navigate({ search: ((prev: any) => ({ ...prev, sup_page: undefined })) as any, replace: true })
+        if (sup_page) navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, sup_page: undefined })), replace: true })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [supplier.id])
     const { data: ledger, isLoading } = useLedgerPage(supplier.id, { page: sup_page, page_size: sup_page_size })

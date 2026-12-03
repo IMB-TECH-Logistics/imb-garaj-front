@@ -12,5 +12,5 @@ export const groupLabel = (iso: string) => {
     return diff <= 0 ? "Bugun" : diff === 1 ? "Kecha" : diff < 7 ? "Shu hafta" : "Avvalroq"
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const errText = (e: any) => e?.response?.data?.detail || "Xatolik yuz berdi"
+export const errText = (e: unknown) =>
+    (e as { response?: { data?: { detail?: string } } } | undefined)?.response?.data?.detail || "Xatolik yuz berdi"

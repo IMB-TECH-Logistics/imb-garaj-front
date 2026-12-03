@@ -2,13 +2,14 @@ import axiosInstance from "@/services/axios-instance"
 import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 import { AxiosRequestConfig } from "axios"
+import type { ApiError } from "@/lib/api-error"
 
 const DEFAULT_STALE_TIME = 1000 * 5*60
 
 // Kalitda parametr NOMI ham bo'lishi shart: faqat qiymatlar olinsa
 // {no_price: true} va {pending_price: true} bir xil kalit [url, true] bo'lib,
 // filtr almashganda keshdagi boshqa filtr ma'lumoti qaytib qolardi.
-export const buildQueryKey = (url: string, params?: Record<string, any>) => {
+export const buildQueryKey = (url: string, params?: Record<string, unknown>) => {
     const cleanParams = Object.fromEntries(
         Object.entries(params || {}).filter(
             ([, v]) => v !== undefined && v !== null && v !== "",
@@ -17,7 +18,7 @@ export const buildQueryKey = (url: string, params?: Record<string, any>) => {
     return Object.keys(cleanParams).length > 0 ? [url, cleanParams] : [url]
 }
 
-export type UseGetArgs<TData = any, TQueryFnData = unknown, TError = any> = {
+export type UseGetArgs<TData = any, TQueryFnData = unknown, TError = ApiError> = {
     options?: Partial<UseQueryOptions<TQueryFnData, TError, TData>>
     config?: Omit<AxiosRequestConfig, "params">
     params?: Record<string, unknown>
@@ -27,7 +28,7 @@ export type UseGetArgs<TData = any, TQueryFnData = unknown, TError = any> = {
 export const getRequest = (url: string, config?: AxiosRequestConfig) =>
     axiosInstance.get(`/${url}/`, config).then((res) => res.data)
 
-export const useGet = <TData = any, TQueryFnData = unknown, TError = any>(
+export const useGet = <TData = any, TQueryFnData = unknown, TError = ApiError>(
     url: string,
     args?: UseGetArgs<TData, TQueryFnData, TError>,
 ) => {

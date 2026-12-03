@@ -23,6 +23,7 @@ import { toast } from "sonner"
 import DecisionRejectModal from "../decision-reject-modal"
 import { formatDateTime, type PaymentRequest } from "./types"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 const STATUS_VARIANT: Record<number, "secondary" | "default" | "destructive" | "orange"> = {
     10: "orange",
@@ -36,7 +37,7 @@ type Props = { switcher: ReactNode }
 const VstPaymentRequests = ({ switcher }: Props) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data: profile } = useUser()
     const hasControl = useHasAction("kassa_payment_requests_control")
     const [selected, setSelected] = useState<PaymentRequest | null>(null)

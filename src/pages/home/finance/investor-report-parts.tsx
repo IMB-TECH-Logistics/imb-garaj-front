@@ -2,6 +2,7 @@ import { OWNER_INVESTORS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { formatMoney } from "@/lib/format-money"
 import { useSearch } from "@tanstack/react-router"
+import { type UrlSearch } from "@/lib/router-search"
 
 export type Investor = { id: number; name: string; vehicle_count: number }
 
@@ -84,7 +85,7 @@ export const useInvestors = () => {
 }
 
 export const useReportParams = (vehicleId?: string | number) => {
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     return {
         from_date: search?.from_date,
         to_date: search?.to_date,

@@ -59,7 +59,7 @@ export default function Managers() {
             params: { id: id.toString() },
             search:{
                 name:item?.truck_number 
-            } as any
+            } as never
         })
     }
 

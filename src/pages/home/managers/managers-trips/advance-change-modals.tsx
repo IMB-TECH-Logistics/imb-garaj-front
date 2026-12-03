@@ -95,7 +95,7 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
 
     useEffect(() => {
         if (staysKontragent && row) form.setValue("amount", Number(row.amount))
-    }, [staysKontragent, row])
+    }, [staysKontragent, row, form])
 
     const editPayload = (v: AdvanceEditForm) => {
         if (!row) return null
@@ -108,7 +108,7 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
     }
     useEffect(() => {
         if (del.isOpen) delForm.reset({ comment: "" })
-    }, [del.isOpen])
+    }, [del.isOpen, delForm])
 
     return (
         <>

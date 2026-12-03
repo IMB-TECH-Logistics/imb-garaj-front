@@ -52,7 +52,7 @@ const TruckTripOrderMain = () => {
             search: ((prev: Record<string, unknown>) => ({
                 ...prev,
                 order: isOpen ? undefined : String(orderId),
-            })) as any,
+            })) as never,
         })
     }
 

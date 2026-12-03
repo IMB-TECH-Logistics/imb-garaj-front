@@ -29,8 +29,7 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
     })
     // Ommaviy javob {items: [{amount: [...]}, ...]} — har qator uchun bir xil xabar bitta toastga qisqartiriladi
     const { mutateAsync, isPending } = usePost({
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onError: (error: any) => {
+        onError: (error) => {
             if (error?.response?.status === 401 || error?.response?.status === 403) return
             const leaves: string[] = []
             const walk = (v: unknown) => {

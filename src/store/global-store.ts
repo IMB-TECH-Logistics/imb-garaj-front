@@ -1,7 +1,7 @@
 import { create } from "zustand"
 
 type GlobalStore = {
-  dataMap: Record<string, any>
+  dataMap: Record<string, unknown>
   setData: <T = any>(key: string, value: T) => void
   getData: <T = any>(key: string) => T | undefined
   clearKey: (key: string) => void
@@ -19,7 +19,7 @@ export const useGlobalStore = create<GlobalStore>((set, get) => ({
       },
     })),
 
-  getData: (key) => get().dataMap[key],
+  getData: <T,>(key: string) => get().dataMap[key] as T | undefined,
 
   clearKey: (key) =>
     set((state) => {

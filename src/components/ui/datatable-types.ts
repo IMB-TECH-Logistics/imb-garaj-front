@@ -58,7 +58,7 @@ export interface DataTableProps<TData> {
     onSelectedRowsChange?: (rows: TData[]) => void
     actionPermissions?: string[]
     height?: string
-    clearSelectionTrigger?: any
+    clearSelectionTrigger?: unknown
     controlledRowSelection?: RowSelectionState
     onAllSelectedChange?: (allSelected: boolean) => void
 }

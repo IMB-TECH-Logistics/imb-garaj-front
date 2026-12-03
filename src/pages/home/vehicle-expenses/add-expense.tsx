@@ -64,7 +64,7 @@ export default function AddVehicleExpenseModal({ editing, vehicles, categories }
                   }
                 : empty(),
         )
-    }, [isOpen, editing])
+    }, [isOpen, editing, form])
 
     const onSuccess = () => {
         toast.success(editing ? t("messages.success_edit") : t("messages.success_add"))

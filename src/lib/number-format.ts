@@ -77,7 +77,7 @@ export const formatIntUz = (value: number) => uzInt.format(value < 0 ? -Math.rou
 
 // ru-RU toLocaleString, NBSP -> oddiy probel (km va USD nusxalari).
 export const formatIntRu = (value: number) =>
-    Math.round(value).toLocaleString("ru-RU").replace(/ /g, " ")
+    Math.round(value).toLocaleString("ru-RU").replace(/\u00a0/g, " ")
 
 // Pul (USD) uchun ru-RU: yarimlik moduli bo'yicha (G-78); "-0" xulqi formatIntRu bilan bir xil.
 export const formatMoneyIntRu = (value: number) =>

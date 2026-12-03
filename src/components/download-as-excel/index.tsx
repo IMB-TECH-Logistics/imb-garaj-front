@@ -13,7 +13,7 @@ type Props = {
     variant?: ButtonVariant
     className?: string
     fileType?: string
-    params?: Record<string, any>
+    params?: Record<string, unknown>
 }
 
 const DownloadAsExcel = ({

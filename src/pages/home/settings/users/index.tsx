@@ -13,6 +13,7 @@ import TableHeader from "../table-header"
 import { useColumnsUsersTable } from "./users-cols"
 import type { ListResponse } from '@/types/others'
 import type { UserType } from '@/types/settings'
+import { looseSearch } from "@/lib/router-search"
 
 const UsersPage = () => {
     const search = useSearch({ strict: false })
@@ -31,8 +32,7 @@ const UsersPage = () => {
         if (!ids.length) return
         navigate({
             replace: true,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            search: ((prev: any) => ({ ...prev, role: ids })) as any,
+            search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, role: ids })),
         })
     }, [roles, roleFilter, navigate])
     const { data, isLoading } = useGet<ListResponse<UserType>>(SETTINGS_USERS, {

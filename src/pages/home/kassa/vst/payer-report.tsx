@@ -24,6 +24,7 @@ import { toast } from "sonner"
 import DecisionRejectModal from "../decision-reject-modal"
 import { formatDateTime, type PayerReportData, type PayerReportListRow, type PayerReportRow } from "./types"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 type Props = { switcher: ReactNode }
 
@@ -37,7 +38,7 @@ const REPORT_STATUS_VARIANT: Record<number, "secondary" | "default" | "destructi
 const VstPayerReport = ({ switcher }: Props) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data: profile } = useUser()
     const hasApprove = useHasAction("manager_cashflow_approve_control")
     const { data: payers } = useGet<{ id: number; name: string }[]>(KASSA_PAYERS)

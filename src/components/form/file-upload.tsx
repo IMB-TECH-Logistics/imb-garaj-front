@@ -55,8 +55,7 @@ export default function FileUpload<TForm extends FieldValues>({
     } = useController({
         control,
         name,
-        // @ts-expect-error defsdf
-        defaultValue: multiple ? [] : undefined,
+        defaultValue: (multiple ? [] : undefined) as never,
         rules: {
             validate: (val) => {
                 let err = ""
@@ -133,7 +132,7 @@ export default function FileUpload<TForm extends FieldValues>({
                 onChange(
                     multiple ? [...resultFiles, ...fileArray] : resultFiles[0],
                 )
-            } catch (error) {
+            } catch {
                 toast.error(t("ui.upload.compress_failed"))
             } finally {
                 setIsCompressing(false)

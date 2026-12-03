@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { X } from "lucide-react"
 import { Button, ButtonProps } from "../ui/button"
+import { looseSearch } from "@/lib/router-search"
 
 type Props = {
     keys?: string[]
@@ -22,14 +23,14 @@ export default function FilterClearButton({
                 ns[key] = undefined
             }
             navigate({
-                search: {
+                search: looseSearch({
                     ...params,
                     ...ns,
-                } as any,
+                }),
             })
         } else
             navigate({
-                search: {} as any,
+                search: looseSearch({}),
             })
     }
 

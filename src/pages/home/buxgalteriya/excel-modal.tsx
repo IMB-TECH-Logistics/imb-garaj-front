@@ -13,6 +13,7 @@ import { format } from "date-fns"
 import { DateRange } from "react-day-picker"
 import { Download } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { type UrlSearch } from "@/lib/router-search"
 
 const EXCEL_MODAL_KEY = "buxgalteriya-excel"
 
@@ -23,7 +24,7 @@ const toStr = (v: unknown) =>
 
 const BuxgalteriyaExcelModal = () => {
     const { t } = useTranslation()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { isOpen, closeModal } = useModal(EXCEL_MODAL_KEY)
 
     const [client, setClient] = useState<string>("")

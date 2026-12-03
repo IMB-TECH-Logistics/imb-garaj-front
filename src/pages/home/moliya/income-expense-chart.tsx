@@ -19,6 +19,7 @@ import { useGlobalStore } from "@/store/global-store"
 import { PALETTES, PALETTE_STORE_KEY } from "./palettes"
 import { formatCompact as formatCompactNumber, formatIntUz } from "@/lib/number-format"
 import { sumMoneyBy } from "@/lib/money-math"
+import { type UrlSearch } from "@/lib/router-search"
 
 type IncomeExpensePoint = {
     date: string
@@ -70,7 +71,7 @@ function CustomTooltip({ active, payload, label }: any) {
 
 export default function IncomeExpenseChart() {
     const { t } = useTranslation()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { getData } = useGlobalStore()
     const paletteIdx = getData<number>(PALETTE_STORE_KEY) ?? 0
     const p = PALETTES[paletteIdx] ?? PALETTES[0]
@@ -83,8 +84,8 @@ export default function IncomeExpenseChart() {
     const monthName = (i: number) => t(`fin.months_short.${MONTH_KEYS[i]}`)
 
     const isDaily = isMonthRange(search?.from_date, search?.to_date)
-    const selectedMonth = isDaily ? parseDay(search.from_date).getMonth() : null
-    const selectedYear = isDaily ? parseDay(search.from_date).getFullYear() : null
+    const selectedMonth = isDaily ? parseDay(search.from_date as string).getMonth() : null
+    const selectedYear = isDaily ? parseDay(search.from_date as string).getFullYear() : null
 
     const { data: raw } = useGet<IncomeExpensePoint[]>(FINANCE_INCOME_EXPENSE, {
         params: { from_date: search?.from_date, to_date: search?.to_date },

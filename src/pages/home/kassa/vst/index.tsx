@@ -20,6 +20,7 @@ import VstPayerReport from "./payer-report"
 import VstPaymentRequests from "./payment-requests"
 import VstRequestModal, { VST_REQUEST_MODAL } from "./request-modal"
 import { formatDateTime, type VstOverview, type VstSummary } from "./types"
+import { type UrlSearch } from "@/lib/router-search"
 
 type LedgerRow = {
     id: number | null
@@ -53,7 +54,7 @@ const n = (v?: string | number | null) => Number(v ?? 0)
 const VstKassa = () => {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data: profile } = useUser()
     const canSeeKassa = useHasAction(["kassa_payment_requests_view", "kassa_payment_requests_control", "manager_cashflow_view"])
     const canRequest = useHasAction("kassa_payment_requests_control")
@@ -79,7 +80,7 @@ const VstKassa = () => {
         <Tabs
             value={view}
             onValueChange={(val) =>
-                navigate({ search: { ...search, vst_view: val === "requests" ? undefined : val, page: undefined } as any })
+                navigate({ search: { ...search, vst_view: val === "requests" ? undefined : val, page: undefined } as never })
             }
         >
             <TabsList>

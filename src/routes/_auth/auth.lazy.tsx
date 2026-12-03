@@ -20,6 +20,7 @@ import { Globe, Truck } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import type { ApiError } from "@/lib/api-error"
 
 export const Route = createLazyFileRoute("/_auth/auth")({
     component: AuthComponent,
@@ -65,8 +66,7 @@ function AuthComponent() {
                 window.location.href = redirectPath
             },
             onError: (error) => {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                if ((error as any)?.response?.data?.code === "invalid_credentials") {
+                if ((error as ApiError | undefined)?.response?.data?.code === "invalid_credentials") {
                     toast.error(t("auth.invalid_credentials"))
                     return
                 }

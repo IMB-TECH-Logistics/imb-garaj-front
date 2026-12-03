@@ -79,7 +79,7 @@ const RouteConfigsPage = () => {
                     ...prev,
                     ordering: DEFAULT_ORDERING,
                 }),
-            } as any)
+            } as never)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search.ordering])
@@ -207,7 +207,7 @@ const RouteConfigsPage = () => {
                                                 no_price: checked ? "true" : undefined,
                                                 page: undefined,
                                             }),
-                                        } as any)
+                                        } as never)
                                     }
                                 />
                                 <Label htmlFor="route-configs-no-price" className="cursor-pointer whitespace-nowrap">
@@ -225,7 +225,7 @@ const RouteConfigsPage = () => {
                                                 pending_price: checked ? "true" : undefined,
                                                 page: undefined,
                                             }),
-                                        } as any)
+                                        } as never)
                                     }
                                 />
                                 <Label htmlFor="route-configs-pending" className="cursor-pointer whitespace-nowrap">

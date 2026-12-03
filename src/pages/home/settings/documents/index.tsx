@@ -143,7 +143,7 @@ const DocumentsPage = () => {
                 ...search,
                 doc_alert: onlyAlerts ? undefined : "1",
                 page: undefined,
-            } as any,
+            } as never,
         })
 
     const modalTitle =

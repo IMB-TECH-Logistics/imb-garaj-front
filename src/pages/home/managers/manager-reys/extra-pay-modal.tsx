@@ -41,7 +41,7 @@ export default function ExtraPayModal({ target }: { target: ExtraPayTarget | nul
             amount: target.amount != null ? Number(target.amount) : null,
             comment: target.comment ?? "",
         })
-    }, [isOpen, target])
+    }, [isOpen, target, form])
 
     const { mutate, isPending } = usePatch({
         onSuccess: () => {

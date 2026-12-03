@@ -8,6 +8,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { ArrowRight, FileWarning } from "lucide-react"
 import { useState } from "react"
 import type { TFunction } from "i18next"
+import { looseSearch } from "@/lib/router-search"
 
 const daysText = (days: number | null, t: TFunction) => {
     if (days === null) return ""
@@ -31,9 +32,9 @@ export function DocumentNotification() {
         const name = doc && (doc.tab === "drivers" ? doc.driver_name : doc.truck_number)
         navigate({
             to: "/documents",
-            search: (doc ?
+            search: looseSearch(doc ?
                 { tab: doc.tab, documents_search: name || undefined }
-            :   { tab: data?.drivers || !data?.vehicles ? "drivers" : "vehicles", doc_alert: "1" }) as any,
+            :   { tab: data?.drivers || !data?.vehicles ? "drivers" : "vehicles", doc_alert: "1" }),
         })
     }
 

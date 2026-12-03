@@ -19,6 +19,7 @@ import ExpenseEditForm, {
     EXPENSE_EDIT_STORE_KEY,
 } from "./expense-edit-form"
 import type { ListResponse } from '@/types/others'
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 const PAGE_PARAM = "expense_page"
 const PAGE_SIZE_PARAM = "expense_page_size"
@@ -92,7 +93,7 @@ interface ExpenseDialogProps {
 export default function ExpenseDialog({ tripId, totalExpense, open, onClose }: ExpenseDialogProps) {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const canControl = useHasAction("manager_cashflow_control")
     const { setData, getData, clearKey } = useGlobalStore()
     const { openModal: openEditModal } = useModal(EXPENSE_EDIT_MODAL_KEY)
@@ -105,7 +106,7 @@ export default function ExpenseDialog({ tripId, totalExpense, open, onClose }: E
         if (!open || tripId == null) return
         if (search?.[PAGE_PARAM]) {
             const { [PAGE_PARAM]: _p, ...rest } = search
-            navigate({ search: rest, replace: true })
+            navigate({ search: looseSearch(rest), replace: true })
         }
     }, [tripId, open])
 
@@ -139,7 +140,7 @@ export default function ExpenseDialog({ tripId, totalExpense, open, onClose }: E
 
     const handleClose = () => {
         const { [PAGE_PARAM]: _p, [PAGE_SIZE_PARAM]: _s, ...rest } = search ?? {}
-        navigate({ search: rest, replace: true })
+        navigate({ search: looseSearch(rest), replace: true })
         clearKey(EXPENSE_EDIT_STORE_KEY)
         onClose()
     }

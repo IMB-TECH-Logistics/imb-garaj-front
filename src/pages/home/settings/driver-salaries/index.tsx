@@ -24,6 +24,7 @@ import {
 import CitiesModal from "./cities-modal"
 import EditSalaryModal from "./edit-salary-modal"
 import PrastoyCard from "./prastoy-card"
+import { looseSearch } from "@/lib/router-search"
 
 const DriverSalariesPage = () => {
     const { t } = useTranslation()
@@ -117,22 +118,20 @@ const DriverSalariesPage = () => {
 
     const setViloyat = (val: string | number | null) =>
         navigate({
-            search: ((prev: Record<string, unknown>) => ({
+            search: looseSearch((prev: Record<string, unknown>) => ({
                 ...prev,
                 sf_viloyat: val ? String(val) : undefined,
                 page: undefined,
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            })) as any,
+            })),
         })
 
     const setOnlyUnpriced = (val: boolean) =>
         navigate({
-            search: ((prev: Record<string, unknown>) => ({
+            search: looseSearch((prev: Record<string, unknown>) => ({
                 ...prev,
                 sf_unpriced: val ? "1" : undefined,
                 page: undefined,
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            })) as any,
+            })),
         })
 
     const handleEdit = (row: { original: ViloyatTariffRow }) => {

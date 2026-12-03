@@ -153,7 +153,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
     }, [isOpen, editing])
     useEffect(() => {
         if (incomeType !== "investor" && form.getValues("source")) form.setValue("source", "")
-    }, [incomeType])
+    }, [incomeType, form])
     return (
         <form
             className="flex flex-col gap-3"

@@ -20,7 +20,7 @@ type BreadcrumbEntry = {
     /** Key to resolve dynamic path from global store */
     storeKey?: string
     /** Build path from stored value */
-    buildPath?: (storedValue: any) => string | undefined
+    buildPath?: (storedValue: unknown) => string | undefined
 }
 
 // Explicit breadcrumb trails for nested routes.

@@ -25,6 +25,7 @@ import {
 } from "@tanstack/react-router"
 import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
+import { looseSearch } from "@/lib/router-search"
 
 export const Route = createFileRoute("/_main")({
     component: MainLayout,
@@ -54,11 +55,11 @@ function TenantScopedOutlet() {
     const setTenant = (next: string) =>
         navigate({
             replace: true,
-            search: (prev: Record<string, unknown>) => ({
+            search: looseSearch((prev: Record<string, unknown>) => ({
                 ...prev,
                 tenant: next,
-            }),
-        } as any)
+            })),
+        })
 
     useEffect(() => {
         if (!isDetail) {

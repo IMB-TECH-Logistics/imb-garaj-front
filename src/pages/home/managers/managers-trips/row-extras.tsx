@@ -162,7 +162,7 @@ export function AdvanceReturnModal({ advanceId, left }: { advanceId: number | nu
     const form = useForm<{ amount: number | ""; comment: string }>({ defaultValues: { amount: "", comment: "" } })
     useEffect(() => {
         if (modal.isOpen) form.reset({ amount: left > 0 ? left : "", comment: "" })
-    }, [modal.isOpen, left])
+    }, [modal.isOpen, left, form])
     return (
         <Modal modalKey={ADVANCE_RETURN_MODAL} title={t("trips.row.return_remainder_title")} size="max-w-md">
             <form

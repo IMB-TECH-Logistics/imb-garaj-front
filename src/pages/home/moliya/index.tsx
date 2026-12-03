@@ -13,6 +13,7 @@ import CashflowForecast from "./cashflow-forecast"
 import ParamDateRange, { isReversedRange } from "@/components/as-params/date-picker-range"
 import { ChartPanel } from "./chart-panel"
 import { fmt, WalletIcon, ArrowUpIcon, ArrowDownIcon, StatCard } from "./stat-card"
+import { type UrlSearch } from "@/lib/router-search"
 
 type FinanceSummary = {
     balance: number
@@ -26,7 +27,7 @@ export default function MoliyaPage() {
     const { t } = useTranslation()
     const [expandedId, setExpandedId] = useState<string | null>(null)
     const pageRef = useRef<HTMLDivElement>(null)
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const reversedRange = isReversedRange(search?.from_date, search?.to_date)
     const { data: summary, isError: summaryError } = useGet<FinanceSummary>(FINANCE_SUMMARY, {
         enabled: !reversedRange,

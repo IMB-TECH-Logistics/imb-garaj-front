@@ -6,6 +6,7 @@ import {
     UseMutationOptions,
 } from "@tanstack/react-query"
 import { AxiosRequestConfig } from "axios"
+import type { ApiError } from "@/lib/api-error"
 import { useRef } from "react"
 import {
     isIdempotentUrl,
@@ -51,7 +52,7 @@ export const postRequest = <T>(
         .then((res) => res.data)
 
 export const usePost = <P = any, D = any>(
-    options?: Partial<UseMutationOptions<D, any, { url: string; payload: P }>>,
+    options?: Partial<UseMutationOptions<D, ApiError, { url: string; payload: P }>>,
     config?: AxiosRequestConfig,
 ) => {
     const { scope } = useTenantRequest("")
@@ -59,7 +60,7 @@ export const usePost = <P = any, D = any>(
     // Idempotency-Key: bitta forma yuborishi = bitta kalit. Xato/uzilishdan keyingi qayta urinish
     // (bir xil yo'l + tana) o'sha kalit bilan ketadi; muvaffaqiyatdan keyin kalit unutiladi.
     const idemKeys = useRef(new Map<string, string>())
-    const mutation = useMutation<D, any, { url: string; payload: P }>({
+    const mutation = useMutation<D, ApiError, { url: string; payload: P }>({
         mutationFn: ({ url, payload }) => {
             const base = withWriteTenant(url, scope, config)
             if (!isIdempotentUrl(url)) return postRequest(url, payload, base)

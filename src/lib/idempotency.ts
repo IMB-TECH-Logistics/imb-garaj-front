@@ -32,7 +32,7 @@ export const newIdempotencyKey = (): string =>
         : `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`
 
 /** `config.headers` ga kalitni qo'shadi (allaqachon berilgan bo'lsa tegmaydi). */
-export const withIdempotencyKey = <C extends { headers?: any }>(config: C | undefined, key: string): C => ({
+export const withIdempotencyKey = <C extends { headers?: object }>(config: C | undefined, key: string): C => ({
     ...(config as C),
     headers: { [IDEMPOTENCY_HEADER]: key, ...(config?.headers ?? {}) },
 })

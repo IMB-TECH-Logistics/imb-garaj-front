@@ -11,6 +11,7 @@ import { ReactNode, useMemo } from "react"
 import { TriangleAlert } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { OverviewState } from "./v2/overview-state"
+import { type UrlSearch } from "@/lib/router-search"
 
 export type KassaSummaryGroup =
     | "income"
@@ -102,7 +103,7 @@ const Block = ({ children, className }: { children: ReactNode; className?: strin
 
 const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: Props) => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const defaultRange = useMemo(() => {
         const now = todayDate()
         return { from: startOfMonth(now), to: endOfDay(now) }

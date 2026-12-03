@@ -44,7 +44,7 @@ const TripOrderMain = () => {
             options: { retry: false },
         },
     )
-    const isNotFound = isError && [400, 404].includes(error?.response?.status)
+    const isNotFound = isError && [400, 404].includes(error?.response?.status as number)
 
     const handleCreate = () => {
         clearKey(MANAGERS_ORDERS)

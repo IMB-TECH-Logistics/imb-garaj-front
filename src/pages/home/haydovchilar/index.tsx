@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next"
 import { DriverRow, useCols } from "./list-cols"
 
 import type { DriversType } from '@/types/settings'
+import { looseSearch } from "@/lib/router-search"
 
 
 
@@ -42,25 +43,25 @@ export default function HaydovchilarList() {
     const { openModal: openDismiss } = useModal(DISMISS_MODAL)
     const [dismissing, setDismissing] = useState<DriversType | null>(null)
     const handleAdd = () =>
-        navigate({ search: ((prev: any) => ({ ...prev, form: "create" })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, form: "create" })) })
 
     const handleEdit = (row: DriverRow) =>
         navigate({
             to: "/haydovchilar/$id",
             params: { id: row.id.toString() },
-            search: { name: row.full_name, edit: "1" } as any,
+            search: { name: row.full_name, edit: "1" } as never,
         })
 
     if ((search as any).form === "create" && hasControl) {
         return (
             <DriverFormPage
                 onBack={() =>
-                    navigate({ search: ((prev: any) => ({ ...prev, form: undefined })) as any })
+                    navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, form: undefined })) })
                 }
                 onSaved={(id) =>
                     id ?
                         navigate({ to: "/haydovchilar/$id", params: { id: String(id) } })
-                    :   navigate({ search: ((prev: any) => ({ ...prev, form: undefined })) as any })
+                    :   navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, form: undefined })) })
                 }
             />
         )
@@ -70,7 +71,7 @@ export default function HaydovchilarList() {
         navigate({
             to: "/haydovchilar/$id",
             params: { id: row.id.toString() },
-            search: { name: row.full_name } as any,
+            search: { name: row.full_name } as never,
         })
     }
 

@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next"
 import type { TripRow } from '@/types/trip'
 import { roundTo } from "@/lib/number-format"
 import { subMoney } from "@/lib/money-math"
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 type StatisticPage = {
     results: OwnerStatistic[]
@@ -33,7 +34,7 @@ type StatisticPage = {
 
 const FinanceStatisticMain = () => {
     const { t } = useTranslation()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     useParams({ strict: false })
     const { getData } = useGlobalStore()
@@ -80,7 +81,7 @@ const FinanceStatisticMain = () => {
             firstFilterRun.current = false
             return
         }
-        navigate({ search: ((prev: any) => ({ ...prev, st_page: undefined })) as any, replace: true })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, st_page: undefined })), replace: true })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
 
@@ -98,7 +99,7 @@ const FinanceStatisticMain = () => {
                 truck_type_name: item.truck_type_name,
                 order_count_busy: item.order_count_busy,
                 order_count_empty: item.order_count_empty,
-            } as any
+            } as never
         })
     }
 

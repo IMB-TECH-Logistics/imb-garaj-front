@@ -32,6 +32,7 @@ import type {
     VehicleTracking,
 } from "./types"
 import { truckStatusOf } from "./types"
+import { looseSearch } from "@/lib/router-search"
 
 const normalizePlate = (v: string | null | undefined) => (v ?? "").replace(/\s+/g, "").toUpperCase()
 
@@ -121,8 +122,7 @@ export const useMonitoringData = ({ historical, dimension, filters, mode, truckS
         if (!match) toast.error(i18n.t("mon.no_gps_for_vehicle"))
         navigate({
             replace: true,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            search: ((prev: any) => {
+            search: looseSearch((prev: Record<string, unknown>) => {
                 const out = { ...prev }
                 delete out.gpsveh
                 if (match) out.imei = match.imei
@@ -131,7 +131,7 @@ export const useMonitoringData = ({ historical, dimension, filters, mode, truckS
                     delete out.hreys
                 }
                 return out
-            }) as any,
+            }),
         })
     }, [gpsVehicle, gpsLive.data, navigate])
     const [panelOpen, setPanelOpen] = useState(true)

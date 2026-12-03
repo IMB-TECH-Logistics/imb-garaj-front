@@ -21,7 +21,7 @@ Avatar.displayName = AvatarPrimitive.Root.displayName;
 interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
-  max?: any;
+  max?: number;
   total?: number;
   custom?: boolean;
   countClass?: string;
@@ -43,11 +43,11 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
         {avatars.slice(0, max).map((avatar, index) => (
           <React.Fragment key={index}>{avatar}</React.Fragment>
         ))}
-        {avatars.length > max && (
+        {avatars.length > max! && (
           <>
             {custom ? (
               <div className=" inline-block">
-                <span className="inline-block"> +{avatars.length - max} more</span>
+                <span className="inline-block"> +{avatars.length - max!} more</span>
               </div>
             ) : (
               <Avatar
@@ -57,7 +57,7 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
                 )}
               >
                 <AvatarFallback className="font-normal">
-                  +{total ? total : avatars.length - max}
+                  +{total ? total : avatars.length - max!}
                 </AvatarFallback>
               </Avatar>
             )}

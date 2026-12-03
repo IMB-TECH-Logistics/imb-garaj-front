@@ -20,9 +20,10 @@ import { Badge } from "@/components/ui/badge"
 import { Download } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 const BuxgalteriyaPage = () => {
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { setData } = useGlobalStore()
     const { openModal } = useModal("edit-reys")
     const { openModal: openExcelModal } = useBuxgalteriyaExcelModal()

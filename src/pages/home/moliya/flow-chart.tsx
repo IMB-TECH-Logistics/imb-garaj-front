@@ -5,6 +5,7 @@ import { useGet } from "@/hooks/useGet"
 import { FINANCE_CATEGORIES } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
 import { formatCompact, MK_TIERS } from "@/lib/number-format"
+import { type UrlSearch } from "@/lib/router-search"
 
 type NodeData = {
     id: string
@@ -127,7 +128,7 @@ export default function FlowChart() {
     }, [])
 
     const isFullscreen = size.h > 400
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data: apiRoot } = useGet<ApiNode>(FINANCE_CATEGORIES, {
         params: { type: mode, from_date: search?.from_date, to_date: search?.to_date },
     })

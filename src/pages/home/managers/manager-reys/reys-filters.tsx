@@ -71,7 +71,7 @@ export default function ReysFilters({ trailing }: { trailing?: React.ReactNode }
                 ...Object.fromEntries(REYS_FILTER_KEYS.map((key) => [key, undefined])),
                 page: undefined,
             },
-        } as any)
+        } as never)
     }
     return (
         <div className="flex flex-wrap items-center justify-end gap-2">

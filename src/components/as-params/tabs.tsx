@@ -6,6 +6,7 @@ import { ClassNameValue } from "tailwind-merge"
 import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs"
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 interface ParamTabsProps {
     options: Array<{
@@ -38,10 +39,7 @@ const ParamTabs: React.FC<ParamTabsProps> = ({
     className,
 }) => {
     const navigate = useNavigate()
-    const search: any = useSearch({ from: "/_main" }) as Record<
-        string,
-        string | undefined
-    >
+    const search = useSearch({ from: "/_main" }) as UrlSearch
 
     const currentTab = search[paramName] || options[0]?.value
 
@@ -52,14 +50,14 @@ const ParamTabs: React.FC<ParamTabsProps> = ({
         } else {
             if (disabled || tab === currentTab) return
             dontCleanOthers ?
-                navigate({ search: { ...search, [paramName]: tab } as any })
-            :   navigate({ search: { [paramName]: tab } as any })
+                navigate({ search: looseSearch({ ...search, [paramName]: tab }) })
+            :   navigate({ search: looseSearch({ [paramName]: tab }) })
         }
     }
     if (!is_visible) return null
     return (
         <Tabs
-            value={currentTab}
+            value={currentTab as string | undefined}
             onValueChange={handleTabChange}
             className={options?.[0]?.content ? "space-y-4 w-full" : ""}
         >
