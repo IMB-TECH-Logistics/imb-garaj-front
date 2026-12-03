@@ -2,13 +2,13 @@ import { cn } from "@/lib/utils"
 import "maplibre-gl/dist/maplibre-gl.css"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import Map, { type MapLayerMouseEvent, type MapLayerTouchEvent, type MapRef, Marker, NavigationControl } from "react-map-gl/maplibre"
-import { toast } from "sonner"
+import Map, { type MapRef, NavigationControl } from "react-map-gl/maplibre"
 import GoogleRouteMap from "./google-route-map"
 import { RouteLayers, fitToSelection, localizeMapLabels, PickedPopup, buildSegmentFeatures, buildAreaFeatures, buildArrowFeatures, buildPolylineFeature } from "./route-map-layers"
-import { ClusterMarker, DriverMarker, EndpointDot, PoiMarker, SpeedTooltip } from "./map-markers"
-import { type MarkerCluster, SPREAD_ZOOM, clusterMarkers, separatesAt } from "./marker-clusters"
-import { MAP_STYLE_URL, MAP_PROVIDER, LONG_PRESS_MS, DEFAULT_CENTER, RouteHover, nearestPoint, RouteMapProps, MAPLIBRE_TILE, addArrowImage } from "./route-map-utils"
+import { RouteMapMarkers } from "./route-map-markers"
+import { clusterBounds, copyCoords, useLongPress, usePickedDismiss, type Picked } from "./route-map-hooks"
+import { type MarkerCluster, SPREAD_ZOOM, clusterMarkers } from "./marker-clusters"
+import { MAP_STYLE_URL, MAP_PROVIDER, DEFAULT_CENTER, RouteHover, nearestPoint, RouteMapProps, MAPLIBRE_TILE, addArrowImage } from "./route-map-utils"
 
 export { AREA_COLOR, nearestPoint } from "./route-map-utils"
 export type { MapPoint, ColoredSegment, RouteHover, LiveMarker, MapPoi, RouteMapProps, MapBounds } from "./route-map-utils"
@@ -37,69 +37,17 @@ function MapLibreRouteMap({
     const { t } = useTranslation()
     const mapRef = useRef<MapRef | null>(null)
     const [zoom, setZoom] = useState(11)
-    const [picked, setPicked] = useState<{ lat: number; lng: number } | null>(null)
-    const pressTimer = useRef<number | null>(null)
-    const cancelPress = () => {
-        if (pressTimer.current != null) {
-            window.clearTimeout(pressTimer.current)
-            pressTimer.current = null
-        }
-    }
-    const startPress = (e: MapLayerMouseEvent | MapLayerTouchEvent) => {
-        cancelPress()
-        const original = e.originalEvent as MouseEvent | TouchEvent
-        if ("touches" in original && original.touches.length > 1) return
-        if ("button" in original && original.button !== 0) return
-        const { lat, lng } = e.lngLat
-        pressTimer.current = window.setTimeout(() => {
-            pressTimer.current = null
-            setPicked({ lat, lng })
-        }, LONG_PRESS_MS)
-    }
-    useEffect(() => cancelPress, [])
-    // Tanlangan nuqta oynasi: oynadan tashqariga bosilganda yoki Esc da yopiladi.
-    // Listener oyna ochilgandan keyin qo'shiladi, shu sabab uni ochgan bosish yopib yubormaydi.
-    useEffect(() => {
-        if (!picked) return
-        const onDown = (e: PointerEvent) => {
-            const target = e.target as Element | null
-            if (target?.closest?.(".maplibregl-popup")) return
-            setPicked(null)
-        }
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setPicked(null)
-        }
-        document.addEventListener("pointerdown", onDown, true)
-        document.addEventListener("keydown", onKey)
-        return () => {
-            document.removeEventListener("pointerdown", onDown, true)
-            document.removeEventListener("keydown", onKey)
-        }
-    }, [picked])
+    const [picked, setPicked] = useState<Picked | null>(null)
+    const { cancelPress, startPress } = useLongPress(setPicked)
+    usePickedDismiss(picked, setPicked)
     const pickedText = picked ? `${picked.lat.toFixed(6)}, ${picked.lng.toFixed(6)}` : ""
-    const copyPicked = () => {
-        const done = () => toast.success(t("mon.coords_copied"))
-        const fail = () => toast.error(t("mon.coords_copy_failed"))
-        if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(pickedText).then(done, fail)
-        } else {
-            fail()
-        }
-    }
+    const copyPicked = () => copyCoords(pickedText, t)
     const clustered = useMemo(() => clusterMarkers(markers ?? [], zoom, MAPLIBRE_TILE), [markers, zoom])
 
     const zoomToCluster = (cluster: MarkerCluster) => {
         const map = mapRef.current
         if (!map) return
-        const lngs = cluster.members.map((m) => m.lng)
-        const lats = cluster.members.map((m) => m.lat)
-        map.fitBounds(
-            [
-                [Math.min(...lngs), Math.min(...lats)],
-                [Math.max(...lngs), Math.max(...lats)],
-            ],
-            { padding: 96, duration: 600, maxZoom: SPREAD_ZOOM },
-        )
+        map.fitBounds(clusterBounds(cluster), { padding: 96, duration: 600, maxZoom: SPREAD_ZOOM })
     }
 
     const reportBounds = () => {
@@ -139,10 +87,6 @@ function MapLibreRouteMap({
         // when it changes is the intended behavior.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fitSignature])
-
-    const startPoint = points && points.length > 0 ? points[0] : null
-    const endPoint =
-        points && points.length > 1 ? points[points.length - 1] : null
 
     return (
         <div
@@ -207,61 +151,7 @@ function MapLibreRouteMap({
                     lineColor={lineColor}
                 />
 
-                {startPoint && (
-                    <Marker
-                        latitude={startPoint[1]}
-                        longitude={startPoint[0]}
-                        anchor="center"
-                    >
-                        <EndpointDot variant="start" label={t("actions.start")} />
-                    </Marker>
-                )}
-                {endPoint && (
-                    <Marker
-                        latitude={endPoint[1]}
-                        longitude={endPoint[0]}
-                        anchor="center"
-                    >
-                        <EndpointDot variant="end" label={t("actions.finish")} />
-                    </Marker>
-                )}
-
-                {clustered.clusters.map((c) => (
-                    <Marker key={`cluster-${c.id}`} latitude={c.lat} longitude={c.lng} anchor="center">
-                        <ClusterMarker
-                            cluster={c}
-                            spread={separatesAt(c.members, SPREAD_ZOOM, MAPLIBRE_TILE)}
-                            onZoom={() => zoomToCluster(c)}
-                        />
-                    </Marker>
-                ))}
-
-                {clustered.singles.map((m) => (
-                    <Marker
-                        key={m.id}
-                        latitude={m.lat}
-                        longitude={m.lng}
-                        anchor="center"
-                        onClick={(e) => {
-                            e.originalEvent.stopPropagation()
-                            m.onClick?.()
-                        }}
-                    >
-                        <DriverMarker marker={m} />
-                    </Marker>
-                ))}
-
-                {hover && (
-                    <Marker latitude={hover.lat} longitude={hover.lng} anchor="bottom" offset={[0, -10]}>
-                        <SpeedTooltip speed={hover.speed} time={hover.time} />
-                    </Marker>
-                )}
-
-                {pois?.map((p) => (
-                    <Marker key={p.id} latitude={p.lat} longitude={p.lng} anchor="center">
-                        <PoiMarker poi={p} />
-                    </Marker>
-                ))}
+                <RouteMapMarkers points={points} clustered={clustered} hover={hover} pois={pois} onZoomCluster={zoomToCluster} />
 
                 {picked && (
                     <PickedPopup picked={picked} pickedText={pickedText} onClose={() => setPicked(null)} onCopy={copyPicked} />
