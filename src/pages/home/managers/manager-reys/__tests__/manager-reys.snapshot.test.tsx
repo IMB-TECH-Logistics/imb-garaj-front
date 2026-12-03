@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react"
 import type { ReactNode } from "react"
@@ -14,6 +13,21 @@ const state = {
     params: {} as Record<string, unknown>,
     actions: new Set<string>(),
     tripError: undefined as unknown,
+}
+type Row = { id: number }
+type TableMockProps = {
+    data: Row[]
+    head?: ReactNode
+    actionsDisabled?: unknown
+    actionsDisabledTitle?: unknown
+    paginationProps?: unknown
+    manualSorting?: unknown
+    isRowLocked: (r: Row) => unknown
+    rowColor: (r: Row) => string
+    rowEditDisabledTitle: (r: Row) => unknown
+    rowAction?: (r: Row) => ReactNode
+    onEdit?: (a: { original: Row }) => void
+    onDelete?: (a: { original: Row }) => void
 }
 const openModal = vi.fn()
 const swap = vi.fn()
@@ -54,15 +68,15 @@ vi.mock("@/components/header/breadcrumbs", () => ({
     ),
 }))
 vi.mock("@/components/ui/datatable", () => ({
-    DataTable: (p: Record<string, any>) => (
+    DataTable: (p: TableMockProps) => (
         <div data-t="table" data-flags={JSON.stringify({ locked: p.actionsDisabled, title: p.actionsDisabledTitle, pages: p.paginationProps, manual: p.manualSorting, del: !!p.onDelete, edit: !!p.onEdit, ra: !!p.rowAction })}>
             {p.head}
-            {p.data.map((r: any) => (
+            {p.data.map((r) => (
                 <div key={r.id} data-row={r.id} data-locked={String(p.isRowLocked(r))} data-color={p.rowColor(r)} data-edit-title={String(p.rowEditDisabledTitle(r))}>
                     <b>{r.id}</b>
                     <span data-a="action">{p.rowAction ? p.rowAction(r) : "no-action"}</span>
-                    {p.onEdit && <button data-b="edit" onClick={() => p.onEdit({ original: r })}>e</button>}
-                    {p.onDelete && <button data-b="del" onClick={() => p.onDelete({ original: r })}>d</button>}
+                    {p.onEdit && <button data-b="edit" onClick={() => p.onEdit?.({ original: r })}>e</button>}
+                    {p.onDelete && <button data-b="del" onClick={() => p.onDelete?.({ original: r })}>d</button>}
                 </div>
             ))}
         </div>
@@ -108,7 +122,7 @@ vi.mock("../reys-preview-dialog", () => ({
 }))
 vi.mock("../reys-order-tools", async (orig) => ({
     ...(await orig<typeof import("../reys-order-tools")>()),
-    useSwapOrders: (tripId: unknown) => ({ swap: (a: any, b: any) => swap(tripId, a.id, b.id), isPending: false }),
+    useSwapOrders: (tripId: unknown) => ({ swap: (a: { id: unknown }, b: { id: unknown }) => swap(tripId, a.id, b.id), isPending: false }),
     GpsSequenceModal: (p: unknown) => <i data-m="gps-seq">{JSON.stringify(p)}</i>,
     GpsRebuildModal: (p: unknown) => <i data-m="gps-rebuild">{JSON.stringify(p)}</i>,
     LogisticsImportModal: (p: unknown) => <i data-m="import">{JSON.stringify(p)}</i>,
@@ -208,7 +222,7 @@ describe("ManagerReys render snapshot", () => {
         container.querySelectorAll('[data-row="1"] [data-a="action"] button').forEach((b) => fireEvent.click(b))
         container.querySelectorAll('[data-row="2"] [data-a="action"] button').forEach((b) => fireEvent.click(b))
         container.querySelectorAll('[data-row="3"] [data-a="action"] button').forEach((b) => fireEvent.click(b))
-        const a = colsArgs.current as any
+        const a = colsArgs.current as unknown as Record<"onLegPay" | "onExtraPay" | "onImageClick", (...x: unknown[]) => void>
         a.onLegPay({ id: 11 })
         a.onExtraPay({ order: 2 })
         a.onImageClick([{ id: 1, image: "/a.jpg" }])

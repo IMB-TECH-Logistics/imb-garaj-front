@@ -49,8 +49,7 @@ export function usePickedDismiss(picked: Picked | null, setPicked: (p: Picked | 
             document.removeEventListener("pointerdown", onDown, true)
             document.removeEventListener("keydown", onKey)
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [picked])
+    }, [picked, setPicked])
 }
 
 export function copyCoords(text: string, t: (key: string) => string) {
