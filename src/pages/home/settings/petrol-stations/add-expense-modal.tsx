@@ -1,8 +1,3 @@
-import { FormCombobox } from "@/components/form/combobox"
-import { FormDatePicker } from "@/components/form/date-picker"
-import FileUpload from "@/components/form/file-upload"
-import { FormNumberInput } from "@/components/form/number-input"
-import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
 import {
     MANAGERS_TRIPS,
@@ -26,7 +21,7 @@ import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { formatDate } from "@/lib/format-date"
 import type { ListResponse } from '@/types/others'
-import { OtherVehiclePanel } from "./add-expense-other-vehicle"
+import { ExpenseAmountSection, ExpenseCommentSection, ExpenseVehicleSection } from "./add-expense-sections"
 import { LAST_KEY, type FormValues, type OtherVehicleOption, type OrderOption, type TripOption, type VehicleOption } from "./add-expense-types"
 
 const AddExpenseModal = ({ stationId }: { stationId: number }) => {
@@ -224,131 +219,45 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
             mutate(`${SETTINGS_PETROL_STATIONS}/${stationId}/expense`, fields)
         }
     }
+    const panelProps = {
+        control,
+        otherVehicles,
+        fuelUnit,
+        isAdding,
+        setIsAdding,
+        newNumber,
+        setNewNumber,
+        newComment,
+        setNewComment,
+        newFuel,
+        setNewFuel,
+        addError,
+        setAddError,
+        editingId,
+        setEditingId,
+        selectedOtherVehicle,
+        deleteOtherVehicle,
+        updateOtherVehicle,
+        createOtherVehicle,
+        isDeleting,
+        isUpdating,
+        isCreating,
+    }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3 max-h-[75vh] overflow-y-auto pr-1 no-scrollbar-x">
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 gap-4">
-                    {isOther ?
-                        <OtherVehiclePanel
-                            control={control}
-                            otherVehicles={otherVehicles}
-                            fuelUnit={fuelUnit}
-                            isAdding={isAdding}
-                            setIsAdding={setIsAdding}
-                            newNumber={newNumber}
-                            setNewNumber={setNewNumber}
-                            newComment={newComment}
-                            setNewComment={setNewComment}
-                            newFuel={newFuel}
-                            setNewFuel={setNewFuel}
-                            addError={addError}
-                            setAddError={setAddError}
-                            editingId={editingId}
-                            setEditingId={setEditingId}
-                            selectedOtherVehicle={selectedOtherVehicle}
-                            deleteOtherVehicle={deleteOtherVehicle}
-                            updateOtherVehicle={updateOtherVehicle}
-                            createOtherVehicle={createOtherVehicle}
-                            isDeleting={isDeleting}
-                            isUpdating={isUpdating}
-                            isCreating={isCreating}
-                        />
-                    :   <>
-                            <FormCombobox
-                                required
-                                control={control}
-                                label={t("form.truck")}
-                                name="vehicle"
-                                options={vehicleOptions}
-                                valueKey="id"
-                                labelKey="name"
-                                placeholder={t("form.truck")}
-                            />
-                            <FormCombobox
-                                control={control}
-                                label={t("form.trip_optional")}
-                                name="trip"
-                                options={tripOptions}
-                                valueKey="id"
-                                labelKey="name"
-                                placeholder={
-                                    vehicleId ?
-                                        t("form.select_trip")
-                                    :   t("form.select_vehicle_first")
-                                }
-                            />
-                            {!!tripId && !isOther && (
-                                <FormCombobox
-                                    control={control}
-                                    label={t("form.order_optional")}
-                                    name="order"
-                                    options={orderOptions}
-                                    valueKey="id"
-                                    labelKey="name"
-                                    placeholder={
-                                        orderOptions.length === 0
-                                            ? t("form.no_trips_in_turnover")
-                                            : t("form.select_order")
-                                    }
-                                />
-                            )}
-                        </>
-                    }
-                </div>
-            </section>
-
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 gap-4">
-                    <FormNumberInput
-                        required
-                        control={control}
-                        label={`${t("form.quantity")} (${unitLabel})`}
-                        name="quantity"
-                        placeholder={`${t("form.example")}: 120.5`}
-                        thousandSeparator=" "
-                        decimalScale={2}
-                    />
-
-                    <div className="flex gap-3">
-                        <div className="flex-1 min-w-0">
-                            <FormNumberInput
-                                required
-                                control={control}
-                                label={t("form.amount")}
-                                name="amount"
-                                placeholder={`${t("form.example")}: 1 000 000`}
-                                thousandSeparator=" "
-                                decimalScale={2}
-                            />
-                        </div>
-                    </div>
-
-                    <FormDatePicker
-                        fullWidth
-                        control={control}
-                        label={t("form.date_optional")}
-                        name="paid_at"
-                        placeholder={t("form.select_date")}
-                        className="w-full"
-                    />
-                </div>
-            </section>
-
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 gap-4">
-                    <FormTextarea label={t("form.comment")} name="comment" methods={form} />
-
-                    <FileUpload
-                        control={control}
-                        name="receipt"
-                        multiple={false}
-                        isPaste={true}
-                        hideClearable={true}
-                        label={t("form.receipt_optional")}
-                    />
-                </div>
-            </section>
+            <ExpenseVehicleSection
+                control={control}
+                isOther={isOther}
+                panelProps={panelProps}
+                vehicleOptions={vehicleOptions}
+                tripOptions={tripOptions}
+                orderOptions={orderOptions}
+                vehicleId={vehicleId}
+                tripId={tripId}
+            />
+            <ExpenseAmountSection control={control} unitLabel={unitLabel} />
+            <ExpenseCommentSection control={control} form={form} />
 
             <div className="flex justify-end mt-1">
                 <Button className="min-w-32" type="submit" loading={isPending}>

@@ -1,7 +1,3 @@
-import { FormCombobox } from "@/components/form/combobox"
-import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
-import { format } from "date-fns"
-import { Button } from "@/components/ui/button"
 import { MANAGERS_ORDERS, MANAGERS_ORDERS_INTEGRATION_COUNT } from "@/constants/api-endpoints"
 import { isNaqdPaymentTypeName } from "./payment-fields"
 import { useModal } from "@/hooks/useModal"
@@ -13,15 +9,15 @@ import { useParams } from "@tanstack/react-router"
 import { useEffect, useMemo, useRef } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { toast } from "sonner"
-import PriceDiff from "./price-diff"
 import { useTranslation } from "react-i18next"
-import { todayIso } from "@/lib/today-iso"
 import { useStatusOptions, useActivityOptions } from "./create-reys-options"
 import { ReysIncomesSection } from "./reys-incomes-section"
 import { ReysImagesSection } from "./reys-images-section"
 import { ReysImagePreviewDialog } from "./reys-image-preview-dialog"
-import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys-fields"
-import { parsePoint, pointText } from "./order-point"
+import { ReysTripInfoSection } from "./create-reys-trip-section"
+import { ReysFormFooter } from "./create-reys-footer"
+import { buildReysDefaultValues } from "./create-reys-defaults"
+import { parsePoint } from "./order-point"
 import { createReysResolver, type CreateReysOpts } from "@/lib/form-schemas/r10b"
 import { useReysImages, useReysLookups } from "./use-create-reys"
 import { useReysDirections } from "./use-reys-directions"
@@ -51,49 +47,7 @@ const AddTripOrders = () => {
 
     const form = useForm<any>({
         resolver,
-        defaultValues: {
-            loading: currentTripOrder?.loading,
-            unloading: currentTripOrder?.unloading,
-            load_point: pointText(currentTripOrder?.load_lat, currentTripOrder?.load_lng),
-            unload_point: pointText(currentTripOrder?.unload_lat, currentTripOrder?.unload_lng),
-            trip: id,
-            cargo_type: currentTripOrder?.cargo_type,
-            date: currentTripOrder?.date ?? todayIso(),
-            started_at: toLocalInput(currentTripOrder?.started_time ?? currentTripOrder?.pending_time),
-            finished_at: toLocalInput(currentTripOrder?.completed_time),
-            activity:
-                currentTripOrder?.activity != null
-                    ? String(currentTripOrder.activity)
-                    : "1",
-            status:
-                currentTripOrder?.status != null && currentTripOrder.status !== -1
-                    ? String(currentTripOrder.status)
-                    : "0",
-            is_naqd:
-                !!currentTripOrder?.incomes?.length &&
-                !currentTripOrder.direction &&
-                !currentTripOrder.client,
-            incomes:
-                currentTripOrder?.incomes?.length
-                    ? currentTripOrder.incomes.map((p) => ({
-                        payment_type: p.payment_type,
-                        amount: p.amount,
-                        cash_receiver: p.cash_receiver ?? "driver",
-                    }))
-                    : [
-                        {
-                            payment_type: null,
-                            amount: "",
-                            cash_receiver: "driver",
-                        },
-                    ],
-            client: currentTripOrder?.client ?? null,
-            direction: currentTripOrder?.direction ?? null,
-            salary_amount: currentTripOrder?.salary_amount ?? 150000,
-            driver: currentTripOrder?.driver ?? null,
-            trailer_number: currentTripOrder?.trailer_number ?? null,
-            images: [] as File[],
-        },
+        defaultValues: buildReysDefaultValues(currentTripOrder, id),
     })
 
     const directionPrefilledRef = useRef(false)
@@ -330,109 +284,9 @@ const AddTripOrders = () => {
                 onSubmit={handleSubmit(onSubmit)}
                 className="flex flex-col gap-4 max-h-[72vh] overflow-y-auto pr-1 no-scrollbar-x"
             >
-                <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                    <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("trips.create_reys.trip_info")}</h3>
-                    <div className="grid grid-cols-1 gap-4">
-                        <FormCombobox
-                            required
-                            hideError={false}
-                            label={t("table.status")}
-                            name="activity"
-                            control={control}
-                            options={ACTIVITY_OPTIONS_TRANSLATED}
-                            valueKey="id"
-                            labelKey="name"
-                            placeholder={t("table.status")}
-                            addButtonProps={{ disabled: isLogisticsOrder }}
-                        />
-                        {isLogisticsOrder && (
-                            <p className="text-xs text-muted-foreground">
-                                Integratsiyadan kelgan buyurtma: buyurtma
-                                ma'lumotlari tahrirlanmaydi.
-                            </p>
-                        )}
-
-                        {isReysActivity && (
-                            <ReysRouteFields
-                                methods={form}
-                                points={!isLogisticsOrder}
-                                pointsRequired={!currentTripOrder?.id}
-                                control={control}
-                                isNaqd={isNaqd}
-                                setValue={setValue}
-                                watch={watch}
-                                clientsData={clientsData ?? []}
-                                loadsData={loadsData}
-                                unloadsData={unloadsData}
-                                logisticsLocked={logisticsLocked}
-                                loadingValue={loadingValue}
-                            />
-                        )}
-
-                        {isCityOnlyActivity && (
-                            <ReysCityFields control={control} loadsData={loadsData} activityValue={activityValue} />
-                        )}
-
-                        <ReysCommonFields
-                            control={control}
-                            isReysActivity={isReysActivity}
-                            cargoTypesData={cargoTypesData}
-                            driverOptions={driverOptions}
-                            trailerOptions={trailerOptions}
-                            logisticsLocked={logisticsLocked}
-                            loadingValue={loadingValue}
-                            unloadingValue={unloadingValue}
-                        />
-
-
-                        {isReysActivity && !isNaqd && directionOptions.length > 0 && (
-                            <FormCombobox
-                                label={t("form.direction")}
-                                name="direction"
-                                control={control}
-                                options={directionOptions}
-                                valueKey="id"
-                                labelKey="name"
-                                placeholder={t("form.direction")}
-                            />
-                        )}
-
-                        {currentTripOrder?.id && <PriceDiff order={currentTripOrder} />}
-
-                        {/* <NaqdAmountField methods={form} matchedDirection={matchedDirection} /> */}
-
-                        {isGarajOrTamirActivity && (
-                            <>
-                                <FormDateTimePicker
-                                    required
-                                    control={control}
-                                    name="started_at"
-                                    label={t("table.start_time")}
-                                    addButtonProps={{ className: "w-full justify-start text-left font-normal" }}
-                                />
-                                <FormDateTimePicker
-                                    control={control}
-                                    name="finished_at"
-                                    label={t("table.end_time")}
-                                    addButtonProps={{ className: "w-full justify-start text-left font-normal" }}
-                                />
-                            </>
-                        )}
-
-                        {currentTripOrder?.id && !isDraft && !isGarajOrTamirActivity && (
-                            <FormCombobox
-                                label={t("table.status")}
-                                name="status"
-                                control={control}
-                                options={STATUS_OPTIONS}
-                                valueKey="id"
-                                labelKey="name"
-                                placeholder={t("table.status")}
-                                addButtonProps={{ disabled: isLogisticsOrder }}
-                            />
-                        )}
-                    </div>
-                </section>
+                <ReysTripInfoSection
+                    {...{ control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData: clientsData ?? [], loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS }}
+                />
 
                 {isReysActivity && isNaqd && (
                     <ReysIncomesSection
@@ -457,22 +311,7 @@ const AddTripOrders = () => {
                     rasmInputRef={rasmInputRef}
                 />
 
-                <div className="flex justify-end gap-2 pt-1">
-                    {isDraft && (
-                        <Button
-                            type="button"
-                            variant="outline"
-                            loading={approving}
-                            disabled={isPending}
-                            onClick={approveOnly}
-                        >
-                            {t("actions.confirm")}
-                        </Button>
-                    )}
-                    <Button type="submit" loading={isPending} disabled={isPending}>
-                        {isDraft ? t("trips.create_reys.save_and_approve") : t("actions.save")}
-                    </Button>
-                </div>
+                <ReysFormFooter isDraft={isDraft} approving={approving} isPending={isPending} approveOnly={approveOnly} />
             </form>
 
             <ReysImagePreviewDialog previewIndex={previewIndex} setPreviewIndex={setPreviewIndex} previewItems={previewItems} />
@@ -482,4 +321,3 @@ const AddTripOrders = () => {
 
 export default AddTripOrders
 
-const toLocalInput = (value?: string | null) => (value ? format(new Date(value), "yyyy-MM-dd HH:mm") : "")

@@ -1,4 +1,5 @@
-import type { RowSelectionState } from "@tanstack/react-table"
+import type { OnChangeFn, RowSelectionState, SortingState } from "@tanstack/react-table"
+import type { useNavigate } from "@tanstack/react-router"
 
 export const ACTIONS_COLUMN_ID = "__actions"
 
@@ -24,3 +25,25 @@ export const stickyLeftHead = "sticky z-20 bg-secondary dark:bg-muted"
         "group-hover:before:bg-zinc-200/90 dark:group-hover:before:bg-secondary",
     ]
 export const edgeShadow = "shadow-[6px_0_8px_-6px_rgba(0,0,0,0.35)]"
+
+export function makeUrlSortingHandler(
+    urlSorting: SortingState,
+    navigate: ReturnType<typeof useNavigate>,
+    paramName: string,
+): OnChangeFn<SortingState> {
+    return (updater) => {
+        const next =
+            typeof updater === "function" ?
+                updater(urlSorting)
+            :   updater
+        const s = next[0]
+        navigate({
+            search: (prev: any) => ({
+                ...prev,
+                ordering:
+                    s ? `${s.desc ? "-" : ""}${s.id}` : undefined,
+                [paramName]: undefined,
+            }),
+        } as any)
+    }
+}

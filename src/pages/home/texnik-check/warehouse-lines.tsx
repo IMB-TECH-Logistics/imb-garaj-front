@@ -1,6 +1,5 @@
 import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Combobox } from "@/components/ui/combobox"
 import Select from "@/components/ui/select"
 import { TECH_BASE, WAREHOUSE_PRODUCTS } from "@/constants/api-endpoints"
@@ -18,27 +17,12 @@ import type { VehicleExpenseRow } from "./cols"
 import type { Passport } from "../texnik-baza/types"
 import { positionsOf } from "../texnik-baza/utils"
 import { usePositionLabel } from "../texnik-baza/tire-schema"
-import type { ExpenseForm, SerialLot, SerialProduct } from "./types"
+import type { ExpenseForm, SerialProduct } from "./types"
 import type { LineCheckResult } from "./use-line-check"
+import { GRID, ProductOption, LotOption } from "./warehouse-lines-parts"
+
+import { LinesHeader, SerialLotOption, StockErrorRow } from "./warehouse-lines-extra"
 import type { ListResponse } from '@/types/others'
-
-const GRID =
-    "grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_140px_auto] gap-2 items-center"
-
-type ProductOption = {
-    id: number
-    name: string
-    unit_name: string
-    is_serialized: boolean
-}
-
-type LotOption = {
-    id: number
-    name: string
-    disabled: boolean
-    factory_number: string | null
-    condition: SerialLot["condition"] | null
-}
 
 type Props = {
     form: UseFormReturn<ExpenseForm>
@@ -147,21 +131,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
             <div className="rounded-lg bg-muted/60 p-3 text-sm flex flex-col gap-3">
                 {fields.length ?
                     <>
-                        <div
-                            className={cn(
-                                GRID,
-                                "max-sm:hidden text-xs text-muted-foreground px-0.5",
-                            )}
-                        >
-                            <span>{t("wh.product")}</span>
-                            <span>
-                                {lines.some((l) => !check.isAuto(l)) ?
-                                    t("wh.factory_number")
-                                :   ""}
-                            </span>
-                            <span>{t("form.quantity")}</span>
-                            <span className="w-8" />
-                        </div>
+                        <LinesHeader showFactory={lines.some((l) => !check.isAuto(l))} />
                         {fields.map((field, index) => {
                             const line = lines[index]
                             if (!line) return null
@@ -231,24 +201,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
                                             }
                                             renderOption={
                                                 serialized ?
-                                                    (o: LotOption) => (
-                                                        <span className="flex items-center gap-2 min-w-0">
-                                                            <span className="font-mono truncate">
-                                                                {o.name}
-                                                            </span>
-                                                            {o.condition && (
-                                                                <Badge
-                                                                    variant={
-                                                                        o.condition === "new" ?
-                                                                            "default"
-                                                                        :   "secondary"
-                                                                    }
-                                                                >
-                                                                    {t(`texnik.serial.${o.condition}`)}
-                                                                </Badge>
-                                                            )}
-                                                        </span>
-                                                    )
+                                                    (o: LotOption) => <SerialLotOption option={o} />
                                                 :   undefined
                                             }
                                             valueKey="id"
@@ -314,13 +267,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
                                         </div>
                                     )}
                                     {c?.stock && (
-                                        <div className={cn(GRID, "-mt-1.5")}>
-                                            <span className="max-sm:hidden" />
-                                            <span className="max-sm:hidden" />
-                                            <span className="px-0.5 text-xs text-destructive">
-                                                {t("wh.tech.err_stock_line")}
-                                            </span>
-                                        </div>
+                                        <StockErrorRow />
                                     )}
                                 </Fragment>
                             )

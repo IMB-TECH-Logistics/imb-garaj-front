@@ -2,15 +2,7 @@ import { FormCheckbox } from "@/components/form/checkbox"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { Button } from "@/components/ui/button"
-import {
-    COMMON_DIRECTIONS,
-    MANAGERS_ORDERS,
-    MANAGERS_RUNS,
-    SETTINGS_SELECTABLE_CLIENT,
-    VEHICLES,
-    SETTINGS_SELECTABLE_REGION,
-    SETTINGS_SELECTABLE_CARGO_TYPE,
-} from "@/constants/api-endpoints"
+import { COMMON_DIRECTIONS, MANAGERS_ORDERS, MANAGERS_RUNS, SETTINGS_SELECTABLE_CLIENT, VEHICLES, SETTINGS_SELECTABLE_REGION, SETTINGS_SELECTABLE_CARGO_TYPE } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
@@ -22,66 +14,9 @@ import { toast } from "sonner"
 import { ReysOrder } from "./cols"
 import TushumList from "./tushum-list"
 import { useTranslation } from "react-i18next"
+import { Direction, Vehicle, Client, ReysFormValues, ORDER_STATUS_OPTIONS, ORDER_TYPE_OPTIONS, withCurrent } from "./edit-reys-parts"
+
 import type { ListResponse } from '@/types/others'
-
-
-type Direction = {
-    id: number
-    load: number
-    load_name: string
-    unload: number
-    unload_name: string
-    cargo_type: number
-    cargo_type_name: string
-}
-
-type Vehicle = {
-    id: number
-    truck_number: string
-    truck_type_name: string
-}
-
-type Client = { id: number; name: string }
-
-type ReysFormValues = {
-    client: number | null
-    loading: number | null
-    unloading: number | null
-    cargo_type: number | null
-    vehicle: number | null
-    date: string
-    direction: number | null
-    status: string | null
-    type: number | null
-    out_of_contract: boolean
-}
-
-const ORDER_STATUS_OPTIONS: { id: string; labelKey: string }[] = [
-    { id: "-1", labelKey: "status.draft" },
-    { id: "0", labelKey: "status.pending" },
-    { id: "1", labelKey: "status.started" },
-    { id: "5", labelKey: "status.loading_status" },
-    { id: "6", labelKey: "status.on_road" },
-    { id: "7", labelKey: "status.unloading_status" },
-    { id: "2", labelKey: "fin.edit_reys.status_finished" },
-    { id: "3", labelKey: "status.cancelled" },
-]
-
-const ORDER_TYPE_OPTIONS: { id: number; labelKey: string }[] = [
-    { id: 1, labelKey: "status.loaded" },
-    { id: 2, labelKey: "status.empty" },
-]
-
-
-const withCurrent = (
-    options: { id: number; name: string }[],
-    id: number | null | undefined,
-    name: string | null | undefined,
-    deletedLabel: string,
-) =>
-    id && !options.some((option) => option.id === id) ?
-        [...options, { id, name: `${name ?? id} (${deletedLabel})` }]
-    :   options
 
 const EditReysModal = () => {
     const { t } = useTranslation()
