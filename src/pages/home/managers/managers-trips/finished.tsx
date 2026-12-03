@@ -49,7 +49,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const [closing, setClosing] = useState(false)
     const [closeDate, setCloseDate] = useState("")
     const [unconfirmed, setUnconfirmed] = useState<number | null>(null)
-    const fuelKind = String((item as any)?.fuel_type ?? (item as any)?.vehicle_fuel ?? "").toLowerCase()
+    const fuelKind = String((item as { fuel_type?: string | null; vehicle_fuel?: string | null } | undefined)?.fuel_type ?? (item as { vehicle_fuel?: string | null } | undefined)?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : "litr"
 
     // majburiy maydonlar rejimga (IS_READY / kassa v2) va aylanma boshlanish yurishiga bog'liq
@@ -122,11 +122,11 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const headers = { "Content-Type": "multipart/form-data" }
 
     const { mutateAsync: patchTripAsync } = usePatch({ meta: { skipGlobalError: true } }, { headers })
-    const { mutateAsync: postCloseAsync } = usePost({ meta: { skipGlobalError: true } })
+    const { mutateAsync: postCloseAsync } = usePost<unknown, { new_trip?: number | string; status?: string }>({ meta: { skipGlobalError: true } })
 
-    const errorText = (e: any) => errorTextOf(e, t("trips.row.error"))
+    const errorText = (e: unknown) => errorTextOf(e, t("trips.row.error"))
 
-    const handleCloseError = (e: any) => {
+    const handleCloseError = (e: unknown) => {
         const n = unconfirmedCount(e)
         if (n) setUnconfirmed(n)
         else toast.error(errorText(e))
@@ -137,7 +137,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
         setClosing(true)
         try {
             await patchTripAsync(`${MANAGERS_TRIPS}/${tripId}`, formData)
-            const res: any = await postCloseAsync(`checkout/kassa-v2/trips/${tripId}/close`, {
+            const res = await postCloseAsync(`checkout/kassa-v2/trips/${tripId}/close`, {
                 salaries: kassa.salaries,
                 expenses: kassa.expenses,
                 settle: kassa.settle,

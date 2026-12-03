@@ -37,7 +37,7 @@ export default function ManagersTrips() {
     const hasControl = useHasAction("manager_vehicles_control")
     const navigate = useNavigate()
     const { id } = useParams({ strict: false })
-    const { name } = useSearch({ strict: false }) as any
+    const { name } = useSearch({ strict: false }) as Record<string, string | undefined>
     const { data: vehicle, error: vehicleError } = useGet<{ truck_number: string }>(
         `${VEHICLES}/${id}`,
         { enabled: !!id && !name, options: { retry: false } },
@@ -46,8 +46,8 @@ export default function ManagersTrips() {
         name ||
         vehicle?.truck_number ||
         (vehicleError?.response?.status === 404 ? t("trips.managers_trips.vehicle_not_found") : "—")
-    const { driver_id } = useSearch({ strict: false }) as any
-    const { from_date, to_date, moliya_trip_id } = search as any
+    const { driver_id } = useSearch({ strict: false }) as Record<string, string | undefined>
+    const { from_date, to_date, moliya_trip_id } = search as Record<string, string | undefined>
     const moliyaOpen = !!moliya_trip_id
     const setMoliyaOpen = (open: boolean) => {
         if (!open) {
@@ -64,7 +64,7 @@ export default function ManagersTrips() {
                 ...(to_date ? { to_date } : {}),
                 page_size: search.page_size,
                 page: search.page,
-                ordering: (search as any).ordering,
+                ordering: (search as Record<string, string | undefined>).ordering,
             },
         },
     )
@@ -110,7 +110,7 @@ export default function ManagersTrips() {
         [data?.results],
     )
 
-    const { create_trip: createTripParam, driver: presetDriver } = search as any
+    const { create_trip: createTripParam, driver: presetDriver } = search as Record<string, string | undefined>
     useEffect(() => {
         if (!createTripParam || isLoading) return
         if (hasControl && !hasOngoingTrip && !isError && !isNotFound) {

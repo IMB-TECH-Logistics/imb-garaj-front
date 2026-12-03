@@ -144,7 +144,7 @@ export function AdvanceReturns({ tripId, advanceId }: { tripId?: number; advance
                     <div key={r.id} className="flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
                         <span className="font-medium tabular-nums text-green-600">+ {formatMoney(Number(r.amount))}</span>
                         <span>{t("trips.row.remainder_returned")}</span>
-                        <Badge variant={variant as any} className="w-fit whitespace-nowrap">{label}</Badge>
+                        <Badge variant={variant} className="w-fit whitespace-nowrap">{label}</Badge>
                         {r.status === -10 && r.rejected_comment && <span className="text-xs text-muted-foreground">{t("trips.row.reason_label", { reason: r.rejected_comment })}</span>}
                         <span className="ml-auto text-xs text-muted-foreground whitespace-nowrap">{formatDateTime(r.created)}</span>
                     </div>

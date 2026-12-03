@@ -22,8 +22,7 @@ export type SummaryRowProps = {
     salaryCardExtra: number
     transferFuelSum: number
     profit: number | null
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    driverStat: any
+    driverStat?: { return_fuel_amount_uzs?: number | string | null; return_fuel?: number | string | null } | null
     fuelUnit: string
     locked: boolean
     lockedTitle?: string

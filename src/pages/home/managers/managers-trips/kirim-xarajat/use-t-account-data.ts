@@ -3,7 +3,7 @@ import { useGet } from "@/hooks/useGet"
 import type { ListResponse } from "@/types/others"
 import { FinanceRow } from "./types"
 
-type CashflowStat = { income_uzs?: number | string | null; expense_uzs?: number | string | null }
+type CashflowStat = { income_uzs?: number | string | null; expense_uzs?: number | string | null; return_fuel_amount_uzs?: number | string | null; return_fuel?: number | string | null }
 
 export function useTAccountData({ mode, tripId, hideToggle }: { mode: "aylanma" | "haydovchi"; tripId?: number; hideToggle?: boolean }) {
     // Trip statistic (aylanma mode)

@@ -69,7 +69,7 @@ export function SalaryStatusBanner({ canFinish, paidOrders, totalOrders, unpaidC
 
 export function FinishEndImage({ endImage, endMileage, control, onRemove }: {
     endImage: File | string | null
-    endMileage: any
+    endMileage: unknown
     control: any
     onRemove: () => void
 }) {

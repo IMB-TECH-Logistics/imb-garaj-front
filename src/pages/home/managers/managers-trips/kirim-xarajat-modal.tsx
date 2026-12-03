@@ -23,7 +23,7 @@ export default function KirimXarajatContent() {
     const tripId = tripItem?.id ?? search.moliya_trip_id
 
     const initialTab = (search.moliya_tab as string) || "tushum"
-    const [currentType, setCurrentType] = useState<"tushum" | "xarajat" | "t_hisob">(initialTab as any)
+    const [currentType, setCurrentType] = useState<"tushum" | "xarajat" | "t_hisob">(initialTab as "tushum" | "xarajat" | "t_hisob")
     const [tAccountMode, setTAccountMode] = useState<"aylanma" | "haydovchi">("aylanma")
     const [selectedCategoryName, setSelectedCategoryName] = useState<string>("")
     const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null)
