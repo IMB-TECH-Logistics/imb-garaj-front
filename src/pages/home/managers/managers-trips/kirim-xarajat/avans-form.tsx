@@ -22,11 +22,13 @@ import { useKontragents } from "@/pages/home/kontragent/api"
 
 const KASSA_SOURCE = "kassa"
 
+type AvansFormValues = { source: string; amount: string | number; payment_type: string | number; comment: string; date: string }
+
 export function AvansForm({ tripId }: { tripId?: number }) {
     const { t } = useTranslation()
     const { closeModal } = useModal("avans-berish")
     const vst = useVstFinance()
-    const form = useForm({
+    const form = useForm<AvansFormValues>({
         defaultValues: { source: KASSA_SOURCE, amount: "", payment_type: "", comment: "", date: "" },
         resolver: (values, ctx, opts) => {
             const kontragentSource = vst && !!values.source && values.source !== KASSA_SOURCE
@@ -57,7 +59,7 @@ export function AvansForm({ tripId }: { tripId?: number }) {
     const source = watch("source")
     const fromKontragent = vst && !!source && source !== KASSA_SOURCE
 
-    const onSubmit = (data: any) => {
+    const onSubmit = (data: AvansFormValues) => {
         mutate(MANAGERS_CASHFLOW, {
             trip: tripId ?? null,
             amount: Number(data.amount),
@@ -68,7 +70,7 @@ export function AvansForm({ tripId }: { tripId?: number }) {
             action: 2,
             currency: 1,
         }, {
-            onSuccess: (res: any) => {
+            onSuccess: (res: unknown) => {
                 // Haydovchi-kassa rejimida server pul bermaydi — kassirga so'rov (PaymentRequest, 202) yaratadi
                 const isRequest = res != null && typeof res === "object" && "recipient_type" in res
                 toast.success(

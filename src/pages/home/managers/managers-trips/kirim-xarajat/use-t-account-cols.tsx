@@ -17,7 +17,7 @@ import { FinanceRow, formatAmount } from "./types"
 
 export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { isKassaV2: boolean; tripId?: number; closePreview: ClosePreview | undefined; locked: boolean }) {
     const { t } = useTranslation()
-    const moliyaTrip = useGlobalStore.getState().getData(`${MANAGERS_TRIPS}-moliya`) as any
+    const moliyaTrip = useGlobalStore.getState().getData(`${MANAGERS_TRIPS}-moliya`) as { fuel_type?: string; vehicle_fuel?: string; driver?: number } | undefined
     const fuelKind = String(moliyaTrip?.fuel_type ?? moliyaTrip?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : t("trips.units.liter")
     const { data: stationsData } = useGet<ListResponse<{ id: number; fuel_type?: string | null }>>(

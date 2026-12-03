@@ -2,12 +2,42 @@ import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
 import { useTranslation } from "react-i18next"
 import PriceDiff from "./price-diff"
+import type { Control, UseFormReturn, UseFormSetValue, UseFormWatch } from "react-hook-form"
+import type { ReysFormValues } from "./create-reys-defaults"
+import type { LogisticsLocked, Option, Pick1 } from "./create-reys-fields"
 import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys-fields"
 import type { TripOrdersRow } from '@/types/trip'
 
-export function ReysTripInfoSection(p: any) {
+export type ReysTripInfoSectionProps = {
+    control: Control<ReysFormValues>
+    form: UseFormReturn<ReysFormValues>
+    setValue: UseFormSetValue<ReysFormValues>
+    watch: UseFormWatch<ReysFormValues>
+    isLogisticsOrder: boolean
+    currentTripOrder?: TripOrdersRow
+    isReysActivity: boolean
+    isCityOnlyActivity: boolean
+    isGarajOrTamirActivity: boolean
+    isNaqd: boolean
+    isDraft: boolean
+    clientsData: Option[]
+    loadsData: Option[]
+    unloadsData: Option[]
+    logisticsLocked: LogisticsLocked
+    loadingValue: Pick1
+    unloadingValue: Pick1
+    activityValue: string
+    cargoTypesData: Option[]
+    driverOptions: Option[]
+    trailerOptions: Option[]
+    directionOptions: Option[]
+    ACTIVITY_OPTIONS_TRANSLATED: Option[]
+    STATUS_OPTIONS: Option[]
+}
+
+export function ReysTripInfoSection(p: ReysTripInfoSectionProps) {
     const { t } = useTranslation()
-    const { control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS } = p as { currentTripOrder?: TripOrdersRow } & Record<string, any>
+    const { control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS } = p
     return (
                 <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
                     <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("trips.create_reys.trip_info")}</h3>

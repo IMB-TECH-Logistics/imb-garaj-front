@@ -5,24 +5,26 @@ import { FormNumberInput } from "@/components/form/number-input"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Control, UseFormReturn, UseFormSetValue, UseFormWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
+import type { ReysFormValues } from "./create-reys-defaults"
 import { parsePoint } from "./order-point"
 
-type Option = { id: number | string; name: string }
-type LogisticsLocked = (field: "loading" | "unloading" | "date" | "client" | "cargo_type") => boolean
+export type Pick1 = number | string | null | undefined
+export type Option = { id: number | string; name: string }
+export type LogisticsLocked = (field: "loading" | "unloading" | "date" | "client" | "cargo_type") => boolean
 
 export function ReysRouteFields({ control, isNaqd, setValue, watch, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, methods, points, pointsRequired }: {
-    methods: UseFormReturn<any>
+    methods: UseFormReturn<ReysFormValues>
     points: boolean
     pointsRequired: boolean
-    control: Control<any>
+    control: Control<ReysFormValues>
     isNaqd: boolean
-    setValue: UseFormSetValue<any>
-    watch: UseFormWatch<any>
+    setValue: UseFormSetValue<ReysFormValues>
+    watch: UseFormWatch<ReysFormValues>
     clientsData: Option[]
     loadsData: Option[]
     unloadsData: Option[]
     logisticsLocked: LogisticsLocked
-    loadingValue: any
+    loadingValue: Pick1
 }) {
     const { t } = useTranslation()
     const pointInput = (name: "load_point" | "unload_point", label: string) => (
@@ -33,7 +35,10 @@ export function ReysRouteFields({ control, isNaqd, setValue, watch, clientsData,
             required={pointsRequired}
             placeholder={t("trips.create_reys.point_placeholder")}
             registerOptions={{
-                validate: (v: string) => !v?.trim() || !!parsePoint(v) || t("trips.reys_cols.point_invalid"),
+                validate: (value) => {
+                    const v = value as string
+                    return !v?.trim() || !!parsePoint(v) || t("trips.reys_cols.point_invalid")
+                },
             }}
         />
     )
@@ -125,7 +130,7 @@ export function ReysRouteFields({ control, isNaqd, setValue, watch, clientsData,
 }
 
 export function ReysCityFields({ control, loadsData, activityValue }: {
-    control: Control<any>
+    control: Control<ReysFormValues>
     loadsData: Option[]
     activityValue: string
 }) {
@@ -158,14 +163,14 @@ export function ReysCityFields({ control, loadsData, activityValue }: {
 }
 
 export function ReysCommonFields({ control, isReysActivity, cargoTypesData, driverOptions, trailerOptions, logisticsLocked, loadingValue, unloadingValue }: {
-    control: Control<any>
+    control: Control<ReysFormValues>
     isReysActivity: boolean
     cargoTypesData: Option[]
     driverOptions: Option[]
     trailerOptions: Option[]
     logisticsLocked: LogisticsLocked
-    loadingValue: any
-    unloadingValue: any
+    loadingValue: Pick1
+    unloadingValue: Pick1
 }) {
     const { t } = useTranslation()
     return (

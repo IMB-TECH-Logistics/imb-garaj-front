@@ -81,13 +81,13 @@ export const buildReysRows = ({
     legs: EmptyLeg[] | undefined
     backLegs: EmptyLeg[]
     garageVisits: GarageVisit[] | undefined
-    search: any
+    search: Record<string, unknown>
     kind: string | undefined
     t: TFunction
 }): ManagerOrders[] => {
     const list = data?.results ?? []
-    if ((search as any).cargo_type || (search as any).client) return list
-    const desc0 = !String((search as any).ordering ?? "") || String((search as any).ordering).startsWith("-")
+    if (search.cargo_type || search.client) return list
+    const desc0 = !String(search.ordering ?? "") || String(search.ordering).startsWith("-")
     const garage = (rows: ManagerOrders[], desc: boolean) =>
         withGarageRows(rows, garageVisits, backLegs, desc, {
             inGarage: t("trips.managers.in_garage"),
@@ -137,7 +137,7 @@ export const buildReysRows = ({
             .filter((l) => l.after_order != null && !l.idle_start && emptyRunIds.has(l.after_order))
             .map((l) => [l.after_order, l]),
     )
-    const ordering = String((search as any).ordering ?? "")
+    const ordering = String(search.ordering ?? "")
     const desc = !ordering || ordering.startsWith("-")
     const merge = (r: ManagerOrders) => {
         if (!isEmptyRun(r)) return r

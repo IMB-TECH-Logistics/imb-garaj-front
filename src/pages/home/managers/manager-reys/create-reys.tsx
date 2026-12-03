@@ -16,7 +16,7 @@ import { ReysImagesSection } from "./reys-images-section"
 import { ReysImagePreviewDialog } from "./reys-image-preview-dialog"
 import { ReysTripInfoSection } from "./create-reys-trip-section"
 import { ReysFormFooter } from "./create-reys-footer"
-import { buildReysDefaultValues } from "./create-reys-defaults"
+import { buildReysDefaultValues, type ReysFormValues } from "./create-reys-defaults"
 import { parsePoint } from "./order-point"
 import { createReysResolver, type CreateReysOpts } from "@/lib/form-schemas/r10b"
 import { useReysImages, useReysLookups } from "./use-create-reys"
@@ -45,7 +45,7 @@ const AddTripOrders = () => {
     })
     const resolver = useMemo(() => createReysResolver(t, () => optsRef.current), [t])
 
-    const form = useForm<any>({
+    const form = useForm<ReysFormValues>({
         resolver,
         defaultValues: buildReysDefaultValues(currentTripOrder, id),
     })
@@ -93,7 +93,7 @@ const AddTripOrders = () => {
     }, [tripData, managerVehicles, currentTripOrder?.id])
 
     const isNaqd = !!watch("is_naqd")
-    const incomes = watch("incomes") as { payment_type: number | null; amount: string }[]
+    const incomes = watch("incomes")
     const selectedPaymentTypeIds = new Set((incomes ?? []).map((inc) => inc.payment_type).filter(Boolean))
     const allPaymentTypes = paymentTypesData?.results ?? []
 
@@ -226,7 +226,7 @@ const AddTripOrders = () => {
         runApprove(currentTripOrder.id)
     }
 
-    const onSubmit = (data: any) => {
+    const onSubmit = (data: ReysFormValues) => {
         const activity = Number(data.activity) || 1
         const isReysSel = activity === 1
         const isCityOnlySel = activity === 4 || activity === 5

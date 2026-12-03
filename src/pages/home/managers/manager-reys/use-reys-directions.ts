@@ -2,17 +2,19 @@ import { SETTINGS_SELECTABLE_REGION } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { distinctOptions } from "./create-reys-options"
+import { distinctOptions, type Direction } from "./create-reys-options"
+
+type Pick1 = number | string | null | undefined
 
 interface ReysDirectionsArgs {
-    directionsResponse: { results?: any[] } | undefined
-    cargoTypesResponse: { results?: any[] } | undefined
+    directionsResponse: { results?: Direction[] } | undefined
+    cargoTypesResponse: { results?: { id: number; name: string }[] } | undefined
     isNaqd: boolean
-    clientValue: any
-    loadingValue: any
-    unloadingValue: any
-    cargoTypeValue: any
-    directionValue: any
+    clientValue: Pick1
+    loadingValue: Pick1
+    unloadingValue: Pick1
+    cargoTypeValue: Pick1
+    directionValue: Pick1
 }
 
 export const useReysDirections = ({

@@ -5,7 +5,36 @@ import type { TripOrdersRow } from '@/types/trip'
 
 export const toLocalInput = (value?: string | null) => (value ? format(new Date(value), "yyyy-MM-dd HH:mm") : "")
 
-export const buildReysDefaultValues = (currentTripOrder: TripOrdersRow | undefined, id: string | undefined) => ({
+type Pick1 = number | string | null | undefined
+
+export type ReysIncomeValue = { payment_type: number | null; amount: string | number | null; cash_receiver?: string }
+
+/** Reys formasi qiymatlari (useForm<ReysFormValues>). Resolver dinamik, shuning uchun tur qo'lda. */
+export type ReysFormValues = {
+    loading: Pick1
+    unloading: Pick1
+    load_point: string
+    unload_point: string
+    trip: string | undefined
+    cargo_type: Pick1
+    date: string | number
+    started_at: string
+    finished_at: string
+    activity: string
+    status: string
+    is_naqd: boolean
+    incomes: ReysIncomeValue[]
+    client: Pick1
+    direction: Pick1
+    salary_amount: number | string | null
+    driver: Pick1
+    trailer_number: string | null
+    images: File[]
+    /** faqat ishlatilmayotgan NaqdAmountField uchun */
+    amount?: string
+}
+
+export const buildReysDefaultValues = (currentTripOrder: TripOrdersRow | undefined, id: string | undefined): ReysFormValues => ({
             loading: currentTripOrder?.loading,
             unloading: currentTripOrder?.unloading,
             load_point: pointText(currentTripOrder?.load_lat, currentTripOrder?.load_lng),

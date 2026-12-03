@@ -21,7 +21,7 @@ import { useUser } from "@/constants/useUser"
 import { useTranslation } from "react-i18next"
 import { isWithinMoneyLimit } from "@/lib/money-limit"
 import { FinanceRow } from "./types"
-import { SalaryRouteBox, buildFinanceFormData, financeFormValues } from "./add-finance-parts"
+import { SalaryRouteBox, buildFinanceFormData, financeFormValues, type FinanceFormValues } from "./add-finance-parts"
 import { PetrolStationField } from "./petrol-station-field"
 import type { ListResponse } from '@/types/others'
 
@@ -64,7 +64,7 @@ export function AddFinanceForm({
     const showOrderSelect = isOrderCategory || type === "xarajat"
     const orderRequired = isOrderCategory || isCodedExpense
 
-    const form = useForm({
+    const form = useForm<FinanceFormValues>({
         defaultValues: financeFormValues(editItem),
         resolver: zodResolver(
             formSchema({
@@ -83,7 +83,7 @@ export function AddFinanceForm({
         if (isEdit || !defaultPaymentMethod) return
         const list = (paymentTypes?.results ?? paymentTypes ?? []) as unknown as { id: number; method?: number }[]
         const match = Array.isArray(list) ? list.find((x) => x.method === defaultPaymentMethod) : undefined
-        if (match) setValue("payment_type", match.id as any)
+        if (match) setValue("payment_type", match.id)
     }, [paymentTypes, defaultPaymentMethod, isEdit, setValue])
 
     const { data: ordersData } = useGet<ListResponse<{ id: number; loading: number; unloading: number; loading_name: string; unloading_name: string; date?: string }>>(
@@ -108,8 +108,8 @@ export function AddFinanceForm({
         if (!isSalaryExpense || isEdit) return
         const ord = ordersData?.results?.find((o) => Number(o.id) === Number(selectedOrderId))
         if (ord) {
-            setValue("from_region", ord.loading as any)
-            setValue("to_region", ord.unloading as any)
+            setValue("from_region", ord.loading)
+            setValue("to_region", ord.unloading)
         }
     }, [isSalaryExpense, isEdit, selectedOrderId, ordersData, setValue])
 
@@ -130,7 +130,7 @@ export function AddFinanceForm({
         const cfg = salaryLookup?.results?.[0]
         const amt = cfg?.current_amount?.amount
         if (amt != null) {
-            setValue("amount", amt as any)
+            setValue("amount", amt)
         }
     }, [isSalaryExpense, isEdit, salaryLookup, setValue])
 
@@ -146,7 +146,7 @@ export function AddFinanceForm({
         const match = paymentTypes?.results?.find(
             (p) => p.method === targetMethod,
         )
-        if (match) setValue("payment_type", match.id as any)
+        if (match) setValue("payment_type", match.id)
     }, [isSalaryExpense, deductFromBalance, paymentTypes, setValue])
 
     
@@ -172,14 +172,14 @@ export function AddFinanceForm({
         closeModal()
     }
 
-    const onSubmit = (data: any) => {
+    const onSubmit = (data: FinanceFormValues) => {
         const fd = buildFinanceFormData({ data, tripId, selectedCategoryId, action, isEdit, withStation, showOrderSelect, advanceId, editItem })
         if (isEdit) {
-            patchMutate(`${MANAGERS_EXPENSES}/${editItem.id}`, fd as any, {
+            patchMutate(`${MANAGERS_EXPENSES}/${editItem.id}`, fd, {
                 onSuccess: handleSuccess,
             })
         } else {
-            postMutate(MANAGERS_CASHFLOW, fd as any, {
+            postMutate(MANAGERS_CASHFLOW, fd, {
                 onSuccess: handleSuccess,
             })
         }
@@ -241,7 +241,7 @@ export function AddFinanceForm({
                     fromRegion={fromRegion}
                     toRegion={toRegion}
                     deductFromBalance={deductFromBalance}
-                    setValue={setValue as any}
+                    setValue={setValue}
                     control={control}
                 />
             )}

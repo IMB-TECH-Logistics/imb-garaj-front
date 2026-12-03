@@ -1,3 +1,5 @@
+import type { Control } from "react-hook-form"
+import type { ManagerTrips } from "@/types/managers"
 import type { ErrorLike } from "@/lib/api-error"
 import { AlertTriangle, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -70,7 +72,7 @@ export function SalaryStatusBanner({ canFinish, paidOrders, totalOrders, unpaidC
 export function FinishEndImage({ endImage, endMileage, control, onRemove }: {
     endImage: File | string | null
     endMileage: unknown
-    control: any
+    control: Control<ManagerTrips>
     onRemove: () => void
 }) {
     const { t } = useTranslation()

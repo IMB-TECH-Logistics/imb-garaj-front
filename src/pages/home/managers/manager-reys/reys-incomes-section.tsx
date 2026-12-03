@@ -5,16 +5,17 @@ import { Trash2 } from "lucide-react"
 import { FormNumberInput } from "@/components/form/number-input"
 import { useTranslation } from "react-i18next"
 import { isWithinMoneyLimit } from "@/lib/money-limit"
+import type { ReysFormValues, ReysIncomeValue } from "./create-reys-defaults"
 import { Control } from "react-hook-form"
 
 export function ReysIncomesSection({ control, incomeFields, allPaymentTypes, selectedPaymentTypeIds, incomes, removeIncome, appendIncome }: {
-    control: Control<any>
+    control: Control<ReysFormValues>
     incomeFields: { id: string }[]
     allPaymentTypes: PaymentType[]
     selectedPaymentTypeIds: Set<number | null>
-    incomes: { payment_type: number | null; amount: string; cash_receiver?: string }[]
+    incomes: ReysIncomeValue[]
     removeIncome: (index: number) => void
-    appendIncome: (value: { payment_type: number | null; amount: string; cash_receiver?: string }) => void
+    appendIncome: (value: ReysIncomeValue) => void
 }) {
     const { t } = useTranslation()
     const receiverOptions = [

@@ -1,3 +1,4 @@
+import type { Control } from "react-hook-form"
 import { X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -19,7 +20,25 @@ export const MAX_FUEL_LITERS = 99_999_999.99
 
 type MileageImageName = "start_mileage_image" | "end_mileage_image"
 
-export function buildTripFormData(values: any) {
+type NumLike = number | string | null | undefined
+
+/** Reys (aylanma) yaratish/tahrirlash formasi qiymatlari (useForm<TripFormValues>). Resolver dinamik, shuning uchun tur qo'lda. */
+export type TripFormValues = {
+    id?: number
+    driver: NumLike
+    vehicle: NumLike
+    start: string
+    end?: string | null
+    advance?: NumLike
+    start_mileage?: NumLike
+    start_fuel?: NumLike
+    end_mileage?: NumLike
+    end_fuel?: NumLike
+    start_mileage_image?: File | string | null
+    end_mileage_image?: File | string | null
+}
+
+export function buildTripFormData(values: TripFormValues) {
     const formData = new FormData()
     formData.append("start", values.start)
     formData.append("driver", String(values.driver))
@@ -41,7 +60,7 @@ export function buildTripFormData(values: any) {
             formData.append("end_fuel", String(values.end_fuel))
         }
         if (values.end != null) {
-            formData.append("end", values.end)
+            formData.append("end", String(values.end))
         }
 
         if (values.start_mileage_image instanceof File) {
@@ -55,9 +74,9 @@ export function buildTripFormData(values: any) {
 
 export function MileageImage({ image, hasMileage, name, control, onRemove }: {
     image: File | string | null
-    hasMileage: any
+    hasMileage: NumLike
     name: MileageImageName
-    control: any
+    control: Control<TripFormValues>
     onRemove: (name: MileageImageName) => void
 }) {
     const { t } = useTranslation()
@@ -95,10 +114,10 @@ export function MileageImage({ image, hasMileage, name, control, onRemove }: {
 }
 
 export function TripEndSection({ control, minEndDate, endImage, endMileage, removeImage }: {
-    control: any
+    control: Control<TripFormValues>
     minEndDate: Date | undefined
     endImage: File | string | null
-    endMileage: any
+    endMileage: NumLike
     removeImage: (name: MileageImageName) => void
 }) {
     const { t } = useTranslation()
