@@ -47,6 +47,7 @@ import { M } from "./modal-keys"
 import { advanceFrom } from "./kassa-rows"
 import { useAmountRules, toLocalInput, onErr } from "./modal-utils"
 import { Save } from "./modal-save"
+import { subMoney, sumMoneyBy } from "@/lib/money-math"
 export { M } from "./modal-keys"
 export { RequestModal } from "./request-modal"
 
@@ -397,8 +398,8 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
     }, [isOpen, preview])
 
     const original = preview ? n(preview.spent) : 0
-    const spent = expenses.reduce((a, e) => a + Math.abs(e.amount), 0)
-    const due = preview ? n(preview.due) - (spent - original) : 0
+    const spent = sumMoneyBy(expenses, (e) => Math.abs(e.amount))
+    const due = preview ? subMoney(n(preview.due), subMoney(spent, original)) : 0
 
     if (!trip) return null
     if (!preview) return <p className="text-sm text-muted-foreground">{t("messages.loading")}</p>

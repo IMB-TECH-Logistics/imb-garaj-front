@@ -20,6 +20,7 @@ import {
     TriangleAlert,
 } from "lucide-react"
 import { useMemo, useState } from "react"
+import { addMoney, sumMoney, sumMoneyBy } from "@/lib/money-math"
 
 type Kind = "mijoz" | "haydovchi" | "investor" | "taminotchi" | "zapravka" | "kontragent" | "ijara_dividend"
 type Side = "debitor" | "kreditor"
@@ -136,7 +137,7 @@ const Kpi = ({ title, value, tone, hint }: { title: string; value: number; tone?
 const AgingBar = ({ aging }: { aging: AgingApi }) => {
     const vals = BUCKET_KEYS.map((k) => num(aging[k]))
     const unknown = num(aging.unknown)
-    const sum = vals.reduce((a, b) => a + b, 0) + unknown || 1
+    const sum = addMoney(sumMoney(vals), unknown) || 1
     return (
         <Card>
             <CardContent className="space-y-3 p-4">
@@ -212,10 +213,10 @@ const PartyTable = ({ data }: { data: SideData }) => {
                 aging: BUCKET_KEYS.map((k) => num(data.aging[k])),
             }
         :   {
-                bank: list.reduce((a, r) => a + num(r.bank), 0),
-                naqd: list.reduce((a, r) => a + num(r.naqd), 0),
-                total: list.reduce((a, r) => a + num(r.total), 0),
-                aging: BUCKET_KEYS.map((k) => list.reduce((a, r) => a + (r.aging ? num(r.aging[k]) : 0), 0)),
+                bank: sumMoneyBy(list, (r) => num(r.bank)),
+                naqd: sumMoneyBy(list, (r) => num(r.naqd)),
+                total: sumMoneyBy(list, (r) => num(r.total)),
+                aging: BUCKET_KEYS.map((k) => sumMoneyBy(list, (r) => (r.aging ? num(r.aging[k]) : 0))),
             }
 
     const th = (k: SortKey, label: string, right?: boolean) => (

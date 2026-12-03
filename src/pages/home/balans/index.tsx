@@ -13,6 +13,7 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import { Fragment, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { subMoney } from "@/lib/money-math"
 
 const URL = "kontragent/balance-sheet"
 
@@ -71,7 +72,7 @@ const ManualCell = ({
 }) => {
     const { t } = useTranslation()
     const qc = useQueryClient()
-    const other = num(row.total) - num(row.bank) - num(row.naqd)
+    const other = subMoney(subMoney(num(row.total), num(row.bank)), num(row.naqd))
     const initial = field === "other" ? other : num(row[field])
     const [value, setValue] = useState(String(initial || ""))
     useEffect(() => setValue(String(initial || "")), [initial])

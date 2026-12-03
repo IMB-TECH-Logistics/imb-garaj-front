@@ -2,6 +2,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { formatMoney } from "@/lib/format-money"
 import { useTranslation } from "react-i18next"
+import { subMoney } from "@/lib/money-math"
 
 // At most two figures after the decimal comma, trailing zeros trimmed.
 const round2 = (v: unknown) => Number((Number(v ?? 0) || 0).toFixed(2))
@@ -208,7 +209,7 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 cell: ({ row }) => {
                     const data = row.original;
                     const expense = data.is_summary ? toNum(data.total_expense) : toNum(data.expense)
-                    const profit = toNum(data.income) - expense
+                    const profit = subMoney(toNum(data.income), expense)
                     if (!data.is_summary) {
                         return (
                             <span className={profit > 0 ? "font-medium text-green-600" : profit < 0 ? "font-medium text-red-600" : "text-muted-foreground"}>

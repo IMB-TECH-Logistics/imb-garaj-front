@@ -18,6 +18,7 @@ import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedgerPage } from "./ledger-table"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
+import { subMoney } from "@/lib/money-math"
 
 const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
@@ -191,7 +192,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     key={dir}
                     contragentId={id}
                     dir={dir}
-                    max={dir === "out" && (row.type === "investor" || row.type === "supplier") ? Math.max(balance - num(row.pending), 0) : undefined}
+                    max={dir === "out" && (row.type === "investor" || row.type === "supplier") ? Math.max(subMoney(balance, num(row.pending)), 0) : undefined}
                 />
             </Modal>
         </div>

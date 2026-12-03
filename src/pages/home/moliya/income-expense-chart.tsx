@@ -18,6 +18,7 @@ import { FINANCE_INCOME_EXPENSE } from "@/constants/api-endpoints"
 import { useGlobalStore } from "@/store/global-store"
 import { PALETTES, PALETTE_STORE_KEY } from "./palettes"
 import { formatCompact as formatCompactNumber, formatIntUz } from "@/lib/number-format"
+import { sumMoneyBy } from "@/lib/money-math"
 
 type IncomeExpensePoint = {
     date: string
@@ -106,9 +107,9 @@ export default function IncomeExpenseChart() {
     }, [raw, isDaily, t])
 
     const totals = useMemo(() => ({
-        income: chartData.reduce((s, i) => s + i.tushum, 0),
-        expense: chartData.reduce((s, i) => s + i.xarajat, 0),
-        profit: chartData.reduce((s, i) => s + i.foyda, 0),
+        income: sumMoneyBy(chartData, (i) => i.tushum),
+        expense: sumMoneyBy(chartData, (i) => i.xarajat),
+        profit: sumMoneyBy(chartData, (i) => i.foyda),
     }), [chartData])
 
     // Zarar (manfiy foyda) ham ko'rinsin: o'q 0 dan pastga ham cho'ziladi (GARAJ-02-UI-153)

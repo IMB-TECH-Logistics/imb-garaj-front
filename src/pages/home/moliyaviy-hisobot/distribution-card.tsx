@@ -17,6 +17,7 @@ import { toast } from "sonner"
 import { InfoTip } from "./tax-card"
 import { MonthlyReport, reportUrl } from "./api"
 import { Money } from "./index"
+import { addMoney, mulMoney, subMoney, sumMoneyBy } from "@/lib/money-math"
 
 // Server HALF_EVEN (bankir yaxlitlash) bilan bir xil: aniq .5 juft songa (GARAJ-03-BIZ-11)
 const roundEven = (v: number) => {
@@ -51,9 +52,9 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
     }, [initial])
     const round2 = (v: number) => Math.round(v * 100) / 100
     const investorsTotal = round2(
-        Object.values(shares).reduce((a, v) => a + num(v), 0),
+        sumMoneyBy(Object.values(shares), (v) => num(v)),
     )
-    const investorsPct = round2(100 - num(firm))
+    const investorsPct = round2(subMoney(100, num(firm)))
     const valid =
         num(firm) >= 0 &&
         num(firm) <= 100 &&
@@ -89,10 +90,9 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
     const owner = (id: number) => report.owners.find((o) => o.kontragent === id)
     const net = num(report.net)
     const base = net > 0 ? net : 0
-    const pool = (base * investorsPct) / 100
-    const investorsSum = report.shares.reduce(
-        (a, s) => a + roundEven((pool * num(shares[s.kontragent] ?? "0")) / 100),
-        0,
+    const pool = mulMoney(base, investorsPct) / 100
+    const investorsSum = sumMoneyBy(report.shares, (s) =>
+        roundEven(mulMoney(pool, num(shares[s.kontragent] ?? "0")) / 100),
     )
     const pctInput = (value: string, onChange: (v: string) => void) =>
         editable ?
@@ -190,7 +190,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                 <td className="py-2 px-2 text-right">
                                     <Money
                                         value={roundEven(
-                                            (base * num(firm)) / 100,
+                                            mulMoney(base, num(firm)) / 100,
                                         )}
                                     />
                                 </td>
@@ -219,7 +219,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                 const o = owner(s.kontragent)
                                 const pct = shares[s.kontragent] ?? "0"
                                 const share = roundEven(
-                                    (pool * num(pct)) / 100,
+                                    mulMoney(pool, num(pct)) / 100,
                                 )
                                 return (
                                     <tr key={s.kontragent} className="border-b">
@@ -256,7 +256,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                                         </td>
                                         <td className="py-2 pl-2 text-right">
                                             <Money
-                                                value={share + num(o?.rent) - num(o?.leasing)}
+                                                value={subMoney(addMoney(share, num(o?.rent)), num(o?.leasing))}
                                                 strong
                                             />
                                         </td>
