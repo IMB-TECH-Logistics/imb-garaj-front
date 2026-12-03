@@ -10,6 +10,9 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { startOfDay } from "date-fns"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useMemo } from "react"
+import { tripSchema } from "@/lib/form-schemas/r10b"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
@@ -26,6 +29,7 @@ const AddTrip = () => {
     const currentShift = getData<TripFormData & { id?: number }>(MANAGERS_TRIPS)
 
     const form = useForm<TripFormData>({
+        resolver: zodResolver(useMemo(() => tripSchema(t), [t])) as any,
         defaultValues: {
             driver: currentShift?.driver,
             vehicle: currentShift?.vehicle,

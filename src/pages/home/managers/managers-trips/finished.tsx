@@ -20,7 +20,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useParams } from "@tanstack/react-router"
 import { startOfDay } from "date-fns"
 import { AlertTriangle, X } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { finishedResolver, type FinishedOpts } from "@/lib/form-schemas/r10b"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -58,7 +59,17 @@ export default function FinishManagerTrips({ tab: tabProp, onTabChange }: { tab?
     const fuelKind = String((item as any)?.fuel_type ?? (item as any)?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : "litr"
 
+    // majburiy maydonlar rejimga (IS_READY / kassa v2) va aylanma boshlanish yurishiga bog'liq
+    const optsRef = useRef<FinishedOpts>({ showEnd: false, startMileage: 0, fuelUnit })
+    optsRef.current = {
+        showEnd: !IS_READY && !isKassaV2,
+        startMileage: item?.start_mileage || 0,
+        fuelUnit,
+    }
+    const resolver = useMemo(() => finishedResolver(t, () => optsRef.current), [t])
+
     const form = useForm<ManagerTrips>({
+        resolver,
         defaultValues: {
             ...item,
             vehicle: id,

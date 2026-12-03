@@ -12,13 +12,14 @@ import { usePost } from "@/hooks/usePost"
 import { usePatch } from "@/hooks/usePatch"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
-import { useEffect } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { VehicleExpenseRow } from "./cols"
 import { useTranslation } from "react-i18next"
 import { todayIso } from "@/lib/today-iso"
+import { techExpenseResolver } from "@/lib/form-schemas/r10b"
 import {
     TECH_INSPECTION_CODE,
     type ExpenseCategory,
@@ -43,7 +44,12 @@ const AddExpenseModal = ({ modalKey = "add-expense", vehicleId }: Props) => {
     const { getData, clearKey } = useGlobalStore()
     const current = getData<VehicleExpenseRow>(TECHNICAL_INSPECT) ?? null
 
+    // omborli/oddiy rejim (isWarehouse) kategoriyaga bog'liq: resolver joriy qiymatni o'qiydi
+    const isWarehouseRef = useRef(false)
+    const resolver = useMemo(() => techExpenseResolver(t, () => isWarehouseRef.current), [t])
+
     const form = useForm<ExpenseForm>({
+        resolver,
         defaultValues: {
             vehicle: current?.vehicle ?? vehicleId ?? null,
             category: current?.category ?? null,
@@ -89,6 +95,7 @@ const AddExpenseModal = ({ modalKey = "add-expense", vehicleId }: Props) => {
         categories?.find((c) => c.id === category)?.code ??
         (category === current?.category ? current?.category_code : null)
     const isWarehouse = categoryCode === TECH_INSPECTION_CODE
+    isWarehouseRef.current = isWarehouse
     const check = useLineCheck(items, current, isWarehouse)
     const servicesOnly = !items?.length && services.length > 0
     const error = isWarehouse && !servicesOnly ? check.error : ""
