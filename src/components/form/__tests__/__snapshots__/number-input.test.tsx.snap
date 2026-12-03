@@ -1,0 +1,265 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FormNumberInput butun summa (decimalScale=0) > blur: nuqta bilan tugagan qiymat normallashadi, tugallanmagan vergul xato 1`] = `
+[
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1" inputmode="numeric"></label></fieldset><output data-testid="v">1</output></form>
+@@ value=1 form="1"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="12" inputmode="numeric"></label></fieldset><output data-testid="v">12</output></form>
+@@ value=12 form="12"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="12" inputmode="numeric"></label></fieldset><output data-testid="v">12</output></form>
+@@ value=12 form="12"",
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > nuqta kiritish rad etiladi, xato chiqadi, yozganda tozalanadi 1`] = `
+[
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500" inputmode="numeric"></label></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1 500" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="15 001" inputmode="numeric"></label></fieldset><output data-testid="v">15001</output></form>
+@@ value=15 001 form="15001"",
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > paste: kasrli/nuqtali/oddiy 1`] = `
+[
+  "1 500 000,5=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="9" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">9</output></form>
+@@ value=9 form="9"",
+  "12.50=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="9" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">9</output></form>
+@@ value=9 form="9"",
+  "1,500,000=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="91 500 000" inputmode="numeric"></label></fieldset><output data-testid="v">91500000</output></form>
+@@ value=91 500 000 form="91500000"",
+  "abc,d=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="9" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">9</output></form>
+@@ value=9 form="9"",
+  "123=>false
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="9" inputmode="numeric"></label></fieldset><output data-testid="v">9</output></form>
+@@ value=9 form="9"",
+  "1,5,5=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="9" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">9</output></form>
+@@ value=9 form="9"",
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > props.isAllowed ishlaydi 1`] = `
+[
+  "",
+  true,
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > vergul oxirida emas / modifier / backspace / raqam o'rtada 1`] = `
+[
+  "true",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1 500" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_whole</p></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500"",
+  "false",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="31 500" inputmode="numeric"></label></fieldset><output data-testid="v">31500</output></form>
+@@ value=31 500 form="31500"",
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > vergul tugmasi: minglik / kasr urinishi 1`] = `
+[
+  "1:false:1:1",
+  ",:true:1:1",
+  "5:false:15:15",
+  "0:false:150:150",
+  "0:false:1 500:1500",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500" inputmode="numeric"></label></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500" inputmode="numeric"></label></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="15 007" inputmode="numeric"></label></fieldset><output data-testid="v">15007</output></form>
+@@ value=15 007 form="15007"",
+]
+`;
+
+exports[`FormNumberInput butun summa (decimalScale=0) > xato turganda submit bloklanadi 1`] = `
+[
+  1,
+  1,
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > backspace, modifier, o'rtada raqam 1`] = `
+[
+  "false",
+  "false",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="715.5" inputmode="numeric"></label></fieldset><output data-testid="v">715.5</output></form>
+@@ value=715.5 form="715.5"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > decimalSeparator berilsa kasr rejimi o'chadi 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="15" inputmode="numeric"></label></fieldset><output data-testid="v">15</output></form>
+@@ value=15 form="15""
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > focus/blur: ko'rsatilgan xato va overScale 1`] = `
+[
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1.234" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">1.234</output></form>
+@@ value=1.234 form="1.234"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1.234" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">1.234</output></form>
+@@ value=1.234 form="1.234"",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1.234" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">1.234</output></form>
+@@ value=1.234 form="1.234"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > minglik vergul (1,500,000) va noaniq (1,500) 1`] = `
+[
+  "1:false:1 ,:true:1. 5:false:1.5 0:false:1.50 0:false:1.500 ,:true:1 500 0:false:15 000 0:false:150 000 0:false:1 500 000
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500 000" inputmode="numeric"></label></fieldset><output data-testid="v">1500000</output></form>
+@@ value=1 500 000 form="1500000"",
+  "1:false:1 ,:true:1. 5:false:1.5 0:false:1.50 0:false:1.500
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1.500" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">1.500</output></form>
+@@ value=1.500 form="1.500"",
+  "1:false:1 .:true:1. 0:false:1.0 .:true:1.0 0:false:1.00
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1.00" inputmode="numeric"></label></fieldset><output data-testid="v">1.00</output></form>
+@@ value=1.00 form="1.00"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > nuqta/vergul tugmasi ketma-ketliklari 1`] = `
+[
+  "1:false:1:1",
+  "5:false:15:15",
+  ",:true:15.:15.",
+  "2:false:15.2:15.2",
+  "5:false:15.25:15.25",
+  "7:false:15.257:15.257",
+  ",:true:15 257:15257",
+  ".:true:15 257:15257",
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="15 257" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">15257</output></form>
+@@ value=15 257 form="15257"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > paste: turli matnlar 1`] = `
+[
+  "12.5=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="712.5" inputmode="numeric"></label></fieldset><output data-testid="v">712.5</output></form>
+@@ value=712.5 form="712.5"",
+  "1 500,75=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="71 500.75" inputmode="numeric"></label></fieldset><output data-testid="v">71500.75</output></form>
+@@ value=71 500.75 form="71500.75"",
+  "1,500=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="7" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">7</output></form>
+@@ value=7 form="7"",
+  "1.234=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="7" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">7</output></form>
+@@ value=7 form="7"",
+  "abc=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="7" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">7</output></form>
+@@ value=7 form="7"",
+  "99=>false
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="7" inputmode="numeric"></label></fieldset><output data-testid="v">7</output></form>
+@@ value=7 form="7"",
+  "1,500,000=>true
+<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="71 500 000" inputmode="numeric"></label></fieldset><output data-testid="v">71500000</output></form>
+@@ value=71 500 000 form="71500000"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > props.onFocus/onChange/onBlur/onKeyDown/onPaste o'tkaziladi, onValueChange bo'sh -> holat tozalanadi 1`] = `
+[
+  0,
+  5,
+  1,
+  3,
+  1,
+  "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="53.5" inputmode="numeric"></label></fieldset><output data-testid="v">53.5</output></form>
+@@ value=53.5 form="53.5"",
+]
+`;
+
+exports[`FormNumberInput kasrli (decimalScale=2) > submit: xato bo'lsa bloklanadi va xato ko'rsatiladi; to'g'ri bo'lsa o'tadi 1`] = `
+[
+  [
+    "12",
+    1,
+    "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="12" inputmode="numeric"></label></fieldset><output data-testid="v">12</output></form>
+@@ value=12 form="12"",
+  ],
+  [
+    "1,5",
+    1,
+    "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1.5" inputmode="numeric"></label></fieldset><output data-testid="v">1.5</output></form>
+@@ value=1.5 form="1.5"",
+  ],
+  [
+    "1,",
+    1,
+    "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1." inputmode="numeric"></label></fieldset><output data-testid="v">1.</output></form>
+@@ value=1. form="1."",
+  ],
+  [
+    "1.257",
+    0,
+    "<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" type="text" value="1.257" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.amount_fraction{"scale":2}</p></fieldset><output data-testid="v">1.257</output></form>
+@@ value=1.257 form="1.257"",
+  ],
+]
+`;
+
+exports[`FormNumberInput oddiy kiritish > change ketma-ketligi va blur 1`] = `
+[
+  "1|1",
+  "12|12",
+  "1 234|1234",
+  "1 234 567|1234567",
+  "12.5|12.5",
+  "|",
+  "|",
+  "99|99",
+  "99",
+]
+`;
+
+exports[`FormNumberInput oddiy kiritish > props.onFocus/onBlur/onChange o'tkaziladi 1`] = `
+[
+  0,
+  1,
+  0,
+]
+`;
+
+exports[`FormNumberInput render snapshot > boshlang'ich qiymat, disabled, decimalSeparator 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" disabled="" name="amount" type="text" value="1 234 567" inputmode="numeric"></label></fieldset><output data-testid="v">1234567</output></form>
+@@ value=1 234 567 form="1234567""
+`;
+
+exports[`FormNumberInput render snapshot > butun (decimalScale=0) 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500" inputmode="numeric"></label></fieldset><output data-testid="v">1500</output></form>
+@@ value=1 500 form="1500""
+`;
+
+exports[`FormNumberInput render snapshot > hideError 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="font-medium select-none pb-1.5 text-sm cursor-pointer text-destructive" for="amount">Summa <span class="text-red-600 dark:text-destructive">*</span></label><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" placeholder="Summa" type="text" value="" inputmode="numeric"></label></fieldset><output data-testid="v"></output></form>
+@@ value= form="""
+`;
+
+exports[`FormNumberInput render snapshot > kasr (decimalScale=2) 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="1 500.5" inputmode="numeric"></label></fieldset><output data-testid="v">1500.5</output></form>
+@@ value=1 500.5 form="1500.5""
+`;
+
+exports[`FormNumberInput render snapshot > label+required+placeholder+className 1`] = `
+"<form><fieldset class="flex flex-col w-full ww"><label class="font-medium select-none pb-1.5 text-sm cursor-pointer" for="amount">Summa <span class="text-red-600 dark:text-destructive">*</span></label><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 xx" name="amount" placeholder="Summa" type="text" value="" inputmode="numeric"></label></fieldset><output data-testid="v"></output></form>
+@@ value= form="""
+`;
+
+exports[`FormNumberInput render snapshot > majburiy xato matni (submit) 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="font-medium select-none pb-1.5 text-sm cursor-pointer text-destructive" for="amount">Summa <span class="text-red-600 dark:text-destructive">*</span></label><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 border-red-600 focus:border-border !ring-red-600" name="amount" placeholder="Summa" type="text" value="" inputmode="numeric"></label><p class="text-destructive pt-1 pl-2 text-[0.8rem] font-medium">validation.required_field{"field":"Summa"}</p></fieldset><output data-testid="v"></output></form>
+@@ value= form="""
+`;
+
+exports[`FormNumberInput render snapshot > oddiy 1`] = `
+"<form><fieldset class="flex flex-col w-full"><label class="relative flex items-center"><input id="amount" class="flex h-10 w-full rounded-md border border-input bg-background px-4 py-1 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" name="amount" type="text" value="" inputmode="numeric"></label></fieldset><output data-testid="v"></output></form>
+@@ value= form="""
+`;
