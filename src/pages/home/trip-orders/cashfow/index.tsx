@@ -15,7 +15,7 @@ import type { ListResponse } from '@/types/others'
 
 const TripOrderDetailRow = () => {
     const { t } = useTranslation()
-    const { getData, setData, clearKey } = useGlobalStore()
+    const { getData, setData } = useGlobalStore()
     const { openModal: openCreateModal } = useModal("create-order-cashflow")
     const { openModal: openDeleteModal } = useModal("delete-order-cashflow")
 

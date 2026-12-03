@@ -11,7 +11,7 @@ import { parseLocalDate } from "./historical-summary"
 import { LIVE_REFRESH_MS } from "./monitoring-model"
 import type { LiveMarker } from "./route-map"
 import { type ApiStatusRoute, type ApiStatusSegment, type ApiVehicleRow, type ColoredPathSegment, ROW_KIND_STATUS, STATUS_META } from "./status/data"
-import type { LiveDriver, OrderTracking, TripTracking, VehicleTracking } from "./types"
+import type { OrderTracking, TripTracking, VehicleTracking } from "./types"
 import { EMPTY_FILTERS, isRussiaTruck, todayIso, truckStatusOf } from "./types"
 import { useMonitoringData } from "./use-monitoring-data"
 import { useMonitoringSearch, useSearchParam } from "./use-monitoring-search"
@@ -42,7 +42,6 @@ export const useMonitoringController = () => {
     const setPlateQuery = (value: string) => setPlateParam(value || null)
     const {
         gpsLive,
-        drivers,
         orders,
         trips,
         vehicles,

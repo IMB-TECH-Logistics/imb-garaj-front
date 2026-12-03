@@ -74,7 +74,7 @@ export const Line = ({
 }
 
 export const Items = ({ items }: { items: OverheadItem[] }) => {
-    const { t } = useTranslation()
+    useTranslation()
     if (!items.length) return null
     return (
         <div className="border-b bg-muted/10">

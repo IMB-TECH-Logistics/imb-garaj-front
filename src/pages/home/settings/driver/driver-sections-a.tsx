@@ -7,7 +7,7 @@ import { normalizeDocNumber } from "@/lib/format-driver-docs"
 import VehicleImagePicker from "@/pages/home/settings/vehicles/vehicle-image-picker"
 import { FormCombobox } from "@/components/form/combobox"
 import { useTranslation } from "react-i18next"
-import { YesNo, CategoryPicker, type DriverSectionCtx } from "./driver-form-parts"
+import { CategoryPicker, type DriverSectionCtx } from "./driver-form-parts"
 
 export const DriverPersonalSection = ({
     form,

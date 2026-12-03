@@ -18,7 +18,7 @@ import { ChevronDown } from "lucide-react"
 import { Fragment, useState } from "react"
 
 export function NavMain() {
-    const { toggleSidebar, open: sidebarOpen } = useSidebar()
+    const { toggleSidebar } = useSidebar()
     const mobile = useIsMobile()
     const { t } = useTranslation()
     const location = useLocation()
