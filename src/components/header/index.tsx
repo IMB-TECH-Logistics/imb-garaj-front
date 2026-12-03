@@ -38,7 +38,7 @@ function LangButton() {
     const { i18n } = useTranslation()
     const lng = i18n.resolvedLanguage ?? i18n.language
     const langCode = LANGS.some((l) => l.code === lng) ? lng : lng.split("-")[0]
-    const current = LANGS.find((l) => l.code === langCode) ?? LANGS[0]
+    const current = LANGS.find((l) => l.code === langCode) ?? LANGS[0]!
 
     return (
         <DropdownMenu>

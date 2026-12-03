@@ -9,8 +9,8 @@ const randomIndex = (max: number) => {
     const buffer = new Uint32Array(1)
     do {
         crypto.getRandomValues(buffer)
-    } while (buffer[0] >= limit)
-    return buffer[0] % max
+    } while (buffer[0]! >= limit)
+    return buffer[0]! % max
 }
 
 const pick = (chars: string) => chars[randomIndex(chars.length)]

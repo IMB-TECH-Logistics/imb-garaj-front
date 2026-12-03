@@ -92,7 +92,7 @@ export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { i
     )
     const zapravkaCols = useMemo<ColumnDef<FinanceRow>[]>(
         () => [
-            mixedCols[0],
+            mixedCols[0]!,
             {
                 header: t("settings.petrol.station"),
                 accessorKey: "petrol_station_name",

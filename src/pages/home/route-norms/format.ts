@@ -19,7 +19,7 @@ export const formatNumber = (value: number | null | undefined, digits = 1) => {
     const fixed = Math.abs(value).toFixed(digits)
     const [integer, fraction] = fixed.split(".")
     const trimmed = fraction && Number(fraction) !== 0 ? `,${fraction}` : ""
-    return `${value < 0 ? "-" : ""}${groupThousands(integer)}${trimmed}`
+    return `${value < 0 ? "-" : ""}${groupThousands(integer!)}${trimmed}`
 }
 
 export const formatKm = (t: TFunction, value: number | null | undefined) =>

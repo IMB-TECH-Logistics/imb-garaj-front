@@ -33,7 +33,7 @@ describe("R17 show-form-errors", () => {
     it("status_transition forbidden -> xabar, duration 5000", () => {
         handleFormError({ status: 400, response: { data: { status_transition: { code: "forbidden", from: 1, to: 2 } } } })
         expect(toast.error).toHaveBeenCalledTimes(1)
-        expect(toast.error.mock.calls[0][1]).toEqual({ duration: 5000 })
+        expect(toast.error.mock.calls[0]![1]).toEqual({ duration: 5000 })
     })
     it("maydon xatosi form.setError ga boradi", () => {
         const setError = vi.fn()
@@ -54,9 +54,9 @@ describe("R17 show-form-errors", () => {
         handleQueryError({ response: { status: 404 } })
         expect(toast.error).not.toHaveBeenCalled()
         handleQueryError({ code: "ECONNABORTED" })
-        expect(toast.error.mock.calls[0][0]).toBe("messages.request_timeout")
+        expect(toast.error.mock.calls[0]![0]).toBe("messages.request_timeout")
         handleQueryError({ response: { status: 400, data: { code: "deep_page_limit", detail: "chuqur" } } })
-        expect(toast.error.mock.calls[1][0]).toBe("chuqur")
+        expect(toast.error.mock.calls[1]![0]).toBe("chuqur")
     })
 })
 

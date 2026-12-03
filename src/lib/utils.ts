@@ -10,8 +10,8 @@ export function cn(...inputs: ClassValue[]) {
 export function formatDateLabel(dateStr: string): string {
     const [_, month, day] = dateStr.split("-") // "2025-09-22"
     return i18n.t("core.time.day_month", {
-        day: parseInt(day),
-        month: i18n.t(`core.months.m${parseInt(month)}`),
+        day: parseInt(day!),
+        month: i18n.t(`core.months.m${parseInt(month!)}`),
     })
 }
 

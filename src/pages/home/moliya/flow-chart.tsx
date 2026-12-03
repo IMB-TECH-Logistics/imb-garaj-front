@@ -73,7 +73,7 @@ function buildTree(
     const nodeMap = new Map<string, VisualNode>()
 
     for (let d = 0; d < columns.length; d++) {
-        const col = columns[d]
+        const col = columns[d]!
         const x = 20 + d * colGap
         const totalH = col.length * nodeH + (col.length - 1) * rowGap
         let startY = (canvasH - totalH) / 2
@@ -120,7 +120,7 @@ export default function FlowChart() {
     useEffect(() => {
         if (!containerRef.current) return
         const ro = new ResizeObserver((entries) => {
-            const { width, height } = entries[0].contentRect
+            const { width, height } = entries[0]!.contentRect
             if (width > 0 && height > 0) setSize({ w: width, h: height })
         })
         ro.observe(containerRef.current)

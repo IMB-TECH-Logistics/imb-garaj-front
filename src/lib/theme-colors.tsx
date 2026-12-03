@@ -155,7 +155,7 @@ export default function setGlobalColorTheme(
     const theme = themes[validColor][themeMode] as { [key: string]: string }
 
     for (const key in theme) {
-        document.documentElement.style.setProperty(`--${key}`, theme[key])
+        document.documentElement.style.setProperty(`--${key}`, theme[key]!)
         if (key === "primary") {
             window.dispatchEvent(new Event("primary-color-change"))
         }

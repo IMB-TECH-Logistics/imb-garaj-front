@@ -126,7 +126,7 @@ export default function VehicleQueuePage() {
                         <div className="flex flex-col">
                             <span className="whitespace-nowrap">{route(o)}</span>
                             <span className="whitespace-nowrap text-xs text-muted-foreground">
-                                {[o.client, STATUS_TRIP[o.status] ? t(STATUS_TRIP[o.status]) : null].filter(Boolean).join(" · ")}
+                                {[o.client, STATUS_TRIP[o.status] ? t(STATUS_TRIP[o.status]!) : null].filter(Boolean).join(" · ")}
                             </span>
                         </div>
                     )

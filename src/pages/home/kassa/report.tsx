@@ -163,10 +163,10 @@ const CheckoutReport = ({ switcher }: Props) => {
         rows.length > 0 ?
             {
                 month: 0,
-                start_balance: rows[0].start_balance,
+                start_balance: rows[0]!.start_balance,
                 income: String(sumMoney(rows.map((r) => r.income))),
                 outcome: String(sumMoney(rows.map((r) => r.outcome))),
-                end_balance: rows[rows.length - 1].end_balance,
+                end_balance: rows[rows.length - 1]!.end_balance,
                 by_source: {},
                 isTotal: true,
             }

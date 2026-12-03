@@ -79,7 +79,7 @@ export function useTableArrowScroll() {
             if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
             if (isTypingTarget(document.activeElement)) return
             const dialogs = document.querySelectorAll("[role='dialog'], [role='alertdialog']")
-            const scope = dialogs.length ? dialogs[dialogs.length - 1] : document.body
+            const scope = dialogs.length ? dialogs[dialogs.length - 1]! : document.body
             const box = findTarget(scope, hovered, axis)
             if (!box) return
             const forward = e.key === "ArrowRight" || e.key === "ArrowDown"

@@ -22,7 +22,7 @@ const GUARDED_URL_PATTERNS: RegExp[] = [
 export const IDEMPOTENCY_HEADER = "Idempotency-Key"
 
 export const isIdempotentUrl = (url: string): boolean => {
-    const clean = url.split("?")[0].replace(/\/+$/, "")
+    const clean = url.split("?")[0]!.replace(/\/+$/, "")
     return GUARDED_URL_PATTERNS.some((re) => re.test(clean))
 }
 

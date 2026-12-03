@@ -64,7 +64,7 @@ export const NUM_FIELDS = [
 // «Oxirgi N oy» — kalendar oylar (oy uzilishi bo'lsa ham oxirgi N ta yozuv emas) (GARAJ-02-BIZ-84)
 export const lastMonths = (sorted: Col[], n: number): Col[] => {
     if (!sorted.length) return sorted
-    const last = sorted[sorted.length - 1].month
+    const last = sorted[sorted.length - 1]!.month
     const idx = Number(last.slice(0, 4)) * 12 + Number(last.slice(5, 7)) - 1 - (n - 1)
     const from = `${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, "0")}`
     return sorted.filter((r) => r.month.slice(0, 7) >= from)
@@ -91,7 +91,7 @@ export const groupCols = (rows: Col[], g: "m" | "q" | "y"): Col[] => {
         return {
             ...sum,
             id: -(i + 1),
-            month: items[0].month,
+            month: items[0]!.month,
             month_label: label,
             status: items.every((r) => r.status === "approved") ? "approved" : "draft",
             _n: items.length,

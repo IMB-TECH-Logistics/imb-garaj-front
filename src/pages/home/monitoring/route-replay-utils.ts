@@ -49,7 +49,7 @@ export function indexAt(points: ReplayPoint[], t: number) {
     let hi = points.length - 1
     while (lo < hi) {
         const mid = (lo + hi + 1) >> 1
-        if (points[mid].t <= t) lo = mid
+        if (points[mid]!.t <= t) lo = mid
         else hi = mid - 1
     }
     return lo
@@ -72,7 +72,7 @@ export function legLength(a: ReplayPoint, b: ReplayPoint) {
 
 export function cumulative(points: ReplayPoint[]) {
     const out = [0]
-    for (let i = 1; i < points.length; i++) out.push(out[i - 1] + legLength(points[i - 1], points[i]))
+    for (let i = 1; i < points.length; i++) out.push(out[i - 1]! + legLength(points[i - 1]!, points[i]!))
     return out
 }
 
@@ -85,26 +85,26 @@ export function bearing(a: ReplayPoint, b: ReplayPoint) {
 
 export function headingAt(points: ReplayPoint[], i: number) {
     for (let k = i; k < points.length - 1; k++) {
-        if (points[k].lat !== points[k + 1].lat || points[k].lng !== points[k + 1].lng) return bearing(points[k], points[k + 1])
+        if (points[k]!.lat !== points[k + 1]!.lat || points[k]!.lng !== points[k + 1]!.lng) return bearing(points[k]!, points[k + 1]!)
     }
     for (let k = i; k > 0; k--) {
-        if (points[k - 1].lat !== points[k].lat || points[k - 1].lng !== points[k].lng) return bearing(points[k - 1], points[k])
+        if (points[k - 1]!.lat !== points[k]!.lat || points[k - 1]!.lng !== points[k]!.lng) return bearing(points[k - 1]!, points[k]!)
     }
     return 0
 }
 
 export function locate(points: ReplayPoint[], t: number, travelled: number[]) {
     const i = indexAt(points, t)
-    const a = points[i]
+    const a = points[i]!
     const b = points[i + 1]
     if (!b || b.t <= a.t || b.t - a.t > GAP_MS || t <= a.t) {
-        return { t, lat: a.lat, lng: a.lng, speed: a.speed, km: travelled[i] / 1000, course: headingAt(points, i) }
+        return { t, lat: a.lat, lng: a.lng, speed: a.speed, km: travelled[i]! / 1000, course: headingAt(points, i) }
     }
     const k = Math.min(1, (t - a.t) / (b.t - a.t))
     return {
         t,
         course: headingAt(points, i),
-        km: (travelled[i] + legLength(a, b) * k) / 1000,
+        km: (travelled[i]! + legLength(a, b) * k) / 1000,
         lat: a.lat + (b.lat - a.lat) * k,
         lng: a.lng + (b.lng - a.lng) * k,
         speed: a.speed + (b.speed - a.speed) * k,
@@ -119,7 +119,7 @@ export function runningStats(points: ReplayPoint[]) {
     const moved = (a: ReplayPoint, b: ReplayPoint) => a.lat !== b.lat || a.lng !== b.lng
     points.forEach((p, i) => {
         if (i > 0) {
-            const a = points[i - 1]
+            const a = points[i - 1]!
             const dt = p.t - a.t
             if (moved(a, p)) {
                 if (dt > 0 && dt <= GAP_MS) movingMs += dt

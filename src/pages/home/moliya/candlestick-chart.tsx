@@ -56,7 +56,7 @@ export default function CandlestickChart() {
     const fromIdx = allDatesRef.current.findIndex((d) => d >= dateFrom);
     if (fromIdx === -1) { highlightSeriesRef.current.setData([]); return; }
     let toIdx = allDatesRef.current.length - 1;
-    while (toIdx > 0 && allDatesRef.current[toIdx] > dateTo) toIdx--;
+    while (toIdx > 0 && allDatesRef.current[toIdx]! > dateTo) toIdx--;
     if (toIdx < fromIdx) { highlightSeriesRef.current.setData([]); return; }
 
     const rangeOnly = dataRef.current.slice(fromIdx, toIdx + 1).map((d) => ({ time: d.time, value: d.close }));
@@ -65,8 +65,8 @@ export default function CandlestickChart() {
 
   const updatePriceState = useCallback((data: CandlestickData[]) => {
     if (data.length < 2) return;
-    const last = data[data.length - 1];
-    const prev = data[data.length - 2];
+    const last = data[data.length - 1]!;
+    const prev = data[data.length - 2]!;
     const change = last.close - prev.close;
     const changePct = (change / prev.close) * 100;
     setLastPrice(last.close);

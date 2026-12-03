@@ -28,7 +28,7 @@ export function buildAreaFeatures(areas: MapPoint[][] | undefined) {
             properties: {},
             geometry: {
                 type: "Polygon" as const,
-                coordinates: [[...a, a[0]]],
+                coordinates: [[...a, a[0]!]],
             },
         })),
     }
@@ -266,7 +266,7 @@ export function fitToSelection(map: MapRef, bbox: RouteMapProps["bbox"], markers
     }
     if (markers && markers.length === 1) {
         map.flyTo({
-            center: [markers[0].lng, markers[0].lat],
+            center: [markers[0]!.lng, markers[0]!.lat],
             zoom: 13,
             duration: 700,
         })

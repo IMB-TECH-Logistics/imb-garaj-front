@@ -73,7 +73,7 @@ export const sortVal = (r: Row, k: SortKey): string | number => {
     if (k === "name") return r.name
     if (k === "type") return KIND_LABEL[r.type]
     if (k === "last") return r.last_activity ?? ""
-    if (k in BUCKET_SORT) return r.aging ? num(r.aging[BUCKET_SORT[k]]) : -1
+    if (k in BUCKET_SORT) return r.aging ? num(r.aging[BUCKET_SORT[k]!]) : -1
     return num(r[k as "bank" | "naqd" | "total"])
 }
 

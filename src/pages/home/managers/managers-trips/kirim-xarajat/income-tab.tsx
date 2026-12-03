@@ -37,7 +37,7 @@ export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCate
 
     useEffect(() => {
         if (categories.length > 0 && !categories.some((c) => c.id === selectedCatId)) {
-            const first = categories[0]
+            const first = categories[0]!
             setSelectedCatId(first.id ?? null)
             onCategoryChange(first.name)
             onCategoryIdChange(first.id ?? null)

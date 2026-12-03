@@ -62,5 +62,5 @@ export function clusterMarkers(
 export function separatesAt(members: LiveMarker[], zoom: number, tileSize = 256) {
     const plain = members.map((m) => ({ ...m, selected: false }))
     const { clusters } = clusterMarkers(plain, zoom, tileSize)
-    return !(clusters.length === 1 && clusters[0].members.length === members.length)
+    return !(clusters.length === 1 && clusters[0]!.members.length === members.length)
 }

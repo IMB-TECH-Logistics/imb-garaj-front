@@ -54,7 +54,7 @@ async function compare(
         const keys = path.split(".")
         let cur = c
         for (const k of keys.slice(0, -1)) cur = cur[k] ??= {}
-        cur[keys[keys.length - 1]] = v
+        cur[keys[keys.length - 1]!] = v
         return c
     }
     for (const n of names) for (const v of matrix[n] ?? EMPTY_LIKE) cases.push(setPath(good, n, v))

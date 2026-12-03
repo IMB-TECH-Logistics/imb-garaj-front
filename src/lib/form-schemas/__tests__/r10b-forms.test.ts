@@ -30,7 +30,7 @@ const setPath = (o: FieldValues, path: string, v: unknown): FieldValues => {
     const keys = path.split(".")
     let cur = c
     for (const k of keys.slice(0, -1)) cur = cur[k] ??= {}
-    cur[keys[keys.length - 1]] = v
+    cur[keys[keys.length - 1]!] = v
     return c
 }
 
@@ -129,7 +129,7 @@ describe("texnik-check/add-expense", () => {
         }
         await compare(rules, { ...base, services }, viaResolver(techExpenseResolver(t, () => true)))
         await compare(
-            { vehicle: rules.vehicle, date },
+            { vehicle: rules.vehicle!, date },
             { ...base, services: [] },
             viaResolver(techExpenseResolver(t, () => true)),
         )

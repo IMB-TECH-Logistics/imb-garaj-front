@@ -14,7 +14,7 @@ const oldRequired = (v: unknown, msg: string, trim = false) => {
 }
 const first = (s: z.ZodTypeAny, v: unknown) => {
     const r = s.safeParse(v)
-    return r.success ? null : r.error.issues[0].message
+    return r.success ? null : r.error.issues[0]!.message
 }
 
 describe("add-category-form / kontragent name", () => {

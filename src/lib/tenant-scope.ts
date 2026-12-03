@@ -69,7 +69,7 @@ export const withReadTenant = (
 
 export const resolveWriteTenant = (scope: string | null) => {
     const { dialogs, rowTenant } = useTenantScopeStore.getState()
-    const top = dialogs.length ? dialogs[dialogs.length - 1].scope : null
+    const top = dialogs.length ? dialogs[dialogs.length - 1]!.scope : null
     return scope ?? top ?? rowTenant
 }
 

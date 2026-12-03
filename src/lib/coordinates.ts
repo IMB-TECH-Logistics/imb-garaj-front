@@ -7,7 +7,7 @@ export const parseCoordinates = (text?: string | null): Point | null => {
     if (!parts || parts.length !== 2) return null
     const [lat, lng] = parts.map((p) => Number(p.replace(",", ".")))
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
-    return { lat, lng }
+    return { lat: lat!, lng: lng! }
 }
 
 export const formatCoordinates = (lat?: number | null, lng?: number | null) =>

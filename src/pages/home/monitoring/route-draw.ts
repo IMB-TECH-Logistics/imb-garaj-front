@@ -9,8 +9,8 @@ function timeSpan(segments: ColoredSegment[]) {
     let to = -Infinity
     for (const s of segments) {
         if (!s.times?.length) continue
-        from = Math.min(from, s.times[0])
-        to = Math.max(to, s.times[s.times.length - 1])
+        from = Math.min(from, s.times[0]!)
+        to = Math.max(to, s.times[s.times.length - 1]!)
     }
     return to > from ? { from, to } : null
 }
@@ -18,17 +18,17 @@ function timeSpan(segments: ColoredSegment[]) {
 function cut(segment: ColoredSegment, cutoff: number): ColoredSegment | null {
     const times = segment.times
     if (!times?.length) return segment
-    if (times[0] > cutoff) return null
+    if (times[0]! > cutoff) return null
     const next = times.findIndex((t) => t > cutoff)
     if (next === -1) return segment
-    const a = segment.points[next - 1]
-    const b = segment.points[next]
-    const k = (cutoff - times[next - 1]) / Math.max(1, times[next] - times[next - 1])
+    const a = segment.points[next - 1]!
+    const b = segment.points[next]!
+    const k = (cutoff - times[next - 1]!) / Math.max(1, times[next]! - times[next - 1]!)
     const head: MapPoint = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
     return {
         ...segment,
         points: [...segment.points.slice(0, next), head],
-        speeds: segment.speeds ? [...segment.speeds.slice(0, next), segment.speeds[next - 1]] : undefined,
+        speeds: segment.speeds ? [...segment.speeds.slice(0, next), segment.speeds[next - 1]!] : undefined,
         times: [...times.slice(0, next), cutoff],
     }
 }

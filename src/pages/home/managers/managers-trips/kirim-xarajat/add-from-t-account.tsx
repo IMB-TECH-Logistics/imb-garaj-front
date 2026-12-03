@@ -27,7 +27,7 @@ export function AddFromTAccount({ type, tripId, presetCategoryCode, defaultPayme
     useEffect(() => {
         if (categories.length && !categories.some((c) => c.id === catId)) {
             const preset = presetCategoryCode ? categories.find((c) => c.code === presetCategoryCode) : undefined
-            setCatId((preset ?? categories[0]).id ?? null)
+            setCatId((preset ?? categories[0]!).id ?? null)
         }
     }, [categories, catId, presetCategoryCode])
     const cat = categories.find((c) => c.id === catId)

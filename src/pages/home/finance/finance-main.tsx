@@ -173,11 +173,11 @@ const FinanceStatisticMain = () => {
 
             <div className={`grid grid-cols-2 md:grid-cols-3 gap-3 ${cards.length > 5 ? "xl:grid-cols-6" : "xl:grid-cols-5"}`}>
                 {cards.map((c) => (
-                    <Card key={c.title} className={`relative overflow-hidden border-none shadow-none ${toneClass[c.tone].card}`}>
+                    <Card key={c.title} className={`relative overflow-hidden border-none shadow-none ${toneClass[c.tone]!.card}`}>
                         <CardHeader className="pb-2">
                             <div className="flex items-center justify-between">
                                 <CardTitle className="text-sm font-medium opacity-80">{c.title}</CardTitle>
-                                <div className={`rounded-full p-2 ${toneClass[c.tone].icon}`}>
+                                <div className={`rounded-full p-2 ${toneClass[c.tone]!.icon}`}>
                                     <c.icon className="h-4 w-4" />
                                 </div>
                             </div>

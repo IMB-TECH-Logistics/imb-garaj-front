@@ -26,7 +26,7 @@ export const useProductLots = (productIds: number[]) => {
         combine: (results) => {
             const byProduct: Record<number, SerialLot[] | undefined> = {}
             results.forEach((result, index) => {
-                byProduct[productIds[index]] = result.data?.results
+                byProduct[productIds[index]!] = result.data?.results
             })
             return byProduct
         },

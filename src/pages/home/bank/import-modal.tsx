@@ -92,7 +92,7 @@ const BankImportModal = ({ refetchKeys }: { refetchKeys: string[] }) => {
     }
 
     const setChoice = (key: string, patch: Partial<Choice>) =>
-        setChoices((prev) => ({ ...prev, [key]: { ...prev[key], ...patch } }))
+        setChoices((prev) => ({ ...prev, [key]: { ...prev[key]!, ...patch } }))
 
     const lines = preview?.lines ?? []
     const fresh = lines.filter((l) => !l.duplicate)

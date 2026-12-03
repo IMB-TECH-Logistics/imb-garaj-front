@@ -171,7 +171,7 @@ const TransfersSection = () => {
                 cell: ({ row }) => {
                     const lines = row.original.lines ?? []
                     if (!lines.length) return <span>—</span>
-                    const first = lines[0].source_product_name
+                    const first = lines[0]!.source_product_name
                     return (
                         <span>
                             {first}

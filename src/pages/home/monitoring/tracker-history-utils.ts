@@ -30,7 +30,7 @@ export const hslToHex = (h: number, s: number, l: number) => {
 }
 
 export const distinctColor = (index: number) =>
-    index < DISTINCT_COLORS.length ? DISTINCT_COLORS[index] : hslToHex((index * 137.508) % 360, 0.7, 0.55)
+    index < DISTINCT_COLORS.length ? DISTINCT_COLORS[index]! : hslToHex((index * 137.508) % 360, 0.7, 0.55)
 
 export type Point = { t: number; lat: number; lng: number; speed: number; day: string }
 export type Stop = { from: number; to: number; lat: number; lng: number }
@@ -53,7 +53,7 @@ export const localKey = (d: Date) =>
 
 export const keyToDate = (key: string) => {
     const [y, m, d] = key.split("-").map(Number)
-    return new Date(y, m - 1, d)
+    return new Date(y!, m! - 1, d!)
 }
 
 export function dayParts(key: string, t: TFunction) {
@@ -100,8 +100,8 @@ export function splitKmByDay(points: Point[], km: number, fallbackDay: string, w
     const metresByDay: Record<string, number> = {}
     let total = 0
     for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1]
-        const b = points[i]
+        const a = points[i - 1]!
+        const b = points[i]!
         const dt = b.t - a.t
         if (dt <= 0 || dt > GAP_MS) continue
         const d = metres(a, b)
@@ -156,7 +156,7 @@ export function settleStops(points: Point[]): Point[] {
     if (stops.length === 0) return points
     let i = 0
     return points.map((p) => {
-        while (i < stops.length && stops[i].to < p.t) i++
+        while (i < stops.length && stops[i]!.to < p.t) i++
         const stop = stops[i]
         return stop && p.t >= stop.from ? { ...p, lat: stop.lat, lng: stop.lng } : p
     })
@@ -168,8 +168,8 @@ export function summarize(points: Point[]) {
     let distance = 0
     let moving = 0
     for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1]
-        const b = points[i]
+        const a = points[i - 1]!
+        const b = points[i]!
         const dt = b.t - a.t
         if (dt > GAP_MS) continue
         const d = metres(a, b)
@@ -183,7 +183,7 @@ export function summarize(points: Point[]) {
         moving,
         stops,
         maxSpeed: points.reduce(
-            (max, p, i) => (i > 0 && moved(points[i - 1], p) && p.speed <= MAX_REAL_SPEED ? Math.max(max, p.speed) : max),
+            (max, p, i) => (i > 0 && moved(points[i - 1]!, p) && p.speed <= MAX_REAL_SPEED ? Math.max(max, p.speed) : max),
             0,
         ),
     }

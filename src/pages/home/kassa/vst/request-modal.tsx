@@ -74,7 +74,7 @@ const VstRequestModal = () => {
 
     useEffect(() => {
         if (isOpen && payers?.length === 1 && !form.getValues("payer")) {
-            setValue("payer", payers[0].id)
+            setValue("payer", payers[0]!.id)
         }
     }, [isOpen, payers, setValue, form])
 

@@ -74,7 +74,7 @@ export const useColumnsVehiclesTable = () => {
                 enableSorting: true,
                 cell: ({ row }) =>
                     FUEL_KEYS[row.original.fuel] ?
-                        t(FUEL_KEYS[row.original.fuel])
+                        t(FUEL_KEYS[row.original.fuel]!)
                     :   "-",
             },
             {

@@ -80,7 +80,7 @@ export default function IncomeExpenseChart() {
     const search = useSearch({ strict: false }) as UrlSearch
     const { getData } = useGlobalStore()
     const paletteIdx = getData<number>(PALETTE_STORE_KEY) ?? 0
-    const p = PALETTES[paletteIdx] ?? PALETTES[0]
+    const p = PALETTES[paletteIdx] ?? PALETTES[0]!
     const units: CompactUnits = {
         bn: t("fin.units.billion_short"),
         mn: t("fin.units.million_short"),

@@ -97,7 +97,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
 
     const changeLot = (index: number, value: unknown) => {
         update(index, {
-            ...lines[index],
+            ...lines[index]!,
             lot: value ? Number(value) : null,
         })
     }
@@ -257,7 +257,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
                                                 value={line.position ?? ""}
                                                 setValue={(v) =>
                                                     update(index, {
-                                                        ...lines[index],
+                                                        ...lines[index]!,
                                                         position: v,
                                                     })
                                                 }

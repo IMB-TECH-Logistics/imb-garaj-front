@@ -60,7 +60,7 @@ export function NavUser() {
 
     const lng = i18n.resolvedLanguage ?? i18n.language
     const langCode = LANGS.some((l) => l.code === lng) ? lng : lng.split("-")[0]
-    const currentLang = LANGS.find((l) => l.code === langCode) ?? LANGS[0]
+    const currentLang = LANGS.find((l) => l.code === langCode) ?? LANGS[0]!
 
     return (
         <SidebarMenu>
