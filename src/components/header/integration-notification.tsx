@@ -82,7 +82,7 @@ export function IntegrationNotification() {
                 create_trip: 1,
                 ...(alert.driver ? { driver: alert.driver.id } : {}),
             },
-        } as any)
+        } as never)
     }
 
     const handleResolve = (alert: AlertItem) => {
@@ -190,7 +190,7 @@ export function IntegrationNotification() {
                                             to: "/manager-trips/manager-reys/$id",
                                             params: { id: "all" },
                                             search: { is_integration: "true", trip_confirmed: "false" },
-                                        } as any)
+                                        } as never)
                                     }}
                                 >
                                     {t("reys_bulk.view_all")}

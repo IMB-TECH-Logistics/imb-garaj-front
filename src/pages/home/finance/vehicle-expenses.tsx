@@ -8,11 +8,12 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useTranslation } from "react-i18next"
 import { ExpenseItem, VehicleExpenseGroup, VehicleGroupRow, ExpensePage, SOURCE_LABEL_KEY, toNum, Money, useReportParams } from "./investor-report-parts"
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) => {
     const { t } = useTranslation()
     const params = useReportParams(vehicleId)
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     const ready = !!params.from_date && !!params.to_date
     const [openVehicle, setOpenVehicle] = useState<VehicleExpenseGroup | null>(null)
@@ -25,7 +26,7 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
             firstFilterRun.current = false
             return
         }
-        navigate({ search: ((prev: any) => ({ ...prev, vx_page: undefined, vxd_page: undefined })) as any, replace: true })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, vx_page: undefined, vxd_page: undefined })), replace: true })
         setOpenVehicle(null)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
@@ -143,7 +144,7 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
                 numeration
                 paginationProps={{ totalPages: listPage?.total_pages, paramName: "vx_page", pageSizeParamName: "vx_page_size" }}
                 onRowClick={(row: VehicleExpenseGroup) => {
-                    navigate({ search: ((prev: any) => ({ ...prev, vxd_page: undefined })) as any, replace: true })
+                    navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, vxd_page: undefined })), replace: true })
                     setOpenVehicle(row)
                 }}
             />

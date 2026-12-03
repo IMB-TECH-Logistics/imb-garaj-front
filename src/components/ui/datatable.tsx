@@ -27,6 +27,7 @@ import { DataTableHeader } from "./datatable-header"
 import { DataTableRowActions, DataTableSelectedCount, DataTablePagination } from "./datatable-parts"
 import { DataTableBody } from "./datatable-body"
 import { ACTIONS_COLUMN_ID, isRowSelectionEqual, makeUrlSortingHandler } from "./datatable-utils"
+import { type UrlSearch } from "@/lib/router-search"
 
 export function DataTable<TData>({
     data,
@@ -90,7 +91,7 @@ export function DataTable<TData>({
         React.useState<ColumnFiltersState>([])
     const [columnVisibility, setColumnVisibility] =
         React.useState<VisibilityState>({})
-    const search: any = useSearch({ from: "/_main" })
+    const search = useSearch({ from: "/_main" }) as UrlSearch
     const navigate = useNavigate()
     const urlSorting: SortingState =
         manualSorting && search.ordering ?

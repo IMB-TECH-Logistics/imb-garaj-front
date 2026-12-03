@@ -44,6 +44,6 @@ export function makeUrlSortingHandler(
                     s ? `${s.desc ? "-" : ""}${s.id}` : undefined,
                 [paramName]: undefined,
             }),
-        } as any)
+        } as never)
     }
 }

@@ -118,7 +118,7 @@ const PetrolStationDetail = () => {
     const setTab = (key: string) => {
         navigate({
             search: (prev: any) => ({ ...prev, tab: key, page: 1 }),
-        } as any)
+        } as never)
     }
 
     const notFound = !stationId || stationError?.response?.status === 404

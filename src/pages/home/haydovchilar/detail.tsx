@@ -16,12 +16,13 @@ import { DriverOverview, DriverTripRow, num } from "./detail-types"
 import { useAylanmaCols } from "./detail-cols"
 import { DriverHeaderCard } from "./detail-header"
 import { DriverInfoTab } from "./detail-info"
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 export default function HaydovchiDetail() {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const { id } = useParams({ strict: false }) as { id: string }
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const driverId = Number(id)
     const canEdit = useHasAction("hr_drivers_control")
 
@@ -46,7 +47,7 @@ export default function HaydovchiDetail() {
 
     const setEditing = (on: boolean) =>
         navigate({
-            search: ((prev: any) => ({ ...prev, edit: on ? "1" : undefined })) as any,
+            search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, edit: on ? "1" : undefined })),
         })
 
     if (search?.edit === "1" && canEdit) {
@@ -83,7 +84,7 @@ export default function HaydovchiDetail() {
                 name: search?.name,
                 start: row.start ?? undefined,
                 end: row.end ?? undefined,
-            } as any,
+            } as never,
         })
     }
 

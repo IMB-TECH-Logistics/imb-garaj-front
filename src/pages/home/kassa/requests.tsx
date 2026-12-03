@@ -23,6 +23,7 @@ import DecisionRejectModal from "./decision-reject-modal"
 import { CheckoutRequest, useRequestCols } from "./requests-cols"
 
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 
 type Props = {
@@ -32,7 +33,7 @@ type Props = {
 const CheckoutRequests = ({ switcher }: Props) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const hasApprove = useHasAction("manager_cashflow_approve_control")
     const hasCancel = useHasAction("manager_cashflow_cancel_control")
     const hasControl = useHasAction("manager_cashflow_control")

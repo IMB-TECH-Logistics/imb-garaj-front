@@ -195,7 +195,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
         navigate({
             to: "/haydovchilar/$id/aylanma/$tripId",
             params: { id: String(driverId), tripId: String(tripId) },
-            search: { name: item?.driver_name ?? undefined } as any,
+            search: { name: item?.driver_name ?? undefined } as never,
         })
     }
 
