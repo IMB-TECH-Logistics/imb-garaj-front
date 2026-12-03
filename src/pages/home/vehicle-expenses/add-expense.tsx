@@ -89,7 +89,7 @@ export default function AddVehicleExpenseModal({ editing, vehicles, categories }
                 else post.mutate(VEHICLES_CASHFLOWS, body)
             })}
         >
-            <FormCombobox required control={form.control} name="vehicle" label={t("form.truck_number")} options={vehicles} valueKey="id" labelKey="name" disabled={!!editing} />
+            <FormCombobox required control={form.control} name="vehicle" label={t("form.truck_number")} options={vehicles} valueKey="id" labelKey="name" />
             <FormCombobox required control={form.control} name="category" label={t("form.expense_type")} options={categories} valueKey="id" labelKey="name" isSearch={false} />
             <FormNumberInput required control={form.control} name="amount" label={t("table.amount")} thousandSeparator=" " allowNegative={false} decimalScale={2} placeholder="0" />
             <FormDatePicker fullWidth required control={form.control} name="date" label={t("form.date")} className="w-full" />

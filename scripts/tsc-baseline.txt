@@ -1,7 +1,0 @@
-2 src/pages/home/managers/manager-reys/create-reys.tsx TS2339
-2 src/pages/home/managers/manager-reys/create-reys.tsx TS2551
-1 src/pages/home/managers/managers-trips/finished.tsx TS2322
-1 src/pages/home/managers/managers-trips/finished.tsx TS2339
-1 src/pages/home/settings/cargo-types/index.tsx TS2353
-4 src/pages/home/settings/route-configs/index.tsx TS2339
-1 src/pages/home/vehicle-expenses/add-expense.tsx TS2322

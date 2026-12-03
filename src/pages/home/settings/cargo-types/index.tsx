@@ -23,7 +23,7 @@ import type { RolesType } from '@/types/settings/roles'
 const CargoPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_cargo_types_control")
-    const search = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as Record<string, any>
     const navigate = useNavigate()
     const queryClient = useQueryClient()
     const [showDeleted, setShowDeleted] = useState(false)
@@ -36,7 +36,7 @@ const CargoPage = () => {
                 page: search.page,
                 page_size: search.page_size,
                 deleted: showDeleted || undefined,
-                ordering: (search as any).ordering,
+                ordering: search.ordering,
             },
         },
     )
@@ -119,10 +119,8 @@ const CargoPage = () => {
                                     onClick={() => {
                                         setShowDeleted((v) => !v)
                                         navigate({
-                                            search: {
-                                                ...search,
-                                                page: undefined,
-                                            },
+                                            to: ".",
+                                            search: (prev) => ({ ...prev, page: undefined }),
                                         })
                                     }}
                                 >
