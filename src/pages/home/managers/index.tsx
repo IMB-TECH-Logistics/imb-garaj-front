@@ -27,8 +27,8 @@ export default function Managers() {
                 page_size:search.page_size,
                 page:search.page,
                 search:search.search,
-                state:(search as Record<string, any>).state,
-                ordering:(search as Record<string, any>).ordering ?? "pending_orders",
+                state:(search as Record<string, string | undefined>).state,
+                ordering:(search as Record<string, string | undefined>).ordering ?? "pending_orders",
             }
         })
     const { data: tripsTotal } = useGet<ListResponse<ManagerTrips>>(MANAGERS_TRIPS, { params: { page_size: 1 } })

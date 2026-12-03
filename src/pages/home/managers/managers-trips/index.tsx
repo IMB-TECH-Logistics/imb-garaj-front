@@ -51,7 +51,7 @@ export default function ManagersTrips() {
     const moliyaOpen = !!moliya_trip_id
     const setMoliyaOpen = (open: boolean) => {
         if (!open) {
-            navigate({ search: (prev: any) => { const { moliya_trip_id: _omit, ...rest } = prev; return rest } } as never)
+            navigate({ search: (prev: Record<string, unknown>) => { const { moliya_trip_id: _omit, ...rest } = prev; return rest } } as never)
         }
     }
     const { data, isLoading, isError, error } = useGet<ListResponse<ManagerTrips>>(
@@ -119,7 +119,7 @@ export default function ManagersTrips() {
             createTripModal()
         }
         navigate({
-            search: (prev: any) => {
+            search: (prev: Record<string, unknown>) => {
                 const { create_trip: _c, driver: _d, ...rest } = prev
                 return rest
             },
@@ -133,7 +133,7 @@ export default function ManagersTrips() {
     }
     const handleMoliya = (item: ManagerTrips) => {
         setData(`${MANAGERS_TRIPS}-moliya`, item)
-        navigate({ search: (prev: any) => ({ ...prev, moliya_trip_id: item.id }) } as never)
+        navigate({ search: (prev: Record<string, unknown>) => ({ ...prev, moliya_trip_id: item.id }) } as never)
     }
     const cols = useColumnsManagersTrips({
         onMoliya: handleMoliya,

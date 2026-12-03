@@ -15,7 +15,7 @@ export type SwapPreview = {
     impossible: { from_place: string; to_place: string; km: number; minutes: number; need_minutes: number }[]
 }
 
-export const hm = (t: (k: string, o?: any) => string, minutes: number) =>
+export const hm = (t: (k: string, o?: Record<string, unknown>) => string, minutes: number) =>
     minutes >= 60 ? t("reys_order.hm", { h: Math.floor(minutes / 60), m: minutes % 60 }) : t("reys_order.m", { m: minutes })
 
 /** ↑ / ↓ — qo'shni tugagan reys bilan o'rin (holat vaqtlari) almashtirish.
@@ -33,7 +33,7 @@ export function useSwapOrders(tripId?: string) {
         let preview: SwapPreview
         try {
             preview = await mutateAsync(url, { first: current.id, second: other.id, preview: true })
-        } catch (e: any) {
+        } catch (e: unknown) {
             toast.error(errorText(e, t("reys_order.swap_error")))
             return
         }
@@ -71,7 +71,7 @@ export function useSwapOrders(tripId?: string) {
                     toast.success(t("reys_order.swapped"))
                     refresh()
                 },
-                onError: (e: any) => toast.error(errorText(e, t("reys_order.swap_error"))),
+                onError: (e: unknown) => toast.error(errorText(e, t("reys_order.swap_error"))),
             },
         )
     }

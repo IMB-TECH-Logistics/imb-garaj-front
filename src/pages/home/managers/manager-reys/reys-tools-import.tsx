@@ -48,8 +48,8 @@ export function LogisticsImportModal({ tripId }: { tripId?: string }) {
                         refresh()
                     }
                 },
-                onError: (err: any) => {
-                    const data = err?.response?.data
+                onError: (err: unknown) => {
+                    const data = (err as { response?: { data?: { archived?: boolean; order: number; detail: string } } } | undefined)?.response?.data
                     if (data?.archived) {
                         setArchived({ order: data.order, detail: data.detail })
                         return

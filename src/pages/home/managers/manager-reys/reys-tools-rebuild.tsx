@@ -55,7 +55,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
                         closeModal()
                     }
                 },
-                onError: (e: any) => setError(errorText(e, t("reys_order.gps_error"))),
+                onError: (e: unknown) => setError(errorText(e, t("reys_order.gps_error"))),
             },
         )
     }

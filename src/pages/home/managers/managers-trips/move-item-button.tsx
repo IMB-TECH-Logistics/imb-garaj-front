@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { MANAGERS_TRIPS } from "@/constants/api-endpoints"
@@ -18,8 +19,8 @@ export type MoveKind = "order" | "cashflow" | "request"
 
 const day = (iso: string | null) => (iso ? format(parseISO(iso.slice(0, 10)), "dd.MM.yyyy") : "")
 
-const errorText = (e: any, fallback: string) => {
-    const d = e?.response?.data
+const errorText = (e: unknown, fallback: string) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | string | undefined
     if (!d) return fallback
     if (typeof d === "string") return d.slice(0, 200)
     if (d.detail) return String(d.detail)
