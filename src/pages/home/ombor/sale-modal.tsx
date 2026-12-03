@@ -1,3 +1,4 @@
+import { mulMoney, subMoney, sumMoney } from "@/lib/money-math"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -52,10 +53,10 @@ const SaleForm = () => {
     const { control } = form
     const { fields, append, remove } = useFieldArray({ control, name: "lines" })
     const lines = useWatch({ control, name: "lines" }) ?? []
-    const total = lines.reduce((s, l) => s + (Number(l?.quantity) || 0) * (Number(l?.price) || 0), 0)
+    const total = sumMoney(lines.map((l) => mulMoney(Number(l?.quantity) || 0, Number(l?.price) || 0)))
     const paidRaw = useWatch({ control, name: "paid_now" })
     const paid = Math.min(Number(paidRaw) || 0, total)
-    const debt = Math.max(total - paid, 0)
+    const debt = Math.max(subMoney(total, paid), 0)
 
     const productOf = (id: number | "") => products.find((p) => p.id === Number(id))
 

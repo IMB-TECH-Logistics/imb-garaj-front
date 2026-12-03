@@ -1,3 +1,4 @@
+import { addMoney, sumMoney } from "@/lib/money-math"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { useTranslation } from "react-i18next"
@@ -11,13 +12,13 @@ type Row = Pick<VehicleExpenseRow, "amount" | "warehouse_total" | "items" | "ser
 export const expenseParts = (row: Row) => {
     const products =
         Number(row.warehouse_total) ||
-        (row.items ?? []).reduce((sum, item) => sum + (Number(item.total) || 0), 0)
+        sumMoney((row.items ?? []).map((item) => Number(item.total) || 0))
     const services =
         Number(row.services_total) ||
-        (row.services ?? []).reduce((sum, s) => sum + (Number(s.amount) || 0), 0) ||
+        sumMoney((row.services ?? []).map((s) => Number(s.amount) || 0)) ||
         Number(row.amount) ||
         0
-    return { products, services, total: products + services }
+    return { products, services, total: addMoney(products, services) }
 }
 
 export function ExpenseBreakdown({ row, size = "sm" }: { row: Row; size?: "sm" | "lg" }) {

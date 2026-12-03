@@ -1,3 +1,4 @@
+import { addMoney, subMoney, sumMoney } from "@/lib/money-math"
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -156,7 +157,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     const advances = useMemo(() => keptFlows.filter((f) => f.action === 2), [keptFlows])
     const incomes = useMemo(() => keptFlows.filter((f) => f.action === 1), [keptFlows])
     const pendingCount = pendingReqs?.results?.length ?? 0
-    const pendingSum = (pendingReqs?.results ?? []).reduce((a, r) => a + Number(r.amount), 0)
+    const pendingSum = sumMoney((pendingReqs?.results ?? []).map((r) => r.amount))
 
     const salaryRows = useMemo<SalaryOrder[]>(() => {
         if (preview?.salary_orders) return preview.salary_orders
@@ -182,9 +183,9 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     const extraPayAmount = Number(extraPay?.amount ?? 0)
     const manualSalary = preview?.manual_salary
     const manualAmount = Number(manualSalary?.amount ?? 0)
-    const salaryTotal = Object.values(salaries).reduce((a, v) => a + (Number(v) || 0), 0)
+    const salaryTotal = sumMoney(Object.values(salaries).map((v) => Number(v) || 0))
     const due = preview ? Number(preview.due) : 0
-    const net = due - salaryTotal - emptyLegAmount - extraPayAmount - manualAmount
+    const net = subMoney(subMoney(subMoney(subMoney(due, salaryTotal), emptyLegAmount), extraPayAmount), manualAmount)
     const [settle, setSettle] = useState<number | "">("")
     // Yozilayotgan matn (minglik ajratgichlar harfma-harf yozilishi mumkin); tekshiruv blur/saqlashda
     const [settleRaw, setSettleRaw] = useState<string | null>(null)
@@ -312,7 +313,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                     <AccordionTrigger className={trigger}>
                         {line(
                             <>{t("trips.kclose.advance")}{pendingCount ? <Badge variant="orange" className="h-5 px-1.5">{pendingCount}</Badge> : null}</>,
-                            `+${money(Number(preview.given) + carryAvans)}`,
+                            `+${money(addMoney(preview.given, carryAvans))}`,
                         )}
                     </AccordionTrigger>
                     <AccordionContent className="pb-3 space-y-2">
