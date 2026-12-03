@@ -8,6 +8,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ChevronDown, SquareArrowOutUpRight } from "lucide-react"
 import { Fragment, ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { sumMoneyBy } from "@/lib/money-math"
 
 type Line = {
     key: string
@@ -88,7 +89,7 @@ const groupCols = (rows: Col[], g: "m" | "q" | "y"): Col[] => {
     })
     return [...map.entries()].map(([key, items], i) => {
         const sum: Record<string, string> = {}
-        NUM_FIELDS.forEach((f) => (sum[f] = String(items.reduce((a, r) => a + num(r[f] as string), 0))))
+        NUM_FIELDS.forEach((f) => (sum[f] = String(sumMoneyBy(items, (r) => num(r[f] as string)))))
         const dist: Record<string, number> = {}
         items.forEach((r) =>
             Object.entries(r._dist ?? {}).forEach(([k, v]) => (dist[k] = (dist[k] ?? 0) + v)),
@@ -216,7 +217,7 @@ export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; a
     if (isLoading) return <p className="text-sm text-muted-foreground">{t("fin_report.loading")}</p>
     if (!list.length) return <p className="text-sm text-muted-foreground">Hali oylik hisobot yo'q.</p>
 
-    const sum = (f: (r: MonthlyReport) => number) => months.reduce((a, r) => a + f(r), 0)
+    const sum = (f: (r: MonthlyReport) => number) => sumMoneyBy(months, f)
     const totIncome = sum((r) => num(r.income))
     const totProfit = sum((r) => num(r.profit))
     const totNet = sum((r) => num(r.net))

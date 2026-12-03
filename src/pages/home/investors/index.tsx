@@ -10,6 +10,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { Plus } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { sumMoneyBy } from "@/lib/money-math"
 
 export const INVESTOR_CREATE = "investor-create"
 
@@ -29,7 +30,7 @@ export const useInvestorRows = () => {
     const query = useKontragents("investor")
     const rows = useMemo(() => {
         const list = query.data ?? []
-        const total = list.reduce((s, r) => s + num(r.invested_usd), 0)
+        const total = sumMoneyBy(list, (r) => num(r.invested_usd))
         return list.map((r) => ({
             ...r,
             share: total ? (num(r.invested_usd) / total) * 100 : 0,
@@ -48,10 +49,10 @@ const InvestorsPage = () => {
     const { openModal } = useModal(INVESTOR_CREATE)
     const { rows, isLoading } = useInvestorRows()
 
-    const totalInvested = rows.reduce((s, r) => s + num(r.invested_usd), 0)
-    const totalLoanLeft = rows.reduce((s, r) => s + r.loanLeft, 0)
+    const totalInvested = sumMoneyBy(rows, (r) => num(r.invested_usd))
+    const totalLoanLeft = sumMoneyBy(rows, (r) => r.loanLeft)
     const debtors = rows.filter((r) => r.loanLeft > 0).length
-    const totalOverpaid = rows.reduce((s, r) => s + r.overpaid, 0)
+    const totalOverpaid = sumMoneyBy(rows, (r) => r.overpaid)
     const open = (id: number) => navigate({ to: "/investor-royxati/$id", params: { id: String(id) } })
 
     const columns = useMemo<ColumnDef<Row>[]>(

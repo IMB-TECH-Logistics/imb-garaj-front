@@ -19,6 +19,7 @@ import { formatFuel } from "@/pages/home/route-norms/format"
 import { OrderPointButton, type PointSide } from "./order-point"
 import type { ListResponse } from '@/types/others'
 import type { ManagerOrders } from '@/types/managers'
+import { sumMoney } from "@/lib/money-math"
 
 const HOLAT_COLORS: Record<number, string> = {
     1: "bg-green-500/10 text-green-600 border-transparent",
@@ -310,7 +311,7 @@ export const useColumnsManagersOrders = (opts?: {
                     }
                     const own = (row.original as any).__leg ? null : row.original.distance_km
                     const known = [...legs.map((l) => l.km ?? l.distance_km), own].filter((v): v is number => v != null)
-                    const km = known.length ? known.reduce((sum, v) => sum + Number(v), 0) : null
+                    const km = known.length ? sumMoney(known) : null
                     const manual = legs.some((l) => l.distance_km_manual != null)
                     const gps = legs.map((l) => (l.distance_km != null ? formatMoney(Math.round(Number(l.distance_km))) : "—")).join(" + ")
                     return (
@@ -342,7 +343,7 @@ export const useColumnsManagersOrders = (opts?: {
                             </span>
                         )
                     }
-                    const amount = known.reduce((sum, v) => sum + Number(v), 0)
+                    const amount = sumMoney(known)
                     const fuelType = parts.find((p) => p.fuel_type)?.fuel_type
                     const unreliable = parts.some((p) => p.fuel_state === "unreliable")
                     return (

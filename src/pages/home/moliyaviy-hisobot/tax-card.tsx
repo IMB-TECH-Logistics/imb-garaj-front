@@ -22,6 +22,7 @@ import { MonthlyReport, OverheadItem, OverheadKey, TaxParams, reportUrl } from "
 import { Money } from "./index"
 import { groupDigits } from "@/lib/number-format"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
+import { addMoney } from "@/lib/money-math"
 
 type Field = Exclude<keyof TaxParams, "enabled">
 
@@ -507,7 +508,7 @@ export const TaxReport = ({
                     hint={t("fin_report.tf.i.bank_fees")}
                     sub
                     label={t("fin_report.tf.bank_fees")}
-                    value={num(c.bank_fees) + num(c.dividend_fee)}
+                    value={addMoney(num(c.bank_fees), num(c.dividend_fee))}
                 />
                 <Row hint={t("fin_report.tf.i.dividend")} sub label={t("fin_report.tf.dividend")} value={c.dividend} />
                 <Row hint={t("fin_report.tf.i.split_total")} label={t("fin_report.tf.split_total")} value={c.bank_income} strong />

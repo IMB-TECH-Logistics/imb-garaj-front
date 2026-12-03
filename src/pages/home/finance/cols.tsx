@@ -3,6 +3,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { roundTo } from "@/lib/number-format"
+import { subMoney } from "@/lib/money-math"
 
 export interface OwnerStatistic {
     id: number
@@ -162,20 +163,20 @@ export const useCostCols = () => {
             {
                 header: t("fin.cols.trip_profit"),
                 id: "profit",
-                accessorFn: (r) => toNum(r.income) - toNum(r.expense),
+                accessorFn: (r) => subMoney(toNum(r.income), toNum(r.expense)),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const profit = round3(toNum(row.original.income) - toNum(row.original.expense))
+                    const profit = round3(subMoney(toNum(row.original.income), toNum(row.original.expense)))
                     return <span className={`font-medium ${profit >= 0 ? "text-blue-600" : "text-red-600"}`}>{formatMoney(profit)}</span>
                 },
             },
             {
                 header: t("fin.cols.vehicle_expense"),
                 id: "vehicle_expense",
-                accessorFn: (r) => toNum(r.vehicle_expense) - toNum(r.investor_expense),
+                accessorFn: (r) => subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense)),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const v = round3(toNum(row.original.vehicle_expense) - toNum(row.original.investor_expense))
+                    const v = round3(subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)))
                     return <span className="text-red-600 font-medium">{v ? formatMoney(v) : "—"}</span>
                 },
             },
@@ -183,13 +184,14 @@ export const useCostCols = () => {
                 header: t("fin.cols.net_profit"),
                 id: "net",
                 accessorFn: (r) =>
-                    toNum(r.income) - toNum(r.expense) - (toNum(r.vehicle_expense) - toNum(r.investor_expense)),
+                    subMoney(subMoney(toNum(r.income), toNum(r.expense)), subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense))),
                 enableSorting: true,
                 cell: ({ row }) => {
                     const net = round3(
-                        toNum(row.original.income) -
-                            toNum(row.original.expense) -
-                            (toNum(row.original.vehicle_expense) - toNum(row.original.investor_expense)),
+                        subMoney(
+                            subMoney(toNum(row.original.income), toNum(row.original.expense)),
+                            subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)),
+                        ),
                     )
                     return <span className={`font-semibold ${net >= 0 ? "text-blue-600" : "text-red-600"}`}>{formatMoney(net)}</span>
                 },
