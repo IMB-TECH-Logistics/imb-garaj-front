@@ -152,14 +152,13 @@ describe("VstKassa (CLEAN-44 H21)", () => {
     })
     it("tugmalar modal ochadi; tab navigatsiyasi", () => {
         mount()
-        fireEvent.click(screen.getByText("vst.new_request"))
-        const btns = screen.getAllByText("vst.garage_income")
-        fireEvent.click(btns[0] as HTMLElement)
-        fireEvent.click(screen.getAllByText("vst.garage_expense")[0] as HTMLElement)
+        const btn = (name: string) => screen.getAllByText(name).map((e) => e.closest("button")).find(Boolean) as HTMLElement
+        fireEvent.click(btn("vst.new_request"))
+        fireEvent.click(btn("vst.garage_income"))
+        fireEvent.click(btn("vst.garage_expense"))
         expect(state.modalOpen).toEqual(["vst-request", "vst-garage-income", "vst-garage-expense"])
-        fireEvent.mouseDown(screen.getAllByText("vst.report_tab")[0] as HTMLElement)
-        fireEvent.click(screen.getAllByText("vst.report_tab")[0] as HTMLElement)
-        state.search = { vst_view: "report", page: 3 }
+        fireEvent.mouseDown(screen.getAllByRole("tab").find((b) => b.textContent === "vst.report_tab") as HTMLElement, { button: 0, ctrlKey: false })
+        expect(state.navigate.mock.calls).toEqual([[{ search: { vst_view: "report", page: undefined } }]])
     })
     it("GET so'rovlari va hook tartibi", () => {
         state.search = { from_date: "2026-11-01", to_date: "2026-11-30" }
