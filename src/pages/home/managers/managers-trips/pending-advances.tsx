@@ -173,6 +173,7 @@ export default function PendingAdvances({ tripId }: { tripId?: number }) {
                         />
                     )}
                     <FormNumberInput
+                        decimalScale={2}
                         required
                         control={form.control}
                         name="amount"

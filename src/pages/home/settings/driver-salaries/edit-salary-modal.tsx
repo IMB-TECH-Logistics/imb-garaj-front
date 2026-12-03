@@ -78,6 +78,7 @@ const EditSalaryModal = ({ row, title }: Props) => {
                 </p>
             </div>
             <FormNumberInput
+                decimalScale={2}
                 required
                 thousandSeparator=" "
                 name="amount"

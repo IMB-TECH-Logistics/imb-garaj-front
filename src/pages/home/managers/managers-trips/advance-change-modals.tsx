@@ -148,6 +148,7 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
                         />
                     )}
                     <FormNumberInput
+                        decimalScale={2}
                         required
                         control={form.control}
                         name="amount"

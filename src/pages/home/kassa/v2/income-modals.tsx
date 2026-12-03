@@ -93,7 +93,7 @@ export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx |
             {out && kind === "vehicle" && (
                 <FormMultiCombobox required control={form.control} name="vehicles" label={t("fin.kv2.expense_vehicles")} placeholder={t("fin.kv2.expense_vehicles_placeholder")} options={vehicleOptions} valueKey="id" labelKey="name" />
             )}
-            <FormNumberInput required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
+            <FormNumberInput decimalScale={2} required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
             <FormDateTimePicker required control={form.control} name="date" label={t("form.date")} addButtonProps={{ className: "w-full justify-start text-left font-normal" }} />
             {!out && <FormCombobox control={form.control} name="source" label={t("fin.kv2.received_from")} options={userOptions} valueKey="id" labelKey="name" />}
             <FormTextarea label={t("form.comment")} name="comment" methods={form} />
@@ -199,7 +199,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
             {incomeType === "investor" && (
                 <FormCombobox required control={form.control} name="source" label={t("fin.kv2.received_from")} options={kontragentOptions} valueKey="id" labelKey="name" />
             )}
-            <FormNumberInput required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
+            <FormNumberInput decimalScale={2} required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
             <FormDateTimePicker required control={form.control} name="date" label={t("form.date")} addButtonProps={{ className: "w-full justify-start text-left font-normal" }} />
             <FormTextarea
                 required={needComment}

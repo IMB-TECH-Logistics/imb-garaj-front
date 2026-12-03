@@ -77,6 +77,7 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
                 {t("page.vt_bulk_hint", { count: selected.length })}
             </p>
             <FormNumberInput
+                decimalScale={2}
                 required
                 thousandSeparator=" "
                 name="amount"
