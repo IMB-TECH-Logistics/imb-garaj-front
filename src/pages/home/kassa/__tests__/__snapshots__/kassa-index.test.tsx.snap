@@ -1,0 +1,169 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Kassa handlerlar > driver bosilsa boshqasi tanlanadi 1`] = `
+{
+  "driver": 3,
+  "page": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 1`] = `
+{
+  "driver": "2",
+  "group": undefined,
+  "page": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 2`] = `
+{
+  "driver": undefined,
+  "group": "income",
+  "page": 4,
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 3`] = `
+{
+  "driver": "2",
+  "group": "income",
+  "page": undefined,
+  "tx_kind": "cash",
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 4`] = `
+{
+  "driver": "2",
+  "group": "income",
+  "page": undefined,
+  "tx_kind": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 5`] = `
+{
+  "driver": "2",
+  "group": "income",
+  "page": undefined,
+  "type": "1",
+}
+`;
+
+exports[`Kassa handlerlar > head handlerlari 6`] = `
+{
+  "driver": "2",
+  "group": "income",
+  "page": undefined,
+  "type": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > sidebar handlerlari 1`] = `
+{
+  "driver": "3",
+  "from_date": "a",
+  "group": "income",
+  "kassa_view": undefined,
+  "page": undefined,
+  "to_date": "b",
+  "tx_kind": undefined,
+  "type": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > sidebar handlerlari 2`] = `
+{
+  "driver": "3",
+  "from_date": "x",
+  "group": undefined,
+  "kassa_view": undefined,
+  "page": undefined,
+  "tx_kind": "card",
+}
+`;
+
+exports[`Kassa handlerlar > sidebar handlerlari 3`] = `
+{
+  "driver": "3",
+  "from_date": "x",
+  "kassa_view": "requests",
+  "page": 4,
+}
+`;
+
+exports[`Kassa handlerlar > sidebar handlerlari 4`] = `
+{
+  "driver": undefined,
+  "from_date": "x",
+  "kassa_view": "logs",
+  "page": undefined,
+}
+`;
+
+exports[`Kassa handlerlar > sidebar handlerlari 5`] = `
+[
+  [
+    "checkout-expense",
+  ],
+  [
+    "checkout-top-up",
+  ],
+  [
+    "checkout-transfer",
+  ],
+  [
+    "checkout-request-create",
+  ],
+]
+`;
+
+exports[`Kassa handlerlar > tab almashtirish 1`] = `
+[
+  [
+    {
+      "search": {
+        "kassa_view": "requests",
+        "ordering": undefined,
+        "page": undefined,
+      },
+    },
+  ],
+  [
+    {
+      "search": {
+        "kassa_view": "requests",
+        "ordering": undefined,
+        "page": undefined,
+      },
+    },
+  ],
+  [
+    {
+      "search": {
+        "kassa_view": "requests",
+        "ordering": undefined,
+        "page": undefined,
+      },
+    },
+  ],
+]
+`;
+
+exports[`Kassa snapshot > filtrlar bilan 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"transactions","groupFilter":"income","kindFilter":"card","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":2}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div data-loading="false" data-pag="{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><header>{"transactionsData":{"total_pages":3,"results":[{"id":1,"through":"checkout"},{"id":2,"through":"transfer"},{"id":3,"through":"order"}]},"groupFilter":"income","selectedDriver":{"id":2,"full_name":"Ali","balance":"500"},"vehicles":[{"id":9,"name":"01A"}],"kindFilter":"card","typeFilter":"-1","filterParams":{"page":2,"driver":"2","search":"q","type":-1,"checkout_kind":"card","group":"income","ordering":"-id"}}<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:ra:-content-transactions" data-state="active" id="radix-:ra:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ra:-content-requests" data-state="inactive" id="radix-:ra:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ra:-content-logs" data-state="inactive" id="radix-:ra:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ra:-content-report" data-state="inactive" id="radix-:ra:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div><button>cg</button><button>cd</button><button>kc</button><button>ka</button><button>tc</button><button>ta</button></header><p>1:<span><button>edit</button><button>del</button></span></p><p>2:<span><button>edit</button><button>del</button></span></p><p>3:</p></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > ko'rinish logs 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"logs","kindFilter":"all","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div>logs<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rk:-content-transactions" data-state="inactive" id="radix-:rk:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rk:-content-requests" data-state="inactive" id="radix-:rk:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="true" aria-controls="radix-:rk:-content-logs" data-state="active" id="radix-:rk:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rk:-content-report" data-state="inactive" id="radix-:rk:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > ko'rinish report 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"report","kindFilter":"all","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div>report<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ru:-content-transactions" data-state="inactive" id="radix-:ru:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ru:-content-requests" data-state="inactive" id="radix-:ru:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:ru:-content-logs" data-state="inactive" id="radix-:ru:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="true" aria-controls="radix-:ru:-content-report" data-state="active" id="radix-:ru:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > ko'rinish requests 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"requests","kindFilter":"all","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div>requests<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rp:-content-transactions" data-state="inactive" id="radix-:rp:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="true" aria-controls="radix-:rp:-content-requests" data-state="active" id="radix-:rp:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rp:-content-logs" data-state="inactive" id="radix-:rp:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rp:-content-report" data-state="inactive" id="radix-:rp:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > me yo'q 1`] = `""`;
+
+exports[`Kassa snapshot > noto'g'ri filtr qiymatlari 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"transactions","kindFilter":"all","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div data-loading="false" data-pag="{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><header>{"transactionsData":{"total_pages":3,"results":[{"id":1,"through":"checkout"},{"id":2,"through":"transfer"},{"id":3,"through":"order"}]},"selectedDriver":null,"vehicles":[{"id":9,"name":"01A"}],"kindFilter":"all","typeFilter":"all","filterParams":{}}<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:rf:-content-transactions" data-state="active" id="radix-:rf:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rf:-content-requests" data-state="inactive" id="radix-:rf:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rf:-content-logs" data-state="inactive" id="radix-:rf:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:rf:-content-report" data-state="inactive" id="radix-:rf:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div><button>cg</button><button>cd</button><button>kc</button><button>ka</button><button>tc</button><button>ta</button></header><p>1:<span><button>edit</button><button>del</button></span></p><p>2:<span><button>edit</button><button>del</button></span></p><p>3:</p></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > ruxsat yo'q 1`] = `"<i>forbidden</i>"`;
+
+exports[`Kassa snapshot > tranzaksiyalar (boshqaruv bilan) 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"transactions","kindFilter":"all","pendingCounts":{"requests":2,"order_cashflows":1},"hasControl":true,"driversHighlight":false,"driversTotal":700,"drivers":[{"id":2,"full_name":"Ali","balance":"500"},{"id":3,"full_name":"Aaa","balance":"100"},{"id":1,"full_name":"Bek","balance":"100"}],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div data-loading="false" data-pag="{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><header>{"transactionsData":{"total_pages":3,"results":[{"id":1,"through":"checkout"},{"id":2,"through":"transfer"},{"id":3,"through":"order"}]},"selectedDriver":null,"vehicles":[{"id":9,"name":"01A"}],"kindFilter":"all","typeFilter":"all","filterParams":{}}<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:r0:-content-transactions" data-state="active" id="radix-:r0:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r0:-content-requests" data-state="inactive" id="radix-:r0:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r0:-content-logs" data-state="inactive" id="radix-:r0:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r0:-content-report" data-state="inactive" id="radix-:r0:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div><button>cg</button><button>cd</button><button>kc</button><button>ka</button><button>tc</button><button>ta</button></header><p>1:<span><button>edit</button><button>del</button></span></p><p>2:<span><button>edit</button><button>del</button></span></p><p>3:</p></div></div><u>modals:null</u></div>"`;
+
+exports[`Kassa snapshot > tranzaksiyalar (boshqaruvsiz, yuklanmoqda, bo'sh) 1`] = `"<div class="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden"><div class="md:max-w-sm md:min-w-sm w-full md:h-full shrink-0"><aside>{"view":"transactions","kindFilter":"all","hasControl":false,"driversHighlight":false,"driversTotal":0,"drivers":[],"driverFilterId":null}<button>sg</button><button>sk</button><button>sd</button><button>gr</button><button>dc</button><button>dn</button><button>oe</button><button>ot</button><button>otr</button><button>orq</button></aside></div><div class="w-full min-w-0 md:h-full min-h-0"><div data-loading="true" data-pag="{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}"><header>{"selectedDriver":null,"vehicles":[],"kindFilter":"all","typeFilter":"all","filterParams":{}}<div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center justify-center gap-1 rounded-md p-1 text-muted-foreground bg-muted h-9" tabindex="0" data-orientation="horizontal" style="outline: none;"><button type="button" role="tab" aria-selected="true" aria-controls="radix-:r5:-content-transactions" data-state="active" id="radix-:r5:-trigger-transactions" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">page.transactions</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r5:-content-requests" data-state="inactive" id="radix-:r5:-trigger-requests" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.requests_tab</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r5:-content-logs" data-state="inactive" id="radix-:r5:-trigger-logs" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa_log.title</button><button type="button" role="tab" aria-selected="false" aria-controls="radix-:r5:-content-report" data-state="inactive" id="radix-:r5:-trigger-report" class="inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-primary/15 hover:text-primary disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-sm" tabindex="-1" data-orientation="horizontal" data-radix-collection-item="">kassa.report_tab</button></div></div><button>cg</button><button>cd</button><button>kc</button><button>ka</button><button>tc</button><button>ta</button></header></div></div><u>modals:null</u></div>"`;
