@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { useHasAction } from "@/constants/useUser"
 import { usePatch } from "@/hooks/usePatch"
+import { decimalDraftError, parseDecimalDraft, sanitizeDecimalDraft } from "@/lib/decimal-draft"
 import { amountText, num, onApiError } from "@/pages/home/kontragent/api"
 import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
@@ -30,6 +32,8 @@ export const RateEditor = ({ report }: { report: MonthlyReport }) => {
         },
         onError: onApiError(t("messages.error")),
     })
+    // type="number" "1,500,000" ni jimgina bo'sh qilardi (GARAJ H28): endi matn + G2 qoidasi, xato ko'rinadi
+    const rate = parseDecimalDraft(value, 2)
     const missing = !report.usd_rate
     return (
         <div
@@ -61,24 +65,31 @@ export const RateEditor = ({ report }: { report: MonthlyReport }) => {
                 (editing || missing ?
                     <span className="flex items-center gap-2">
                         <Input
-                            className="w-28 h-8 text-right"
-                            type="number"
-                            min={1}
+                            className={cn("w-28 h-8 text-right", value.trim() !== "" && !rate.ok && "border-destructive")}
+                            type="text"
+                            inputMode="decimal"
                             value={value}
-                            onChange={(e) => setValue(e.target.value)}
+                            aria-invalid={value.trim() !== "" && !rate.ok}
+                            onChange={(e) => setValue(sanitizeDecimalDraft(e.target.value))}
                         />
                         <Button
                             size="sm"
-                            disabled={!num(value)}
+                            disabled={!rate.ok || rate.num < 1}
                             loading={isPending}
-                            onClick={() =>
+                            onClick={() => {
+                                if (!rate.ok) return
                                 mutate(reportUrl(report.id), {
-                                    usd_rate: num(value),
+                                    usd_rate: rate.num,
                                 })
-                            }
+                            }}
                         >
                             {t("actions.save")}
                         </Button>
+                        {value.trim() !== "" && !rate.ok && (
+                            <span className="text-xs text-destructive">
+                                {t(decimalDraftError(rate, 2).key, { scale: 2 })}
+                            </span>
+                        )}
                     </span>
                 :   <Button
                         variant="ghost"

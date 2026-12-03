@@ -1,3 +1,4 @@
+import { decimalDraftError, feeUsdDirty, feeUsdValue, sanitizeDecimalDraft } from "@/lib/decimal-draft"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
@@ -76,7 +77,7 @@ export const TaxReport = ({
 
     const base = initial()
     const dirty = (Object.keys(draft) as Field[]).filter((k) => draft[k] !== base[k])
-    const feeDirty = num(feeUsd) !== num(r.management_fee_usd)
+    const feeDirty = feeUsdDirty(feeUsd, r.management_fee_usd)
     const onSave = () => {
         if (dirty.some((k) => RATES.includes(k) && !validRate(draft[k]))) {
             toast.error(t("fin_report.tf.rate_invalid"))
@@ -98,7 +99,15 @@ export const TaxReport = ({
                     ]),
                 ),
             })
-        if (feeDirty) mutate(reportUrl(r.id), { management_fee_usd: num(feeUsd) })
+        if (feeDirty) {
+            const fee = feeUsdValue(feeUsd)
+            if (!fee.ok) {
+                const e = decimalDraftError(fee, 2)
+                toast.error(t(e.key, e.vars))
+                return
+            }
+            mutate(reportUrl(r.id), { management_fee_usd: fee.num })
+        }
     }
 
     const input = (k: Field, rate: boolean) => (
@@ -166,14 +175,14 @@ export const TaxReport = ({
                         <Input
                             disabled={!editable}
                             wrapperClassName="h-7 w-20 sm:w-20"
-                            className="h-7 w-20 text-right text-xs"
+                            className={cn(
+                                "h-7 w-20 text-right text-xs",
+                                feeUsd.trim() !== "" && !feeUsdValue(feeUsd).ok && "border-destructive",
+                            )}
                             type="text"
                             inputMode="decimal"
                             value={feeUsd}
-                            onChange={(e) => {
-                                const v = e.target.value.replace(",", ".")
-                                if (/^\d{0,6}(\.\d{0,2})?$/.test(v)) setFeeUsd(v)
-                            }}
+                            onChange={(e) => setFeeUsd(sanitizeDecimalDraft(e.target.value))}
                             onKeyDown={(e) => e.key === "Enter" && onSave()}
                         />
                     </span>

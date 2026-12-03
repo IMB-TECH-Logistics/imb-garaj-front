@@ -12,8 +12,6 @@ import { Money } from "./index"
 import { formatUsdInt, groupDigits, roundMoney } from "@/lib/number-format"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 
-export const USD_RE = /^\d{0,6}(\.\d{0,2})?$/
-
 export const usd = (v: string | number) =>
     formatUsdInt(num(v))
 
