@@ -1,29 +1,28 @@
 import { sumMoney } from "@/lib/money-math"
 import { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import { DataTable } from "@/components/ui/datatable"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CHECKOUT_PENDING_COUNTS, DRIVERS_BALANCE, TRANSACTIONS } from "@/constants/api-endpoints"
 import TableActions from "@/components/custom/table-actions"
 import CheckoutLogs from "./logs"
 import CheckoutRequests from "./requests"
 import CheckoutReport from "./report"
-import { KASSA_SUMMARY_GROUPS, KassaSummaryData, KassaSummaryGroup } from "./summary"
+import { KASSA_SUMMARY_GROUPS, KassaSummaryGroup } from "./summary"
 import { useGet } from "@/hooks/useGet"
 import Forbidden from "@/components/custom/forbidden"
 import { useHasAction, useUser } from "@/constants/useUser"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useModal } from "@/hooks/useModal"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
 import { Transaction, useTransactionCols } from "./transaction-cols"
 import { DriverRow, PendingCounts, KassaSidebar } from "./kassa-sidebar"
 import { TransactionsHead } from "./transactions-head"
 import { KassaModals } from "./kassa-modals"
+import { KassaViewSwitcher } from "./kassa-view-switcher"
+import { useKassaHandlers } from "./use-kassa-handlers"
 import type { ListResponse } from '@/types/others'
 import { type UrlSearch } from "@/lib/router-search"
 
 const KassaContent = () => {
-    const { t } = useTranslation()
     const hasControl = useHasAction("manager_cashflow_control")
     const transactionCols = useTransactionCols()
     const navigate = useNavigate()
@@ -97,113 +96,17 @@ const KassaContent = () => {
         [drivers],
     )
 
-    const handleDriverClick = (driver: DriverRow) => {
-        if (!driver.id) return
-        const next = driverFilterId === driver.id ? undefined : driver.id
-        navigate({
-            search: { ...search, driver: next, page: undefined } as never,
-        })
-    }
-
     const view: "transactions" | "logs" | "requests" | "report" =
         search.kassa_view === "logs" ? "logs"
         : search.kassa_view === "requests" ? "requests"
         : search.kassa_view === "report" ? "report"
         : "transactions"
 
-    const handleViewChange = (val: string) => {
-        navigate({
-            search: {
-                ...search,
-                kassa_view: val === "transactions" ? undefined : val,
-                page: undefined,
-                ordering: undefined,
-            } as never,
-        })
-    }
-
-    const viewSwitcher = (
-        <Tabs value={view} onValueChange={handleViewChange}>
-            <TabsList className="h-9">
-                <TabsTrigger value="transactions">
-                    {t("page.transactions")}
-                </TabsTrigger>
-                <TabsTrigger value="requests">
-                    {t("kassa.requests_tab")}
-                </TabsTrigger>
-                <TabsTrigger value="logs">
-                    {t("kassa_log.title")}
-                </TabsTrigger>
-                <TabsTrigger value="report">
-                    {t("kassa.report_tab")}
-                </TabsTrigger>
-            </TabsList>
-        </Tabs>
-    )
-
-    const clearDriverFilter = () => {
-        navigate({ search: { ...search, driver: undefined } as never })
-    }
-
-    const handleTypeChange = (val: string) => {
-        navigate({
-            search: {
-                ...search,
-                type: val === "all" ? undefined : val,
-                page: undefined,
-            } as never,
-        })
-    }
-
-    const handleKindChange = (val: string) => {
-        navigate({
-            search: {
-                ...search,
-                tx_kind: val === "all" ? undefined : val,
-                page: undefined,
-            } as never,
-        })
-    }
-
-    const handleSummaryGroup = (group: KassaSummaryGroup, data: KassaSummaryData) => {
-        navigate({
-            search: {
-                ...search,
-                kassa_view: undefined,
-                group,
-                from_date: data.from_date,
-                to_date: data.to_date,
-                tx_kind: undefined,
-                type: undefined,
-                page: undefined,
-            } as never,
-        })
-    }
-
-    const handleSummaryKind = (kind: "cash" | "card") => {
-        navigate({
-            search: {
-                ...search,
-                kassa_view: undefined,
-                group: undefined,
-                tx_kind: kind,
-                page: undefined,
-            } as never,
-        })
-    }
-
-    const handleSummaryDrivers = () => {
-        driversRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-        setDriversHighlight(true)
-    }
-
-    const clearGroupFilter = () => {
-        navigate({ search: { ...search, group: undefined, page: undefined } as never })
-    }
-
-    const goToRequests = () => {
-        navigate({ search: { ...search, kassa_view: "requests" } as never })
-    }
+    const {
+        handleDriverClick, handleViewChange, clearDriverFilter, handleTypeChange, handleKindChange,
+        handleSummaryGroup, handleSummaryKind, handleSummaryDrivers, clearGroupFilter, goToRequests,
+    } = useKassaHandlers({ search, navigate, driverFilterId, driversRef, setDriversHighlight })
+    const viewSwitcher = <KassaViewSwitcher view={view} onChange={handleViewChange} />
 
     return (
         <div className="flex md:flex-row flex-col w-full gap-3 md:h-[calc(100svh-7.5rem)] md:min-h-0 md:overflow-hidden">

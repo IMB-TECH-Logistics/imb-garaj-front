@@ -86,16 +86,16 @@ vi.mock("../kassa-sidebar", () => ({
         return (
             <aside>
                 {JSON.stringify(plain)}
-                <button onClick={() => f.handleSummaryGroup("income", { from_date: "a", to_date: "b" })}>sg</button>
-                <button onClick={() => f.handleSummaryKind("card")}>sk</button>
-                <button onClick={() => f.handleSummaryDrivers()}>sd</button>
-                <button onClick={() => f.goToRequests()}>gr</button>
-                <button onClick={() => f.handleDriverClick({ id: 3 })}>dc</button>
-                <button onClick={() => f.handleDriverClick({})}>dn</button>
-                <button onClick={() => f.openExpense()}>oe</button>
-                <button onClick={() => f.openTopUp()}>ot</button>
-                <button onClick={() => f.openTransfer()}>otr</button>
-                <button onClick={() => f.openRequest()}>orq</button>
+                <button onClick={() => f.handleSummaryGroup!("income", { from_date: "a", to_date: "b" })}>sg</button>
+                <button onClick={() => f.handleSummaryKind!("card")}>sk</button>
+                <button onClick={() => f.handleSummaryDrivers!()}>sd</button>
+                <button onClick={() => f.goToRequests!()}>gr</button>
+                <button onClick={() => f.handleDriverClick!({ id: 3 })}>dc</button>
+                <button onClick={() => f.handleDriverClick!({})}>dn</button>
+                <button onClick={() => f.openExpense!()}>oe</button>
+                <button onClick={() => f.openTopUp!()}>ot</button>
+                <button onClick={() => f.openTransfer!()}>otr</button>
+                <button onClick={() => f.openRequest!()}>orq</button>
             </aside>
         )
     },
@@ -110,12 +110,12 @@ vi.mock("../transactions-head", () => ({
             <header>
                 {JSON.stringify(plain)}
                 {p.viewSwitcher as ReactNode}
-                <button onClick={() => f.clearGroupFilter()}>cg</button>
-                <button onClick={() => f.clearDriverFilter()}>cd</button>
-                <button onClick={() => f.handleKindChange("cash")}>kc</button>
-                <button onClick={() => f.handleKindChange("all")}>ka</button>
-                <button onClick={() => f.handleTypeChange("1")}>tc</button>
-                <button onClick={() => f.handleTypeChange("all")}>ta</button>
+                <button onClick={() => f.clearGroupFilter!()}>cg</button>
+                <button onClick={() => f.clearDriverFilter!()}>cd</button>
+                <button onClick={() => f.handleKindChange!("cash")}>kc</button>
+                <button onClick={() => f.handleKindChange!("all")}>ka</button>
+                <button onClick={() => f.handleTypeChange!("1")}>tc</button>
+                <button onClick={() => f.handleTypeChange!("all")}>ta</button>
             </header>
         )
     },
@@ -262,7 +262,7 @@ describe("Kassa handlerlar", () => {
         expect(container.querySelector("u")!.textContent).toBe('modals:{"id":1,"through":"checkout"}')
         const dels = Array.from(container.querySelectorAll("button")).filter((b) => b.textContent === "del")
         act(() => {
-            fireEvent.click(dels[1])
+            fireEvent.click(dels[1]!)
         })
         expect(container.querySelector("u")!.textContent).toBe('modals:{"id":2,"through":"transfer"}')
         expect(state.openModal.mock.calls).toEqual([["checkout-edit"], ["checkout-delete"]])
