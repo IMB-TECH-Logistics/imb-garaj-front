@@ -1,6 +1,8 @@
+import type { ReactNode } from "react"
 import { ArrowRightLeft, Check, Download, Plus, Route } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
+import { isVirtualRow } from "./reys-rows"
 import type { ManagerOrders } from '@/types/managers'
 
 type LockProps = { locked: boolean; lockedTitle?: string | undefined }
@@ -74,5 +76,25 @@ export function ReysMoveButton({ order, locked, lockedTitle, onMove }: LockProps
                 onMove(order)
             }}
         />
+    )
+}
+
+export function reysRowAction({ order, hasControl, locked, lockedTitle, swapCell, onApprove, onMove }: LockProps & {
+    order: ManagerOrders
+    hasControl: boolean
+    swapCell: (order: ManagerOrders) => ReactNode
+    onApprove: (order: ManagerOrders) => void
+    onMove: (order: ManagerOrders) => void
+}) {
+    if (isVirtualRow(order)) return null
+    if (!hasControl) return swapCell(order)
+    if (order.trip_confirmed === false) {
+        return <ReysApproveButton order={order} locked={locked} lockedTitle={lockedTitle} onApprove={onApprove} />
+    }
+    return (
+        <span className="inline-flex items-center gap-2">
+            <ReysMoveButton order={order} locked={locked} lockedTitle={lockedTitle} onMove={onMove} />
+            {swapCell(order)}
+        </span>
     )
 }
