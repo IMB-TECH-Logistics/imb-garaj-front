@@ -827,6 +827,7 @@
         "required_field": "{{field}}ni kiriting",
         "max_amount": "Summa 1 000 000 000 dan oshmasligi kerak",
         "amount_whole": "Summa butun so'm bo'lsin: kasr (nuqta yoki vergul) kiritib bo'lmaydi",
+        "amount_fraction": "Summa noaniq yoki noto'g'ri: minglikni probel yoki vergul bilan (1 500 000), kasrni vergul bilan (1500,50) yozing; kasr {{scale}} xonadan oshmasin. «1,500» — noaniq",
         "end_before_start": "Tugash sanasi boshlanish sanasidan oldin bo'lishi mumkin emas",
         "required": "Majburiy maydon",
         "min_length": "Kamida {{min}} ta belgi",
