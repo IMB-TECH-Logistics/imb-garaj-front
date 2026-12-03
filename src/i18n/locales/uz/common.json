@@ -825,6 +825,7 @@
     "validation": {
         "required_field": "{{field}}ni kiriting",
         "max_amount": "Summa 1 000 000 000 dan oshmasligi kerak",
+        "amount_whole": "Summa butun so'm bo'lsin: kasr (nuqta yoki vergul) kiritib bo'lmaydi",
         "end_before_start": "Tugash sanasi boshlanish sanasidan oldin bo'lishi mumkin emas",
         "required": "Majburiy maydon",
         "min_length": "Kamida {{min}} ta belgi",
@@ -3882,6 +3883,8 @@
             "cash_fee": "Naqd qilish xarajati ({{rate}}%)",
             "rate_invalid": "Stavka noto'g'ri: 0 dan 100 gacha son kiriting (masalan 12 yoki 12.5)",
             "amount_empty": "Summa bo'sh qoldirilgan: butun so'm kiriting (0 ham bo'ladi)",
+            "amount_fraction": "Summa butun so'm bo'lsin: kasr (nuqta yoki vergul) kiritib bo'lmaydi, masalan 1 500 000",
+            "amount_invalid": "Summa noto'g'ri: faqat raqam kiriting, 15 xonagacha (masalan 1 500 000)",
             "cash_income": "Naqd tushum (sof)",
             "vat": "QQS hisobi",
             "bank_vat": "Tushum ichidagi QQS",

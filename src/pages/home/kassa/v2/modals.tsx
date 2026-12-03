@@ -20,6 +20,7 @@ import PayDateField, { usePayDate } from "@/pages/home/managers/managers-trips/p
 import CloseDateField from "@/pages/home/managers/managers-trips/close-date-field"
 import SplitPreview from "@/pages/home/managers/managers-trips/split-preview"
 import { toast } from "sonner"
+import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 import { useTranslation } from "react-i18next"
 import {
     ClosePreview,
@@ -374,7 +375,7 @@ const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; 
     </div>
 )
 
-type ExpenseEdit = { id: number; amount: number; category: number | null; comment: string | null; date: string }
+type ExpenseEdit = { raw?: string; id: number; amount: number; category: number | null; comment: string | null; date: string }
 
 export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
     const { t } = useTranslation()
@@ -404,6 +405,8 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
     const salary = n(preview.salary_default)
     const net = due - salary
     const returns = net >= 0
+    const expBad = (e: ExpenseEdit) => { if (e.raw === undefined) return false; const r = parseWholeAmount(e.raw); return !r.ok && r.reason !== "empty" }
+    const expFraction = (e: ExpenseEdit) => { const r = e.raw === undefined ? null : parseWholeAmount(e.raw); return !!r && !r.ok && r.reason === "fraction" }
     const setExp = (id: number, patch: Partial<ExpenseEdit>) => setExpenses((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch } : x)))
     const catOptions = (current: number | null, name?: string | null) => {
         const list = categories ?? []
@@ -415,6 +418,7 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
             className="flex flex-col gap-3"
             onSubmit={(e) => {
                 e.preventDefault()
+                if (expenses.some(expBad)) { toast.error(t("validation.amount_whole")); return }
                 post.mutate(`${KV2_TRIPS}/${trip.id}/close`, {
                     expenses: expenses.map((x) => ({ id: x.id, amount: x.amount, category: x.category, comment: x.comment })),
                     ...(closeDate ? { date: closeDate } : {}),
@@ -439,7 +443,19 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                                 {e.category == null && <option value="">—</option>}
                                 {catOptions(e.category, src?.category_name).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                             </select>
-                            <input className={cn(inputCls, "text-right tabular-nums")} value={money(e.amount)} onChange={(ev) => setExp(e.id, { amount: Number(ev.target.value.replace(/\D/g, "")) })} />
+                            <input
+                                className={cn(inputCls, "text-right tabular-nums", expBad(e) && "border-destructive")}
+                                inputMode="decimal"
+                                aria-invalid={expBad(e)}
+                                value={e.raw === undefined ? money(e.amount) : displayAmountDraft(e.raw, (d) => money(Number(d)))}
+                                onBlur={() => { if (!expBad(e)) setExp(e.id, { raw: undefined }) }}
+                                onChange={(ev) => {
+                                    // minglik ajratgichlar harfma-harf yozilishi mumkin; kasr saqlashda bloklanadi
+                                    const raw = sanitizeAmountDraft(ev.target.value)
+                                    const r = parseWholeAmount(raw)
+                                    setExp(e.id, { raw, ...(r.ok ? { amount: r.value } : !r.ok && r.reason === "empty" ? { amount: 0 } : {}) })
+                                }} />
+                            {expBad(e) && <span className="col-span-2 text-xs text-destructive">{t(expFraction(e) ? "validation.amount_whole" : "fin_report.tf.amount_invalid")}</span>}
                             <input className={cn(inputCls, "col-span-2 text-xs h-8")} placeholder={t("form.comment")} value={e.comment ?? ""} onChange={(ev) => setExp(e.id, { comment: ev.target.value || null })} />
                             <span className="col-span-2 text-xs text-muted-foreground -mt-1">{fmtDate(e.date)}</span>
                         </div>

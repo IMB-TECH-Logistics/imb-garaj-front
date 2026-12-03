@@ -21,6 +21,7 @@ import { toast } from "sonner"
 import { MonthlyReport, OverheadItem, OverheadKey, TaxParams, reportUrl } from "./api"
 import { Money } from "./index"
 import { groupDigits } from "@/lib/number-format"
+import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 
 type Field = Exclude<keyof TaxParams, "enabled">
 
@@ -41,7 +42,21 @@ const AMOUNTS: Field[] = ["bank_income", "salary_official", "bank_service"]
 // va 100% va undan yuqori stavka serverda ham rad etiladi (GARAJ-02-BIZ-162)
 const validRate = (v: string) => /^\d+(\.\d*)?$/.test(v) && Number(v) < 100
 // Bo'sh maydon jimgina 0 bo'lmasin: summa uchun raqam kerak (bank_income bo'sh = avtomatik) (GARAJ-03-BIZ-85)
-const validAmount = (k: Field, v: string) => k === "bank_income" || /^\d+$/.test(v)
+// Kasr ("1500.5") jimgina 15005 bo'lmasin: butun so'm bo'lmasa rad (GARAJ F12 / YANGI-2)
+const amountResult = (k: Field, v: string) =>
+    k === "bank_income" && v.trim() === "" ? ({ ok: true, digits: "", value: 0 } as const) : parseWholeAmount(v)
+const validAmount = (k: Field, v: string) => amountResult(k, v).ok
+const amountError = (k: Field, v: string) => {
+    const r = amountResult(k, v)
+    if (r.ok) return null
+    return r.reason === "fraction" ? "fin_report.tf.amount_fraction"
+        : r.reason === "empty" ? "fin_report.tf.amount_empty"
+        : "fin_report.tf.amount_invalid"
+}
+const amountValue = (k: Field, v: string) => {
+    const r = amountResult(k, v)
+    return r.ok ? r.value : 0
+}
 
 
 export const InfoTip = ({ text }: { text?: ReactNode }) =>
@@ -249,8 +264,9 @@ export const TaxReport = ({
             toast.error(t("fin_report.tf.rate_invalid"))
             return
         }
-        if (dirty.some((k) => AMOUNTS.includes(k) && !validAmount(k, draft[k]))) {
-            toast.error(t("fin_report.tf.amount_empty"))
+        const badAmount = dirty.find((k) => AMOUNTS.includes(k) && !validAmount(k, draft[k]))
+        if (badAmount) {
+            toast.error(t(amountError(badAmount, draft[badAmount]) ?? "fin_report.tf.amount_invalid"))
             return
         }
         if (dirty.length)
@@ -258,7 +274,9 @@ export const TaxReport = ({
                 tax_params: Object.fromEntries(
                     dirty.map((k) => [
                         k,
-                        k === "bank_income" && draft[k] === "" ? null : num(draft[k]),
+                        k === "bank_income" && draft[k].trim() === "" ? null
+                        : AMOUNTS.includes(k) ? amountValue(k, draft[k])
+                        : num(draft[k]),
                     ]),
                 ),
             })
@@ -290,12 +308,12 @@ export const TaxReport = ({
                     placeholder={
                         k === "bank_income" ? amountText(c.bank_income_suggested ?? "0") : "0"
                     }
-                    value={rate ? draft[k] : groupDigits(draft[k])}
+                    value={rate ? draft[k] : displayAmountDraft(draft[k], groupDigits)}
                     onChange={(e) => {
                         const v =
                             rate ?
                                 e.target.value.replace(",", ".").replace(/[^\d.]/g, "").slice(0, 5)
-                            :   e.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 15)
+                            :   sanitizeAmountDraft(e.target.value)
                         if (rate && (v.match(/\./g) ?? []).length > 1) return
                         setDraft({ ...draft, [k]: v })
                     }}
