@@ -6,6 +6,7 @@ import {
     DimensionRow,
 } from "./dimension-row"
 import { useTranslation } from "react-i18next"
+import { roundMoney } from "@/lib/number-format"
 import type { OrderTracking } from "./types"
 
 const STATUS_LABEL_KEY: Record<number, string> = {
@@ -110,7 +111,7 @@ export default function OrderList({
                                 <span className="inline-flex items-center gap-1 text-orange-600 font-medium">
                                     <Coins className="h-3 w-3 shrink-0" />
                                     <span>
-                                        {Math.round(Number(order.amount)).toLocaleString()}
+                                        {roundMoney(Number(order.amount)).toLocaleString()}
                                     </span>
                                 </span>
                             )}

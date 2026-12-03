@@ -17,15 +17,12 @@ import { toast } from "sonner"
 import { InfoTip } from "./tax-card"
 import { MonthlyReport, reportUrl } from "./api"
 import { Money } from "./index"
+import { roundMoney } from "@/lib/number-format"
 import { addMoney, mulMoney, subMoney, sumMoneyBy } from "@/lib/money-math"
 
-// Server HALF_EVEN (bankir yaxlitlash) bilan bir xil: aniq .5 juft songa (GARAJ-03-BIZ-11)
-const roundEven = (v: number) => {
-    const f = Math.floor(v)
-    const d = v - f
-    if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1
-    return Math.round(v)
-}
+// Server ROUND_HALF_UP (G-78, GARAJ-02-CLEAN-33): 0,5 moduli bo'yicha oshadi.
+// Eski nom (roundEven, HALF_EVEN) saqlanmadi: faqat shu faylda ishlatilgan.
+const roundEven = (v: number) => roundMoney(v)
 
 const PCT_RE = /^(100(\.0{0,2})?|\d{0,2}(\.\d{0,2})?)$/
 
@@ -50,7 +47,7 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
         setFirm(initial.firm)
         setShares(initial.shares)
     }, [initial])
-    const round2 = (v: number) => Math.round(v * 100) / 100
+    const round2 = (v: number) => roundMoney(v, 2)
     const investorsTotal = round2(
         sumMoneyBy(Object.values(shares), (v) => num(v)),
     )

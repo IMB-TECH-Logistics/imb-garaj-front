@@ -3,11 +3,12 @@ import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
+import { roundMoney } from "@/lib/number-format"
 import { fmtDate, CloseBreakdown, money, n } from "./api"
 
 export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" }) => {
     const x = n(v)
-    if (Math.round(x) === 0) return <span className="font-semibold tabular-nums whitespace-nowrap text-muted-foreground">0</span> // «±0» emas (GARAJ-06-UI-01)
+    if (roundMoney(x) === 0) return <span className="font-semibold tabular-nums whitespace-nowrap text-muted-foreground">0</span> // «±0» emas (GARAJ-06-UI-01)
     const sign = dir ? (dir === "in" ? "+" : "−") : x < 0 ? "−" : "+"
     const pos = dir ? dir === "in" : x >= 0
     return <span className={cn("font-semibold tabular-nums whitespace-nowrap", pos ? "text-green-600" : "text-destructive")}>{sign}{formatMoney(Math.abs(x))}</span>
@@ -47,14 +48,14 @@ export const CloseLines = ({ c }: { c: CloseBreakdown }) => {
     const { t } = useTranslation()
     return (
         <div className="flex flex-col text-xs tabular-nums whitespace-nowrap">
-            {Math.round(n(c.earned)) !== 0 && <span>{t("fin.kv2.trip_cash_paren")}: <span className="text-green-600">+{money(c.earned)}</span></span>}
-            {Math.round(n(c.avans_left)) !== 0 && (
+            {roundMoney(n(c.earned)) !== 0 && <span>{t("fin.kv2.trip_cash_paren")}: <span className="text-green-600">+{money(c.earned)}</span></span>}
+            {roundMoney(n(c.avans_left)) !== 0 && (
                 <span>
-                    {Math.round(n(c.avans_left)) > 0 ? t("fin.kv2.advance_left") : t("fin.kv2.advance_overspent")}:{" "}
-                    <span className={Math.round(n(c.avans_left)) > 0 ? "text-green-600" : "text-destructive"}>{Math.round(n(c.avans_left)) > 0 ? "+" : "−"}{money(Math.abs(n(c.avans_left)))}</span>
+                    {roundMoney(n(c.avans_left)) > 0 ? t("fin.kv2.advance_left") : t("fin.kv2.advance_overspent")}:{" "}
+                    <span className={roundMoney(n(c.avans_left)) > 0 ? "text-green-600" : "text-destructive"}>{roundMoney(n(c.avans_left)) > 0 ? "+" : "−"}{money(Math.abs(n(c.avans_left)))}</span>
                 </span>
             )}
-            {Math.round(n(c.salary)) !== 0 && <span>{t("table.monthly_salary")}: <span className="text-destructive">−{money(c.salary)}</span></span>}
+            {roundMoney(n(c.salary)) !== 0 && <span>{t("table.monthly_salary")}: <span className="text-destructive">−{money(c.salary)}</span></span>}
         </div>
     )
 }
@@ -84,7 +85,7 @@ export const Filter = ({ value, onChange, options }: { value: string; onChange: 
 
 export const Part = ({ v, sign }: { v: number | string | undefined; sign: "+" | "−" }) => {
     const x = n(v)
-    if (Math.round(x) === 0) return <span className="text-muted-foreground">—</span> // 0,01 → «−0» emas (GARAJ-06-UI-01)
+    if (roundMoney(x) === 0) return <span className="text-muted-foreground">—</span> // 0,01 → «−0» emas (GARAJ-06-UI-01)
     const plus = sign === "+" ? x > 0 : x < 0
     return <span className={cn("tabular-nums whitespace-nowrap font-medium", plus ? "text-green-600" : "text-destructive")}>{plus ? "+" : "−"}{money(Math.abs(x))}</span>
 }

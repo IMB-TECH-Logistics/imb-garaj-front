@@ -20,7 +20,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { MonthlyReport, OverheadItem, OverheadKey, TaxParams, reportUrl } from "./api"
 import { Money } from "./index"
-import { groupDigits } from "@/lib/number-format"
+import { groupDigits, roundMoney } from "@/lib/number-format"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 import { addMoney } from "@/lib/money-math"
 
@@ -246,8 +246,8 @@ export const TaxReport = ({
                 k,
                 k === "bank_income" && c.bank_income_auto ?
                     ""
-                : AMOUNTS.includes(k) ? String(Math.round(num(p?.[k] ?? "0")))
-                :   String(Math.round(num(p?.[k] ?? "0") * 100) / 100),
+                : AMOUNTS.includes(k) ? String(roundMoney(num(p?.[k] ?? "0")))
+                :   String(roundMoney(num(p?.[k] ?? "0"), 2)),
             ]),
         ) as Record<Field, string>
     const [draft, setDraft] = useState<Record<Field, string>>(initial)
