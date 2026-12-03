@@ -43,7 +43,7 @@ import { ReysPreviewDialog } from "./reys-preview-dialog"
 export default function ManagerReys() {
     const { t } = useTranslation()
     const search = useSearch({ strict: false })
-    const { name } = search as any
+    const { name } = search as { name?: string }
     const { openModal: openTripModal } = useModal(MANAGERS_ORDERS)
     const { openModal: deleteModal } = useModal(`${MANAGERS_ORDERS}-delete`)
     const { setData, getData, clearKey } = useGlobalStore()
@@ -77,16 +77,16 @@ export default function ManagerReys() {
         enabled: !!crumbVehicle,
     })
     const currentSelected = getData(MANAGERS_ORDERS)
-    const kind = (search as any).kind as string | undefined
+    const kind = (search as Record<string, unknown>).kind as string | undefined
     const { data } = useGet<ListResponse<ManagerOrders>>(`${MANAGERS_ORDERS}`, {
         options: { refetchOnMount: "always" },
         params: {
             trip: tripId,
             page_size: search.page_size,
             page: search.page,
-            ordering: (search as any).ordering,
+            ordering: search.ordering,
             ...Object.fromEntries(
-                REYS_FILTER_KEYS.filter((key) => key !== "kind").map((key) => [key, (search as any)[key]]),
+                REYS_FILTER_KEYS.filter((key) => key !== "kind").map((key) => [key, (search as Record<string, unknown>)[key]]),
             ),
             ...(kind ? REYS_KIND_PARAMS[kind] : {}),
         },

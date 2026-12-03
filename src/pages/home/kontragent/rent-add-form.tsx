@@ -9,7 +9,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { rentAddSchema } from "@/lib/form-schemas/r10b"
-import { useForm } from "react-hook-form"
+import { useForm, type Resolver } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { num, onApiError } from "./api"
@@ -17,6 +17,16 @@ import { PriceFields } from "./rent-price-fields"
 import { RENT_ADD, VEHICLE_RENTS, refreshKontragent } from "./rent-common"
 
 type VehicleOption = { id: number; truck_number: string }
+
+type RentAddValues = {
+        vehicle: number | ""
+        part: "head" | "trailer"
+        monthly_usd: number | ""
+        vat_percent: number | ""
+        since: string
+        price_usd: number | ""
+        price_rate: number | ""
+    }
 
 export const AddRentForm = ({ kontragentId }: { kontragentId: number }) => {
     const { t } = useTranslation()
@@ -32,16 +42,8 @@ export const AddRentForm = ({ kontragentId }: { kontragentId: number }) => {
             ),
         [vehiclesData],
     )
-    const form = useForm<{
-        vehicle: number | ""
-        part: "head" | "trailer"
-        monthly_usd: number | ""
-        vat_percent: number | ""
-        since: string
-        price_usd: number | ""
-        price_rate: number | ""
-    }>({
-        resolver: zodResolver(useMemo(() => rentAddSchema(t), [t])) as any,
+    const form = useForm<RentAddValues>({
+        resolver: zodResolver(useMemo(() => rentAddSchema(t), [t])) as unknown as Resolver<RentAddValues>,
         defaultValues: {
             vehicle: "",
             part: "head",

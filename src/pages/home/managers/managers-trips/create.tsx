@@ -20,7 +20,7 @@ import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { todayIso } from "@/lib/today-iso"
 import { handleFormError } from "@/lib/show-form-errors"
-import { DriverChangeDialogs, MAX_FUEL_LITERS, MileageImage, TripEndSection, buildTripFormData } from "./create-parts"
+import { DriverChangeDialogs, MAX_FUEL_LITERS, MileageImage, TripEndSection, buildTripFormData, type TripFormValues } from "./create-parts"
 
 // Trip.start_fuel / end_fuel: DecimalField(max_digits=10, decimal_places=2)
 
@@ -36,7 +36,7 @@ export default function CreateManagerTrips() {
     const optsRef = useRef<TripCreateOpts>({ showStart: false, isEdit, startMileageLabel: "" })
     const resolver = useMemo(() => managersTripResolver(t, () => optsRef.current), [t])
 
-    const form = useForm<any>({
+    const form = useForm<TripFormValues>({
         resolver,
         defaultValues: {
             ...item,
@@ -74,7 +74,7 @@ export default function CreateManagerTrips() {
         params: { page_size: 10000 },
     })
     const drivers = useMemo(() =>
-        driversData?.results?.map((d: any) => ({
+        driversData?.results?.map((d) => ({
             ...d,
             full_name: `${d.first_name} ${d.last_name || ""}`.trim(),
         })) ?? [],
@@ -120,7 +120,7 @@ export default function CreateManagerTrips() {
         { onSuccess, onError: (e: unknown) => handleFormError(e, form) },
     )
 
-    function onSubmit(values: any) {
+    function onSubmit(values: TripFormValues) {
         const formData = buildTripFormData(values)
 
         if (values?.id) {

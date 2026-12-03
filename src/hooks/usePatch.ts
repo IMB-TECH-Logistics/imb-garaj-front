@@ -47,7 +47,7 @@ export const usePatch = <P = unknown, D = unknown>(
         payload: P,
         mutateOptions?: MutateOptions<
             D,
-            any,
+            ApiError,
             { url: string; payload: P },
             unknown
         >,
@@ -60,7 +60,7 @@ export const usePatch = <P = unknown, D = unknown>(
         payload: P,
         mutateOptions?: MutateOptions<
             D,
-            any,
+            ApiError,
             { url: string; payload: P },
             unknown
         >,

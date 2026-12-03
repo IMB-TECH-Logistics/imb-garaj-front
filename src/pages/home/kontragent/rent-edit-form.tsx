@@ -10,7 +10,7 @@ import { Trash2 } from "lucide-react"
 import { useEffect, useMemo } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { rentEditSchema } from "@/lib/form-schemas/r10b"
-import { useForm } from "react-hook-form"
+import { useForm, type Resolver } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { num, onApiError } from "./api"
@@ -27,6 +27,14 @@ import {
     usd,
 } from "./rent-common"
 
+type RentEditValues = {
+        price_usd: number | ""
+        price_rate: number | ""
+        monthly_usd: number | ""
+        vat_percent: number | ""
+        since: string
+    }
+
 export const RentEditForm = ({
     rent,
     onDone,
@@ -39,14 +47,8 @@ export const RentEditForm = ({
     const { closeModal } = useModal(RENT_PRICE)
     const history = useMemo(() => (rent ? rentHistory(rent) : []), [rent])
     const current = history[history.length - 1]
-    const form = useForm<{
-        price_usd: number | ""
-        price_rate: number | ""
-        monthly_usd: number | ""
-        vat_percent: number | ""
-        since: string
-    }>({
-        resolver: zodResolver(useMemo(() => rentEditSchema(t), [t])) as any,
+    const form = useForm<RentEditValues>({
+        resolver: zodResolver(useMemo(() => rentEditSchema(t), [t])) as unknown as Resolver<RentEditValues>,
         defaultValues: {
             price_usd: "",
             price_rate: "",

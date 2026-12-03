@@ -42,7 +42,7 @@ export function AddFromTAccount({ type, tripId, presetCategoryCode, defaultPayme
                     label={type === "xarajat" ? t("form.expense_type") : t("trips.kirim.income_type")}
                     options={categories}
                     value={catId}
-                    setValue={(v: any) => v != null && v !== "" && setCatId(Number(v))}
+                    setValue={(v: unknown) => v != null && v !== "" && setCatId(Number(v))}
                     labelKey="name"
                     valueKey="id"
                     isClearIcon={false}

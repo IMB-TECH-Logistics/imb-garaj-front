@@ -1,4 +1,6 @@
 import { useMemo } from "react"
+import type { Control } from "react-hook-form"
+import type { FinanceFormValues } from "./add-finance-parts"
 import { FormCombobox } from "@/components/form/combobox"
 import { useGet } from "@/hooks/useGet"
 import { SETTINGS_PETROL_STATIONS } from "@/constants/api-endpoints"
@@ -19,7 +21,7 @@ export function PetrolStationField({
     control,
     current,
 }: {
-    control: any
+    control: Control<FinanceFormValues>
     current?: { id: number | null | undefined; name: string | null | undefined }
 }) {
     const { t } = useTranslation()

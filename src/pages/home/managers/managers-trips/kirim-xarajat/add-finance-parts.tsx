@@ -1,3 +1,5 @@
+import type { Control } from "react-hook-form"
+import type { ListResponse } from "@/types/others"
 import { format } from "date-fns"
 import { useTranslation } from "react-i18next"
 import { FormCombobox } from "@/components/form/combobox"
@@ -6,22 +8,39 @@ import { FinanceRow } from "./types"
 
 export const dayOf = (value?: string | null) => (value ? format(new Date(value), "yyyy-MM-dd") : "")
 
-export const financeFormValues = (editItem?: FinanceRow) => ({
+type NumLike = number | string | null
+
+/** Moliya (kirim/xarajat) formasi qiymatlari (useForm<FinanceFormValues>). */
+export type FinanceFormValues = {
+    amount: NumLike
+    quantity: NumLike
+    payment_type: NumLike
+    comment: string | null
+    receipt: File | null
+    order: NumLike
+    petrol_station: NumLike
+    from_region: NumLike
+    to_region: NumLike
+    deduct_from_balance: boolean
+    date: string
+}
+
+export const financeFormValues = (editItem?: FinanceRow): FinanceFormValues => ({
     amount: editItem?.amount ?? "",
     quantity: editItem?.quantity ?? "",
     payment_type: editItem?.payment_type ?? "",
     comment: editItem?.comment ?? "",
-    receipt: null as any,
+    receipt: null,
     order: editItem?.order ?? "",
     petrol_station: editItem?.petrol_station ?? "",
-    from_region: (editItem as any)?.from_region ?? "",
-    to_region: (editItem as any)?.to_region ?? "",
+    from_region: (editItem as (FinanceRow & { from_region?: number | null }) | undefined)?.from_region ?? "",
+    to_region: (editItem as (FinanceRow & { to_region?: number | null }) | undefined)?.to_region ?? "",
     deduct_from_balance: true,
     date: dayOf(editItem?.created),
 })
 
 export function buildFinanceFormData(p: {
-    data: any
+    data: FinanceFormValues
     tripId?: number
     selectedCategoryId: number | null
     action: 1 | -1
@@ -53,12 +72,12 @@ export function buildFinanceFormData(p: {
 
 export function SalaryRouteBox({ regionOptions, salaryLookup, fromRegion, toRegion, deductFromBalance, setValue, control }: {
     regionOptions: { id: number; name: string }[]
-    salaryLookup: any
-    fromRegion: any
-    toRegion: any
-    deductFromBalance: any
-    setValue: (name: "deduct_from_balance", value: any) => void
-    control: any
+    salaryLookup: ListResponse<{ current_amount?: { amount?: number | string } }> | undefined
+    fromRegion: NumLike
+    toRegion: NumLike
+    deductFromBalance: boolean
+    setValue: (name: "deduct_from_balance", value: boolean) => void
+    control: Control<FinanceFormValues>
 }) {
     const { t } = useTranslation()
     return (
@@ -101,7 +120,7 @@ export function SalaryRouteBox({ regionOptions, salaryLookup, fromRegion, toRegi
                             className="h-4 w-4 accent-primary"
                             checked={!!deductFromBalance}
                             onChange={(e) =>
-                                setValue("deduct_from_balance", e.target.checked as any)
+                                setValue("deduct_from_balance", e.target.checked)
                             }
                         />
                         {t("trips.kirim.deduct_from_balance")}

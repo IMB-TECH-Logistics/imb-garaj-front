@@ -3,6 +3,7 @@ import { PaymentType } from "./payment-fields"
 import { useGet } from "@/hooks/useGet"
 import { useMemo, useRef, useState } from "react"
 import { Control, useController } from "react-hook-form"
+import type { ReysFormValues } from "./create-reys-defaults"
 import { Direction } from "./create-reys-options"
 import type { ListResponse } from '@/types/others'
 import type { TripOrdersRow } from '@/types/trip'
@@ -59,7 +60,7 @@ export const useReysLookups = (id: string | undefined) => {
     return { directionsResponse, paymentTypesData, clientsData, cargoTypesResponse, tripData, managerVehicles, driverOptions, trailerOptions }
 }
 
-export const useReysImages = (control: Control<any>, currentTripOrder: TripOrdersRow | undefined) => {
+export const useReysImages = (control: Control<ReysFormValues>, currentTripOrder: TripOrdersRow | undefined) => {
     const [existingImages, setExistingImages] = useState<
         { id: number; image: string }[]
     >(currentTripOrder?.images ?? [])

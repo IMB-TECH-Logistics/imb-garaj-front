@@ -6,7 +6,7 @@ import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
-import { useForm } from "react-hook-form"
+import { useForm, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMemo } from "react"
 import { financeTruckSchema } from "@/lib/form-schemas/r10b"
@@ -55,7 +55,7 @@ const AddTransport = () => {
     })
 
     const form = useForm<TruckCreate>({
-        resolver: zodResolver(useMemo(() => financeTruckSchema(t), [t])) as any,
+        resolver: zodResolver(useMemo(() => financeTruckSchema(t), [t])) as unknown as Resolver<TruckCreate>,
         defaultValues: {
             truck_number: currentTruck?.truck_number,
             truck_passport: currentTruck?.truck_passport,

@@ -1,4 +1,5 @@
 import { FormNumberInput } from "@/components/form/number-input"
+import type { ReysFormValues } from "./create-reys-defaults"
 import { useEffect, useRef } from "react"
 import { UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -25,7 +26,7 @@ export const NaqdAmountField = ({
     methods,
     matchedDirection,
 }: {
-    methods: UseFormReturn<any>
+    methods: UseFormReturn<ReysFormValues>
     matchedDirection?: MatchedDirection | null
 }) => {
     const { control, watch, setValue } = methods

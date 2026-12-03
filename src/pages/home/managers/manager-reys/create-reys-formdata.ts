@@ -1,15 +1,16 @@
+import type { ReysFormValues } from "./create-reys-defaults"
 import { parsePoint } from "./order-point"
 import type { TripOrdersRow } from "@/types/trip"
 import type { useReysDirections } from "./use-reys-directions"
 
 export type BuildReysFormDataArgs = {
-    data: any
+    data: ReysFormValues
     activity: number
     isReysSel: boolean
     isCityOnlySel: boolean
     isNaqdSel: boolean
     matchedDirection: ReturnType<typeof useReysDirections>["matchedDirection"]
-    id: any
+    id: string | undefined
     isLogisticsOrder: boolean
     currentTripOrder: TripOrdersRow | undefined
     images: File[]
@@ -30,7 +31,7 @@ export const buildReysFormData = ({
     removedImageIds,
 }: BuildReysFormDataArgs) => {
         const formData = new FormData()
-        formData.append("date", data.date)
+        formData.append("date", String(data.date))
         formData.append("trip", String(id))
         formData.append("activity", String(activity))
         formData.append("driver", data.driver ? String(data.driver) : "")
@@ -42,7 +43,7 @@ export const buildReysFormData = ({
 
         if (isReysSel) {
             const incomes = isNaqdSel
-                ? (data.incomes ?? []).map((inc: any) => ({
+                ? (data.incomes ?? []).map((inc) => ({
                     payment_type: inc.payment_type,
                     currency: 1,
                     amount: String(inc.amount ?? "0"),
@@ -61,8 +62,8 @@ export const buildReysFormData = ({
 
             const isEmpty = !data.cargo_type || data.cargo_type === 0
 
-            formData.append("loading", data.loading)
-            formData.append("unloading", data.unloading)
+            formData.append("loading", String(data.loading))
+            formData.append("unloading", String(data.unloading))
             if (!isLogisticsOrder) {
                 const load = parsePoint(data.load_point ?? "")
                 const unload = parsePoint(data.unload_point ?? "")
@@ -77,7 +78,7 @@ export const buildReysFormData = ({
             }
             // S-06-03: integratsiya buyurtmasining turi (yukli/yuksiz) qulf — yuborilmaydi.
             if (!isLogisticsOrder) formData.append("type", isEmpty ? "2" : "1")
-            formData.append("cargo_type", isEmpty ? "" : data.cargo_type)
+            formData.append("cargo_type", isEmpty ? "" : String(data.cargo_type))
             if (!isNaqdSel && data.client) {
                 formData.append("client", String(data.client))
             }
@@ -90,7 +91,7 @@ export const buildReysFormData = ({
                 formData.append("incomes", JSON.stringify(incomes))
             }
         } else if (isCityOnlySel) {
-            formData.append("loading", data.loading)
+            formData.append("loading", String(data.loading))
             if (activity === 4) formData.append("salary_amount", String(data.salary_amount ?? 0))
         }
 
