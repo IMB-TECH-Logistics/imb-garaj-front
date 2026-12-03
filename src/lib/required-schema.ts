@@ -28,3 +28,36 @@ export function requiredTrimmedText(t: TFunction, label: string) {
         .min(1, message)
         .refine((v) => !!v.trim(), message)
 }
+
+/**
+ * RHF built-in qoidasining aynan nusxasi: avval `required` (""/null/undefined = xato),
+ * keyin `validate` (true/undefined = o'tdi, string = xato matni, false = bo'sh matnli xato).
+ * Summa parserlari (Number(v) ...) validate ichida eskicha qoladi.
+ */
+export type FieldValidate = (v: unknown) => string | boolean | undefined
+export function rhfField(required: string | false, validate?: FieldValidate) {
+    return z.any().superRefine((v, ctx) => {
+        if (required && (v === "" || v === null || v === undefined)) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: required })
+            return
+        }
+        const r = validate?.(v)
+        if (r === undefined || r === true) return
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: r === false ? "" : r })
+    })
+}
+
+/** Majburiylik matnlari: komponentlardagi bilan bir xil. */
+export const reqMsg = {
+    input: (t: TFunction, label?: string, placeholder?: string) =>
+        t("validation.required_field", { field: label || placeholder || t("validation.required") }),
+    number: (t: TFunction, label?: string) =>
+        label ? t("validation.required_field", { field: label }) : t("validation.required"),
+    select: (t: TFunction, label?: string) =>
+        label ? t("ui.common.select_item", { label }) : t("ui.common.select_value"),
+    date: (t: TFunction) => t("ui.common.select_date"),
+    textarea: (t: TFunction, label?: string) =>
+        label ? t("validation.required_field", { field: label }) : t("validation.required"),
+}
+
+export const rhfObject = <T extends z.ZodRawShape>(shape: T) => z.object(shape).passthrough()

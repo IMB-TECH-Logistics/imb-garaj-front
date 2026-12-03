@@ -17,6 +17,8 @@ import { ArrowUpRight, Plus } from "lucide-react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -35,7 +37,14 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
     const [via, setVia] = useState<PaymentMethod>("kassa")
     const byBank = bankEnabled && via === "bank"
     const max = openDebt(supplier)
-    const form = useForm<{ amount: number | ""; comment: string }>({ defaultValues: { amount: max, comment: "" } })
+    const form = useForm<{ amount: number | ""; comment: string }>({
+        defaultValues: { amount: max, comment: "" },
+        resolver: zodResolver(
+            rhfObject({
+                amount: rhfField(reqMsg.number(t, t("suppliers.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            }),
+        ),
+    })
     const { mutate, isPending } = usePost({
         onSuccess: () => {
             toast.success(byBank ? t("wh.receipt.bank_paid") : t("wh.receipt.kassa_request_sent"))
@@ -67,7 +76,6 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
                 decimalScale={0}
                 allowNegative={false}
                 isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= max}
-                registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
             />
             {bankEnabled && <PaymentMethodToggle value={via} onChange={setVia} />}
             <p className="text-xs text-muted-foreground">{byBank ? t("suppliers.pay_hint_bank") : t("suppliers.pay_hint")}</p>
