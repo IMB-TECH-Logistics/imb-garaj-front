@@ -30,6 +30,6 @@ export function useRefreshTrip() {
 
 /** Reys tugagan yukli reysmi — faqat shular almashtiriladi. */
 export const isSwappable = (r: ManagerOrders) => {
-    const row = r as any
+    const row = r
     return !row.__leg && !row.__idle && !row.__garage && r.activity === REYS && r.type === BUSY && r.status === COMPLETED
 }

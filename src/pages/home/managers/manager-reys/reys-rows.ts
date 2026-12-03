@@ -4,7 +4,7 @@ import type { ManagerOrders } from '@/types/managers'
 import type { TFunction } from "i18next"
 
 export const isVirtualRow = (r: ManagerOrders) => {
-    const row = r as any
+    const row = r
     return !!row.__idle || !!row.__garage || (!!row.__leg && !row.__merged)
 }
 
@@ -13,7 +13,7 @@ export type GarageVisit = { id: string; area_name: string | null; entered_at: st
 type GarageLabels = { inGarage: string; waiting: string; noCargo: string; emptyRun: string }
 
 const rowStart = (r: ManagerOrders) => {
-    const row = r as any
+    const row = r
     return new Date(row.__start ?? r.loading_time ?? r.pending_time ?? r.date ?? 0).getTime()
 }
 
@@ -165,7 +165,7 @@ export const buildReysRows = ({
                   : []
         if (kind !== "empty" && kind !== "idle") return list
         const startAt = (r: ManagerOrders) => {
-            const row = r as any
+            const row = r
             return new Date(row.__start ?? r.loading_time ?? r.pending_time ?? r.date ?? 0).getTime()
         }
         const sorted = [...list.map(merge), ...extra].sort((a, b) => (desc ? startAt(b) - startAt(a) : startAt(a) - startAt(b)))
