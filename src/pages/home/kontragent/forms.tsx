@@ -15,6 +15,9 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { requiredSelect, requiredText } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { CONTRAGENT_TYPES, ContragentType, EntryDir, EntryKind, KONTRAGENT, Kontragent, LedgerRow, kontragentUrl, num, onApiError, som, useRefreshFinance } from "./api"
@@ -43,7 +46,14 @@ export const AddContragentForm = ({
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)
     const refresh = useRefreshFinance()
+    const schema = z
+        .object({
+            name: requiredText(t, t("contragent.fields.name")),
+            ...(fixedType ? {} : { type: requiredSelect(t, t("contragent.fields.type")) }),
+        })
+        .passthrough()
     const form = useForm<{ name: string; phone: string; inn: string; type: ContragentType | ""; comment: string; trip_collector: boolean }>({
+        resolver: zodResolver(schema),
         defaultValues: initial ?
             { name: initial.name, phone: initial.phone, inn: initial.inn ?? "", type: initial.type, comment: initial.comment, trip_collector: !!initial.trip_collector }
         :   { name: "", phone: "", inn: "", type: fixedType ?? "", comment: "", trip_collector: false },

@@ -7,6 +7,9 @@ import { handleFormError } from "@/lib/show-form-errors"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { requiredTrimmedText } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { AlertItem } from "./types"
@@ -21,7 +24,10 @@ type Props = {
 export function ResolveAlertDialog({ alert, onClose }: Props) {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
-    const form = useForm<FormValues>({ defaultValues: { comment: "" } })
+    const form = useForm<FormValues>({
+        defaultValues: { comment: "" },
+        resolver: zodResolver(z.object({ comment: requiredTrimmedText(t, t("alerts.comment")) }).passthrough()),
+    })
 
     useEffect(() => {
         if (alert) form.reset({ comment: "" })
@@ -59,9 +65,6 @@ export function ResolveAlertDialog({ alert, onClose }: Props) {
                             label={t("alerts.comment")}
                             placeholder={t("alerts.comment_placeholder")}
                             methods={form}
-                            registerOptions={{
-                                validate: (value) => !!value.trim() || t("validation.required_field", { field: t("alerts.comment") }),
-                            }}
                         />
                         <div className="flex justify-end gap-2">
                             <Button type="button" variant="outline" onClick={onClose}>
