@@ -29,7 +29,7 @@ const BANK_DELETE_MODAL = "bank-delete"
 
 const BankPage = () => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as Record<string, string | undefined>
     const kind = search.bank_kind === "kirim" || search.bank_kind === "chiqim" ? search.bank_kind : undefined
     const onRequests = search.bank_kind === "requests"
     const { data: requests } = useBankRequests()

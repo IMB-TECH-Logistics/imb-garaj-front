@@ -1,18 +1,19 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { AlertTriangle, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import FileUpload from "@/components/form/file-upload"
 import { Button } from "@/components/ui/button"
 
-export const errorTextOf = (e: any, fallback: string) => {
-    const d = e?.response?.data
+export const errorTextOf = (e: unknown, fallback: string) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return fallback
     if (d.detail) return String(d.detail)
     const first = Object.values(d)[0]
     return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : fallback
 }
 
-export const unconfirmedCount = (e: any) => {
-    const v = e?.response?.data?.unconfirmed_orders
+export const unconfirmedCount = (e: unknown) => {
+    const v = (e as { response?: { data?: { unconfirmed_orders?: unknown } } } | undefined)?.response?.data?.unconfirmed_orders
     const n = Number(Array.isArray(v) ? v[0] : v)
     return n > 0 ? n : null
 }
@@ -68,7 +69,7 @@ export function SalaryStatusBanner({ canFinish, paidOrders, totalOrders, unpaidC
 
 export function FinishEndImage({ endImage, endMileage, control, onRemove }: {
     endImage: File | string | null
-    endMileage: any
+    endMileage: unknown
     control: any
     onRemove: () => void
 }) {

@@ -77,8 +77,9 @@ export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders
                     queryClient.invalidateQueries({ queryKey: [MANAGERS_TRIPS] })
                     close()
                 },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.detail || error?.response?.data?.trip?.[0] || t("reys_move.error"))
+                onError: (error: unknown) => {
+                    const d = (error as { response?: { data?: { detail?: string; trip?: string[] } } } | undefined)?.response?.data
+                    toast.error(d?.detail || d?.trip?.[0] || t("reys_move.error"))
                 },
             },
         )

@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { MANAGERS_TRIPS } from "@/constants/api-endpoints"
 import { format } from "date-fns"
 import { useQueryClient } from "@tanstack/react-query"
@@ -31,8 +32,8 @@ export type HistoryEntry = {
     changes: { field: string; label: string; old: string | null; new: string | null }[]
 }
 
-export const errorText = (e: any) => {
-    const d = e?.response?.data
+export const errorText = (e: unknown) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return i18n.t("trips.row.error")
     if (d.detail) return String(d.detail)
     const first = Object.values(d)[0]

@@ -38,7 +38,7 @@ const REYS_STAGES: Record<number, { label: string; color: string }> = {
 
 const ACTIVE_ORDER_STATUSES = [1, 5, 6, 7]
 
-const sinceText = (value: string | null | undefined, t: (k: string, o?: any) => string) => {
+const sinceText = (value: string | null | undefined, t: (k: string, o?: Record<string, unknown>) => string) => {
     if (!value) return null
     const ms = Date.now() - new Date(value).getTime()
     if (isNaN(ms) || ms < 0) return null

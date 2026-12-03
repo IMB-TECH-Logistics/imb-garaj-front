@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { Button } from "@/components/ui/button"
 import { useHasAction, useUser } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
@@ -18,8 +19,8 @@ const REJECTED = -10
 
 type CloseRequest = { id: number; kind: "qaytarish" | "berish"; status: number; amount: string; close?: { net: number | string; carried: number | string } | null }
 
-const errorText = (e: any) => {
-    const d = e?.response?.data
+const errorText = (e: unknown) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return i18n.t("trips.row.error")
     if (d.detail) return String(d.detail)
     const first = Object.values(d)[0]

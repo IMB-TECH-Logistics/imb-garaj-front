@@ -85,7 +85,7 @@ const FinanceStatisticMain = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
 
-    const handleRowClick = (item: any) => {
+    const handleRowClick = (item: OwnerStatistic) => {
         const id = item?.id
         if (!id) return
 

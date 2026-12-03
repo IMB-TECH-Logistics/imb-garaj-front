@@ -32,11 +32,11 @@ const tashkentDay = (value: string | number) =>
     new Date(new Date(value).getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10)
 
 const legsOf = (r: ManagerOrders): EmptyLeg[] => {
-    const row = r as any
+    const row = r
     return row.__legs ?? (row.__leg ? [row.__leg] : [])
 }
 
-const isEmptyRow = (r: ManagerOrders) => !(r as any).__leg && r.activity === 1 && r.type === 2
+const isEmptyRow = (r: ManagerOrders) => !r.__leg && r.activity === 1 && r.type === 2
 
 const minutesBetween = (start?: string | null, end?: string | null) => {
     if (!start || !end) return 0
@@ -51,7 +51,7 @@ const parkingOf = (r: ManagerOrders) => {
 }
 
 const startOf = (r: ManagerOrders) =>
-    (r as any).__start ?? r.loading_time ?? (isGarajOrTamirActivity(r.activity) ? r.started_time : undefined) ?? r.pending_time
+    r.__start ?? r.loading_time ?? (isGarajOrTamirActivity(r.activity) ? r.started_time : undefined) ?? r.pending_time
 
 const formatDuration = (start?: string, end?: string, minusMinutes = 0) => {
     if (!start || !end) return "-"

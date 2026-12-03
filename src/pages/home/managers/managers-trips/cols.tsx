@@ -68,8 +68,8 @@ export const useColumnsManagersTrips = (opts?: {
                         <span className="whitespace-nowrap">{row.original.driver_name || "-"}</span>
                         <AdvanceBadge
                             compact
-                            pending={(row.original as any).pending_advance}
-                            rejected={(row.original as any).rejected_advance}
+                            pending={row.original.pending_advance}
+                            rejected={row.original.rejected_advance}
                         />
                     </div>
                 ),
@@ -137,7 +137,7 @@ export const useColumnsManagersTrips = (opts?: {
                 header: t("table.start_fuel"),
                 enableSorting: true,
                 cell: ({ row }) => (
-                    <div>{formatNumber((row.original as any).start_fuel)}</div>
+                    <div>{formatNumber(row.original.start_fuel)}</div>
                 ),
             },
             {
@@ -145,7 +145,7 @@ export const useColumnsManagersTrips = (opts?: {
                 header: t("table.end_fuel"),
                 enableSorting: true,
                 cell: ({ row }) => (
-                    <div>{formatNumber((row.original as any).end_fuel)}</div>
+                    <div>{formatNumber(row.original.end_fuel as number | undefined)}</div>
                 ),
             },
             {
@@ -153,7 +153,7 @@ export const useColumnsManagersTrips = (opts?: {
                 header: t("table.used_fuel"),
                 cell: ({ row }) =>
                     row.original.end ?
-                        <div className="font-medium">{formatNumber((row.original as any).used_fuel ?? 0)}</div>
+                        <div className="font-medium">{formatNumber(row.original.used_fuel ?? 0)}</div>
                     :   <div>-</div>,
             },
             {
@@ -161,22 +161,22 @@ export const useColumnsManagersTrips = (opts?: {
                 header: t("table.fuel_per_km"),
                 enableSorting: true,
                 accessorFn: (row) => {
-                    const startFuel = Number((row as any).start_fuel ?? 0)
-                    const endFuel = Number((row as any).end_fuel ?? 0)
+                    const startFuel = Number(row.start_fuel ?? 0)
+                    const endFuel = Number(row.end_fuel ?? 0)
                     const distance = Number(row.end_mileage ?? 0) - Number(row.start_mileage ?? 0)
                     // Backend used_fuel = boshlang'ich + reysda quyilgan - qolgan (TripService.used_fuel)
-                    const usedFuel = (row as any).used_fuel
+                    const usedFuel = row.used_fuel
                     const liters = usedFuel != null ? Number(usedFuel) : startFuel - endFuel
                     if (distance <= 0 || liters <= 0) return 0
                     return (liters / distance) * 100
                 },
                 cell: ({ row }) => {
-                    const startFuel = Number((row.original as any).start_fuel ?? 0)
-                    const endFuel = Number((row.original as any).end_fuel ?? 0)
+                    const startFuel = Number(row.original.start_fuel ?? 0)
+                    const endFuel = Number(row.original.end_fuel ?? 0)
                     const distance =
                         Number(row.original.end_mileage ?? 0) -
                         Number(row.original.start_mileage ?? 0)
-                    const usedFuel = (row.original as any).used_fuel
+                    const usedFuel = row.original.used_fuel
                     const liters = usedFuel != null ? Number(usedFuel) : startFuel - endFuel
                     if (distance <= 0 || liters <= 0) return <div>-</div>
                     return <div>{((liters / distance) * 100).toFixed(1)}</div>
@@ -196,7 +196,7 @@ export const useColumnsManagersTrips = (opts?: {
                 header: " ",
                 cell: ({ row }) => (
                     <div className="flex items-center justify-end gap-2 py-2">
-                        {(!row.original.end || row.original.cash_close_status === 10 || (row.original as any).cash_close_rejected) && (
+                        {(!row.original.end || row.original.cash_close_status === 10 || row.original.cash_close_rejected) && (
                             <Button
                                 size="sm"
                                 className="bg-green-500/10 text-green-600 hover:bg-green-500/15"

@@ -1,3 +1,4 @@
+import type { usePatch } from "@/hooks/usePatch"
 import Modal from "@/components/custom/modal"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
@@ -15,7 +16,7 @@ import { EDIT_MODAL, SALARY_MODAL, errorText, money } from "./kassa-close-types"
 export const ExpenseEditModal = ({ form, selected, patch, saving, refresh, edit, catList }: {
     form: UseFormReturn<{ amount: number | ""; category: string; comment: string }>
     selected: Expense | null
-    patch: (...args: any[]) => void
+    patch: ReturnType<typeof usePatch>["mutate"]
     saving: boolean
     refresh: () => void
     edit: ReturnType<typeof useModal>

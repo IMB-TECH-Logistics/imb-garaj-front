@@ -36,7 +36,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_REBUILD_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, RebuildPlan>({})
     const [plan, setPlan] = useState<RebuildPlan | null>(null)
     const [error, setError] = useState<string | null>(null)
 
@@ -55,7 +55,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
                         closeModal()
                     }
                 },
-                onError: (e: any) => setError(errorText(e, t("reys_order.gps_error"))),
+                onError: (e: unknown) => setError(errorText(e, t("reys_order.gps_error"))),
             },
         )
     }

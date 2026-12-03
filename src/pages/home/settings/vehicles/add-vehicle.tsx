@@ -1,3 +1,4 @@
+import type { ListResponse } from "@/types/others"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormCombobox } from "@/components/form/combobox"
@@ -37,14 +38,14 @@ const AddVehicleSettingsModal = () => {
     const { getData, clearKey } = useGlobalStore()
     const current = getData(VEHICLES) as any
 
-    const { data: vehicleTypes } = useGet(SETTINGS_VEHICLE_TYPE, {
+    const { data: vehicleTypes } = useGet<ListResponse<{ id: number; name: string; type: string }>>(SETTINGS_VEHICLE_TYPE, {
         params: { page_size: 10000 },
     })
     const allTypes: { id: number; name: string; type: string }[] =
         vehicleTypes?.results ?? []
     const truckModels = allTypes.filter((vt) => vt.type === "model")
     const truckTypes = allTypes.filter((vt) => vt.type === "truck")
-    const { data: drivers } = useGet(SETTINGS_DRIVERS, {
+    const { data: drivers } = useGet<ListResponse<{ id: number; first_name?: string; last_name?: string }>>(SETTINGS_DRIVERS, {
         params: { page_size: 10000 },
     })
     const { data: owners } = useGet<

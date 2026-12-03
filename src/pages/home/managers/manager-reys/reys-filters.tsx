@@ -43,7 +43,7 @@ const filterButtonProps = {
 export default function ReysFilters({ trailing }: { trailing?: React.ReactNode } = {}) {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as Record<string, string | undefined>
     const kindOptions: Option[] = [
         { id: "reys", name: t("mon.trip") },
         { id: "empty", name: t("trips.managers.empty_run") },

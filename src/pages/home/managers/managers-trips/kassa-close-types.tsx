@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { cn } from "@/lib/utils"
 import { ReactNode } from "react"
 import i18n from "@/i18n/i18n"
@@ -70,8 +71,8 @@ export const money = (v: number) => formatGrouped(v, { minus: "−", signOn: "ra
 // Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
 export const minus = (v: number) => (roundMoney(v) === 0 ? "0" : `−${money(v)}`)
 
-export const errorText = (e: any) => {
-    const d = e?.response?.data
+export const errorText = (e: unknown) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return i18n.t("trips.row.error")
     if (d.detail) return String(d.detail)
     const first = Object.values(d)[0]

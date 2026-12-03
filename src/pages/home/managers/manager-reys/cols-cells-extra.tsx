@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/format-money"
 import type { EmptyLeg } from "./empty-leg-pay-modal"
 
 export const extraPayCell = (order: ManagerOrders, t: TFunction, opts: ColumnsOpts | undefined) => {
-    const r = order as any
+    const r = order
     const payButton = (title: string, disabled: boolean, onClick: () => void) => (
         <button
             type="button"

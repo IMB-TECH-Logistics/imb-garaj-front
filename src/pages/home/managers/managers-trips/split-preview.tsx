@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { useGet } from "@/hooks/useGet"
 import { money } from "@/pages/home/kassa/v2/api"
 import { addDays, format, parseISO } from "date-fns"
@@ -19,8 +20,8 @@ export type SplitPreviewData = { date: string; keep: Part; move: Part }
 
 const fmt = (iso: string | null | undefined) => (iso ? format(parseISO(iso.slice(0, 10)), "dd/MM/yyyy") : "")
 
-export const splitErrorText = (e: any): string | null => {
-    const d = e?.response?.data
+export const splitErrorText = (e: unknown): string | null => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return null
     const v = d.date ?? d.detail
     return Array.isArray(v) ? String(v[0]) : v ? String(v) : null

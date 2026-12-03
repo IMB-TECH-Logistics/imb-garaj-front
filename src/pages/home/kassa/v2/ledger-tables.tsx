@@ -114,7 +114,7 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
                             label={t("table.driver")}
                             options={drivers.map((d) => ({ id: d, name: d }))}
                             value={who}
-                            setValue={(v: any) => setWho(v ? String(v) : null)}
+                            setValue={(v) => setWho(v ? String(v) : null)}
                             labelKey="name"
                             valueKey="id"
                             className="h-10 w-56"
@@ -123,7 +123,7 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
                             label={t("table.vehicle")}
                             options={plates.map((d) => ({ id: d, name: d }))}
                             value={plate}
-                            setValue={(v: any) => setPlate(v ? String(v) : null)}
+                            setValue={(v) => setPlate(v ? String(v) : null)}
                             labelKey="name"
                             valueKey="id"
                             className="h-10 w-44"

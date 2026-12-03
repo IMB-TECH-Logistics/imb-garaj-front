@@ -81,7 +81,7 @@ export function CloseBalanceStrip({ tripId }: { tripId?: number }) {
                     {data?.changes.map((c) => (
                         <div key={`${c.kind}-${c.id}-${c.when}`} className="flex flex-col gap-1 py-2 text-sm">
                             <div className="flex flex-wrap items-center gap-2">
-                                <Badge variant={(c.kind === "deleted" ? "destructive" : c.kind === "added" ? "default" : "orange") as any}>
+                                <Badge variant={c.kind === "deleted" ? "destructive" : c.kind === "added" ? "default" : "orange"}>
                                     {t(`trips.close_balance.kind_${c.kind}`)}
                                 </Badge>
                                 <span className="font-medium">{c.category || "—"}</span>
