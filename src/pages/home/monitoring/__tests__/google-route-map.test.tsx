@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render } from "@testing-library/react"
+import type { ComponentProps } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const log: string[] = []
@@ -125,8 +126,7 @@ const seg = (i: number) => ({
     color: "#f00",
 })
 const mk = (id: number | string, lat: number, lng: number, extra: object = {}) => ({ id, lat, lng, label: `M${id}`, ...extra })
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type P = any
+type P = ComponentProps<typeof GoogleRouteMap>
 
 const variants: Record<string, P> = {
     empty: {},
@@ -194,7 +194,7 @@ describe("GoogleRouteMap", () => {
 
     it("zoom, idle bounds, unmount handlers and cluster zoom", () => {
         const onBoundsChange = vi.fn()
-        const { container } = render(<GoogleRouteMap onBoundsChange={onBoundsChange} markers={variants.clustered.markers} />)
+        const { container } = render(<GoogleRouteMap onBoundsChange={onBoundsChange} markers={variants.clustered?.markers} />)
         load()
         act(() => (cap.props!.onIdle as () => void)())
         act(() => (cap.props!.onZoomChanged as () => void)())

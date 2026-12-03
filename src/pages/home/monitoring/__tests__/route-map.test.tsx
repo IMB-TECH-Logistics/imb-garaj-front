@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
+import type { ReactNode } from "react"
 import { act, cleanup, fireEvent, render } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const log: string[] = []
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const cap: { props: any; map: any } = { props: null, map: null }
+type MockProps = Record<string, unknown>
+type CapFn = (...a: unknown[]) => void
+type CapProps = Record<"onContextMenu" | "onLoad" | "onMouseDown" | "onMouseLeave" | "onMouseMove" | "onMouseUp" | "onMoveEnd" | "onTouchStart" | "onZoomEnd", CapFn>
+const cap: { props: CapProps; map: unknown } = { props: null as unknown as CapProps, map: null }
 
 vi.mock("react-i18next", async (orig) => ({ ...(await orig<object>()), useTranslation: () => ({ t: (k: string) => k }) }))
 vi.mock("sonner", () => ({
@@ -25,11 +28,10 @@ vi.mock("react-map-gl/maplibre", async () => {
         }
         return m
     }
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const MapMock = React.forwardRef<unknown, any>(function MapMock(props, ref) {
+    const MapMock = React.forwardRef<unknown, MockProps>(function MapMock(props, ref) {
         const map = React.useRef<ReturnType<typeof makeMap> | null>(null)
         if (!map.current) map.current = makeMap()
-        cap.props = props
+        cap.props = props as unknown as CapProps
         cap.map = map.current
         React.useImperativeHandle(ref, () => map.current as never, [])
         React.useEffect(() => {
@@ -45,15 +47,14 @@ vi.mock("react-map-gl/maplibre", async () => {
                 data-layers={JSON.stringify(props.interactiveLayerIds)}
                 data-style={String(props.mapStyle)}
             >
-                {props.children}
+                {props.children as ReactNode}
             </div>
         )
     })
     return {
         __esModule: true,
         default: MapMock,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        Marker: (p: any) => (
+        Marker: (p: { latitude: number; longitude: number; anchor?: unknown; offset?: unknown; onClick?: (e: unknown) => void; children?: ReactNode }) => (
             <div
                 data-marker={`${p.latitude},${p.longitude},${p.anchor},${JSON.stringify(p.offset ?? null)}`}
                 onClick={() => p.onClick?.({ originalEvent: { stopPropagation: () => log.push("stopPropagation") } })}
@@ -62,16 +63,13 @@ vi.mock("react-map-gl/maplibre", async () => {
             </div>
         ),
         NavigationControl: (p: { position: string; showCompass: boolean }) => <div data-nav={`${p.position},${p.showCompass}`} />,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        Source: (p: any) => (
+        Source: (p: { id: string; data: unknown; children?: ReactNode }) => (
             <div data-source={p.id} data-src={JSON.stringify(p.data)}>
                 {p.children}
             </div>
         ),
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        Layer: (p: any) => <span data-layer={p.id} data-type={p.type} />,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        Popup: (p: any) => (
+        Layer: (p: { id: string; type: string }) => <span data-layer={p.id} data-type={p.type} />,
+        Popup: (p: { latitude: number; longitude: number; onClose?: () => void; children?: ReactNode }) => (
             <div data-popup={`${p.latitude},${p.longitude}`} className="maplibregl-popup">
                 <button data-close onClick={p.onClose} />
                 {p.children}
@@ -91,8 +89,7 @@ const seg = (i: number) => ({
     speeds: [10, 20],
     times: [1, 2],
 })
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const anySeg = (i: number): any => ({ ...seg(i), color: "#f00" })
+const anySeg = (i: number): never => ({ ...seg(i), color: "#f00" }) as never
 const mk = (id: number, lat: number, lng: number, extra: object = {}) => ({ id, lat, lng, label: `M${id}`, ...extra })
 
 const variants: Record<string, object> = {
@@ -112,7 +109,7 @@ const variants: Record<string, object> = {
 
 beforeEach(() => {
     log.length = 0
-    cap.props = null
+    cap.props = null as unknown as CapProps
     cap.map = null
 })
 afterEach(() => {

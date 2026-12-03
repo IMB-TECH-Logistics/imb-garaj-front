@@ -11,8 +11,8 @@ type RulesArgs = {
 
 export const fileUploadValidate =
     ({ required, multiple, maxLength, maxSize, isCompressed, t }: RulesArgs) =>
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- RHF validate parametri generik PathValue (File yoki File[])
-    (val: any) => {
+    (value: unknown) => {
+        const val = value as (File & File[]) | null | undefined
         const maxS = maxSize * 1024 * 1024
         let err = ""
         let valid = true
