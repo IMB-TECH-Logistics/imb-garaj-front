@@ -58,7 +58,7 @@ const Wrap = ({
     items: LineValues[]
     vehicle?: number | null
     over?: Parameters<typeof mkCheck>[1]
-    current?: never
+    current?: null
 }) => {
     const form = useForm<ExpenseForm>({
         defaultValues: { vehicle, items } as ExpenseForm,
