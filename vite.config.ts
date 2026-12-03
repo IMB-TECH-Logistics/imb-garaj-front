@@ -34,7 +34,9 @@ export default defineConfig({
                         },
                         {
                             name: "app-ui",
-                            test: /[\\/]src[\\/]components[\\/]ui[\\/]/,
+                            // Yengil primitivlar (button, input, dialog...) bitta chunkda; jadval/kalendar/combobox/sidebar (table-core, date-fns,
+                            // react-day-picker, cmdk) kiritilmaydi — ular login sahifasini og'irlatmasin, faqat kerakli sahifada yuklansin.
+                            test: /[\\/]src[\\/]components[\\/]ui[\\/](?!(calendar|combobox|multi-combobox|command|datepicker|datatable|sidebar|pagination|__tests__))/,
                             priority: 5,
                         },
                     ],
