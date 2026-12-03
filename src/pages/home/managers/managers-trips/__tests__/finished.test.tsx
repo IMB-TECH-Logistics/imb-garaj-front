@@ -41,7 +41,7 @@ vi.mock("@/hooks/usePost", () => ({
 vi.mock("../kassa-close-section", async () => {
     const React = await import("react")
     return {
-        default: ({ tech, onChange }: { tech: React.ReactNode; onChange: (k: unknown) => void }) => {
+        default: function KassaMock({ tech, onChange }: { tech: React.ReactNode; onChange: (k: unknown) => void }) {
             React.useEffect(() => { onChange(state.kassa) }, [onChange])
             return <div data-testid="kassa">{tech}</div>
         },
