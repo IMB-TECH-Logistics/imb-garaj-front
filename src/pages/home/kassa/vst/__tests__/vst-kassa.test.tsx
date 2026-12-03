@@ -41,8 +41,8 @@ vi.mock("@/hooks/useModal", () => ({
 vi.mock("@/hooks/useGet", () => ({
     useGet: (url: string, o?: Record<string, unknown>) => {
         state.events.push(`get:${url}`); state.getCalls.push([url, o])
-        const isOv = url === "kassa/overview"
-        const isSum = url === "kassa/summary"
+        const isOv = url === "checkout/kassa/overview"
+        const isSum = url === "checkout/kassa/summary"
         return {
             data: state.gets[url],
             isError: isOv ? state.overviewError : isSum ? state.summaryError : false,
@@ -98,7 +98,7 @@ const mount = () => render(<VstKassa />)
 beforeEach(() => {
     Object.assign(state, {
         search: {}, actions: { kassa_payment_requests_view: true, kassa_payment_requests_control: true, manager_cashflow_control: true },
-        gets: { "kassa/overview": overview, "kassa/summary": summary }, overviewError: false, summaryError: false,
+        gets: { "checkout/kassa/overview": overview, "checkout/kassa/summary": summary }, overviewError: false, summaryError: false,
         events: [], getCalls: [], modalOpen: [], refetch: [], switcher: undefined,
     })
     state.navigate.mockClear()
@@ -125,8 +125,8 @@ describe("VstKassa (CLEAN-44 H21)", () => {
     })
     it("snapshot: kichik qiymatlar yo'q, mismatch yo'q, payer_paid bo'sh", () => {
         state.gets = {
-            "kassa/overview": { ...overview, drivers: { ...overview.drivers, computed_total: "500000" } },
-            "kassa/summary": { ...summary, started_at: null, payer_paid: [], income: { total: "1", by_kind: {} }, outcome: { total: "2", by_kind: {} } },
+            "checkout/kassa/overview": { ...overview, drivers: { ...overview.drivers, computed_total: "500000" } },
+            "checkout/kassa/summary": { ...summary, started_at: null, payer_paid: [], income: { total: "1", by_kind: {} }, outcome: { total: "2", by_kind: {} } },
         }
         const { container } = mount()
         expect(dump(container)).toMatchSnapshot()
@@ -136,18 +136,18 @@ describe("VstKassa (CLEAN-44 H21)", () => {
         const { container } = mount()
         expect(dump(container)).toMatchSnapshot()
         fireEvent.click(container.querySelector("[data-ovstate]") as HTMLElement)
-        expect(state.refetch).toEqual(["kassa/overview", "kassa/summary"])
+        expect(state.refetch).toEqual(["checkout/kassa/overview", "checkout/kassa/summary"])
         cleanup()
         state.overviewError = true
         expect(dump(mount().container)).toMatchSnapshot()
     })
     it("haydovchi bosilganda ledger GET + modal ochiladi; snapshot", () => {
-        state.gets = { ...state.gets, "kassa/drivers/7/ledger": ledger }
+        state.gets = { ...state.gets, "checkout/kassa/drivers/7/ledger": ledger }
         const { container } = mount()
-        expect(state.getCalls.at(-1)).toEqual(["kassa/drivers/undefined/ledger", { enabled: false }])
+        expect(state.getCalls.at(-1)).toEqual(["checkout/kassa/drivers/undefined/ledger", { enabled: false }])
         fireEvent.click(screen.getByText("Karim"))
         expect(state.modalOpen).toEqual(["vst-driver-ledger"])
-        expect(state.getCalls.at(-1)).toEqual(["kassa/drivers/7/ledger", { enabled: true }])
+        expect(state.getCalls.at(-1)).toEqual(["checkout/kassa/drivers/7/ledger", { enabled: true }])
         expect(dump(container)).toMatchSnapshot()
     })
     it("tugmalar modal ochadi; tab navigatsiyasi", () => {
@@ -165,9 +165,9 @@ describe("VstKassa (CLEAN-44 H21)", () => {
         state.search = { from_date: "2026-11-01", to_date: "2026-11-30" }
         mount()
         expect(state.getCalls).toEqual([
-            ["kassa/overview", { enabled: true }],
-            ["kassa/summary", { params: { from_date: "2026-11-01", to_date: "2026-11-30" }, enabled: true }],
-            ["kassa/drivers/undefined/ledger", { enabled: false }],
+            ["checkout/kassa/overview", { enabled: true }],
+            ["checkout/kassa/summary", { params: { from_date: "2026-11-01", to_date: "2026-11-30" }, enabled: true }],
+            ["checkout/kassa/drivers/undefined/ledger", { enabled: false }],
         ])
         expect(state.events.slice(0, 14)).toMatchSnapshot()
     })
