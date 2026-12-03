@@ -1,0 +1,189 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ReceiptModal (CLEAN-44 H19) > create submit: POST warehouse receipts tanasi 1`] = `
+[
+  [
+    "warehouse/receipts",
+    {
+      "comment": "salom",
+      "date": "2026-12-01",
+      "lines": [
+        {
+          "product": 1,
+          "quantity": "2",
+          "unit_price": "100",
+        },
+        {
+          "factory_numbers": [
+            "A1",
+          ],
+          "product": 2,
+          "quantity": 2,
+          "unit_price": "100",
+        },
+      ],
+    },
+  ],
+]
+`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > create submit: ta'minotchi + bank to'lovi + onSuccess purchase POST 1`] = `
+[
+  [
+    "warehouse/receipts",
+    {
+      "comment": undefined,
+      "date": "2026-12-01",
+      "lines": [
+        {
+          "product": 1,
+          "quantity": "2",
+          "unit_price": "100",
+        },
+      ],
+    },
+  ],
+]
+`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > create: snapshot + hook/API chaqiruv tartibi 1`] = `"<div data-modal="wh-receipt|wh.receipt.title|max-w-5xl"><form class="flex flex-col gap-3 p-0.5"><div data-lines="0|0"></div><div data-meta="false|false|[]"></div><div data-pay="false|false|kassa|0|0"></div><div class="flex items-center justify-end gap-3 pt-1"><span class="text-xs text-destructive">wh.receipt.err_empty</span><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 min-w-36" type="submit" disabled="">  actions.save</button></div></form></div>"`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > create: snapshot + hook/API chaqiruv tartibi 2`] = `
+{
+  "gets": [
+    [
+      "warehouse/receipts/undefined",
+      {
+        "enabled": false,
+      },
+    ],
+  ],
+  "order": [
+    "useQueryClient",
+    "useModal:wh-receipt",
+    "useCatalog",
+    "useSuppliersOn",
+    "useBankEnabled",
+    "useKontragents:supplier,false",
+    "useRefreshFinance",
+    "usePost",
+    "useGet",
+    "usePost",
+    "usePatch",
+  ],
+}
+`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > edit receiptId=0: forma ko'rsatilmaydi 1`] = `"<div data-modal="wh-receipt-edit|wh.receipt.edit_title:{&quot;id&quot;:0}|max-w-5xl"></div>"`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > edit submit: PATCH tanasi, price_fix_reason 1`] = `
+[
+  [
+    "warehouse/receipts/9",
+    {
+      "comment": null,
+      "date": "2026-12-01",
+      "lines": [
+        {
+          "lot": 5,
+          "product": 1,
+          "quantity": "2",
+          "unit_price": "60",
+        },
+      ],
+      "price_fix_reason": "narx xato",
+    },
+  ],
+]
+`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > edit: snapshot (detail yuklangan) + tartib 1`] = `"<div data-modal="wh-receipt-edit|wh.receipt.edit_title:{&quot;id&quot;:9}|max-w-5xl"><form class="flex flex-col gap-3 p-0.5"><div data-lines="1|150"></div><div data-meta="false|false|[]"></div><div data-pay="false|false|kassa|150|150"></div><div class="flex items-center justify-end gap-3 pt-1"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 min-w-36" type="submit">  actions.save</button></div></form></div>"`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > edit: snapshot (detail yuklangan) + tartib 2`] = `
+{
+  "gets": [
+    [
+      "warehouse/receipts/9",
+      {
+        "enabled": true,
+      },
+    ],
+    [
+      "warehouse/receipts/9",
+      {
+        "enabled": true,
+      },
+    ],
+    [
+      "warehouse/receipts/9",
+      {
+        "enabled": true,
+      },
+    ],
+  ],
+  "order": [
+    "useQueryClient",
+    "useModal:wh-receipt-edit",
+    "useCatalog",
+    "useSuppliersOn",
+    "useBankEnabled",
+    "useKontragents:supplier,false",
+    "useRefreshFinance",
+    "usePost",
+    "useGet",
+    "usePost",
+    "usePatch",
+    "useQueryClient",
+    "useModal:wh-receipt-edit",
+    "useCatalog",
+    "useSuppliersOn",
+    "useBankEnabled",
+    "useKontragents:supplier,false",
+    "useRefreshFinance",
+    "usePost",
+    "useGet",
+    "usePost",
+    "usePatch",
+    "useQueryClient",
+    "useModal:wh-receipt-edit",
+    "useCatalog",
+    "useSuppliersOn",
+    "useBankEnabled",
+    "useKontragents:supplier,false",
+    "useRefreshFinance",
+    "usePost",
+    "useGet",
+    "usePost",
+    "usePatch",
+  ],
+  "values": {
+    "comment": "izoh",
+    "date": "2026-11-01",
+    "lines": [
+      {
+        "factory_numbers": [],
+        "lot": 5,
+        "orig_price": "50",
+        "product": 1,
+        "quantity": "3",
+        "unit_price": "50",
+        "used": true,
+      },
+    ],
+    "price_fix_reason": "",
+  },
+}
+`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > server xatosi ko'rsatiladi 1`] = `"Xato X"`;
+
+exports[`ReceiptModal (CLEAN-44 H19) > ttekshiruv xatolari 1`] = `
+[
+  "wh.receipt.err_empty",
+  "wh.receipt.err_product",
+  "wh.receipt.err_quantity",
+  "wh.receipt.err_price",
+  "wh.receipt.err_factory_dup",
+  null,
+]
+`;
