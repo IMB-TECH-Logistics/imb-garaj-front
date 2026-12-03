@@ -181,12 +181,10 @@ const GUARDED_EXTRA: Record<string, string | string[] | string[][]> = {
     "/units": "warehouse_view",
     // VehicleCashFlowViewSet (apps.checkout -> manager_cashflow) + selectable/vehicle, selectable/expense-category (_KASSA_MODULES)
     "/vehicle-expenses": ["manager_cashflow_view", "manager_cashflow_control"],
-    // Sahifa ikki manba o'qiydi: /manager/trips/<id>/ (manager_flights) va /monitoring/trips/<id>/track/ (monitoring) —
-    // ikkalasidan ruxsat kerak, aks holda bittasi 403 beradi (GARAJ-YANGI-D1).
-    "/monitoring/trips": [
-        ["manager_flights_view", "manager_flights_control"],
-        ["monitoring_view", "monitoring_control"],
-    ],
+    // Reys kuzatuv sahifasi: yo'l /monitoring/trips/<id>/track/ (monitoring) dan o'qiladi. Reys tafsiloti
+    // (/manager/trips/<id>/ — manager_flights) sahifada faqat shu ruxsat bor bo'lsa ko'rsatiladi (G-81=1):
+    // faqat monitoring ruxsati bor xodim sahifani ochadi, lekin faqat xaritadagi yo'lni ko'radi.
+    "/monitoring/trips": ["monitoring_view", "monitoring_control"],
     // RouteNorm* viewlar apps.monitoring.api.v1.route_norms -> route_norms_view/control (faqat monitoring_view yetmaydi) (GARAJ-05-UI-41)
     "/route-norms": ["route_norms_view", "route_norms_control"],
 }
