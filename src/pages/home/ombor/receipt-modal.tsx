@@ -1,7 +1,6 @@
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
-import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
@@ -15,205 +14,24 @@ import { KONTRAGENT_PURCHASES, onApiError, useKontragents, useRefreshFinance } f
 import { useSuppliersOn } from "@/hooks/use-vst-finance"
 import PaymentMethodToggle, { type PaymentMethod, useBankEnabled } from "@/components/custom/payment-method"
 import { useQueryClient } from "@tanstack/react-query"
-import { Package, Plus, Trash2 } from "lucide-react"
+import { Package, Plus } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
-import type { UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
-import type { WhProduct } from "./types"
 import { useCatalog } from "./use-catalog"
-import {
-    centsToNumber,
-    collectErrors,
-    lineAmountCents,
-    toNumber,
-    todayISO,
-} from "./utils"
+import { centsToNumber, collectErrors, lineAmountCents, toNumber, todayISO } from "./utils"
+import { FormValues, ReceiptDetail, emptyLine, serialCount, cleanNumbers, LINE_GRID, lotToLine } from "./receipt-types"
+import { ReceiptLineCard } from "./receipt-line-card"
 
 export const RECEIPT_MODAL_KEY = "wh-receipt"
 export const RECEIPT_EDIT_MODAL_KEY = "wh-receipt-edit"
 
-type LineValues = {
-    lot?: number
-    used?: boolean
-    orig_price?: string
-    product: number | ""
-    quantity: string
-    unit_price: string
-    factory_numbers: string[]
-}
 
-type FormValues = {
-    date: string
-    comment: string
-    price_fix_reason?: string
-    lines: LineValues[]
-    supplier?: number | ""
-    paid_now?: number | ""
-}
 
-type ReceiptLot = {
-    id: number
-    product: number
-    unit_price: string
-    qty_in: string
-    qty_left: string
-    factory_number: string | null
-    is_used: boolean
-}
-
-type ReceiptDetail = {
-    id: number
-    date: string
-    comment: string | null
-    lots: ReceiptLot[]
-}
-
-const emptyLine = (): LineValues => ({
-    product: "",
-    quantity: "1",
-    unit_price: "",
-    factory_numbers: [],
-})
-
-const MAX_SERIAL_QTY = 500
-
-const serialCount = (quantity: string) =>
-    Math.min(Math.max(Math.trunc(toNumber(quantity)), 0), MAX_SERIAL_QTY)
-
-const cleanNumbers = (line: LineValues) =>
-    Array.from({ length: serialCount(line.quantity) }, (_, i) =>
-        (line.factory_numbers?.[i] ?? "").trim(),
-    ).filter(Boolean)
-
-type CardProps = {
-    index: number
-    form: UseFormReturn<FormValues>
-    products: WhProduct[]
-    onRemove: () => void
-}
-
-const MAX_QTY = 1_000_000
-const MAX_PRICE = 10_000_000_000
-
-const LINE_GRID = "grid grid-cols-[28px_minmax(0,1fr)_110px_160px_150px_36px] items-center gap-2"
-
-const ReceiptLineCard = ({ index, form, products, onRemove }: CardProps) => {
-    const { t } = useTranslation()
-    const { control, setValue } = form
-    const line = useWatch({ control, name: `lines.${index}` })
-    const product = products.find((p) => p.id === Number(line?.product))
-
-    useEffect(() => {
-        if (product && !line?.unit_price && product.avg_price !== null) {
-            setValue(
-                `lines.${index}.unit_price`,
-                String(toNumber(product.avg_price)),
-            )
-        }
-        if (product?.is_serialized && !line?.lot && line?.quantity !== "1") {
-            setValue(`lines.${index}.quantity`, "1")
-        }
-    }, [product?.id])
-
-    const used = !!line?.used
-    const fixedQty = !!line?.lot && !!line?.factory_numbers?.length
-    const remove = used ? null : (
-        <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-8 shrink-0 !text-red-500"
-            title={t("actions.delete")}
-            icon={<Trash2 size={16} />}
-            onClick={onRemove}
-        />
-    )
-
-    if (!line) return null
-
-    const unit = product?.unit_name ?? ""
-    const serialized = !!product?.is_serialized
-    const count = serialized ? serialCount(line.quantity) : 0
-    const sum = centsToNumber(lineAmountCents(line.quantity, line.unit_price))
-
-    return (
-        <div className="rounded-lg border bg-card px-2 py-2 flex flex-col gap-2">
-            <div className={LINE_GRID}>
-                <span className="text-xs text-muted-foreground text-center tabular-nums">{index + 1}</span>
-                <div className="min-w-0 flex items-center gap-2">
-                    <div className="min-w-0 flex-1">
-                        <FormCombobox
-                            required
-                            name={`lines.${index}.product`}
-                            placeholder={t("wh.receipt.choose_from_catalog")}
-                            control={control}
-                            options={products}
-                            valueKey="id"
-                            labelKey="name"
-                            addButtonProps={used ? { disabled: true } : undefined}
-                        />
-                    </div>
-                    {serialized && count === 1 && !line.lot && (
-                        <div className="w-40 shrink-0" title={t("wh.receipt.factory_auto_hint")}>
-                            <FormInput
-                                name={`lines.${index}.factory_numbers.0`}
-                                placeholder={t("wh.factory_number")}
-                                className="font-mono"
-                                methods={form}
-                            />
-                        </div>
-                    )}
-                </div>
-                <FormNumberInput
-                    required
-                    name={`lines.${index}.quantity`}
-                    placeholder={unit || t("form.quantity")}
-                    control={control}
-                    allowNegative={false}
-                    decimalScale={serialized ? 0 : 2}
-                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_QTY}
-                    disabled={fixedQty || (serialized && !line.lot)}
-                />
-                <FormNumberInput
-                    required
-                    name={`lines.${index}.unit_price`}
-                    placeholder={t("form.unit_price")}
-                    control={control}
-                    allowNegative={false}
-                    decimalScale={2}
-                    thousandSeparator=" "
-                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_PRICE}
-                />
-                <span className="text-sm font-medium tabular-nums text-right whitespace-nowrap">
-                    {formatMoneyText(sum)}
-                </span>
-                <div className="flex justify-end">{remove}</div>
-            </div>
-
-            {used && (
-                <div className="text-xs text-muted-foreground">
-                    {t("wh.receipt.used_line_hint")}
-                </div>
-            )}
-
-        </div>
-    )
-}
-
-const lotToLine = (lot: ReceiptLot): LineValues => ({
-    lot: lot.id,
-    used: lot.is_used,
-    orig_price: String(toNumber(lot.unit_price)),
-    product: lot.product,
-    quantity: String(toNumber(lot.qty_in)),
-    unit_price: String(toNumber(lot.unit_price)),
-    factory_numbers: lot.factory_number ? [lot.factory_number] : [],
-})
 
 const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
     const { t } = useTranslation()
