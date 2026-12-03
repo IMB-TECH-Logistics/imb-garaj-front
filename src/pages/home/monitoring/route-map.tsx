@@ -2,12 +2,13 @@ import { cn } from "@/lib/utils"
 import "maplibre-gl/dist/maplibre-gl.css"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
-import Map, { Layer, type MapLayerMouseEvent, type MapLayerTouchEvent, type MapRef, Marker, NavigationControl, Popup, Source } from "react-map-gl/maplibre"
+import Map, { type MapLayerMouseEvent, type MapLayerTouchEvent, type MapRef, Marker, NavigationControl } from "react-map-gl/maplibre"
 import { toast } from "sonner"
 import GoogleRouteMap from "./google-route-map"
+import { RouteLayers, fitToSelection, localizeMapLabels, PickedPopup, buildSegmentFeatures, buildAreaFeatures, buildArrowFeatures, buildPolylineFeature } from "./route-map-layers"
 import { ClusterMarker, DriverMarker, EndpointDot, PoiMarker, SpeedTooltip } from "./map-markers"
 import { type MarkerCluster, SPREAD_ZOOM, clusterMarkers, separatesAt } from "./marker-clusters"
-import { MAP_STYLE_URL, LOCALIZED_TEXT_FIELD, MAP_PROVIDER, LONG_PRESS_MS, DEFAULT_CENTER, AREA_COLOR, RouteHover, nearestPoint, RouteMapProps, ARROW_IMAGE, MAPLIBRE_TILE, addArrowImage } from "./route-map-utils"
+import { MAP_STYLE_URL, MAP_PROVIDER, LONG_PRESS_MS, DEFAULT_CENTER, RouteHover, nearestPoint, RouteMapProps, MAPLIBRE_TILE, addArrowImage } from "./route-map-utils"
 
 export { AREA_COLOR, nearestPoint } from "./route-map-utils"
 export type { MapPoint, ColoredSegment, RouteHover, LiveMarker, MapPoi, RouteMapProps, MapBounds } from "./route-map-utils"
@@ -114,63 +115,10 @@ function MapLibreRouteMap({
         [segments],
     )
 
-    const segmentFeatures = useMemo(() => {
-        const valid = validSegments
-        if (valid.length === 0) return null
-        return {
-            type: "FeatureCollection" as const,
-            features: valid.map((s, idx) => ({
-                type: "Feature" as const,
-                properties: { color: s.color, idx },
-                geometry: {
-                    type: "LineString" as const,
-                    coordinates: s.points,
-                },
-            })),
-        }
-    }, [validSegments])
-
-    const areaFeatures = useMemo(() => {
-        const valid = (areas ?? []).filter((a) => a.length >= 3)
-        if (valid.length === 0) return null
-        return {
-            type: "FeatureCollection" as const,
-            features: valid.map((a) => ({
-                type: "Feature" as const,
-                properties: {},
-                geometry: {
-                    type: "Polygon" as const,
-                    coordinates: [[...a, a[0]]],
-                },
-            })),
-        }
-    }, [areas])
-
-    const arrowFeatures = useMemo(() => {
-        if (!arrows) return null
-        const lines = validSegments.length > 0 ? validSegments.map((seg) => seg.points) : points && points.length >= 2 ? [points] : []
-        if (lines.length === 0) return null
-        return {
-            type: "FeatureCollection" as const,
-            features: lines.map((coordinates) => ({
-                type: "Feature" as const,
-                properties: {},
-                geometry: { type: "LineString" as const, coordinates },
-            })),
-        }
-    }, [arrows, validSegments, points])
-
-    const polylineFeature = useMemo(() => {
-        if (!points || points.length < 2) return null
-        return {
-            type: "Feature" as const,
-            properties: {},
-            geometry: {
-                type: "LineString" as const,
-                coordinates: points,
-            },
-        }
-    }, [points])
+    const segmentFeatures = useMemo(() => buildSegmentFeatures(validSegments), [validSegments])
+    const areaFeatures = useMemo(() => buildAreaFeatures(areas), [areas])
+    const arrowFeatures = useMemo(() => buildArrowFeatures(arrows, validSegments, points), [arrows, validSegments, points])
+    const polylineFeature = useMemo(() => buildPolylineFeature(points), [points])
 
     // Only re-fit when the *set* of things to frame changes (a new bbox, or a
     // different roster/selection of markers). Live tracking refreshes marker
@@ -186,33 +134,7 @@ function MapLibreRouteMap({
     useEffect(() => {
         const map = mapRef.current
         if (!map || !fitSignature) return
-        if (bbox && bbox.length === 4) {
-            map.fitBounds(
-                [
-                    [bbox[0], bbox[1]],
-                    [bbox[2], bbox[3]],
-                ],
-                { padding: 80, duration: 700, maxZoom: 14 },
-            )
-            return
-        }
-        if (markers && markers.length === 1) {
-            map.flyTo({
-                center: [markers[0].lng, markers[0].lat],
-                zoom: 13,
-                duration: 700,
-            })
-        } else if (markers && markers.length > 1) {
-            const lngs = markers.map((m) => m.lng)
-            const lats = markers.map((m) => m.lat)
-            map.fitBounds(
-                [
-                    [Math.min(...lngs), Math.min(...lats)],
-                    [Math.max(...lngs), Math.max(...lats)],
-                ],
-                { padding: 96, duration: 700, maxZoom: 12 },
-            )
-        }
+        fitToSelection(map, bbox, markers)
         // fitSignature collapses bbox/markers into a stable key; refitting only
         // when it changes is the intended behavior.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -268,17 +190,7 @@ function MapLibreRouteMap({
                     const map = e.target
                     addArrowImage(map)
                     setZoom(map.getZoom())
-                    const layers = map.getStyle().layers ?? []
-                    for (const layer of layers) {
-                        if (layer.type !== "symbol") continue
-                        const hasText = (layer.layout as any)?.["text-field"]
-                        if (!hasText) continue
-                        map.setLayoutProperty(
-                            layer.id,
-                            "text-field",
-                            LOCALIZED_TEXT_FIELD,
-                        )
-                    }
+                    localizeMapLabels(map)
                 }}
             >
                 <NavigationControl
@@ -286,140 +198,14 @@ function MapLibreRouteMap({
                     showCompass={false}
                 />
 
-                {areaFeatures && (
-                    <Source key="areas" id="areas" type="geojson" data={areaFeatures}>
-                        <Layer
-                            id="areas-fill"
-                            type="fill"
-                            paint={{ "fill-color": AREA_COLOR, "fill-opacity": 0.22 }}
-                        />
-                        <Layer
-                            id="areas-line"
-                            type="line"
-                            paint={{ "line-color": AREA_COLOR, "line-width": 2.5 }}
-                            layout={{ "line-join": "round" }}
-                        />
-                    </Source>
-                )}
-
-                {segmentFeatures ? (
-                    <Source
-                        key="route-segments"
-                        id="route-segments"
-                        type="geojson"
-                        data={segmentFeatures}
-                    >
-                        <Layer
-                            id="route-seg-casing"
-                            type="line"
-                            paint={{
-                                "line-color": "#0b1220",
-                                "line-width": 8,
-                                "line-opacity": 0.45,
-                            }}
-                            layout={{
-                                "line-cap": "round",
-                                "line-join": "round",
-                            }}
-                        />
-                        <Layer
-                            id="route-seg-stroke"
-                            type="line"
-                            paint={{
-                                "line-color": ["get", "color"],
-                                "line-width": 4,
-                            }}
-                            layout={{
-                                "line-cap": "round",
-                                "line-join": "round",
-                            }}
-                        />
-                        <Layer
-                            id="route-seg-hit"
-                            type="line"
-                            paint={{
-                                "line-color": "#000000",
-                                "line-width": 16,
-                                "line-opacity": 0,
-                            }}
-                        />
-                    </Source>
-                ) : polylineFeature ? (
-                    <Source
-                        key="route-line"
-                        id="route-line"
-                        type="geojson"
-                        data={polylineFeature}
-                        lineMetrics={gradient && !lineColor}
-                    >
-                        <Layer
-                            id="route-line-casing"
-                            type="line"
-                            paint={{
-                                "line-color": "#0b1220",
-                                "line-width": 8,
-                                "line-opacity": 0.45,
-                            }}
-                            layout={{
-                                "line-cap": "round",
-                                "line-join": "round",
-                            }}
-                        />
-                        <Layer
-                            id="route-line-stroke"
-                            type="line"
-                            paint={
-                                lineColor
-                                    ? {
-                                          "line-color": lineColor,
-                                          "line-width": 4,
-                                      }
-                                    : gradient
-                                    ? {
-                                          "line-color": "#10b981",
-                                          "line-width": 4,
-                                          "line-gradient": [
-                                              "interpolate",
-                                              ["linear"],
-                                              ["line-progress"],
-                                              0,
-                                              "#22d3ee",
-                                              0.5,
-                                              "#10b981",
-                                              1,
-                                              "#f43f5e",
-                                          ],
-                                      }
-                                    : {
-                                          "line-color": "#10b981",
-                                          "line-width": 4,
-                                      }
-                            }
-                            layout={{
-                                "line-cap": "round",
-                                "line-join": "round",
-                            }}
-                        />
-                    </Source>
-                ) : null}
-
-                {arrowFeatures && (
-                    <Source key="route-arrows" id="route-arrows" type="geojson" data={arrowFeatures}>
-                        <Layer
-                            id="route-arrows-layer"
-                            type="symbol"
-                            layout={{
-                                "symbol-placement": "line",
-                                "symbol-spacing": 90,
-                                "icon-image": ARROW_IMAGE,
-                                "icon-size": 1,
-                                "icon-allow-overlap": true,
-                                "icon-ignore-placement": true,
-                                "icon-rotation-alignment": "map",
-                            }}
-                        />
-                    </Source>
-                )}
+                <RouteLayers
+                    areaFeatures={areaFeatures}
+                    segmentFeatures={segmentFeatures}
+                    polylineFeature={polylineFeature}
+                    arrowFeatures={arrowFeatures}
+                    gradient={gradient}
+                    lineColor={lineColor}
+                />
 
                 {startPoint && (
                     <Marker
@@ -478,36 +264,7 @@ function MapLibreRouteMap({
                 ))}
 
                 {picked && (
-                    <Popup
-                        latitude={picked.lat}
-                        longitude={picked.lng}
-                        anchor="bottom"
-                        closeOnClick={false}
-                        onClose={() => setPicked(null)}
-                        maxWidth="260px"
-                    >
-                        <div className="flex flex-col gap-1.5 pr-3 text-xs text-slate-900">
-                            <span className="font-medium text-slate-500">{t("mon.picked_point")}</span>
-                            <code className="select-all font-mono text-[13px]">{pickedText}</code>
-                            <div className="flex gap-1.5">
-                                <button
-                                    type="button"
-                                    className="rounded bg-slate-900 px-2 py-1 font-medium text-white hover:bg-slate-700"
-                                    onClick={copyPicked}
-                                >
-                                    {t("mon.copy_coords")}
-                                </button>
-                                <a
-                                    href={`https://www.google.com/maps?q=${picked.lat.toFixed(6)},${picked.lng.toFixed(6)}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="rounded border border-slate-300 px-2 py-1 font-medium text-slate-700 hover:bg-slate-100"
-                                >
-                                    Google Maps
-                                </a>
-                            </div>
-                        </div>
-                    </Popup>
+                    <PickedPopup picked={picked} pickedText={pickedText} onClose={() => setPicked(null)} onCopy={copyPicked} />
                 )}
             </Map>
 

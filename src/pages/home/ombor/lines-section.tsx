@@ -3,21 +3,12 @@ import DeleteModal from "@/components/custom/delete-modal"
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import { DataTable } from "@/components/ui/datatable"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-    WAREHOUSE_PRODUCTS,
-    WAREHOUSE_RECEIPT_LINES,
-    WAREHOUSE_ITEMS,
-    WAREHOUSE_RECEIPTS,
-    WAREHOUSE_WITHDRAWAL_FILTERS,
-    WAREHOUSE_WITHDRAWALS,
-} from "@/constants/api-endpoints"
+import { WAREHOUSE_PRODUCTS, WAREHOUSE_RECEIPT_LINES, WAREHOUSE_ITEMS, WAREHOUSE_RECEIPTS, WAREHOUSE_WITHDRAWAL_FILTERS, WAREHOUSE_WITHDRAWALS } from "@/constants/api-endpoints"
 import { useHasAction, useWarehouseOwner } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { formatMoney } from "@/lib/format-money"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { Package, X } from "lucide-react"
 import { forwardRef, useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useReceiptCols, useWithdrawalCols } from "./cols"
@@ -25,70 +16,12 @@ import ItemDetailSheet from "./items/detail-sheet"
 import type { WhItem } from "./items/types"
 import StockItems from "./stock-items"
 import ReceiptModal, { RECEIPT_EDIT_MODAL_KEY } from "./receipt-modal"
-import type {
-    OmborSearchParams,
-    WhProduct,
-    WhReceiptLine,
-    WhTab,
-    WhWithdrawal,
-    WhWithdrawalFilters,
-} from "./types"
+import type { OmborSearchParams, WhProduct, WhReceiptLine, WhTab, WhWithdrawal, WhWithdrawalFilters } from "./types"
 import { useCatalog } from "./use-catalog"
 import { useOmborSearch } from "./use-ombor-search"
+import { highlight, ProductHeader } from "./product-header"
+
 import type { ListResponse } from '@/types/others'
-
-const highlight = (selected: boolean) => (selected ? "!bg-primary/10" : "")
-
-const ProductHeader = ({
-    product,
-    onClose,
-}: {
-    product: WhProduct
-    onClose: () => void
-}) => {
-    const { t } = useTranslation()
-    return (
-        <div className="mb-3">
-            <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3 min-w-0">
-                    <div className="size-11 rounded-lg bg-primary/10 text-primary grid place-items-center shrink-0">
-                        <Package size={22} />
-                    </div>
-                    <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                            <h2 className="text-lg font-semibold leading-tight break-words">
-                                {product.name}
-                            </h2>
-                            <span className="text-sm">
-                                <span className="text-muted-foreground">{t("wh.total_left")}:</span>{" "}
-                                <span className="font-semibold">
-                                    {formatMoney(product.qty_left)} {product.unit_name}
-                                </span>
-                            </span>
-                            <span className="text-sm">
-                                <span className="text-muted-foreground">{t("form.amount")}:</span>{" "}
-                                <span className="font-semibold">
-                                    {formatMoney(product.value)} {t("page.som")}
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-                <button
-                    type="button"
-                    className="text-primary shrink-0"
-                    title={t("actions.close")}
-                    onClick={onClose}
-                >
-                    <div className="bg-primary/20 p-1.5 rounded-md">
-                        <X className="h-4 w-4" />
-                    </div>
-                    <span className="sr-only">{t("actions.close")}</span>
-                </button>
-            </div>
-        </div>
-    )
-}
 
 type LinesSectionProps = { productId?: number; onClose?: () => void }
 

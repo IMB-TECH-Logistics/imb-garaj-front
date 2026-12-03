@@ -1,0 +1,185 @@
+import { NoteButton } from "@/components/custom/note-button"
+import { SETTINGS_DRIVERS } from "@/constants/api-endpoints"
+import { useHasAction } from "@/constants/useUser"
+import { formatPhoneNumber } from "@/pages/home/settings/customers/phone-number"
+import { formatExperience } from "@/lib/format-experience"
+import { formatMoney } from "@/lib/format-money"
+import { ColumnDef } from "@tanstack/react-table"
+import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
+
+export type DriverRow = {
+    id: number
+    first_name: string
+    last_name: string
+    full_name: string
+    username: string
+    phone: string | null
+    experience: number
+    hired_at: string | null
+    experience_months: number | null
+    completed_trips: number
+    total_trips: number
+    ongoing_trips: number
+    completed_orders: number
+    total_orders: number
+    revenue_uzs: string | number
+    salary_due_uzs: string | number
+    salary_paid_uzs: string | number
+    total_distance_km: string | number
+    total_fuel_liters: string | number
+    fuel_per_100km: string | number
+    total_fuel_gas: string | number
+    fuel_gas_per_100km: string | number
+    coverage: number
+    balance_uzs: string | number
+    salary_balance_uzs?: string | number
+    latest_trip_id: number | null
+    latest_trip_end: string | null
+    score: string | number
+    tier: "A" | "B" | "C" | "D"
+    can_go_abroad?: boolean
+    note?: string
+}
+
+export const num = (v: unknown) => Number(v ?? 0) || 0
+
+
+export const useCols = () => {
+    const { t } = useTranslation()
+    const canEdit = useHasAction("hr_drivers_control")
+    return useMemo<ColumnDef<DriverRow>[]>(
+        () => [
+            {
+                header: t("form.first_name"),
+                accessorKey: "first_name",
+                enableSorting: true,
+                cell: ({ row }) => (
+                    <span className="font-medium">
+                        {row.original.first_name} {row.original.last_name}
+                    </span>
+                ),
+            },
+            {
+                header: t("form.phone"),
+                accessorKey: "phone",
+                cell: ({ row }) =>
+                    formatPhoneNumber(row.original.phone || "—"),
+            },
+            {
+                header: t("table.experience"),
+                id: "experience",
+                accessorFn: (row) =>
+                    row.experience_months ?? Number(row.experience || 0) * 12,
+                enableSorting: true,
+                cell: ({ row }) =>
+                    formatExperience(
+                        t,
+                        row.original.experience_months,
+                        row.original.experience,
+                    ),
+            },
+            {
+                header: t("form.can_go_abroad"),
+                id: "can_go_abroad",
+                accessorFn: (row) => (row.can_go_abroad ? 1 : 0),
+                enableSorting: true,
+                cell: ({ row }) =>
+                    row.original.can_go_abroad ?
+                        <span className="font-medium text-emerald-600">{t("actions.yes")}</span>
+                    :   <span className="text-muted-foreground">{t("actions.no")}</span>,
+            },
+            {
+                header: t("page.trips"),
+                accessorKey: "completed_orders",
+                enableSorting: true,
+                cell: ({ row }) => (
+                    <span className="tabular-nums">
+                        {row.original.completed_orders}
+                    </span>
+                ),
+            },
+            {
+                header: t("fleet.drivers.fuel_l_100km"),
+                accessorKey: "fuel_per_100km",
+                enableSorting: true,
+                cell: ({ row }) => {
+                    const v = num(row.original.fuel_per_100km)
+                    if (v <= 0)
+                        return (
+                            <span className="text-muted-foreground">—</span>
+                        )
+                    const cls =
+                        v <= 26
+                            ? "text-emerald-500"
+                            : v <= 32
+                              ? "text-amber-500"
+                              : "text-rose-500"
+                    return (
+                        <span
+                            className={`tabular-nums font-medium ${cls}`}
+                        >
+                            {v.toFixed(1)}
+                        </span>
+                    )
+                },
+            },
+            {
+                header: t("fleet.drivers.fuel_gas_100km"),
+                accessorKey: "fuel_gas_per_100km",
+                enableSorting: true,
+                cell: ({ row }) => {
+                    const v = num(row.original.fuel_gas_per_100km)
+                    if (v <= 0)
+                        return (
+                            <span className="text-muted-foreground">—</span>
+                        )
+                    return (
+                        <span className="tabular-nums font-medium text-sky-500">
+                            {v.toFixed(1)}
+                        </span>
+                    )
+                },
+            },
+            {
+                header: t("fleet.drivers.revenue_cash"),
+                accessorKey: "revenue_uzs",
+                enableSorting: true,
+                cell: ({ row }) => (
+                    <span className="tabular-nums font-medium">
+                        {formatMoney(num(row.original.revenue_uzs))}
+                    </span>
+                ),
+            },
+            {
+                header: t("fleet.drivers.salary_due"),
+                accessorKey: "salary_due_uzs",
+                enableSorting: true,
+                cell: ({ row }) => {
+                    const v = num(row.original.salary_due_uzs)
+                    return (
+                        <span className={v > 0 ? "font-medium text-amber-600" : v < 0 ? "font-medium text-red-500" : "text-muted-foreground"}>
+                            {formatMoney(v)}
+                        </span>
+                    )
+                },
+            },
+            {
+                id: "note",
+                header: t("note.column"),
+                enableSorting: false,
+                cell: ({ row }) => (
+                    <NoteButton
+                        value={row.original.note}
+                        url={`${SETTINGS_DRIVERS}/${row.original.id}`}
+                        payload={(note) => ({ driver: { note } })}
+                        refetchPrefix="users/drivers"
+                        canEdit={canEdit}
+                        title={row.original.full_name}
+                    />
+                ),
+            },
+        ],
+        [t, canEdit],
+    )
+}

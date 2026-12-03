@@ -1,77 +1,21 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-} from "@/components/ui/sheet"
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table"
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatMoney } from "@/lib/format-money"
-import { differenceInCalendarDays, parseISO } from "date-fns"
 import { Wrench, Boxes, FileText, PackageMinus, SquarePen, Trash2 } from "lucide-react"
-import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { fmtDate, toNumber } from "../ombor/utils"
 import type { VehicleExpenseRow } from "./cols"
 import { ExpenseBreakdown, expenseParts } from "./expense-breakdown"
 import { TECH_INSPECTION_CODE } from "./types"
+import { Block, DaysBadge, PAY_VARIANT } from "./detail-sheet-parts"
 
 type Props = {
     row: VehicleExpenseRow | null
     onClose: () => void
     onEdit?: (row: VehicleExpenseRow) => void
     onDelete?: (row: VehicleExpenseRow) => void
-}
-
-const Block = ({
-    label,
-    children,
-    className,
-}: {
-    label: string
-    children: ReactNode
-    className?: string
-}) => (
-    <div className={`rounded-lg bg-muted/60 p-3 min-w-0 ${className ?? ""}`}>
-        <div className="text-xs text-muted-foreground">{label}</div>
-        <div className="text-sm font-medium break-words">{children}</div>
-    </div>
-)
-
-const DaysBadge = ({ expiresAt }: { expiresAt: string | null }) => {
-    const { t } = useTranslation()
-    if (!expiresAt) return null
-    const days = differenceInCalendarDays(parseISO(expiresAt), new Date())
-    if (days < 0) {
-        return (
-            <Badge variant="destructive" className="whitespace-nowrap">
-                {t("wh.tech.expired_badge")}
-            </Badge>
-        )
-    }
-    return (
-        <Badge
-            variant={days <= 30 ? "orange" : "secondary"}
-            className="whitespace-nowrap"
-        >
-            {t("wh.tech.days_left", { count: days })}
-        </Badge>
-    )
-}
-
-const PAY_VARIANT: Record<number, "default" | "secondary" | "destructive" | "orange"> = {
-    10: "orange",
-    20: "default",
-    [-10]: "destructive",
-    [-20]: "secondary",
 }
 
 const ExpenseDetailSheet = ({ row, onClose, onEdit, onDelete }: Props) => {
