@@ -18,6 +18,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { Package, Plus, Trash2 } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import type { UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -239,6 +242,18 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
 
     const form = useForm<FormValues>({
         defaultValues: { date: todayISO(), comment: "", price_fix_reason: "", lines: [], supplier: "", paid_now: "" },
+        resolver: zodResolver(
+            rhfObject({
+                date: rhfField(reqMsg.date(t)),
+                lines: z.array(
+                    rhfObject({
+                        product: rhfField(reqMsg.select(t)),
+                        quantity: rhfField(reqMsg.number(t)),
+                        unit_price: rhfField(reqMsg.number(t)),
+                    }),
+                ),
+            }),
+        ),
     })
     const { control, handleSubmit } = form
     const { fields, append, remove } = useFieldArray({ control, name: "lines" })

@@ -14,6 +14,8 @@ import { format } from "date-fns"
 import { Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { WhProduct } from "./types"
@@ -48,6 +50,12 @@ const SaleForm = () => {
 
     const form = useForm<F>({
         defaultValues: { contragent: "", date: format(new Date(), "yyyy-MM-dd"), lines: [{ product: "", quantity: 1, price: "" }], paid_now: "", comment: "" },
+        resolver: zodResolver(
+            rhfObject({
+                contragent: rhfField(reqMsg.select(t, t("wh.sale.contragent"))),
+                date: rhfField(reqMsg.date(t)),
+            }),
+        ),
     })
     const { control } = form
     const { fields, append, remove } = useFieldArray({ control, name: "lines" })
