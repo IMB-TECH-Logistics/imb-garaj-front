@@ -1,4 +1,5 @@
 import Modal from "@/components/custom/modal"
+import { reasonResolver } from "@/lib/form-schemas/h2"
 import FormTextarea from "@/components/form/textarea"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -37,7 +38,7 @@ export default function LogisticsAdvanceRow({ row, onDone, errorText }: Props) {
     const approve = useModal(`kv2-logistics-approve-${row.id}`)
     const reject = useModal(`kv2-logistics-reject-${row.id}`)
     const [preview, setPreview] = useState(false)
-    const form = useForm<{ rejected_comment: string }>({ defaultValues: { rejected_comment: "" } })
+    const form = useForm<{ rejected_comment: string }>({ resolver: reasonResolver(t, "rejected_comment", t("trips.pending.reject_reason")), defaultValues: { rejected_comment: "" } })
     const { mutate, isPending } = usePost({ meta: { skipGlobalError: true } })
     const rejected = row.status === REJECTED
 

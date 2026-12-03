@@ -1,4 +1,5 @@
 import Modal from "@/components/custom/modal"
+import { itemActionResolver } from "@/lib/form-schemas/h2"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormTextarea } from "@/components/form/textarea"
@@ -47,6 +48,7 @@ const ActionForm = ({ item, action }: Props) => {
     const leavesVehicle = item.state === "installed"
 
     const form = useForm<FormValues>({
+        resolver: itemActionResolver(t),
         defaultValues: {
             date: todayISO(),
             km_driven: "",

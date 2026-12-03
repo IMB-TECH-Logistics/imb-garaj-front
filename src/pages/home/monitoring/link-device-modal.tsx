@@ -1,4 +1,5 @@
 import Modal from "@/components/custom/modal"
+import { linkDeviceResolver } from "@/lib/form-schemas/h2"
 import { FormCombobox } from "@/components/form/combobox"
 import { Button } from "@/components/ui/button"
 import { MONITORING_GPS_DEVICES, MONITORING_GPS_LINK, MONITORING_GPS_LIVE, VEHICLES } from "@/constants/api-endpoints"
@@ -98,6 +99,7 @@ function LinkDeviceForm() {
     const { getData } = useGlobalStore()
     const preset = getData<LinkPreset>(LINK_MODAL) ?? null
     const form = useForm<LinkForm>({
+        resolver: linkDeviceResolver(t),
         defaultValues: { vehicle: preset?.id ?? null, imei: null },
     })
     const { control, handleSubmit, setValue } = form

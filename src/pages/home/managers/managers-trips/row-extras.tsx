@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { advanceReturnResolver, salaryRequestResolver } from "@/lib/form-schemas/h2"
 import Modal from "@/components/custom/modal"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -65,7 +66,7 @@ export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: numbe
     const refresh = useRefreshFinance()
     const { mutate, isPending } = usePost({ meta: { skipGlobalError: true } })
     const { mutate: patch, isPending: isPatching } = usePatch({ meta: { skipGlobalError: true } })
-    const form = useForm<{ amount: number | ""; comment: string; date: string }>({ defaultValues: { amount: "", comment: "", date: "" } })
+    const form = useForm<{ amount: number | ""; comment: string; date: string }>({ resolver: salaryRequestResolver(t), defaultValues: { amount: "", comment: "", date: "" } })
     useEffect(() => {
         if (!modal.isOpen) return
         form.reset(editRow
@@ -162,7 +163,7 @@ export function AdvanceReturnModal({ advanceId, left }: { advanceId: number | nu
     const modal = useModal(ADVANCE_RETURN_MODAL)
     const refresh = useRefreshFinance()
     const { mutate, isPending } = usePost({ meta: { skipGlobalError: true } })
-    const form = useForm<{ amount: number | ""; comment: string }>({ defaultValues: { amount: "", comment: "" } })
+    const form = useForm<{ amount: number | ""; comment: string }>({ resolver: advanceReturnResolver(t), defaultValues: { amount: "", comment: "" } })
     useEffect(() => {
         if (modal.isOpen) form.reset({ amount: left > 0 ? left : "", comment: "" })
     }, [modal.isOpen, left, form])

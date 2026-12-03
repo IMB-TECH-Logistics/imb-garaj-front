@@ -1,4 +1,5 @@
 import FormInput from "@/components/form/input"
+import { addDeviceResolver } from "@/lib/form-schemas/h2"
 import { Button } from "@/components/ui/button"
 import { MONITORING_GPS_DEVICES } from "@/constants/api-endpoints"
 import { useModal } from "@/hooks/useModal"
@@ -17,7 +18,7 @@ export function AddDeviceForm({
     const { t } = useTranslation()
     const { closeModal } = useModal(ADD_DEVICE_MODAL)
     const queryClient = useQueryClient()
-    const form = useForm<DeviceForm>()
+    const form = useForm<DeviceForm>({ resolver: addDeviceResolver(t) })
     const { handleSubmit, reset } = form
     const { mutate, isPending } = usePost<unknown, DeviceOption>()
 
