@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { kassaV2RequestResolver } from "@/lib/form-schemas/h3"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
@@ -56,7 +57,9 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
     })
     const vehicleList = Array.isArray(vehicles) ? vehicles : vehicles?.results ?? []
     const blank: RequestForm = { kind: "qoshimcha", amount: "", comment: "", trip: null, expense_type: null, vehicle: null, warehouse: null, product: "" }
-    const form = useForm<RequestForm>({ defaultValues: blank })
+    const legacyGarage = !!editing && editing.kind === "garaj_xarajat" && editing.expense_type !== "texnik_korik"
+    const lockedKind = !!editing && (editing.kind === "qaytarish" || editing.kind === "berish" || editing.kind === "avans" || editing.kind === "avans_qaytarish")
+    const form = useForm<RequestForm>({ defaultValues: blank, resolver: kassaV2RequestResolver(t, { lockedKind, legacyGarage }) })
     useEffect(() => {
         if (!isOpen) return form.reset(blank)
         if (editing)
@@ -75,11 +78,9 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
     const kind = form.watch("kind")
     const expenseType = form.watch("expense_type")
     const garage = kind === "garaj_xarajat"
-    const legacyGarage = !!editing && editing.kind === "garaj_xarajat" && editing.expense_type !== "texnik_korik"
     const tripOptions = (trips ?? [])
         .filter((t) => t.status === "yolda" || t.status === "avans_kutilmoqda" || (editing && t.id === editing.trip))
         .map((t) => ({ id: t.id, name: `${t.driver_name} · #${t.id}${t.plate ? ` · ${t.plate}` : ""}` }))
-    const lockedKind = !!editing && (editing.kind === "qaytarish" || editing.kind === "berish" || editing.kind === "avans" || editing.kind === "avans_qaytarish")
 
     return (
         <form

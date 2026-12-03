@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { vstRequestResolver } from "@/lib/form-schemas/h3"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -62,7 +63,7 @@ const VstRequestModal = () => {
         enabled: isOpen,
     })
 
-    const form = useForm<FormValues>({ defaultValues: DEFAULTS })
+    const form = useForm<FormValues>({ defaultValues: DEFAULTS, resolver: vstRequestResolver(t) })
     const { control, handleSubmit, reset, watch, setValue } = form
     const recipientType = watch("recipient_type")
     const payerType = watch("payer_type")

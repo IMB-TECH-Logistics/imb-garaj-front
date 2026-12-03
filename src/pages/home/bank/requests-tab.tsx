@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { bankApproveResolver } from "@/lib/form-schemas/h3"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
@@ -61,7 +62,10 @@ const ApproveForm = ({ req }: { req: BankRequest }) => {
     const { t } = useTranslation()
     const { closeModal } = useModal(APPROVE_MODAL)
     const refresh = useRefresh()
-    const form = useForm<ApproveValues>({ defaultValues: { amount: Number(req.amount), date: new Date(req.date) } })
+    const form = useForm<ApproveValues>({
+        defaultValues: { amount: Number(req.amount), date: new Date(req.date) },
+        resolver: bankApproveResolver(t, req.amount_editable),
+    })
     const { mutate, isPending } = usePost({
         onSuccess: () => {
             toast.success(t("bank_page.req.approved"))
