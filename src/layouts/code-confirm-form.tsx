@@ -8,10 +8,16 @@ import { useTranslation } from "react-i18next"
 export default function CodeConfirmForm() {
     const { t } = useTranslation()
     const form = useForm<{ password: string }>()
-    const search = useSearch({ from: "__root__" }) as { downloadUrl?: string }
+    const search = useSearch({ from: "__root__" }) as {
+        downloadUrl?: string
+        downloadParams?: Record<string, unknown>
+    }
     const downloadUrl = search?.downloadUrl ?? ""
 
-    const { downloadWithPassword, isFetching } = useDownloadAsExcel({ url: downloadUrl })
+    const { downloadWithPassword, isFetching } = useDownloadAsExcel({
+        url: downloadUrl,
+        params: search?.downloadParams,
+    })
 
     const handleSubmit = (vals: { password: string }) => {
         downloadWithPassword(vals.password, downloadUrl)

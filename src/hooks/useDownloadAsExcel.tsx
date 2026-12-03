@@ -101,6 +101,8 @@ export const useDownloadAsExcel = ({
                     search: looseSearch({
                         ...search,
                         downloadUrl: url,
+                        // parol so'rovida aynan o'sha filtrlar yuborilishi uchun (bo'sh bo'lsa — yozilmaydi)
+                        downloadParams: params && Object.keys(params).length ? params : undefined,
                     }),
                 })
                 return true
@@ -137,6 +139,7 @@ export const useDownloadAsExcel = ({
                     search: looseSearch({
                         ...search,
                         downloadUrl: undefined,
+                        downloadParams: undefined,
                     }),
                 })
                 closeModal()
