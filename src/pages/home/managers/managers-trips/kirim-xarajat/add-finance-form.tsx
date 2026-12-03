@@ -76,7 +76,7 @@ export function AddFinanceForm({
         ),
     })
     const { handleSubmit, control, reset, watch, setValue } = form
-    const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, {
+    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 1000000 },
     })
     useEffect(() => {

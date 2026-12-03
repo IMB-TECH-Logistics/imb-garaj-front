@@ -1,3 +1,4 @@
+import type { ListResponse } from "@/types/others"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
@@ -22,7 +23,7 @@ import { useGlobalStore } from "@/store/global-store"
 import { Check, Edit, Plus, Trash } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-type ExpensesManager = {
+export type ExpensesManager = {
     backendId?: number
     id?: number
     amount: number
@@ -46,10 +47,10 @@ export default function ExpensesModal({ expenses }: Props) {
     const currentSelected = getData("expense-id")
     const queryClient = useQueryClient()
 
-    const { data: payments } = useGet(SETTINTS_PAYMENT_TYPE, {
+    const { data: payments } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 100000 },
     })
-    const { data: category } = useGet(SETTINGS_EXPENSES, {
+    const { data: category } = useGet<ListResponse<{ id: number; name: string }>>(SETTINGS_EXPENSES, {
         params: { trip: 3 },
     })
 

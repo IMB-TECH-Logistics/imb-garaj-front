@@ -18,7 +18,7 @@ export const buildQueryKey = (url: string, params?: Record<string, unknown>) => 
     return Object.keys(cleanParams).length > 0 ? [url, cleanParams] : [url]
 }
 
-export type UseGetArgs<TData = any, TQueryFnData = unknown, TError = ApiError> = {
+export type UseGetArgs<TData = unknown, TQueryFnData = unknown, TError = ApiError> = {
     options?: Partial<UseQueryOptions<TQueryFnData, TError, TData>>
     config?: Omit<AxiosRequestConfig, "params">
     params?: Record<string, unknown>
@@ -28,7 +28,7 @@ export type UseGetArgs<TData = any, TQueryFnData = unknown, TError = ApiError> =
 export const getRequest = (url: string, config?: AxiosRequestConfig) =>
     axiosInstance.get(`/${url}/`, config).then((res) => res.data)
 
-export const useGet = <TData = any, TQueryFnData = unknown, TError = ApiError>(
+export const useGet = <TData = unknown, TQueryFnData = unknown, TError = ApiError>(
     url: string,
     args?: UseGetArgs<TData, TQueryFnData, TError>,
 ) => {

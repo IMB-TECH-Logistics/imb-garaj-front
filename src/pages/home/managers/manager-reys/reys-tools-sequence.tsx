@@ -36,7 +36,7 @@ export function GpsSequenceModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_SEQUENCE_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, SequencePlan>({})
     const [plan, setPlan] = useState<SequencePlan | null>(null)
     const [error, setError] = useState<string | null>(null)
 

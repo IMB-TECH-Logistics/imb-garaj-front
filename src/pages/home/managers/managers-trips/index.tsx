@@ -17,7 +17,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useColumnsManagersTrips } from "./cols"
 import CreateManagerTrips from "./create"
-import ExpensesModal from "./create-expenses"
+import ExpensesModal, { type ExpensesManager } from "./create-expenses"
 import FinishedManagerTrips from "./finished"
 import KirimXarajatContent from "./kirim-xarajat-modal"
 import VehicleAlertSettingsContent, { VEHICLE_ALERT_SETTINGS_MODAL } from "./vehicle-alert-settings"
@@ -73,7 +73,7 @@ export default function ManagersTrips() {
         vehicleError?.response?.status === 404 ||
         (isError && [400, 404].includes(error?.response?.status as number))
     const currentItem = getData("expense-id")
-    const { data: expenses } = useGet(MANAGERS_CASHFLOW, {
+    const { data: expenses } = useGet<ListResponse<ExpensesManager>>(MANAGERS_CASHFLOW, {
         params: {
             trip: currentItem?.id,
             page_size: search.page_size,
@@ -206,7 +206,7 @@ export default function ManagersTrips() {
             </Modal>
 
             <Modal modalKey={MANAGERS_EXPENSES} title={t("page.add_expense")}>
-                <ExpensesModal expenses={expenses?.results} />
+                <ExpensesModal expenses={expenses?.results as ExpensesManager[]} />
             </Modal>
             <Modal modalKey={`${MANAGERS_TRIPS}-finished`} title={t("actions.finish")} size={finishTab === "kassa" ? "max-w-4xl" : "max-w-lg"}>
                 <FinishedManagerTrips tab={finishTab} onTabChange={setFinishTab} />

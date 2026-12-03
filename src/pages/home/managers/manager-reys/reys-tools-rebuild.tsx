@@ -36,7 +36,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_REBUILD_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, RebuildPlan>({})
     const [plan, setPlan] = useState<RebuildPlan | null>(null)
     const [error, setError] = useState<string | null>(null)
 

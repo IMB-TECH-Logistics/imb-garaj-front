@@ -17,7 +17,7 @@ export function LogisticsImportModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, ImportResult>({})
     const [code, setCode] = useState("")
     const [result, setResult] = useState<ImportResult | null>(null)
     const [error, setError] = useState<string | null>(null)

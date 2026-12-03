@@ -1,3 +1,4 @@
+import type { ListResponse } from "@/types/others"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -73,7 +74,7 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
     const delForm = useForm<{ comment: string }>({ defaultValues: { comment: "" } })
     const vst = useVstFinance()
     const { data: kontragents } = useKontragents(undefined, vst && edit.isOpen)
-    const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, { params: { page_size: 1000000 }, enabled: edit.isOpen })
+    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, { params: { page_size: 1000000 }, enabled: edit.isOpen })
     const currentSource = row?.advance_source?.id ?? KASSA_SOURCE
     const sourceOptions = [
         { id: KASSA_SOURCE, name: t("trips.kirim.from_kassa") },

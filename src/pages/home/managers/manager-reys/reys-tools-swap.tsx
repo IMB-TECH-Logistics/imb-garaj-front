@@ -25,7 +25,7 @@ export function useSwapOrders(tripId?: string) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const confirm = useConfirm()
-    const { mutate, mutateAsync, isPending } = usePost({})
+    const { mutate, mutateAsync, isPending } = usePost<unknown, SwapPreview>({})
 
     const swap = async (current: ManagerOrders, other?: ManagerOrders) => {
         if (!tripId || !other) return

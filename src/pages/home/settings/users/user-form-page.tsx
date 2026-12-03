@@ -1,3 +1,4 @@
+import type { ListResponse } from "@/types/others"
 import { PasswordField } from "@/components/form/password-field"
 import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
@@ -32,7 +33,7 @@ const UserFormPage = () => {
         id ? `${SETTINGS_USERS}/${id}` : "",
         { enabled: !!id, options: { retry: false } },
     )
-    const { data: userRole } = useGet(SETTINGS_ROLES)
+    const { data: userRole } = useGet<ListResponse<RolesType>>(SETTINGS_ROLES)
 
     const form = useForm<UserType>({
         resolver: zodResolver(userSchema(t, !!id, validateUsername)) as never,

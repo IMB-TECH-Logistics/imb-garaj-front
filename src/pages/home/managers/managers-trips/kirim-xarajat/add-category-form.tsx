@@ -17,7 +17,7 @@ export function AddCategoryForm({ flowType, modalKey = "add-category", type = 3,
     const { closeModal } = useModal(modalKey)
     const form = useForm<{ name: string }>({ resolver: zodResolver(nameSchema(t, t("form.name"))) })
     const { handleSubmit, reset } = form
-    const { mutate, isPending } = usePost()
+    const { mutate, isPending } = usePost<unknown, { id?: number }>()
     const queryClient = useQueryClient()
 
     const onSubmit = (data: { name: string }) => {
