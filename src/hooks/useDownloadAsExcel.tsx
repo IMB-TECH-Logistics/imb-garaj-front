@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { AxiosError } from "axios"
+import type { AxiosError, AxiosRequestConfig } from "axios"
 import { useState } from "react"
 import { toast } from "sonner"
 import i18n from "@/i18n/i18n"
@@ -9,6 +9,13 @@ import { looseSearch } from "@/lib/router-search"
 import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 
 const normalizeUrl = (url?: string) => `/${(url ?? "").replace(/^\/+|\/+$/g, "")}/`
+
+// params: any — axios'ning o'z turi (exactOptionalPropertyTypes ostida generik params nomuvofiq); xulq o'zgarmaydi
+const blobConfig = (scope: string | null, params: unknown): AxiosRequestConfig => ({
+    ...withReadTenant(scope),
+    responseType: "blob",
+    params,
+})
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -42,11 +49,7 @@ export const useDownloadAsExcel = ({
     // Fon yo'li (?async=1 -> 202 -> holat -> fayl). undefined — sinxron yo'lga qayt (eski server, ishchi yo'q, xato)
     const downloadViaJob = async (): Promise<Blob | undefined> => {
         try {
-            const start = await axiosInstance.get(normalizeUrl(url), {
-                ...withReadTenant(scope),
-                responseType: "blob",
-                params: { ...params, async: 1 },
-            })
+            const start = await axiosInstance.get(normalizeUrl(url), blobConfig(scope, { ...params, async: 1 }))
             if (start.status === 200) return start.data // server async ni bilmaydi: fayl shu zahoti keldi
             if (start.status !== 202) return undefined
             const job = JSON.parse(await (start.data as Blob).text())
@@ -84,11 +87,7 @@ export const useDownloadAsExcel = ({
                 downloadAsExcel({ data: viaJob, name, fileType })
                 return true
             }
-            const response = await axiosInstance.get(normalizeUrl(url), {
-                ...withReadTenant(scope),
-                responseType: "blob",
-                params,
-            })
+            const response = await axiosInstance.get(normalizeUrl(url), blobConfig(scope, params))
             if (response.status === 200) {
                 downloadAsExcel({ data: response.data, name, fileType })
             }
@@ -125,14 +124,7 @@ export const useDownloadAsExcel = ({
     ) => {
         setIsFetching(true)
         try {
-            const response = await axiosInstance.get(normalizeUrl(passwordUrl), {
-                ...withReadTenant(scope),
-                responseType: "blob",
-                params: {
-                    ...params,
-                    password,
-                },
-            })
+            const response = await axiosInstance.get(normalizeUrl(passwordUrl), blobConfig(scope, { ...params, password }))
             if (response.status === 200) {
                 downloadAsExcel({ data: response.data, name, fileType })
                 navigate({
