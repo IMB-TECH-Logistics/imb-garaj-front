@@ -2,8 +2,7 @@ import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
 import { format } from "date-fns"
 import { Button } from "@/components/ui/button"
-import { MANAGERS_ORDERS, MANAGERS_ORDERS_INTEGRATION_COUNT, SETTINGS_SELECTABLE_REGION } from "@/constants/api-endpoints"
-import { useGet } from "@/hooks/useGet"
+import { MANAGERS_ORDERS, MANAGERS_ORDERS_INTEGRATION_COUNT } from "@/constants/api-endpoints"
 import { isNaqdPaymentTypeName } from "./payment-fields"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
@@ -11,13 +10,13 @@ import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useParams } from "@tanstack/react-router"
-import { useEffect, useMemo, useRef } from "react"
+import { useEffect, useRef } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import PriceDiff from "./price-diff"
 import { useTranslation } from "react-i18next"
 import { todayIso } from "@/lib/today-iso"
-import { distinctOptions, useStatusOptions, useActivityOptions } from "./create-reys-options"
+import { useStatusOptions, useActivityOptions } from "./create-reys-options"
 import { ReysIncomesSection } from "./reys-incomes-section"
 import { ReysImagesSection } from "./reys-images-section"
 import { ReysImagePreviewDialog } from "./reys-image-preview-dialog"
@@ -25,6 +24,7 @@ import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys
 import { parsePoint, pointText } from "./order-point"
 import { createReysResolver, type CreateReysOpts } from "@/lib/form-schemas/r10b"
 import { useReysImages, useReysLookups } from "./use-create-reys"
+import { useReysDirections } from "./use-reys-directions"
 import type { TripOrdersRow } from '@/types/trip'
 
 
@@ -166,107 +166,23 @@ const AddTripOrders = () => {
     ])
 
     const clientValue = watch("client")
-    const directions = useMemo(() => {
-        const all = directionsResponse?.results ?? []
-        if (isNaqd || !clientValue) return all
-        return all.filter((d) => d.owner === Number(clientValue))
-    }, [directionsResponse, isNaqd, clientValue])
-
-    const { data: allPlaces } = useGet<{ id: number; name: string }[]>(
-        SETTINGS_SELECTABLE_REGION,
-        { enabled: isNaqd },
-    )
-    const naqdPlaces = useMemo(
-        () =>
-            [...(allPlaces ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
-        [allPlaces],
-    )
-
-    const loadsData = useMemo(() => {
-        if (isNaqd && allPlaces) return naqdPlaces
-        return distinctOptions(directions, (d) => ({
-            id: d.load,
-            name: d.load_name,
-        }))
-    }, [directions, isNaqd, allPlaces, naqdPlaces])
-
-    const unloadsData = useMemo(() => {
-        if (isNaqd) {
-            if (allPlaces) return naqdPlaces
-            return distinctOptions(directions, (d) => ({
-                id: d.unload,
-                name: d.unload_name,
-            }))
-        }
-        if (!loadingValue) return []
-        const rows = directions.filter((d) => d.load === Number(loadingValue))
-        return distinctOptions(rows, (d) => ({
-            id: d.unload,
-            name: d.unload_name,
-        }))
-    }, [directions, loadingValue, isNaqd, allPlaces, naqdPlaces])
-
-    const cargoTypesData = useMemo(() => {
-        const all = cargoTypesResponse?.results ?? []
-        return [{ id: 0, name: t("status.empty") }, ...all]
-    }, [cargoTypesResponse])
-
-    const matchedDirection = useMemo(() => {
-        if (!loadingValue || !unloadingValue) return undefined
-        const cargoId = Number(cargoTypeValue)
-        if (directionValue) {
-            const selected = directions.find(
-                (d) =>
-                    d.id === Number(directionValue) &&
-                    d.load === Number(loadingValue) &&
-                    d.unload === Number(unloadingValue) &&
-                    (!cargoId || d.cargo_type === cargoId),
-            )
-            if (selected) return selected
-        }
-        if (cargoId) {
-            const exact = directions.find(
-                (d) =>
-                    d.load === Number(loadingValue) &&
-                    d.unload === Number(unloadingValue) &&
-                    d.cargo_type === cargoId,
-            )
-            if (exact) return exact
-        }
-        return directions.find(
-            (d) =>
-                d.load === Number(loadingValue) &&
-                d.unload === Number(unloadingValue),
-        )
-    }, [
+    const {
         directions,
+        loadsData,
+        unloadsData,
+        cargoTypesData,
+        matchedDirection,
+        directionOptions,
+    } = useReysDirections({
+        directionsResponse,
+        cargoTypesResponse,
+        isNaqd,
+        clientValue,
         loadingValue,
         unloadingValue,
         cargoTypeValue,
         directionValue,
-    ])
-
-    const directionOptions = useMemo(() => {
-        if (!loadingValue || !unloadingValue) return []
-        const cargoId = Number(cargoTypeValue)
-        return directions
-            .filter(
-                (d) =>
-                    d.load === Number(loadingValue) &&
-                    d.unload === Number(unloadingValue) &&
-                    (!cargoId || d.cargo_type === cargoId),
-            )
-            .map((d) => ({
-                id: d.id,
-                name: [
-                    d.cargo_type_name,
-                    `${d.load_place_display || d.load_name} -> ${d.unload_place_display || d.unload_name}`,
-                    d.no_price ? t("form.no_price") : null,
-                ]
-                    .filter(Boolean)
-                    .join(" | "),
-            }))
-    }, [directions, loadingValue, unloadingValue, cargoTypeValue, t])
+    })
 
     useEffect(() => {
         if (directionPrefilledRef.current) return
