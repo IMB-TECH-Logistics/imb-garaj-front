@@ -15,57 +15,11 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { useKontragents } from "@/pages/home/kontragent/api"
 import { type IncomeType, useIncomeTypeOptions } from "./income-modal"
+import { PREVIEW_URL, CONFIRM_URL, Action, Preview, Choice, StationOption, NEW_STATION, errorText } from "./import-types"
+
 import type { ListResponse } from '@/types/others'
 
 export const BANK_IMPORT_MODAL = "bank-import"
-const PREVIEW_URL = "checkout/bank/import/preview/"
-const CONFIRM_URL = "checkout/bank/import/confirm/"
-
-type Action = "station_top_up" | "kontragent_out" | "bank_fee" | "to_kassa" | "expense" | "income" | "approve_request" | "skip"
-
-type PreviewLine = {
-    key: string
-    operated_at: string
-    doc_no: string
-    counterparty_name: string
-    counterparty_inn: string
-    debit: string | number
-    credit: string | number
-    purpose: string
-    action: Action
-    label: string
-    petrol_station?: number | null
-    new_station_name?: string | null
-    fuel_type?: string
-    income_type?: IncomeType
-    kontragent?: number | null
-    new_kontragent_name?: string | null
-    new_kontragent_type?: string
-    request?: string | null
-    duplicate: boolean
-}
-
-type Preview = { own_inn: string; lines: PreviewLine[]; totals: { debit: number; credit: number } }
-
-type Choice = {
-    action: Action
-    label: string
-    petrol_station: number | null
-    new_station_name: string | null
-    fuel_type?: string
-    income_type?: IncomeType
-    kontragent?: number | null
-    new_kontragent_name?: string | null
-    new_kontragent_type?: string
-    request?: string | null
-}
-
-type StationOption = { id: number; name: string; fuel_type?: string }
-
-const NEW_STATION = "new"
-
-const errorText = (e: any) => e?.response?.data?.detail || e?.response?.data?.message || e?.message || "Error"
-
 const BankImportModal = ({ refetchKeys }: { refetchKeys: string[] }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
