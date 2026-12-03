@@ -38,7 +38,7 @@ export interface MenuItem {
     ownerOnly?: boolean
 }
 
-const filterMenuItems = (
+export const filterMenuItems = (
     items: MenuItem[],
     allowedModules: string[],
 ): MenuItem[] => {
@@ -310,6 +310,7 @@ export const usePaths = () => {
 
 type MenuFlags = {
     kassaV2: boolean
+    kassaDriverCash?: boolean
     investorsV1: boolean
     kontragentOn: boolean
     bankOn: boolean
@@ -318,9 +319,9 @@ type MenuFlags = {
 
 // GARAJ-05-UI-05: firma sozlamasi (kontragent/bank/investor rejimi) bilan menyudan olib tashlangan
 // sahifalar ham "ma'lum" yo'l — ular URL orqali ochilsa qobiq emas, "Ruxsat yo'q" ko'rsatiladi.
-const buildMenuItems = (
+export const buildMenuItems = (
     t: TFunction,
-    { kassaV2, investorsV1, kontragentOn, bankOn, finReportOn }: MenuFlags,
+    { kassaV2, kassaDriverCash, investorsV1, kontragentOn, bankOn, finReportOn }: MenuFlags,
 ): MenuItem[] => [
             {
                 label: t("nav.manager"),
@@ -352,10 +353,14 @@ const buildMenuItems = (
                 path: "/kassa",
                 ...(kassaV2
                     ? { allowKeys: ["kassa_cashier_view", "kassa_cashier_control"] }
-                    : {
-                          allowKey: "manager_cashflow_view",
-                          allowKeys: ["kassa_payer_view", "kassa_payment_requests_view", "kassa_cashier_view"],
-                      }),
+                    : kassaDriverCash
+                      ? {
+                            allowKey: "manager_cashflow_view",
+                            allowKeys: ["kassa_payer_view", "kassa_payment_requests_view", "kassa_cashier_view"],
+                        }
+                      : // G-76=1: eski (standart) kassa rejimida sahifa faqat manager_cashflow_view bilan ochiladi (G-57) —
+                        // kassirga (faqat kassa_cashier_view) menyuda Kassa ko'rsatilmaydi.
+                        { allowKey: "manager_cashflow_view" }),
             },
             ...(bankOn ?
                 [
@@ -589,6 +594,7 @@ export const useItems = () => {
     const { t } = useTranslation()
     const { data: me } = useUser()
     const kassaV2 = me?.kassa_mode === "driver_cash" && me?.kassa_version === 2
+    const kassaDriverCash = me?.kassa_mode === "driver_cash"
     const investorsV1 = me?.investor_version === 1 || import.meta.env.VITE_INVESTORS_V1 === "1"
     const kontragentOn = investorsV1 || !!me?.kontragent_enabled
     const bankOn = !!me?.bank_enabled
@@ -596,8 +602,8 @@ export const useItems = () => {
     // VST (investor_version=1) da backend kontragent_enabled=true qaytaradi — shuning uchun alohida yopamiz.
     const finReportOn = !investorsV1 && !!me?.kontragent_enabled
     return useMemo<MenuItem[]>(
-        () => buildMenuItems(t, { kassaV2, investorsV1, kontragentOn, bankOn, finReportOn }),
-        [t, kassaV2, investorsV1, kontragentOn, bankOn, finReportOn],
+        () => buildMenuItems(t, { kassaV2, kassaDriverCash, investorsV1, kontragentOn, bankOn, finReportOn }),
+        [t, kassaV2, kassaDriverCash, investorsV1, kontragentOn, bankOn, finReportOn],
     )
 }
 
