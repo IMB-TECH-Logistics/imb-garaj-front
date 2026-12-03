@@ -1,0 +1,36 @@
+# Sifat darvozalari (CLEAN-40 qoldig'i): har PR va har push da. Deploy (main.yml) faqat prod branch da.
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main, master, "fix/**"]
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: 10.32.1
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "23"
+                  cache: "pnpm"
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+            - name: Permission codes
+              run: pnpm run check:permissions
+            - name: ESLint
+              run: pnpm run lint
+            - name: TypeScript (faqat yangi xatolar)
+              run: pnpm run typecheck:new
+            - name: Vitest
+              run: pnpm run test
+            - name: Build
+              run: pnpm run build

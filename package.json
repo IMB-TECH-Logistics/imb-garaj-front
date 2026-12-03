@@ -5,6 +5,7 @@
     "type": "module",
     "scripts": {
         "typecheck": "tsc --noEmit",
+        "typecheck:new": "node scripts/typecheck-new.mjs",
         "dev": "vite --port=3005",
         "build": "vite build",
         "serve": "vite preview",
