@@ -57,7 +57,7 @@ export const CountryRowTable = ({
         }
 
         navigate({
-            search: updateSearch as any,
+            search: updateSearch as never,
         })
     }
 

@@ -22,7 +22,7 @@ import { Skeleton } from "./skeleton"
 export type ComboboxProps<T extends Record<string, any>> = {
     options: T[] | undefined
     value: string | number | null
-    setValue: (val: any) => void
+    setValue: (val: string | number | null) => void
     onAdd?: () => void
     label: string
     isLoading?: boolean

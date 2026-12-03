@@ -14,6 +14,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 type CheckoutLogEvent = "created" | "updated" | "deleted"
 
@@ -168,7 +169,7 @@ type Props = {
 
 const CheckoutLogs = ({ switcher }: Props) => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const columns = useCheckoutLogCols()
 
     const eventOptions = useMemo(

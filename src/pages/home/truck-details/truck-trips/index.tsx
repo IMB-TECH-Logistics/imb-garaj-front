@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next"
 import { useOrderCols, TripDailyStatisticType } from "./cols"
 import ExpenseDialog from "./expense-dialog"
 import { sumMoneyBy } from "@/lib/money-math"
+import { type UrlSearch } from "@/lib/router-search"
 
 const ORDER_TYPE_EMPTY = 2
 const ACTIVITY_REYS = 1
@@ -18,7 +19,7 @@ const isUnpriced = (row: any) =>
 const VehicleTrips = () => {
     const { t } = useTranslation()
     const params = useParams({ strict: false })
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const [expenseTrip, setExpenseTrip] = useState<{ id: number; total: number | null } | null>(null)
 
     const { data, isLoading } = useGet<TripDailyStatisticType[]>(OWNER_TRIP_DAILY_STATISTIC, {

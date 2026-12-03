@@ -82,7 +82,7 @@ export default function PendingAdvances({ tripId }: { tripId?: number }) {
     const form = useForm<{ amount: number | ""; comment: string; source: string }>({ defaultValues: { amount: "", comment: "", source: KASSA_SOURCE } })
     useEffect(() => {
         if (edit.isOpen && selected) form.reset({ amount: Number(selected.amount), comment: selected.comment ?? "", source: selected.advance_source?.id ?? KASSA_SOURCE })
-    }, [edit.isOpen, selected])
+    }, [edit.isOpen, selected, form])
 
     const rows = data?.results ?? []
     if (!isV2 || !rows.length) return null

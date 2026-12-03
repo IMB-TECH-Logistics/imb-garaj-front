@@ -18,7 +18,7 @@ export default function ThemeDataProvider({ children }: ThemeProviderProps) {
                 return saved
             }
             return "Telegram"
-        } catch (error) {
+        } catch {
             return "Telegram"
         }
     }

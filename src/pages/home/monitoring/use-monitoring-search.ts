@@ -4,6 +4,7 @@ import type { ConnectionFilter } from "./gps-list"
 import { num } from "./monitoring-model"
 import type { Dimension, MonitoringFilters, TruckStatusFilter } from "./types"
 import { TRUCK_STATUS_FILTERS, isHistoricalView, todayIso } from "./types"
+import { looseSearch } from "@/lib/router-search"
 
 export const useSearchParam = (key: string) => {
     const navigate = useNavigate()
@@ -14,13 +15,12 @@ export const useSearchParam = (key: string) => {
         (next: string | null) =>
             navigate({
                 replace: true,
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                search: ((prev: any) => {
+                search: looseSearch((prev: Record<string, unknown>) => {
                     const out = { ...prev }
                     if (next == null || next === "") delete out[key]
                     else out[key] = next
                     return out
-                }) as any,
+                }),
             }),
         [navigate, key],
     )
@@ -29,12 +29,10 @@ export const useSearchParam = (key: string) => {
 
 export const useMonitoringSearch = () => {
     const navigate = useNavigate()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as Record<string, unknown> & { truck_status?: TruckStatusFilter }
     const patchSearch = (patch: Record<string, unknown>) =>
         navigate({
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            search: ((prev: any) => {
+            search: looseSearch((prev: Record<string, unknown>) => {
                 const next = { ...prev, ...patch }
                 for (const key of Object.keys(next)) {
                     const v = next[key]
@@ -42,7 +40,7 @@ export const useMonitoringSearch = () => {
                         delete next[key]
                 }
                 return next
-            }) as any,
+            }),
         })
 
     const dimension: Dimension = (search?.dimension as Dimension) ?? "driver"
@@ -97,8 +95,8 @@ export const useMonitoringSearch = () => {
     const selectedId =
         filters.driver ?? filters.order ?? filters.trip ?? filters.vehicle
 
-    const truckStatus: TruckStatusFilter = TRUCK_STATUS_FILTERS.includes(search?.truck_status)
-        ? search.truck_status
+    const truckStatus: TruckStatusFilter = TRUCK_STATUS_FILTERS.includes(search?.truck_status as TruckStatusFilter)
+        ? (search.truck_status as TruckStatusFilter)
         : "all"
     const noGpsOnly = String(search?.nogps ?? "") === "1"
     const setNoGps = (on: boolean) =>

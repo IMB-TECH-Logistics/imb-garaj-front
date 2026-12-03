@@ -25,6 +25,7 @@ import AddDriverModal from "./add-driver"
 import { useColumnsDriverTable } from "./driver-cols"
 import type { DriversType } from '@/types/settings'
 import type { ListResponse } from '@/types/others'
+import { looseSearch } from "@/lib/router-search"
 
 const Drivers = () => {
     const { t } = useTranslation()
@@ -80,7 +81,7 @@ const Drivers = () => {
             },
         })
     const setView = (v: "active" | "dismissed") =>
-        navigate({ search: ((prev: any) => ({ ...prev, dstatus: v === "dismissed" ? "dismissed" : undefined, page: undefined })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, dstatus: v === "dismissed" ? "dismissed" : undefined, page: undefined })) })
 
     const handleEdit = (item: DriversType) => {
         setData(SETTINGS_DRIVERS, item)
@@ -99,7 +100,7 @@ const Drivers = () => {
             search: {
                 driver_id: item.id,
                 name: `${item.first_name} ${item.last_name}`,
-            } as any,
+            } as never,
         })
     }
 

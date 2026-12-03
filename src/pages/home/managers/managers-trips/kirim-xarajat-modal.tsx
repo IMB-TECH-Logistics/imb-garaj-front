@@ -11,13 +11,14 @@ import { IncomeTab } from "./kirim-xarajat/income-tab"
 import { ExpenseTab } from "./kirim-xarajat/expense-tab"
 import { TAccountTab } from "./kirim-xarajat/t-account-tab"
 import CloseRequestRefresh from "./close-request-refresh"
+import { type UrlSearch } from "@/lib/router-search"
 
 // ──── Main export ────
 
 export default function KirimXarajatContent() {
     const { t } = useTranslation()
     const { getData } = useGlobalStore()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const tripItem = getData(`${MANAGERS_TRIPS}-moliya`)
     const tripId = tripItem?.id ?? search.moliya_trip_id
 

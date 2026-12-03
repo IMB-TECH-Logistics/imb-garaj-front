@@ -13,6 +13,7 @@ import {
 } from "../ui/pagination2"
 import Select from "../ui/select"
 import type { PaginationProps } from '@/types/others'
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 const ParamPagination: React.FC<PaginationProps> = ({
     totalPages = 1,
@@ -25,10 +26,7 @@ const ParamPagination: React.FC<PaginationProps> = ({
 }) => {
     const navigate = useNavigate()
     const { t } = useTranslation()
-    const search: any = useSearch({ from: "/_main" }) as Record<
-        string,
-        string | undefined
-    >
+    const search = useSearch({ from: "/_main" }) as UrlSearch
 
     let currentPage = parseInt(search[paramName] || "1", 10)
     currentPage =
@@ -75,7 +73,7 @@ const ParamPagination: React.FC<PaginationProps> = ({
     const handlePageChange = (page: number) => {
         if (page < 1 || page > totalPages || page === currentPage) return
         navigate({
-            search: { ...search, [paramName]: page },
+            search: looseSearch({ ...search, [paramName]: page }),
         })
     }
 
@@ -163,11 +161,11 @@ const ParamPagination: React.FC<PaginationProps> = ({
                     value={search[pageSizeParamName] || PageSize}
                     setValue={(value) =>
                         navigate({
-                            search: {
+                            search: looseSearch({
                                 ...search,
                                 [pageSizeParamName]: Number(value),
                                 [paramName]: 1,
-                            },
+                            }),
                         })
                     }
                 />

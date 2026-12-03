@@ -6,6 +6,7 @@ import {
     UseMutationOptions,
 } from "@tanstack/react-query"
 import { AxiosRequestConfig } from "axios"
+import type { ApiError } from "@/lib/api-error"
 
 export const patchRequest = <T>(
     url: string,
@@ -31,11 +32,11 @@ export const putRequest = <T>(
 ) => axiosInstance.put(`/${url}/`, payload, config).then((res) => res.data)
 
 export const usePatch = <P = any, D = any>(
-    options?: Partial<UseMutationOptions<D, any, { url: string; payload: P }>>,
+    options?: Partial<UseMutationOptions<D, ApiError, { url: string; payload: P }>>,
     config?: AxiosRequestConfig,
 ) => {
     const { scope } = useTenantRequest("")
-    const mutation = useMutation<D, any, { url: string; payload: P }>({
+    const mutation = useMutation<D, ApiError, { url: string; payload: P }>({
         mutationFn: ({ url, payload }) =>
             patchRequest(url, payload, withWriteTenant(url, scope, config)),
         ...(options || {}),

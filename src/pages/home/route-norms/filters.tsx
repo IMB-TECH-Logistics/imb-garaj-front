@@ -13,6 +13,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { useRunFilterOptions } from "../buxgalteriya/loading-options"
 import { useHasAction } from "@/constants/useUser"
+import { type UrlSearch } from "@/lib/router-search"
 
 export type RouteNormFilterParams = {
     from_date?: string
@@ -30,7 +31,7 @@ const comboStyle = {
 }
 
 export const useRouteNormFilters = () => {
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const rangeApplied = useDefaultRangeApplied()
     const isReversed = isReversedRange(search?.from_date, search?.to_date)
 

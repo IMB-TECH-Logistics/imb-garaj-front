@@ -8,6 +8,7 @@ import './candlestick-chart.css';
 import { getTodayStr, timeToString, readThemeColors, type ApiCandle, type OHLCInfo } from './candlestick-helpers';
 import { buildChartOptions, candleSeriesOptions, highlightSeriesOptions } from './candlestick-options';
 import { CandlestickOverlay } from './candlestick-overlay';
+import { type UrlSearch } from "@/lib/router-search"
 
 
 export default function CandlestickChart() {
@@ -34,7 +35,7 @@ export default function CandlestickChart() {
   const [dateFrom, setDateFrom] = useState(today);
   const [dateTo, setDateTo] = useState(today);
 
-  const search: any = useSearch({ strict: false });
+  const search = useSearch({ strict: false }) as UrlSearch;
   const { data: apiBalance } = useGet<ApiCandle[]>(FINANCE_BALANCE, {
     params: { from_date: search?.from_date, to_date: search?.to_date },
   });
@@ -52,7 +53,7 @@ export default function CandlestickChart() {
 
   const updateHighlight = useCallback(() => {
     if (!highlightSeriesRef.current || allDatesRef.current.length === 0) return;
-    let fromIdx = allDatesRef.current.findIndex((d) => d >= dateFrom);
+    const fromIdx = allDatesRef.current.findIndex((d) => d >= dateFrom);
     if (fromIdx === -1) { highlightSeriesRef.current.setData([]); return; }
     let toIdx = allDatesRef.current.length - 1;
     while (toIdx > 0 && allDatesRef.current[toIdx] > dateTo) toIdx--;

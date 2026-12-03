@@ -6,6 +6,7 @@ import { FINANCE_DEBTORS, FINANCE_CREDITORS } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
 import { useTranslation } from "react-i18next"
 import { formatIntUz } from "@/lib/number-format"
+import { type UrlSearch } from "@/lib/router-search"
 
 type Entry = { name: string; amount: number; days: number; note?: string }
 
@@ -13,7 +14,7 @@ type PartnerItem = { id: number; name: string; amount: string | number; days: nu
 type PartnerResponse = { results: PartnerItem[]; total: string | number }
 
 function usePartners(url: string) {
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data, isLoading, isError } = useGet<PartnerResponse>(url, {
         params: { from_date: search?.from_date, to_date: search?.to_date },
     })

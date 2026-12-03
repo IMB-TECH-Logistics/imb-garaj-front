@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import i18n from "@/i18n/i18n"
 import { useModal } from "./useModal"
 import axiosInstance from "@/services/axios-instance"
+import { looseSearch } from "@/lib/router-search"
 import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 
 const normalizeUrl = (url?: string) => `/${(url ?? "").replace(/^\/+|\/+$/g, "")}/`
@@ -27,7 +28,7 @@ export const useDownloadAsExcel = ({
     url: string
     name?: string
     fileType?: string
-    params?: Record<string, any>
+    params?: Record<string, unknown>
     /** Fon vazifalari bazaviy yo'li (masalan `checkout/kassa-v2/exports`): katta eksportni serverda fonda tayyorlaydi */
     asyncJobs?: string
 }) => {
@@ -36,7 +37,7 @@ export const useDownloadAsExcel = ({
     const { openModal, closeModal } = useModal("confim-download")
 
     const navigate = useNavigate()
-    const search: any = useSearch({ strict: false })
+    const search: Record<string, unknown> = useSearch({ strict: false })
 
     // Fon yo'li (?async=1 -> 202 -> holat -> fayl). undefined — sinxron yo'lga qayt (eski server, ishchi yo'q, xato)
     const downloadViaJob = async (): Promise<Blob | undefined> => {
@@ -97,10 +98,10 @@ export const useDownloadAsExcel = ({
             if (status === 455) {
                 openModal()
                 navigate({
-                    search: {
+                    search: looseSearch({
                         ...search,
                         downloadUrl: url,
-                    },
+                    }),
                 })
                 return true
             }
@@ -133,14 +134,14 @@ export const useDownloadAsExcel = ({
             if (response.status === 200) {
                 downloadAsExcel({ data: response.data, name, fileType })
                 navigate({
-                    search: {
+                    search: looseSearch({
                         ...search,
                         downloadUrl: undefined,
-                    },
+                    }),
                 })
                 closeModal()
             }
-        } catch (error) {
+        } catch {
             toast.error(i18n.t("core.errors.wrong_password"))
         } finally {
             setIsFetching(false)

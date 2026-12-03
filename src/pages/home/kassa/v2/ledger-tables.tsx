@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next"
 import { DriverExpense, KV2_DRIVERS, KV2_DRIVER_EXPENSES, LedgerRow, n, usePeriod } from "./api"
 import { paginationProps, usePaging } from "./table-utils"
 import { Money, Party, Note, DateCell } from "./table-cells"
+import { looseSearch } from "@/lib/router-search"
 
 export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number }) => {
     const { t } = useTranslation()
@@ -26,7 +27,7 @@ export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number 
             firstRun.current = false
             return
         }
-        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [driver])
     const columns = useMemo<ColumnDef<LedgerRow>[]>(
@@ -75,7 +76,7 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
             firstRun.current = false
             return
         }
-        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [who, plate, period.from_date, period.to_date])
     const drivers = data?.drivers ?? []

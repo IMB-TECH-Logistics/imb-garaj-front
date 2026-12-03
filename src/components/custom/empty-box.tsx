@@ -6,7 +6,7 @@ export default function EmptyBox({
     data,
     height = "h-[75vh]",
 }: {
-    data?: any[]
+    data?: unknown[]
     height?: string
 }) {
     const { t } = useTranslation()

@@ -18,7 +18,7 @@ export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; a
     const search = useSearch({ from: "/_main" }) as Record<string, string | undefined>
     const navigate = useNavigate()
     const setParam = (k: string, v: string | undefined) =>
-        navigate({ search: { ...search, [k]: v } as any, replace: true })
+        navigate({ search: { ...search, [k]: v } as never, replace: true })
     const period = search.fin_p !== undefined ? Number(search.fin_p) : 6
     const setPeriod = (v: number) => setParam("fin_p", String(v))
     const [showDelta, setShowDelta] = useState(true)

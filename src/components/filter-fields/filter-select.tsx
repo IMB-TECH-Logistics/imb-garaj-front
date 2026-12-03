@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 import {
@@ -8,6 +7,7 @@ import {
     selectedGroupKeys,
 } from "@/lib/tenant-options"
 import { useNavigate, useSearch } from "@tanstack/react-router"
+import { looseSearch } from "@/lib/router-search"
 import { Check, ChevronDown } from "lucide-react"
 import { ReactNode, useEffect } from "react"
 import Select, {
@@ -52,8 +52,7 @@ export default function FilterSelect({
     const navigate = useNavigate()
     const { t } = useTranslation()
     const search = useSearch({ strict: false })
-    // @ts-expect-error sdf
-    const filterVal = search[filterKey]
+    const filterVal = (search as Record<string, unknown>)[filterKey] as string[] | undefined
 
     const nameGroups = groupOptionsByName(rawOptions as Option[], optLabel, optValue)
     const options: Option[] =
@@ -81,11 +80,10 @@ export default function FilterSelect({
     useEffect(() => {
         if (props.defaultValue) {
             navigate({
-                // @ts-expect-error sdf
-                search: {
+                search: looseSearch({
                     ...search,
                     [filterKey]: (props.defaultValue as Option)[optValue],
-                },
+                }),
             })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -96,17 +94,15 @@ export default function FilterSelect({
             onValueChange()
         }
         navigate({
-            // @ts-expect-error sdf
-            search: {
+            search: looseSearch({
                 ...search,
                 [pageKey]: undefined,
-            },
+            }),
         })
         if (opt) {
             if (props.isMulti && Array.isArray(opt)) {
                 navigate({
-                    // @ts-expect-error sdf
-                    search: {
+                    search: looseSearch({
                         ...search,
                         [filterKey]:
                             nameGroups ?
@@ -116,33 +112,30 @@ export default function FilterSelect({
                                     ),
                                 )
                             :   opt.map((o) => o[optValue]),
-                    },
+                    }),
                 })
                 if (opt.length === 0) {
                     navigate({
-                        // @ts-expect-error sdf
-                        search: {
+                        search: looseSearch({
                             ...search,
                             [filterKey]: undefined,
-                        },
+                        }),
                     })
                 }
             } else {
                 navigate({
-                    // @ts-expect-error sdf
-                    search: {
+                    search: looseSearch({
                         ...search,
                         [filterKey]: (opt as Option)[optValue],
-                    },
+                    }),
                 })
             }
         } else {
             navigate({
-                // @ts-expect-error sdf
-                search: {
+                search: looseSearch({
                     ...search,
                     [filterKey]: undefined,
-                },
+                }),
             })
         }
     }

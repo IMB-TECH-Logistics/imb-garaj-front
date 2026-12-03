@@ -21,6 +21,7 @@ import { CheckIcon, ChevronDown, X } from "lucide-react"
 import { ReactNode, useEffect, useState } from "react"
 import { Skeleton } from "../ui/skeleton"
 import type { SearchParams } from '@/types/root'
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 type ParamComboboxProps<T extends Record<string, any>> = {
     options: T[]
@@ -62,20 +63,17 @@ export function ParamCombobox<T extends Record<string, any>>({
     const [inputValue, setInputValue] = useState("")
     const navigate = useNavigate()
     const { t } = useTranslation()
-    const search: any = useSearch({ from: "/_main" }) as Record<
-        string,
-        string | undefined
-    >
+    const search = useSearch({ from: "/_main" }) as UrlSearch
     const currentValue = search[paramName]
     const [open, setOpen] = useState(false)
 
     useEffect(() => {
         if (defaultOpt) {
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [paramName]: defaultOpt[valueKey],
-                },
+                }),
             })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -104,7 +102,7 @@ export function ParamCombobox<T extends Record<string, any>>({
             onSearchChange("")
         }
         if (handleSelectItem) {
-            handleSelectItem(updatedSearch as any)
+            handleSelectItem(updatedSearch as SearchParams)
         }
     }
 
@@ -117,7 +115,7 @@ export function ParamCombobox<T extends Record<string, any>>({
         asloClear.forEach((param) => {
             updatedSearch[param] = undefined
         })
-        navigate({ search: updatedSearch })
+        navigate({ search: looseSearch(updatedSearch) })
         setOpen(false)
     }
 
@@ -211,7 +209,7 @@ export function ParamCombobox<T extends Record<string, any>>({
                                         onSelect={() => handleSelect(d)}
                                         className="text-nowrap"
                                     >
-                                        {!!renderOption ?
+                                        {renderOption ?
                                             renderOption(d)
                                         :   d[labelKey as keyof T]}
                                         <CheckIcon

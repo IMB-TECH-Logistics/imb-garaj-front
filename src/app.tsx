@@ -11,6 +11,7 @@ import { I18nextProvider } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import { isChunkError, reloadOnce } from "@/lib/chunk-reload"
 import { handleFormError, handleQueryError } from "@/lib/show-form-errors"
+import type { AxiosError } from "axios"
 import { routeTree } from "./routeTree.gen"
 
 const queryClient = new QueryClient({
@@ -31,9 +32,8 @@ const queryClient = new QueryClient({
                 refetchType: "all",
             })
         },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onError: (error: any, _variables, _context, mutation) => {
-            const status = error?.response?.status
+        onError: (error, _variables, _context, mutation) => {
+            const status = (error as AxiosError)?.response?.status
             if (status === 401 || status === 403) return
             if (mutation.options.onError || mutation.meta?.skipGlobalError) return
             handleFormError(error)
@@ -43,11 +43,10 @@ const queryClient = new QueryClient({
         queries: {
             // 400/401/403/404 — qayta so'rash natijani o'zgartirmaydi (masalan ruxsat yo'q),
             // faqat xabarni 5–7 s kechiktiradi va so'rovlarni ko'paytiradi. 5xx/tarmoq — avvalgidek.
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            retry: (count, error: any) =>
+            retry: (count, error) =>
                 count < 3 &&
-                error?.code !== "ECONNABORTED" &&
-                ![400, 401, 403, 404].includes(error?.response?.status),
+                (error as AxiosError)?.code !== "ECONNABORTED" &&
+                ![400, 401, 403, 404].includes((error as AxiosError)?.response?.status as number),
             refetchOnWindowFocus: false,
             refetchOnMount: false,
         },

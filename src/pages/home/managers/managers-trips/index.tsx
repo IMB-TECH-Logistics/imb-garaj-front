@@ -51,7 +51,7 @@ export default function ManagersTrips() {
     const moliyaOpen = !!moliya_trip_id
     const setMoliyaOpen = (open: boolean) => {
         if (!open) {
-            navigate({ search: (prev: any) => { const { moliya_trip_id, ...rest } = prev; return rest } } as any)
+            navigate({ search: (prev: any) => { const { moliya_trip_id: _omit, ...rest } = prev; return rest } } as never)
         }
     }
     const { data, isLoading, isError, error } = useGet<ListResponse<ManagerTrips>>(
@@ -71,7 +71,7 @@ export default function ManagersTrips() {
     const { data: vehiclesCount } = useGet<ListResponse<ManagerVehicles>>(MANAGERS_VEHICLES, { params: { page_size: 1 } })
     const isNotFound =
         vehicleError?.response?.status === 404 ||
-        (isError && [400, 404].includes(error?.response?.status))
+        (isError && [400, 404].includes(error?.response?.status as number))
     const currentItem = getData("expense-id")
     const { data: expenses } = useGet(MANAGERS_CASHFLOW, {
         params: {
@@ -93,7 +93,7 @@ export default function ManagersTrips() {
             params: { id: tripId.toString() },
             search: {
                 name: [item?.vehicle_number, item?.driver_name].filter(Boolean).join(" - "),
-            } as any,
+            } as never,
         })
     }
     const handleEdit = (item: ManagerTrips) => {
@@ -120,11 +120,11 @@ export default function ManagersTrips() {
         }
         navigate({
             search: (prev: any) => {
-                const { create_trip, driver, ...rest } = prev
+                const { create_trip: _c, driver: _d, ...rest } = prev
                 return rest
             },
             replace: true,
-        } as any)
+        } as never)
     }, [createTripParam, isLoading])
 
     const handleAdd = () => {
@@ -133,7 +133,7 @@ export default function ManagersTrips() {
     }
     const handleMoliya = (item: ManagerTrips) => {
         setData(`${MANAGERS_TRIPS}-moliya`, item)
-        navigate({ search: (prev: any) => ({ ...prev, moliya_trip_id: item.id }) } as any)
+        navigate({ search: (prev: any) => ({ ...prev, moliya_trip_id: item.id }) } as never)
     }
     const cols = useColumnsManagersTrips({
         onMoliya: handleMoliya,

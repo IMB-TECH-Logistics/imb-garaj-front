@@ -20,6 +20,7 @@ import { format } from "date-fns"
 import { Info } from "lucide-react"
 import { ReactNode, useMemo } from "react"
 import { useTranslation } from "react-i18next"
+import { type UrlSearch } from "@/lib/router-search"
 
 type MonthlyReportRow = {
     month: number
@@ -138,7 +139,7 @@ type Props = {
 const CheckoutReport = ({ switcher }: Props) => {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const columns = useReportCols()
 
     const currentYear = new Date().getFullYear()
@@ -172,7 +173,7 @@ const CheckoutReport = ({ switcher }: Props) => {
         :   null
 
     const handleKindChange = (val: string) => {
-        navigate({ search: { ...search, report_kind: val === "card" ? "card" : undefined } as any })
+        navigate({ search: { ...search, report_kind: val === "card" ? "card" : undefined } as never })
     }
 
     return (

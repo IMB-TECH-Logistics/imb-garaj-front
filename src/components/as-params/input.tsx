@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import { Input, InputProps } from "../ui/input"
 import { DEBOUNCETIME } from "@/constants/default"
+import { looseSearch } from "@/lib/router-search"
 
 type ParamInputProps = {
     searchKey?: string
@@ -18,8 +19,7 @@ export default function ParamInput({
 }: ParamInputProps) {
     const navigate = useNavigate()
     const { t } = useTranslation()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const params: any = useSearch({ strict: false })
+    const params: Record<string, string | undefined> = useSearch({ strict: false })
     const inputRef = useRef<HTMLInputElement>(null)
     const debounceTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -27,10 +27,10 @@ export default function ParamInput({
         if (e.key === "Enter") {
             onEnter?.(e.currentTarget.value)
             navigate({
-                search: {
+                search: looseSearch({
                     ...params,
                     [pageKey]: undefined,
-                },
+                }),
             })
         }
     }
@@ -43,11 +43,11 @@ export default function ParamInput({
         }
         debounceTimeoutRef.current = setTimeout(() => {
             navigate({
-                search: {
+                search: looseSearch({
                     ...params,
                     [searchKey]: val || undefined,
                     [pageKey]: undefined,
-                },
+                }),
             })
         }, DEBOUNCETIME)
     }

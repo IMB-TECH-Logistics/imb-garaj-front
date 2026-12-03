@@ -91,8 +91,7 @@ const Header = () => {
     const navigate = useNavigate()
     const { childPaths } = usePaths()
     const { isMobile } = useSidebar()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const search: any = useSearch({ strict: false })
+    const search: Record<string, unknown> = useSearch({ strict: false })
 
     const searchConfig = useMemo(() => {
         const cfg = HEADER_SEARCH.find(

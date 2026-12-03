@@ -16,11 +16,12 @@ import { useTranslation } from "react-i18next"
 import VehicleTrips from "./truck-trips"
 import ParamTabs from "@/components/as-params/tabs"
 import { MonthlyReport, VehicleExpenses } from "@/pages/home/finance/investor-report"
+import { type UrlSearch } from "@/lib/router-search"
 
 function ViewPage() {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { id } = useParams({ strict: false }) as { id?: string }
     const canViewVehicle = useHasAction("settings_vehicles_view")
     // Barcha uch yorliq dashboard (financial_result) ma'lumoti — ruxsati yo'q bo'lsa yorliqlar ko'rsatilmaydi (G-57)

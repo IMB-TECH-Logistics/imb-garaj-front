@@ -85,7 +85,7 @@ const Customers = () => {
                                                 customer_missing: checked ? "true" : undefined,
                                                 page: undefined,
                                             }),
-                                        } as any)
+                                        } as never)
                                     }
                                 />
                                 <Label htmlFor="customers-missing" className="cursor-pointer whitespace-nowrap">

@@ -19,6 +19,7 @@ import {
 } from "./format"
 import { useOrderColumns } from "./order-cols"
 import { RouteNormListResponse, RouteNormOrder, RouteNormOrdersResponse } from "./types"
+import { type UrlSearch } from "@/lib/router-search"
 
 type OrdersTab = "in" | "out" | "all" | "flagged"
 
@@ -53,7 +54,7 @@ const parseRoute = (value: unknown) => {
 export default function RouteNormOrdersPage() {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const { route: routeId } = useParams({ strict: false }) as { route?: string }
     const columns = useOrderColumns()
     const { params, ready } = useRouteNormFilters()
@@ -100,7 +101,7 @@ export default function RouteNormOrdersPage() {
             search: Object.fromEntries(
                 LIST_KEYS.filter((key) => search?.[key]).map((key) => [key, search[key]]),
             ),
-        } as any)
+        } as never)
 
     const changeTab = (value: string) =>
         navigate({
@@ -109,7 +110,7 @@ export default function RouteNormOrdersPage() {
                 [TAB_KEY]: value,
                 [PAGE_KEY]: undefined,
             }),
-        } as any)
+        } as never)
 
     const title =
         norm ?

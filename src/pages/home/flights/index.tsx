@@ -19,10 +19,11 @@ import { useRunFilterOptions } from "../buxgalteriya/loading-options"
 import { ReysOrder, useFlightsColumns } from "./columns"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 export default function FlightsPage() {
     const { t } = useTranslation()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
 
     const { openModal: openExcelModal } = useBuxgalteriyaExcelModal()
 

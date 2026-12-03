@@ -32,7 +32,7 @@ export function FormNumberInput<IForm extends FieldValues>({
     registerOptions,
     wrapperClassName,
     className,
-    formatOptions,
+    formatOptions: _formatOptions,
     thousandSeparator = " ",
     decimalSeparator,
     hideError = false,

@@ -35,6 +35,7 @@ import { paginationProps, usePaging } from "./table-utils"
 import { Money, Head, Part } from "./table-cells"
 import { KassaRow, requestRow, tripPeriod, advanceFrom } from "./kassa-rows"
 import { DETAIL_MODAL, TRIP_EXP_MODAL, TripExpensesModal, CloseDetailModal } from "./close-detail-modal"
+import { looseSearch } from "@/lib/router-search"
 
 const TRIP_STATUS: Record<TripStatus, [string, "orange" | "default" | "secondary" | "destructive"]> = {
     avans_kutilmoqda: ["fin.kv2.trip_st_advance_pending", "orange"],
@@ -91,7 +92,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
         const [prevPlate, prevFrom, prevTo] = prev.split("|")
         // faqat davr birinchi marta URL ga yozilgan bo'lsa (bo'sh -> qiymat) sahifa saqlanadi
         if (prev === filterKey || (prevPlate === (plate ?? "") && prevFrom === "" && prevTo === "")) return
-        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
     const { mutate: postReq, isPending: posting } = useKassaPost()

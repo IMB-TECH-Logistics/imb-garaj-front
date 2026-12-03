@@ -19,6 +19,7 @@ import { LedgerTable, useLedgerPage } from "./ledger-table"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 import { subMoney } from "@/lib/money-math"
+import { looseSearch } from "@/lib/router-search"
 
 const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
@@ -44,7 +45,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
             firstRun.current = false
             return
         }
-        navigate({ search: ((prev: any) => ({ ...prev, page: undefined })) as any })
+        navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dirFilter, kindFilter, fromDate, toDate, search])
     const { data: ledger, isLoading: ledgerLoading } = useLedgerPage(id, {

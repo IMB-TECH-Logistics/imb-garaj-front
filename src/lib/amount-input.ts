@@ -8,7 +8,7 @@ export type WholeAmount =
 
 export const MAX_AMOUNT_DIGITS = 15 // backend: summa < 1e15
 
-const SPACES = /[\s  ']/g
+const SPACES = /[\s\u00a0\u202f']/g
 
 /**
  * "1500", "1 500 000", "1,500,000", "1.500.000", "1 500,00" -> butun summa.

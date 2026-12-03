@@ -69,7 +69,7 @@ export default function EmptyLegPayModal({ leg }: { leg: EmptyLeg | null }) {
             payment_comment: leg.payment_comment ?? "",
             distance_km_manual: leg.distance_km_manual ?? null,
         })
-    }, [isOpen, leg])
+    }, [isOpen, leg, form])
 
     const { mutate, isPending } = usePatch({
         onSuccess: () => {

@@ -68,7 +68,7 @@ const RegionsTable = ({ country_id }: { country_id: number }) => {
     //         ...prev,
     //         region: isCurrentlySelected ? undefined : row.id,
     //     })
-    //     navigate({ search: updateSearch as any })
+    //     navigate({ search: updateSearch as never })
     // }
 
     const simpleColumns = useColumnsRegionsTable()

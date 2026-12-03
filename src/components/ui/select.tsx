@@ -61,7 +61,7 @@ export default function Select<T extends Record<string, any>>({
                                 classNameItem,
                             )}
                         >
-                            {!!renderOption ?
+                            {renderOption ?
                                 renderOption(s)
                             :   s[labelKey as keyof T]}
                         </SelectItem>

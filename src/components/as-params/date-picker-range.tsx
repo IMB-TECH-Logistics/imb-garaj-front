@@ -9,6 +9,7 @@ import { DatePickerWithRange } from "../form/date-range-picker";
 import { useEffect, useRef } from "react";
 import { ButtonProps } from "../ui/button";
 import { toast } from "sonner";
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 interface IProps {
     name?: string;
@@ -44,7 +45,7 @@ export function useDefaultRangeApplied(from = "from_date", to = "to_date") {
 }
 
 export default function ParamDateRange({
-    name = "date",
+    name: _name = "date",
     dateFormat = "yyy-MM-dd",
     className,
     from = "from",
@@ -57,10 +58,7 @@ export default function ParamDateRange({
 }: IProps) {
     const navigate = useNavigate();
     const { t } = useTranslation()
-    const search: any = useSearch({ from: "/_main" }) as Record<
-        string,
-        string | undefined
-    >;
+    const search = useSearch({ from: "/_main" }) as UrlSearch;
 
     const fromDateString = search[from];
     const toDateString = search[to];
@@ -73,7 +71,7 @@ export default function ParamDateRange({
     useEffect(() => {
         if (isInvalid) {
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [from]: defaultValue?.from
                         ? format(defaultValue.from, dateFormat)
@@ -82,7 +80,7 @@ export default function ParamDateRange({
                         ? format(defaultValue.to, dateFormat)
                         : undefined,
                     page: undefined,
-                },
+                }),
                 replace: true,
             });
             toast.warning(t("ui.date_picker.invalid_format"), {
@@ -96,12 +94,12 @@ export default function ParamDateRange({
                 to: endOfMonth(todayDate()),
             };
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [from]: fallback.from ? format(fallback.from, dateFormat) : undefined,
                     [to]: fallback.to ? format(fallback.to, dateFormat) : undefined,
                     page: undefined,
-                },
+                }),
                 replace: true,
             });
             setTimeout(() =>
@@ -114,11 +112,11 @@ export default function ParamDateRange({
         if (defaultValue && !fromDateString && !toDateString && !initialApplied.current) {
             initialApplied.current = true;
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [from]: defaultValue?.from ? format(defaultValue.from, dateFormat) : undefined,
                     [to]: defaultValue?.to ? format(defaultValue.to, dateFormat) : undefined,
-                },
+                }),
                 replace: true,
             });
         }
@@ -132,14 +130,14 @@ export default function ParamDateRange({
     const handleOnChange = (range: DateRange | undefined) => {
         if (!disabled) {
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [from]: range?.from
                         ? format(range.from, dateFormat)
                         : undefined,
                     [to]: range?.to ? format(range.to, dateFormat) : undefined,
                     page: undefined,
-                },
+                }),
             });
         }
     };
@@ -147,12 +145,12 @@ export default function ParamDateRange({
     function reset() {
         if (!disabled) {
             navigate({
-                search: {
+                search: looseSearch({
                     ...search,
                     [from]: undefined,
                     [to]: undefined,
                     page: undefined,
-                },
+                }),
             });
         }
     }

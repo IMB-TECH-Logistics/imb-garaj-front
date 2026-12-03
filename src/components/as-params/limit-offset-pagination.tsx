@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "../ui/button"
 import Select from "../ui/select"
 import type { PaginationProps } from '@/types/others'
+import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 const LimitOffsetPagination: React.FC<
     PaginationProps & {
@@ -24,10 +25,7 @@ const LimitOffsetPagination: React.FC<
 }) => {
     const navigate = useNavigate()
     const { t } = useTranslation()
-    const search: any = useSearch({ from: "/_main" }) as Record<
-        string,
-        string | undefined
-    >
+    const search = useSearch({ from: "/_main" }) as UrlSearch
 
     const getCursorFromUrl = (url: string | null) => {
         if (!url) return null
@@ -38,22 +36,22 @@ const LimitOffsetPagination: React.FC<
     const handlePrevious = () => {
         const prevCursor = getCursorFromUrl(previous)
         navigate({
-            search: {
+            search: looseSearch({
                 ...search,
                 [paramName]: prevCursor,
                 [pageSizeParamName]: undefined,
-            },
+            }),
         })
     }
 
     const handleNext = () => {
         const nextCursor = getCursorFromUrl(next)
         navigate({
-            search: {
+            search: looseSearch({
                 ...search,
                 [paramName]: nextCursor,
                 [pageSizeParamName]: undefined,
-            },
+            }),
         })
     }
 
@@ -90,7 +88,7 @@ const LimitOffsetPagination: React.FC<
                     value={search[pageSizeParamName] || PageSize}
                     setValue={(value) =>
                         navigate({
-                            search: { ...search, [pageSizeParamName]: +value },
+                            search: looseSearch({ ...search, [pageSizeParamName]: +value }),
                         })
                     }
                 />

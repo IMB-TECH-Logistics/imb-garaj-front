@@ -7,6 +7,7 @@ import { FINANCE_LEDGER } from "@/constants/api-endpoints"
 import { cn } from "@/lib/utils"
 import { useTheme } from "@/layouts/theme"
 import { formatIntUz } from "@/lib/number-format"
+import { type UrlSearch } from "@/lib/router-search"
 
 type Transaction = {
     date: string
@@ -66,10 +67,10 @@ export default function TransactionLedger() {
     const { t } = useTranslation()
     const { theme } = useTheme()
     const scheme = theme === "dark" ? "dark" : "light"
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     const descFilter: string = search?.ledger_desc ?? ""
-    const typeFilter: "" | "kirim" | "chiqim" | "avans" = search?.ledger_type ?? ""
+    const typeFilter = (search?.ledger_type ?? "") as "" | "kirim" | "chiqim" | "avans"
 
     const setFilter = (key: "ledger_desc" | "ledger_type", value: string) => {
         navigate({
@@ -78,7 +79,7 @@ export default function TransactionLedger() {
                 [key]: value || undefined,
                 ledger_page: undefined,
             }),
-        } as any)
+        } as never)
     }
 
     const { data } = useGet<LedgerResponse>(FINANCE_LEDGER, {
@@ -102,7 +103,7 @@ export default function TransactionLedger() {
             navigate({
                 search: (prev: any) => ({ ...prev, ledger_page: undefined }),
                 replace: true,
-            } as any)
+            } as never)
         }
     }, [rangeKey])
 

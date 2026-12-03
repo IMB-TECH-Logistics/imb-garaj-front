@@ -74,8 +74,7 @@ const AddPayment = () => {
         })
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const onError = (err: any) => handleFormError(err, form)
+    const onError = (err: unknown) => handleFormError(err, form)
 
     const { mutate: create, isPending: creating } = usePost({ onSuccess, onError })
     const { mutate: update, isPending: updating } = usePatch({ onSuccess, onError })

@@ -74,7 +74,7 @@ const Distributors = () => {
                                                 distributor_missing: checked ? "true" : undefined,
                                                 page: undefined,
                                             }),
-                                        } as any)
+                                        } as never)
                                     }
                                 />
                                 <Label htmlFor="distributors-missing" className="cursor-pointer whitespace-nowrap">

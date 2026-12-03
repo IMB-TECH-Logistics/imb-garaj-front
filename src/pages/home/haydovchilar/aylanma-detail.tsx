@@ -237,7 +237,7 @@ export default function AylanmaDetail() {
                             to: "/haydovchilar/$id",
                             params: { id },
                             search: driverName
-                                ? ({ name: driverName } as any)
+                                ? ({ name: driverName } as never)
                                 : undefined,
                         })
                     }

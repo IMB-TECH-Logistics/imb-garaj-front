@@ -7,6 +7,7 @@ import { type ApiStatusVehicle, type VehicleRow } from "./data"
 import RouteView from "./route-view"
 import StatsView from "./stats-view"
 import VehicleTimeline from "./timeline"
+import { looseSearch } from "@/lib/router-search"
 
 export default function StatusReport({
     onSelectOnMap,
@@ -14,8 +15,7 @@ export default function StatusReport({
     onSelectOnMap?: (vehicleId: number, status: number) => void
 }) {
     const navigate = useNavigate()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as Record<string, unknown> & { from_date?: string; to_date?: string }
 
     const sv = search?.sv as "timeline" | "route" | undefined
     const vehId = search?.sveh != null ? Number(search.sveh) : null
@@ -54,8 +54,7 @@ export default function StatusReport({
 
     const patch = (p: Record<string, unknown>) =>
         navigate({
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            search: ((prev: any) => {
+            search: looseSearch((prev: Record<string, unknown>) => {
                 const next = { ...prev, ...p }
                 for (const key of Object.keys(next)) {
                     const value = next[key]
@@ -63,7 +62,7 @@ export default function StatusReport({
                         delete next[key]
                 }
                 return next
-            }) as any,
+            }),
         })
 
     const openRoute = (

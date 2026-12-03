@@ -8,13 +8,14 @@ import { useRouteNormColumns } from "./cols"
 import RouteNormFilters, { useRouteNormFilters } from "./filters"
 import SummaryLine from "./summary-line"
 import { RouteNorm, RouteNormListResponse } from "./types"
+import { type UrlSearch } from "@/lib/router-search"
 
 const STALE_TIME = 60 * 1000
 
 export default function RouteNormsPage() {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search: any = useSearch({ strict: false })
+    const search = useSearch({ strict: false }) as UrlSearch
     const columns = useRouteNormColumns()
     const { params, ready } = useRouteNormFilters()
 
@@ -45,7 +46,7 @@ export default function RouteNormsPage() {
             to: "/route-norms/$route",
             params: { route: row.id },
             search: (prev: any) => ({ ...prev, route: undefined }),
-        } as any)
+        } as never)
 
     return (
         <div className="space-y-3">

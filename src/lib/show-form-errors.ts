@@ -1,4 +1,4 @@
-import { UseFormReturn } from "react-hook-form"
+import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 
 import i18n from "@/i18n/i18n"
@@ -15,8 +15,18 @@ const ORDER_STATUS_KEYS: Record<number, string> = {
   4: "archived",
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function statusTransitionMessage(data: any): string | null {
+/** Axios-xato / server javobining biz o'qiydigan qismi (hammasi ixtiyoriy). */
+type ErrorLike = {
+  status?: number | string
+  code?: string
+  response?: { status?: number; data?: Record<string, unknown> & { detail?: string } }
+}
+
+type TransitionData = {
+  status_transition?: { code?: string; from?: unknown; to?: unknown }
+}
+
+function statusTransitionMessage(data: TransitionData): string | null {
   const transition = data?.status_transition
   if (transition?.code !== "forbidden") return null
   const label = (value: unknown) => {
@@ -44,13 +54,16 @@ const fieldErrors = (key: string, value: unknown): [string, unknown][] => {
   return [[key, value]]
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function handleFormError(err: any, form?: UseFormReturn<any>) {
+export function handleFormError<TForm extends FieldValues = FieldValues>(
+  error: unknown,
+  form?: UseFormReturn<TForm>,
+) {
+  const err = error as ErrorLike | undefined
   const isClientError = err?.status !== 0 && Number(err?.status) < 500
   const data = err?.response?.data || {}
   const msg = data?.detail
 
-  const transitionMsg = statusTransitionMessage(data)
+  const transitionMsg = statusTransitionMessage(data as TransitionData)
   if (transitionMsg) {
     toast.error(transitionMsg, { duration: 5000 })
     return
@@ -67,7 +80,7 @@ export function handleFormError(err: any, form?: UseFormReturn<any>) {
         const isFieldExist = path in fields || path.includes(".")
         if (isFieldExist) {
           hasValidFieldError = true
-          form.setError(path as any, {
+          form.setError(path as Path<TForm>, {
             type: "validate",
             message: errorText(fieldValue),
           })
@@ -97,8 +110,8 @@ export function handleFormError(err: any, form?: UseFormReturn<any>) {
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function handleQueryError(err: any) {
+export function handleQueryError(error: unknown) {
+  const err = error as ErrorLike | undefined
   const status = Number(err?.response?.status)
   // S-10-W2C-04: «Hamma tenant» ko'rinishida chuqur sahifa chegarasi — server xabari ko'rsatiladi
   if (status === 400 && err?.response?.data?.code === "deep_page_limit") {

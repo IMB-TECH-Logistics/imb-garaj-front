@@ -30,10 +30,10 @@ export function FormFormatNumberInput<IForm extends FieldValues>({
     name,
     label,
     required = false,
-    registerOptions,
+    registerOptions: _registerOptions,
     wrapperClassName,
     className,
-    formatOptions,
+    formatOptions: _formatOptions,
     hideError = false,
     format = "",
     ...props

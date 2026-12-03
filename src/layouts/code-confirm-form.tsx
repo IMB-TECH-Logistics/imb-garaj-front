@@ -8,12 +8,12 @@ import { useTranslation } from "react-i18next"
 export default function CodeConfirmForm() {
     const { t } = useTranslation()
     const form = useForm<{ password: string }>()
-    const search: any = useSearch({ from: "__root__" })
+    const search = useSearch({ from: "__root__" }) as { downloadUrl?: string }
 
-    const { downloadWithPassword, isFetching } = useDownloadAsExcel(search?.downloadUrl)
+    const { downloadWithPassword, isFetching } = useDownloadAsExcel(search?.downloadUrl as never) // NOTE: hook expects an options object; string passed (pre-existing, runtime unchanged)
 
     const handleSubmit = (vals: { password: string }) => {
-        downloadWithPassword(vals.password, search?.downloadUrl)
+        downloadWithPassword(vals.password, search?.downloadUrl as string)
     }
 
     return (

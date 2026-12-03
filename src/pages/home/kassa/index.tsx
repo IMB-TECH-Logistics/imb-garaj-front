@@ -20,6 +20,7 @@ import { DriverRow, PendingCounts, KassaSidebar } from "./kassa-sidebar"
 import { TransactionsHead } from "./transactions-head"
 import { KassaModals } from "./kassa-modals"
 import type { ListResponse } from '@/types/others'
+import { type UrlSearch } from "@/lib/router-search"
 
 const KassaContent = () => {
     const { t } = useTranslation()
@@ -33,7 +34,7 @@ const KassaContent = () => {
     const { openModal: openTransfer } = useModal("checkout-transfer")
     const { openModal: openRequest } = useModal("checkout-request-create")
     const [selected, setSelected] = useState<Transaction | null>(null)
-    const search = useSearch({ strict: false }) as any
+    const search = useSearch({ strict: false }) as UrlSearch
     const { data: pendingCounts } = useGet<PendingCounts>(CHECKOUT_PENDING_COUNTS)
     const { data: driversData } = useGet<DriverRow[]>(DRIVERS_BALANCE)
     const { data: vehiclesData } = useGet<{ id: number; name: string }[]>(
@@ -47,7 +48,7 @@ const KassaContent = () => {
     const kindFilter: "all" | "cash" | "card" =
         search.tx_kind === "cash" || search.tx_kind === "card" ? search.tx_kind : "all"
     const groupFilter: KassaSummaryGroup | undefined =
-        KASSA_SUMMARY_GROUPS.includes(search.group) ? search.group : undefined
+        KASSA_SUMMARY_GROUPS.includes(search.group as KassaSummaryGroup) ? (search.group as KassaSummaryGroup) : undefined
     const driversRef = useRef<HTMLDivElement>(null)
     const [driversHighlight, setDriversHighlight] = useState(false)
     useEffect(() => {
@@ -100,7 +101,7 @@ const KassaContent = () => {
         if (!driver.id) return
         const next = driverFilterId === driver.id ? undefined : driver.id
         navigate({
-            search: { ...search, driver: next, page: undefined } as any,
+            search: { ...search, driver: next, page: undefined } as never,
         })
     }
 
@@ -117,7 +118,7 @@ const KassaContent = () => {
                 kassa_view: val === "transactions" ? undefined : val,
                 page: undefined,
                 ordering: undefined,
-            } as any,
+            } as never,
         })
     }
 
@@ -141,7 +142,7 @@ const KassaContent = () => {
     )
 
     const clearDriverFilter = () => {
-        navigate({ search: { ...search, driver: undefined } as any })
+        navigate({ search: { ...search, driver: undefined } as never })
     }
 
     const handleTypeChange = (val: string) => {
@@ -150,7 +151,7 @@ const KassaContent = () => {
                 ...search,
                 type: val === "all" ? undefined : val,
                 page: undefined,
-            } as any,
+            } as never,
         })
     }
 
@@ -160,7 +161,7 @@ const KassaContent = () => {
                 ...search,
                 tx_kind: val === "all" ? undefined : val,
                 page: undefined,
-            } as any,
+            } as never,
         })
     }
 
@@ -175,7 +176,7 @@ const KassaContent = () => {
                 tx_kind: undefined,
                 type: undefined,
                 page: undefined,
-            } as any,
+            } as never,
         })
     }
 
@@ -187,7 +188,7 @@ const KassaContent = () => {
                 group: undefined,
                 tx_kind: kind,
                 page: undefined,
-            } as any,
+            } as never,
         })
     }
 
@@ -197,11 +198,11 @@ const KassaContent = () => {
     }
 
     const clearGroupFilter = () => {
-        navigate({ search: { ...search, group: undefined, page: undefined } as any })
+        navigate({ search: { ...search, group: undefined, page: undefined } as never })
     }
 
     const goToRequests = () => {
-        navigate({ search: { ...search, kassa_view: "requests" } as any })
+        navigate({ search: { ...search, kassa_view: "requests" } as never })
     }
 
     return (

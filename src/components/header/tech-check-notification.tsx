@@ -7,6 +7,7 @@ import { lifespanHint } from "@/pages/home/texnik-check/cols"
 import { useNavigate } from "@tanstack/react-router"
 import { ArrowRight, Wrench } from "lucide-react"
 import { useState } from "react"
+import { looseSearch } from "@/lib/router-search"
 
 export function TechCheckNotification() {
     const navigate = useNavigate()
@@ -22,9 +23,9 @@ export function TechCheckNotification() {
         setOpen(false)
         navigate({
             to: "/technic-check",
-            search: (truckNumber ?
+            search: looseSearch(truckNumber ?
                 { vehicle_search: truckNumber }
-            :   { ti_status: data?.expired ? "expired" : "soon" }) as any,
+            :   { ti_status: data?.expired ? "expired" : "soon" }),
         })
     }
 
@@ -60,9 +61,9 @@ export function TechCheckNotification() {
                             setOpen(false)
                             navigate({
                                 to: "/technic-check",
-                                search: {
+                                search: looseSearch({
                                     ti_status: data?.items_expired ? "expired" : "soon",
-                                } as any,
+                                }),
                             })
                         }}
                     >
