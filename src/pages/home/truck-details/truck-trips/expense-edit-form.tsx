@@ -64,6 +64,7 @@ export default function ExpenseEditForm() {
             payment_type: editItem?.payment_type ?? "",
             comment: editItem?.comment ?? "",
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma faqat yozuv id si o'zgarganda to'ldiriladi; editItem maydonlari qo'shilsa so'rov yangilanishida kiritilgan qiymat o'chadi
     }, [editItem?.id, reset])
 
     const { data: paymentTypes } = useGet<ListResponse<RolesType>>(

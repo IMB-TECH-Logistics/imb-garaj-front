@@ -71,7 +71,7 @@ export const useReysDirections = ({
     const cargoTypesData = useMemo(() => {
         const all = cargoTypesResponse?.results ?? []
         return [{ id: 0, name: t("status.empty") }, ...all]
-    }, [cargoTypesResponse])
+    }, [cargoTypesResponse, t])
 
     const matchedDirection = useMemo(() => {
         if (!loadingValue || !unloadingValue) return undefined

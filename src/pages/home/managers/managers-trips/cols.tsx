@@ -5,7 +5,7 @@ import { useModal } from "@/hooks/useModal"
 import { formatMoney, formatNumber } from "@/lib/format-money"
 import { useGlobalStore } from "@/store/global-store"
 import { ColumnDef } from "@tanstack/react-table"
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { CheckCircle, HandCoins, SquarePen, Trash2 } from "lucide-react"
 import AdvanceBadge from "./advance-badge"
@@ -36,10 +36,10 @@ export const useColumnsManagersTrips = (opts?: {
     const canFinish = hasControl && (!(me?.kassa_mode === "driver_cash" && me?.kassa_version === 2) || canCloseTrip)
     const { openModal: openFinished } = useModal(`${MANAGERS_TRIPS}-finished`)
     const { setData } = useGlobalStore()
-    const handleFinished = (item: ManagerTrips) => {
+    const handleFinished = useCallback((item: ManagerTrips) => {
         setData("finished", item)
         openFinished()
-    }
+    }, [setData, openFinished])
 
     return useMemo<ColumnDef<ManagerTrips>[]>(
         () => [
@@ -266,6 +266,6 @@ export const useColumnsManagersTrips = (opts?: {
                 ),
             },
         ],
-        [onMoliya, onEdit, onDelete, t, canFinish, hasControl],
+        [onMoliya, onEdit, onDelete, t, canFinish, hasControl, handleFinished],
     )
 }

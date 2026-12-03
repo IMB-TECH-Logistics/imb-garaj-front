@@ -80,7 +80,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
             price_fix_reason: "",
             lines: detail.lots.map(lotToLine),
         })
-    }, [detail])
+    }, [detail, form])
 
     const lines = useWatch({ control, name: "lines" })
     const priceFixReason = useWatch({ control, name: "price_fix_reason" }) ?? ""

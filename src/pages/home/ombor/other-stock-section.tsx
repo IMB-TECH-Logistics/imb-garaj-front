@@ -10,7 +10,7 @@ import { formatMoney } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
 import { useSearch } from "@tanstack/react-router"
 import { PackageOpen } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import TransferModal, { TRANSFER_MODAL_KEY } from "./transfer-modal"
 import type { OmborSearchParams, WhOtherStock } from "./types"
@@ -45,10 +45,10 @@ const OtherStockSection = () => {
         return Array.from(map, ([id, name]) => ({ id, name }))
     }, [all])
 
-    const take = (tenant?: number) => {
+    const take = useCallback((tenant?: number) => {
         setFromTenant(tenant)
         openModal()
-    }
+    }, [openModal])
 
     const columns = useMemo<ColumnDef<WhOtherStock>[]>(() => {
         const base: ColumnDef<WhOtherStock>[] = [
@@ -114,7 +114,7 @@ const OtherStockSection = () => {
                 ),
             },
         ]
-    }, [t, hasControl])
+    }, [t, hasControl, take])
 
     return (
         <div className="flex flex-col w-full gap-3">

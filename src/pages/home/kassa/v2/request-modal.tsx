@@ -69,6 +69,7 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
                 warehouse: editing.warehouse,
                 product: editing.product ?? "",
             })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- blank har renderda yangi obyekt: qo'shilsa form.reset har renderda yuradi va kiritilgan qiymat o'chadi
     }, [isOpen, editing])
     const kind = form.watch("kind")
     const expenseType = form.watch("expense_type")

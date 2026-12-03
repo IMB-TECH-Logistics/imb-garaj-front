@@ -147,7 +147,7 @@ export function AddFinanceForm({
             (p) => p.method === targetMethod,
         )
         if (match) setValue("payment_type", match.id)
-    }, [isSalaryExpense, deductFromBalance, paymentTypes, setValue])
+    }, [isSalaryExpense, isEdit, deductFromBalance, paymentTypes, setValue])
 
     
     const { mutate: postMutate, isPending: isPosting } = usePost()
@@ -156,6 +156,7 @@ export function AddFinanceForm({
 
     useEffect(() => {
         reset(financeFormValues(editItem?.id ? editItem : undefined))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma faqat tahrir yozuvi id si o'zgarganda reset qilinadi; editItem obyekti qo'shilsa so'rov yangilanishida foydalanuvchi tahriri o'chadi
     }, [editItem?.id, reset])
 
     const handleSuccess = () => {

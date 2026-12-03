@@ -76,7 +76,7 @@ const AddTripOrders = () => {
 
     useEffect(() => {
         if (!isReysActivity) form.unregister(["load_point", "unload_point"], { keepDefaultValue: true })
-    }, [isReysActivity])
+    }, [isReysActivity, form])
 
     const prevLoadingRef = useRef(loadingValue)
     const prevUnloadingRef = useRef(unloadingValue)
@@ -90,7 +90,7 @@ const AddTripOrders = () => {
             const trailer = managerVehicles?.results?.find((v) => v.id === tripData.vehicle)?.trailer_number
             if (trailer) setValue("trailer_number", trailer)
         }
-    }, [tripData, managerVehicles, currentTripOrder?.id])
+    }, [tripData, managerVehicles, currentTripOrder?.id, form, setValue])
 
     const isNaqd = !!watch("is_naqd")
     const incomes = watch("incomes")

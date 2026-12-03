@@ -96,12 +96,15 @@ const circlePolygon = (center: ZonePoint, radius: number, steps = 64) => {
 
 const ZoneMap = ({ point, radius, onChange, defaultCenter }: Props) => {
     const mapRef = useRef<MapRef | null>(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- boshlang'ich markaz faqat mount'da olinadi (xarita keyin panTo/jumpTo bilan boshqariladi)
     const initial = useMemo(() => point ?? defaultCenter ?? DEFAULT_CENTER, [])
+    const pointLat = point?.lat
+    const pointLng = point?.lng
 
     useEffect(() => {
-        if (!point) return
-        mapRef.current?.panTo([point.lng, point.lat])
-    }, [point?.lat, point?.lng])
+        if (pointLat === undefined || pointLng === undefined) return
+        mapRef.current?.panTo([pointLng, pointLat])
+    }, [pointLat, pointLng])
 
     useEffect(() => {
         if (point || !defaultCenter) return
@@ -109,11 +112,12 @@ const ZoneMap = ({ point, radius, onChange, defaultCenter }: Props) => {
             center: [defaultCenter.lng, defaultCenter.lat],
             zoom: 11,
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- markazga faqat default markaz o'zgarganda o'tiladi; point qo'shilsa nuqta o'chirilganda xarita kutilmaganda sakraydi
     }, [defaultCenter?.lat, defaultCenter?.lng])
 
     const circle = useMemo(
-        () => (point && radius > 0 ? circlePolygon(point, radius) : null),
-        [point?.lat, point?.lng, radius],
+        () => (pointLat !== undefined && pointLng !== undefined && radius > 0 ? circlePolygon({ lat: pointLat, lng: pointLng }, radius) : null),
+        [pointLat, pointLng, radius],
     )
 
     const pick = (e: MapMouseEvent) =>

@@ -120,6 +120,7 @@ export default function ParamDateRange({
                 replace: true,
             });
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- faqat URL sana parametrlari o'zgarganda tekshiriladi; navigate/search qo'shilsa o'z navigate'i bilan sikl (search har navigatsiyada yangilanadi)
     }, [fromDateString, toDateString]);
 
     const parsedDate: DateRange | undefined = {

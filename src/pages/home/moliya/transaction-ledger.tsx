@@ -105,7 +105,7 @@ export default function TransactionLedger() {
                 replace: true,
             } as never)
         }
-    }, [rangeKey])
+    }, [rangeKey, navigate, search?.ledger_page])
 
     const rows: Transaction[] = useMemo(
         () =>

@@ -66,6 +66,7 @@ export const RentEditForm = ({
             vat_percent: num(current.vat_percent),
             since: current.since ?? "",
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma faqat ijara id/davrlar soni o'zgarganda to'ldiriladi; rent/current obyekti qo'shilsa so'rov yangilanishida foydalanuvchi tahriri o'chadi
     }, [rent?.id, rent?.periods?.length])
     const done = () => {
         toast.success(t("messages.success_edit"))

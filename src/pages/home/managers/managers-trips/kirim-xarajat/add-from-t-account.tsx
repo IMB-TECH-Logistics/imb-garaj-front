@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Combobox } from "@/components/ui/combobox"
 import { useGet } from "@/hooks/useGet"
 import { MANAGERS_EXPENSE_CATEGORIES } from "@/constants/api-endpoints"
@@ -22,14 +22,14 @@ export function AddFromTAccount({ type, tripId, presetCategoryCode, defaultPayme
             options: { queryKey: [MANAGERS_EXPENSE_CATEGORIES, "t-hisob-add", action, tripId] },
         },
     )
-    const categories = (categoriesData?.results ?? []).filter((c) => c.code !== "salary")
+    const categories = useMemo(() => (categoriesData?.results ?? []).filter((c) => c.code !== "salary"), [categoriesData])
     const [catId, setCatId] = useState<number | null>(null)
     useEffect(() => {
         if (categories.length && !categories.some((c) => c.id === catId)) {
             const preset = presetCategoryCode ? categories.find((c) => c.code === presetCategoryCode) : undefined
             setCatId((preset ?? categories[0]).id ?? null)
         }
-    }, [categoriesData, presetCategoryCode])
+    }, [categories, catId, presetCategoryCode])
     const cat = categories.find((c) => c.id === catId)
     const isFuel = type === "xarajat" && (cat?.code === "fuel" || /yoqilg['ʻ']i|fuel|solyarka|metan|dizel|benzin/i.test(cat?.name ?? ""))
 

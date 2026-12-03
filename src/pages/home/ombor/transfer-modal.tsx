@@ -70,10 +70,12 @@ const TransferForm = ({ fromTenant, tenants }: FormProps) => {
 
     useEffect(() => {
         if (fromTenant && !fields.length) append(emptyLine())
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- faqat mount'da bir marta bitta bo'sh qator qo'shiladi; fields.length qo'shilsa qatorlar o'chirilganda qayta paydo bo'ladi
     }, [])
 
     useEffect(() => {
         if (fields.length) replace([])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- source o'zgarganda qatorlar tozalanadi; fields.length qo'shilsa qator qo'shilishi bilan darhol tozalanib qoladi
     }, [source])
 
     const stockOf = (id: number | "") =>

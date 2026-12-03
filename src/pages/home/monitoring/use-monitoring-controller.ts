@@ -78,7 +78,7 @@ export const useMonitoringController = () => {
                 selected: g.imei === trackerImei,
                 onClick: () => selectTracker(g.imei),
             }))
-    }, [cargoItems, historical, trackerImei, ordersByVehicle, t])
+    }, [cargoItems, historical, trackerImei, ordersByVehicle, t, selectTracker])
 
     // Hozircha xaritada faqat gps-backend trekerlari ko'rsatiladi.
     // Haydovchi/buyurtma/reys markerlarini qaytarish uchun liveMarkers'ni qo'shing:

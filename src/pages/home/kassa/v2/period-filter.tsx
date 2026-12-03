@@ -32,6 +32,7 @@ export const KassaPeriodFilter = () => {
             const now = todayDate()
             setRange(format(startOfMonth(now), DAY), format(endOfMonth(now), DAY), true)
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setRange har renderda yangi funksiya; qo'shilsa navigate URL yangilanguncha takror chaqiriladi (qo'sh navigatsiya)
     }, [from, to, reversed])
 
     return <YearMonthRange className="w-full" selectClassName="!bg-muted/50" from={reversed ? undefined : from} to={reversed ? undefined : to} onChange={(a, b) => a && setRange(a, b)} />

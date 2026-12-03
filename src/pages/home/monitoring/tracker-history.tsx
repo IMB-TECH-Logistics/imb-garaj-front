@@ -61,7 +61,7 @@ export function useTrackerHistory(imei: string | null) {
             setRange(null)
             setInitialisedFor(null)
         }
-    }, [imei, days.data, initialisedFor, range, reysParam, pendingVehicle])
+    }, [imei, days.data, initialisedFor, range, reysParam, pendingVehicle, setRange])
 
     const trips = useMemo(() => groupTrips(statusSegments), [statusSegments])
     useEffect(() => {
@@ -70,12 +70,14 @@ export function useTrackerHistory(imei: string | null) {
         if (trips.some((x) => x.key === key)) setFocus((f) => (f?.kind === "trip" && f.key === key ? f : { kind: "trip", key }))
     }, [reysParam, imei, trips])
     const focusTrip = focus?.kind === "trip" ? trips.find((x) => x.key === focus.key) : undefined
+    const focusStart = focusTrip?.start
+    const focusEnd = focusTrip?.end
     const span = useMemo(() => {
         if (!range) return null
-        const from = Math.min(Date.parse(`${range.from}T00:00:00+05:00`), focusTrip?.start ?? Infinity)
-        const to = Math.max(Date.parse(`${range.to}T23:59:59+05:00`), focusTrip ? Math.min(focusTrip.end, Date.now()) : -Infinity)
+        const from = Math.min(Date.parse(`${range.from}T00:00:00+05:00`), focusStart ?? Infinity)
+        const to = Math.max(Date.parse(`${range.to}T23:59:59+05:00`), focusEnd !== undefined ? Math.min(focusEnd, Date.now()) : -Infinity)
         return { from, to }
-    }, [range, focusTrip?.start, focusTrip?.end])
+    }, [range, focusStart, focusEnd])
 
     const [replayActive, setReplayActive] = useState(false)
     const live = !!range && range.to >= dayKey(Date.now()) && !replayActive

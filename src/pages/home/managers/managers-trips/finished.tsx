@@ -45,6 +45,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const [kassa, setKassa] = useState<KassaCloseState | null>(null)
     useEffect(() => {
         if (isKassaV2) onTabChange?.("kassa")
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- kassa rejimi aniqlanganda tab bir marta almashadi; onTabChange (ota-komponent funksiyasi) qo'shilsa foydalanuvchi tanlagan tab qayta "kassa"ga qaytariladi
     }, [isKassaV2])
     const [closing, setClosing] = useState(false)
     const [closeDate, setCloseDate] = useState("")

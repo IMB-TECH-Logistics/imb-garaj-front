@@ -129,7 +129,7 @@ export default function CandlestickChart() {
       setDateFrom(dateStr);
       setDateTo(dateStr);
     });
-  }, [updatePriceState, apiCandles]);
+  }, [updatePriceState, apiCandles, getThemeColors]);
 
   // Update highlight when range changes
   useEffect(() => {

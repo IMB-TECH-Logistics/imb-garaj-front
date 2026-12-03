@@ -48,6 +48,7 @@ const Stock = () => {
             }),
             replace: true,
         } as never)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- URL parametrini bir marta iste'mol qiladi (receiptParam gate); openReceipt/navigate/hasControl qo'shilsa param tozalangach ham qayta yuradi
     }, [receiptParam])
 
     const query = String(search.search ?? "").trim()
@@ -137,6 +138,7 @@ const Moves = () => {
         }
         window.addEventListener("keydown", onKeyDown)
         return () => window.removeEventListener("keydown", onKeyDown)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- clear faqat navigate+funksional patch (prev) ishlatadi, eskirgan qiymat yo'q; qo'shilsa tinglovchi har renderda qayta o'rnatiladi
     }, [product])
 
     return <LinesSection />

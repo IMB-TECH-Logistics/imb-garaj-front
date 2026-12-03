@@ -47,14 +47,15 @@ export default function StatusRibbon({
         },
     )
 
+    const dateMs = date.getTime()
     const segments = useMemo(() => {
         const mapped: Segment[] = apiSegments.map((s) => ({
             status: s.status,
             start: new Date(s.start),
             end: new Date(s.end),
         }))
-        return splitByDay(mapped, date)
-    }, [apiSegments, date.getTime()])
+        return splitByDay(mapped, new Date(dateMs))
+    }, [apiSegments, dateMs])
 
     const totals = useMemo(() => {
         const map: Record<number, number> = {}

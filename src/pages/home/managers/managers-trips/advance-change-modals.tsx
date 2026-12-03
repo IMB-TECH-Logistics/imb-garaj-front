@@ -29,9 +29,10 @@ export function HistoryDialog({ id, onClose }: { id: number; onClose: () => void
     useEffect(() => {
         openModal()
         return () => closeModal()
-    }, [])
+    }, [openModal, closeModal])
     useEffect(() => {
         if (isOpen === false) onClose()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- isOpen yopilganda onClose bir marta chaqiriladi; onClose (ota-komponent funksiyasi) qo'shilsa yopiq holatda har renderda chaqiriladi
     }, [isOpen])
     return (
         <Modal modalKey={modalKey} title={t("trips.row.history")} size="max-w-lg">
@@ -92,7 +93,7 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
                 payment_type: row.payment_type ?? "",
                 comment: "",
             })
-    }, [edit.isOpen, row])
+    }, [edit.isOpen, row, currentSource, form])
 
     useEffect(() => {
         if (staysKontragent && row) form.setValue("amount", Number(row.amount))

@@ -43,6 +43,7 @@ export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCate
             onCategoryIdChange(first.id ?? null)
             onCategoryCodeChange(first.code ?? null)
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- birinchi toifa bir marta tanlanadi; onCategory*Change (ota-komponent funksiyalari) qo'shilsa har renderda qayta ishlaydi
     }, [categoriesData])
 
     const { data: expensesData } = useGet<ListResponse<FinanceRow>>(

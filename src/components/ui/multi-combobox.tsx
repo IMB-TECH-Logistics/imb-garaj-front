@@ -76,7 +76,7 @@ export function MultiCombobox<T extends object>({
         onAdd ? onAdd?.() : undefined
     }
 
-    const selectedSet = new Set(values)
+    const selectedSet = useMemo(() => new Set(values), [values])
     const sortedOptions = useMemo(() => {
         if (hideSort) {
             return options
@@ -90,7 +90,7 @@ export function MultiCombobox<T extends object>({
                     : 1
                 )
             })
-    }, [selectedSet])
+    }, [selectedSet, options, hideSort, valueKey])
 
     function onValueChange(v: string) {
         setInputValue(v)

@@ -69,7 +69,8 @@ export const useReysImages = (control: Control<ReysFormValues>, currentTripOrder
     const [previewIndex, setPreviewIndex] = useState<number | null>(null)
     const { field: imagesField } = useController({ name: "images", control })
     const rasmInputRef = useRef<HTMLInputElement>(null)
-    const images: File[] = imagesField.value ?? []
+    const imagesValue: File[] | undefined = imagesField.value
+    const images: File[] = useMemo(() => imagesValue ?? [], [imagesValue])
 
     const addImages = (files: FileList | File[]) => {
         const newFiles = Array.from(files)
