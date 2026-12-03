@@ -131,7 +131,7 @@ const num = (v: unknown) => Number(v ?? 0) || 0
 
 function formatMoneyText(n: number): string {
     // Round doubles to at most two figures after the comma.
-    return formatGrouped(n, { decimals: 2, roundOrder: "abs" })
+    return formatGrouped(n, { decimals: 2, roundOrder: "abs", signOn: "raw" })
 }
 
 function formatDate(s?: string | null) {

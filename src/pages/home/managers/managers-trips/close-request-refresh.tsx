@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import { toast } from "sonner"
 import { subMoney } from "@/lib/money-math"
+import { roundMoney } from "@/lib/number-format"
 
 const REQUESTS = "checkout/kassa-v2/requests"
 const PENDING = 10
@@ -49,7 +50,7 @@ export default function CloseRequestRefresh({ tripId }: { tripId?: number }) {
     const carried = Number(request.close?.carried ?? 0)
     const sentNet = request.close ? Number(request.close.net) : sent
     const now = preview ? subMoney(preview.due, preview.salary_default) : null
-    const changed = now != null && Math.round(now) !== Math.round(sentNet)
+    const changed = now != null && roundMoney(now) !== roundMoney(sentNet)
     const side = (v: number) => (v >= 0 ? t("trips.kclose.cashier_takes") : t("trips.kclose.cashier_gives"))
 
     const refresh = () =>
@@ -71,7 +72,7 @@ export default function CloseRequestRefresh({ tripId }: { tripId?: number }) {
             <div className="flex flex-col gap-0.5">
                 <span className="font-medium">
                     {t(request.status === REJECTED ? "trips.kclose.request_rejected" : "trips.kclose.request_pending")}: {side(sent)} {formatMoney(Math.abs(sent))}
-                    {!!Math.round(carried) && <span className="font-normal text-muted-foreground"> · {t("trips.kclose.carried_next", { amount: formatMoneyText(Math.abs(carried)) })}</span>}
+                    {!!roundMoney(carried) && <span className="font-normal text-muted-foreground"> · {t("trips.kclose.carried_next", { amount: formatMoneyText(Math.abs(carried)) })}</span>}
                 </span>
                 {now != null && (
                     <span className={cn("text-xs", changed ? "text-orange-600" : "text-muted-foreground")}>

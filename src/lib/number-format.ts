@@ -18,10 +18,11 @@ export interface GroupedOptions {
     /** Mingliklar ajratgichi. Standart oddiy probel. */
     sep?: string
     /**
-     * "signed" (standart): Math.round(v * f) / f, keyin modul — manfiy yarimlik (-2.5) yuqoriga ketadi.
-     * "abs": avval modul, keyin Math.round — yarimlik doim moduli bo'yicha oshadi.
+     * "abs" (standart, G-78: backend ROUND_HALF_UP): avval modul, keyin Math.round — yarimlik doim
+     *   moduli bo'yicha oshadi (-2.5 -> -3).
+     * "signed" (eski): Math.round(v * f) / f — manfiy yarimlik (-2.5) yuqoriga ketadi (-2).
      */
-    roundOrder?: "signed" | "abs"
+    roundOrder?: "abs" | "signed"
     /** Minus belgisi qaysi qiymatga qarab qo'yiladi: "rounded" (standart; -0.4 -> "0") yoki "raw" (-0.4 -> "-0"). */
     signOn?: "rounded" | "raw"
     /** NaN/Infinity: "zero" — 0 deb olinadi; "raw" (standart) — "NaN"/"Infinity" matni (eski toString xatti-harakati). */
@@ -34,7 +35,7 @@ export function formatGrouped(value: number, o: GroupedOptions = {}): string {
         pad = false,
         minus = "-",
         sep = " ",
-        roundOrder = "signed",
+        roundOrder = "abs",
         signOn = "rounded",
         nonFinite = "raw",
     } = o
@@ -44,7 +45,8 @@ export function formatGrouped(value: number, o: GroupedOptions = {}): string {
     let neg: boolean
     if (roundOrder === "abs") {
         mag = Math.round(Math.abs(x) * f) / f
-        neg = x < 0
+        // "rounded": yaxlitlangach 0 bo'lsa minus yo'q (-0.4 -> "0"); "raw": xom qiymatga qarab (-0.4 -> "-0")
+        neg = signOn === "raw" ? x < 0 : x < 0 && mag !== 0
     } else {
         const r = Math.round(x * f) / f
         mag = Math.abs(r)
@@ -58,15 +60,20 @@ export function formatGrouped(value: number, o: GroupedOptions = {}): string {
     return (neg ? minus : "") + groupDigits(int, sep) + tail
 }
 
-// Math.round(v * 10^d) / 10^d (round3 nusxalari)
-export const roundTo = (value: number, decimals: number) => {
+// Pul yaxlitlash (G-78, backend ROUND_HALF_UP): 0,5 moduli bo'yicha oshadi (-2.5 -> -3).
+// Math.round(-2.5) = -2 edi; bu yerda Math.sign * Math.round(|v|). Manfiy nol (-0) qaytmaydi.
+export const roundMoney = (value: number, decimals = 0) => {
     const f = 10 ** decimals
-    return Math.round(value * f) / f
+    const r = Math.round(Math.abs(value) * f) / f
+    return value < 0 && r !== 0 ? -r : r
 }
 
-// Intl (uz-UZ) — butun so'm; "-0" kabi Intl xatti-harakati o'zgarmaydi.
+// round3 nusxalari (pul, 3 xona): roundMoney(v, d)
+export const roundTo = (value: number, decimals: number) => roundMoney(value, decimals)
+
+// Intl (uz-UZ) — butun so'm; "-0" kabi Intl xatti-harakati o'zgarmaydi. Yarimlik moduli bo'yicha (G-78).
 const uzInt = new Intl.NumberFormat("uz-UZ")
-export const formatIntUz = (value: number) => uzInt.format(Math.round(value))
+export const formatIntUz = (value: number) => uzInt.format(value < 0 ? -Math.round(-value) : Math.round(value))
 
 // ru-RU toLocaleString, NBSP -> oddiy probel (km va USD nusxalari).
 export const formatIntRu = (value: number) =>

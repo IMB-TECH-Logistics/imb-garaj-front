@@ -1,4 +1,5 @@
 import { format, parseISO } from "date-fns"
+import { roundMoney } from "@/lib/number-format"
 
 export const fmtDate = (value?: string | null) =>
     value ? format(parseISO(value), "dd/MM/yyyy") : "—"
@@ -14,10 +15,10 @@ export const toNumber = (value: string | number | null | undefined) => {
 }
 
 const toCents = (value: string | number | null | undefined) =>
-    BigInt(Math.round(toNumber(value) * 100))
+    BigInt(roundMoney(toNumber(value) * 100))
 
 // Backend bilan bir xil (ReceiptService.create): qator summasi = miqdor × narx,
-// Decimal.quantize(0.01) — ROUND_HALF_EVEN. Natija tiyinda (BigInt, aniq).
+// Decimal.quantize(0.01) — ROUND_HALF_UP (G-78). Natija tiyinda (BigInt, aniq).
 export const lineAmountCents = (
     quantity: string | number | null | undefined,
     unitPrice: string | number | null | undefined,
@@ -27,7 +28,7 @@ export const lineAmountCents = (
     const abs = raw * sign
     const q = abs / 100n
     const r = abs % 100n
-    const rounded = r > 50n || (r === 50n && q % 2n === 1n) ? q + 1n : q
+    const rounded = r >= 50n ? q + 1n : q
     return rounded * sign
 }
 

@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import PendingAdvances from "./pending-advances"
 import SplitPreview from "./split-preview"
-import { formatGrouped } from "@/lib/number-format"
+import { formatGrouped, roundMoney } from "@/lib/number-format"
 
 type Expense = { id: number; amount: number; category: number | null; category_name: string | null; comment: string | null; date: string }
 
@@ -91,7 +91,7 @@ const ORDER_STATUS: Record<number, string> = { [-1]: "status.draft", 0: "trips.s
 const COMPACT = "min-w-0"
 const money = (v: number) => formatGrouped(v, { minus: "−", signOn: "raw" })
 // Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
-const minus = (v: number) => (Math.round(v) === 0 ? "0" : `−${money(v)}`)
+const minus = (v: number) => (roundMoney(v) === 0 ? "0" : `−${money(v)}`)
 
 const errorText = (e: any) => {
     const d = e?.response?.data
@@ -191,9 +191,9 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     const [settleRaw, setSettleRaw] = useState<string | null>(null)
     const settleParsed = settleRaw === null ? null : parseWholeAmount(settleRaw)
     const settleBad = !!settleParsed && !settleParsed.ok && settleParsed.reason !== "empty"
-    useEffect(() => { setSettle(Math.abs(Math.round(net))); setSettleRaw(null) }, [net])
-    const settleNow = net > 0 ? Math.min(Number(settle) || 0, Math.round(net)) : Math.abs(Math.round(net))
-    const carryOut = Math.abs(Math.round(net)) - settleNow
+    useEffect(() => { setSettle(Math.abs(roundMoney(net))); setSettleRaw(null) }, [net])
+    const settleNow = net > 0 ? Math.min(Number(settle) || 0, roundMoney(net)) : Math.abs(roundMoney(net))
+    const carryOut = Math.abs(roundMoney(net)) - settleNow
     const carryIn = Number(preview?.carry_in ?? 0)
     const carryAvans = carryIn > 0 ? carryIn : 0
     const carrySrc = preview?.carry_from?.find((c) => Number(c.amount) > 0)
@@ -427,7 +427,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                 />
             </Accordion>
 
-            {Math.round(net) > 0 && (
+            {roundMoney(net) > 0 && (
                 <section className="rounded-lg border bg-muted/20 p-4 flex flex-col gap-2">
                     <label className="flex flex-col gap-1.5 text-sm font-medium">
                         {t("trips.kclose.settle_take")}
@@ -439,7 +439,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                             aria-invalid={settleBad}
                             onBlur={() => { if (settleParsed?.ok) setSettleRaw(null) }}
                             onChange={(e) => {
-                                const max = Math.abs(Math.round(net))
+                                const max = Math.abs(roundMoney(net))
                                 const raw = sanitizeAmountDraft(e.target.value)
                                 const r = parseWholeAmount(raw)
                                 if (!r.ok && r.reason === "empty") { setSettleRaw(""); return setSettle("") }

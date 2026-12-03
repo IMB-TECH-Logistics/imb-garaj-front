@@ -15,6 +15,7 @@ import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { format } from "date-fns"
 import { ArrowLeft } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { roundMoney } from "@/lib/number-format"
 import { formatQuantity } from "./cashflow-cols"
 import type { FuelType } from "./cols"
 import { FuelBadge, unitOf, VEHICLE_FUEL } from "./vehicle-fuel"
@@ -157,7 +158,7 @@ const VehicleFuelDetailPage = () => {
                                             :   "—"}
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums whitespace-nowrap">
-                                            {f.price ? formatMoney(Math.round(Number(f.price))) : "—"}
+                                            {f.price ? formatMoney(roundMoney(Number(f.price))) : "—"}
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums whitespace-nowrap font-medium">
                                             {formatMoney(Number(f.amount))}

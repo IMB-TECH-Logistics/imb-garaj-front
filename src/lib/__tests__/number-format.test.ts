@@ -27,7 +27,8 @@ describe("formatGrouped", () => {
     })
     it("roundOrder abs: yarimlik moduli bo'yicha", () => {
         expect(formatGrouped(-2.5, { roundOrder: "abs" })).toBe("-3")
-        expect(formatGrouped(-2.5)).toBe("-2")
+        expect(formatGrouped(-2.5)).toBe("-3") // G-78: standart endi abs (backend HALF_UP)
+        expect(formatGrouped(-2.5, { roundOrder: "signed" })).toBe("-2") // eski rejim qoldi
     })
     it("NaN/Infinity", () => {
         expect(formatGrouped(NaN, { nonFinite: "zero" })).toBe("0")
