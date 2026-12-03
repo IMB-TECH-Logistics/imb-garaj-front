@@ -1,0 +1,194 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > asosiy holat: snapshot + hook/API tartibi 1`] = `"<div class="space-y-4 pb-6"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 hover:bg-accent hover:text-accent-foreground text-muted-foreground h-10 w-10 shrink-0" >  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><div><h1 class="text-xl font-semibold leading-tight">AZS-1</h1><span class="text-sm text-muted-foreground inline-flex items-center gap-1.5 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Toshkent</span></div></div><div class="flex items-center gap-2 ml-auto flex-wrap justify-end"><div class="w-64 shrink-0"><i data-range="from_date|to_date"></i></div><div data-select="topups"><button data-pick="true"></button><div><i></i></div><ul><li data-item="all">status.all</li><li data-item="topups">settings.expenses.flow_income</li><li data-item="expenses">settings.petrol.expense</li></ul></div><div class="flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 gap-1.5">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>settings.petrol.expense</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 gap-1.5">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>settings.petrol.prepayment</button></div></div></div><div data-stats="true">{"balance":1}</div><div data-table="1|false|true|{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;,&quot;page_sizes&quot;:[25,50,100,250]}"><div data-row="11"><button data-edit="true"></button><button data-del="true"></button></div><div data-row="12"><button data-edit="true"></button><button data-del="true"></button></div><span data-has-action="true"></span></div><div data-modal="petrol-top-up|settings.petrol.prepayment|max-w-md"><i data-topup="5"></i></div><div data-modal="petrol-expense|settings.petrol.expense|max-w-md"><i data-expense="5"></i></div><div data-modal="petrol-cash-flow-edit|settings.petrol.edit_prepayment|max-w-md"><i data-edit-modal="true"></i></div><i data-delete="petrol-stations/cash-flows|undefined|petrol-cash-flow-delete|true"></i></div>"`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > asosiy holat: snapshot + hook/API tartibi 2`] = `
+{
+  "gets": [
+    [
+      "petrol-stations/5",
+      {
+        "enabled": true,
+        "options": {
+          "retry": false,
+        },
+      },
+    ],
+    [
+      "petrol-stations/5/stats",
+      {
+        "enabled": true,
+        "params": {
+          "from_date": "2026-11-01",
+          "to_date": "2026-11-30",
+        },
+      },
+    ],
+    [
+      "petrol-stations/5/cash-flows",
+      {
+        "enabled": true,
+        "params": {
+          "action": 1,
+          "from_date": "2026-11-01",
+          "page": 2,
+          "page_size": 50,
+          "search": "q",
+          "to_date": "2026-11-30",
+        },
+      },
+    ],
+  ],
+  "order": [
+    "useNavigate",
+    "useQueryClient",
+    "useParams",
+    "useSearch",
+    "useHasAction:settings_petrol_stations_control",
+    "useGet",
+    "useGet",
+    "useGet",
+    "useModal:petrol-top-up",
+    "useModal:petrol-expense",
+    "useEditCashFlowStore",
+    "useModal:petrol-cash-flow-delete",
+    "useStationCashFlowColumns",
+  ],
+}
+`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > handlerlar: orqaga, tab, qo'shish, tahrirlash, o'chirish 1`] = `"<div class="space-y-4 pb-6"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 hover:bg-accent hover:text-accent-foreground text-muted-foreground h-10 w-10 shrink-0" >  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><div><h1 class="text-xl font-semibold leading-tight">AZS-1</h1><span class="text-sm text-muted-foreground inline-flex items-center gap-1.5 mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Toshkent</span></div></div><div class="flex items-center gap-2 ml-auto flex-wrap justify-end"><div class="w-64 shrink-0"><i data-range="from_date|to_date"></i></div><div data-select="all"><button data-pick="true"></button><div><i></i></div><ul><li data-item="all">status.all</li><li data-item="topups">settings.expenses.flow_income</li><li data-item="expenses">settings.petrol.expense</li></ul></div><div class="flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 gap-1.5">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>settings.petrol.expense</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 gap-1.5">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>settings.petrol.prepayment</button></div></div></div><div data-stats="true">{"balance":1}</div><div data-table="1|false|true|{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;,&quot;page_sizes&quot;:[25,50,100,250]}"><div data-row="11"><button data-edit="true"></button><button data-del="true"></button></div><div data-row="12"><button data-edit="true"></button><button data-del="true"></button></div><span data-has-action="true"></span></div><div data-modal="petrol-top-up|settings.petrol.prepayment|max-w-md"><i data-topup="5"></i></div><div data-modal="petrol-expense|settings.petrol.expense|max-w-md"><i data-expense="5"></i></div><div data-modal="petrol-cash-flow-edit|settings.petrol.edit_prepayment|max-w-md"><i data-edit-modal="true"></i></div><i data-delete="petrol-stations/cash-flows|11/delete|petrol-cash-flow-delete|true"></i></div>"`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > huquqsiz va yuklanmoqda holati 1`] = `"<div class="space-y-4 pb-6"><div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 hover:bg-accent hover:text-accent-foreground text-muted-foreground h-10 w-10 shrink-0" >  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><div><h1 class="text-xl font-semibold leading-tight">settings.petrol.station</h1></div></div><div class="flex items-center gap-2 ml-auto flex-wrap justify-end"><div class="w-64 shrink-0"><i data-range="from_date|to_date"></i></div><div data-select="all"><button data-pick="true"></button><div><i></i></div><ul><li data-item="all">status.all</li><li data-item="topups">settings.expenses.flow_income</li><li data-item="expenses">settings.petrol.expense</li></ul></div></div></div><div data-stats="true"></div><div data-table="1|true|true|{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;,&quot;page_sizes&quot;:[25,50,100,250]}"><span data-has-action="false"></span></div><div data-modal="petrol-top-up|settings.petrol.prepayment|max-w-md"><i data-topup="5"></i></div><div data-modal="petrol-expense|settings.petrol.expense|max-w-md"><i data-expense="5"></i></div><div data-modal="petrol-cash-flow-edit|settings.petrol.edit_prepayment|max-w-md"><i data-edit-modal="true"></i></div><i data-delete="petrol-stations/cash-flows|undefined|petrol-cash-flow-delete|true"></i></div>"`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > huquqsiz va yuklanmoqda holati 2`] = `
+{
+  "gets": [
+    [
+      "petrol-stations/5",
+      {
+        "enabled": true,
+        "options": {
+          "retry": false,
+        },
+      },
+    ],
+    [
+      "petrol-stations/5/stats",
+      {
+        "enabled": false,
+        "params": {
+          "from_date": undefined,
+          "to_date": undefined,
+        },
+      },
+    ],
+    [
+      "petrol-stations/5/cash-flows",
+      {
+        "enabled": false,
+        "params": {
+          "action": null,
+          "from_date": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+          "to_date": undefined,
+        },
+      },
+    ],
+  ],
+  "order": [
+    "useNavigate",
+    "useQueryClient",
+    "useParams",
+    "useSearch",
+    "useHasAction:settings_petrol_stations_control",
+    "useGet",
+    "useGet",
+    "useGet",
+    "useModal:petrol-top-up",
+    "useModal:petrol-expense",
+    "useEditCashFlowStore",
+    "useModal:petrol-cash-flow-delete",
+    "useStationCashFlowColumns",
+  ],
+}
+`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > topilmadi: 404 va id yo'q 1`] = `"<div class="space-y-4 pb-6"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 hover:bg-accent hover:text-accent-foreground text-muted-foreground h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>settings.petrol.back_to_list</button><h1 class="text-xl font-semibold">page.petrol_not_found</h1><i data-empty="h-[50vh]"></i></div>"`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > topilmadi: 404 va id yo'q 2`] = `
+[
+  "useNavigate",
+  "useQueryClient",
+  "useParams",
+  "useSearch",
+  "useHasAction:settings_petrol_stations_control",
+  "useGet",
+  "useGet",
+  "useGet",
+  "useModal:petrol-top-up",
+  "useModal:petrol-expense",
+  "useEditCashFlowStore",
+  "useModal:petrol-cash-flow-delete",
+  "useStationCashFlowColumns",
+]
+`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > topilmadi: 404 va id yo'q 3`] = `"<div class="space-y-4 pb-6"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 hover:bg-accent hover:text-accent-foreground text-muted-foreground h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>settings.petrol.back_to_list</button><h1 class="text-xl font-semibold">page.petrol_not_found</h1><i data-empty="h-[50vh]"></i></div>"`;
+
+exports[`PetrolStationDetail (CLEAN-44 H19) > topilmadi: 404 va id yo'q 4`] = `
+{
+  "gets": [
+    [
+      "petrol-stations/0",
+      {
+        "enabled": false,
+        "options": {
+          "retry": false,
+        },
+      },
+    ],
+    [
+      "petrol-stations/0/stats",
+      {
+        "enabled": true,
+        "params": {
+          "from_date": undefined,
+          "to_date": undefined,
+        },
+      },
+    ],
+    [
+      "petrol-stations/0/cash-flows",
+      {
+        "enabled": true,
+        "params": {
+          "action": null,
+          "from_date": undefined,
+          "page": undefined,
+          "page_size": undefined,
+          "search": undefined,
+          "to_date": undefined,
+        },
+      },
+    ],
+  ],
+  "order": [
+    "useNavigate",
+    "useQueryClient",
+    "useParams",
+    "useSearch",
+    "useHasAction:settings_petrol_stations_control",
+    "useGet",
+    "useGet",
+    "useGet",
+    "useModal:petrol-top-up",
+    "useModal:petrol-expense",
+    "useEditCashFlowStore",
+    "useModal:petrol-cash-flow-delete",
+    "useStationCashFlowColumns",
+  ],
+}
+`;
