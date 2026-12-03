@@ -1,6 +1,7 @@
 {
     "compilerOptions": {
         "strict": true,
+        "noFallthroughCasesInSwitch": true,
         "esModuleInterop": true,
         "jsx": "react-jsx",
         "target": "ESNext",
