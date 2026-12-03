@@ -35,7 +35,7 @@ export const ImportLineRow = ({ line, choice, actionOptions, stationOptions, kon
                     isIn ? "text-emerald-600" : "text-rose-600",
                 )}
             >
-                {isIn ? "+" : "−"}
+                {isIn ? "+" : "-"}
                 {formatMoney(Number(amount))}
             </td>
             <td className="px-2 py-2">

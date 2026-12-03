@@ -73,7 +73,7 @@ export const Money = ({ value, tone }: { value: string | number; tone?: "income"
         : tone === "expense" ? "text-red-600"
         : tone === "auto" ? (n >= 0 ? "text-blue-600" : "text-red-600")
         : ""
-    const sign = tone === "expense" && n > 0 ? "−" : ""
+    const sign = tone === "expense" && n > 0 ? "-" : ""
     return <span className={`font-medium tabular-nums ${color}`}>{n ? <>{sign}{formatMoney(n)}</> : value == null || value === "" ? "—" : "0"}</span>
 }
 

@@ -17,7 +17,7 @@ export type Line = {
 
 export const Amt = ({ v, strong, muted }: { v: number; strong?: boolean; muted?: boolean }) => (
     <span className={cn("tabular-nums whitespace-nowrap", strong && "font-semibold", muted && "text-muted-foreground", v < 0 && "text-destructive")}>
-        {v < 0 ? "−" : ""}
+        {v < 0 ? "-" : ""}
         {amountText(Math.abs(v))}
     </span>
 )

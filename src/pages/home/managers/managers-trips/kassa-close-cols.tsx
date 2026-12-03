@@ -7,7 +7,7 @@ import type { EmptyLegSalary, Expense, ExtraPaySalary, FlowRow, ManualSalary, Sa
 import { route } from "./kassa-close-types"
 
 export const expenseColumns = (t: TFunction): ColumnDef<Expense>[] => [
-    { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="text-red-500 font-medium whitespace-nowrap">−{formatMoney(Number(row.original.amount))}</span> },
+    { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="text-red-500 font-medium whitespace-nowrap">-{formatMoney(Number(row.original.amount))}</span> },
     { header: t("form.applies_to"), accessorKey: "category_name", cell: ({ row }) => row.original.category_name || "—" },
     { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.date)}</span> },
 ]

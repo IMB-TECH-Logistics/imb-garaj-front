@@ -30,7 +30,7 @@ export function DiffText({ diff }: { diff: number }) {
     if (!diff) return <span className="text-muted-foreground">0</span>
     return (
         <span className={cn("font-medium whitespace-nowrap", diff > 0 ? "text-green-600" : "text-red-500")}>
-            {diff > 0 ? "+" : "−"}
+            {diff > 0 ? "+" : "-"}
             {formatMoney(Math.abs(diff))}
         </span>
     )

@@ -2,7 +2,7 @@ import type { ErrorLike } from "@/lib/api-error"
 import { useGet } from "@/hooks/useGet"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
-import { formatGrouped, groupDigits, roundMoney } from "@/lib/number-format"
+import { formatGrouped, formatUsdCents } from "@/lib/number-format"
 
 export const KONTRAGENT = "kontragent"
 export const KONTRAGENT_SUMMARY = "kontragent/summary"
@@ -81,13 +81,7 @@ export const amountText = (v: number | string) => formatGrouped(num(v))
 export const som = (v: number | string) => `${amountText(v)} so'm`
 
 // Dollar tiyin bilan: $12 345,60 ($ 12 346 emas); butun bo'lsa tiyinsiz (GARAJ-02-BIZ-165)
-export const usd = (v: number | string) => {
-    const cents = roundMoney(num(v) * 100)
-    const abs = Math.abs(cents)
-    const whole = groupDigits(Math.floor(abs / 100).toString())
-    const frac = abs % 100
-    return `${cents < 0 ? "−" : ""}$ ${whole}${frac ? `,${String(frac).padStart(2, "0")}` : ""}`
-}
+export const usd = (v: number | string) => formatUsdCents(num(v))
 
 export const TYPE_STYLE: Record<ContragentType, string> = {
     investor: "bg-blue-500/10 text-blue-700 border-blue-500/30",

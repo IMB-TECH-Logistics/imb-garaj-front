@@ -12,7 +12,7 @@ const DEC_RE = /^([+-])?(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+))?$/
 export function moneyPayload(value: unknown): string | number {
     if (typeof value === "number") return Number.isFinite(value) ? decimalText(String(value)) ?? value : value
     if (value === null || value === undefined) return Number(value)
-    const text = String(value).replace(/[\s ]/g, "")
+    const text = String(value).replace(/[\s\u00a0]/g, "")
     if (text === "") return "0"
     return decimalText(text) ?? Number(value)
 }

@@ -15,7 +15,7 @@ export const trigger = "-mx-3 px-3 gap-2 rounded-md py-2.5 text-sm font-normal h
 export const line = (label: ReactNode, value: string) => (
         <span className="flex flex-1 items-center justify-between gap-3 text-left">
             <span className="flex items-center gap-1.5">{label}</span>
-            <span className={cn("tabular-nums whitespace-nowrap", value.startsWith("+") && "text-green-600", value.startsWith("−") && "text-destructive")}>{value}</span>
+            <span className={cn("tabular-nums whitespace-nowrap", value.startsWith("+") && "text-green-600", value.startsWith("-") && "text-destructive")}>{value}</span>
         </span>
 )
 

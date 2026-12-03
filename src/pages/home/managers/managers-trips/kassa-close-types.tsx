@@ -67,9 +67,9 @@ export const SALARY_MODAL = "kassa-close-salary-edit"
 export const ORDER_STATUS: Record<number, string> = { [-1]: "status.draft", 0: "trips.status.pending", 1: "trips.status.started", 5: "trips.status.loading", 6: "trips.status.on_road", 7: "trips.status.unloading", 2: "trips.status.finished", 3: "trips.status.cancelled", 4: "trips.status.archived" }
 
 export const COMPACT = "min-w-0"
-export const money = (v: number) => formatGrouped(v, { minus: "−", signOn: "raw" })
+export const money = (v: number) => formatGrouped(v, { signOn: "raw" })
 // Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
-export const minus = (v: number) => (roundMoney(v) === 0 ? "0" : `−${money(v)}`)
+export const minus = (v: number) => (roundMoney(v) === 0 ? "0" : `-${money(v)}`)
 
 export const errorText = (e: unknown) => {
     const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined

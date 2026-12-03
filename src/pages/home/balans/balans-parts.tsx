@@ -49,7 +49,7 @@ export const M = ({ v, strong }: { v: Money; strong?: boolean }) =>
                 num(v) < 0 && "text-destructive",
             )}
         >
-            {num(v) < 0 ? "−" : ""}
+            {num(v) < 0 ? "-" : ""}
             {amountText(Math.abs(num(v)))}
         </span>
     )

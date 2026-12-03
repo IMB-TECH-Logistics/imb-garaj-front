@@ -199,7 +199,7 @@ const BankRequestsTab = () => {
                             row.original.direction === "kirim" ? "text-emerald-600" : "text-rose-600",
                         )}
                     >
-                        {row.original.direction === "kirim" ? "+" : "−"}
+                        {row.original.direction === "kirim" ? "+" : "-"}
                         {formatMoney(Number(row.original.amount))}
                     </span>
                 ),

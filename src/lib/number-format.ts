@@ -5,6 +5,10 @@
 
 // 1 234 567 — faqat raqamlar qatori uchun (butun qism yoki "-1234"/"1234.5" kabi
 // satrlar ham: regex eski nusxalar bilan bir xil, kasr qismi ham guruhlanadi).
+// Loyihadagi yagona minus belgisi (oddiy chiziqcha, U+002D): formatlovchilar ham, "+"/"-" belgi
+// juftliklari ham shuni ishlatadi. Avval kassa/kontragent sahifalarida "−" (U+2212) aralash edi.
+export const MINUS = "-"
+
 export const groupDigits = (digits: string, sep = " ") =>
     digits.replace(/\B(?=(\d{3})+(?!\d))/g, sep)
 
@@ -13,7 +17,7 @@ export interface GroupedOptions {
     decimals?: number
     /** Kasr: true — doim `decimals` xonagacha to'ldiriladi ("1.50"); false — keraksiz nollar tashlanadi. Faqat kasr bo'lsa. */
     pad?: boolean
-    /** Minus belgisi: "-" (standart) yoki "−" (U+2212). */
+    /** Minus belgisi. Standart MINUS ("-"): butun loyiha bitta belgi ishlatadi (CLEAN-151). */
     minus?: string
     /** Mingliklar ajratgichi. Standart oddiy probel. */
     sep?: string
@@ -33,7 +37,7 @@ export function formatGrouped(value: number, o: GroupedOptions = {}): string {
     const {
         decimals = 0,
         pad = false,
-        minus = "-",
+        minus = MINUS,
         sep = " ",
         roundOrder = "abs",
         signOn = "rounded",
@@ -82,6 +86,17 @@ export const formatIntRu = (value: number) =>
 // Pul (USD) uchun ru-RU: yarimlik moduli bo'yicha (G-78); "-0" xulqi formatIntRu bilan bir xil.
 export const formatMoneyIntRu = (value: number) =>
     (value < 0 ? -Math.round(-value) : Math.round(value)).toLocaleString("ru-RU").replace(/\u00a0/g, " ")
+
+// USD (CLEAN-151): ikki ko'rinish bitta joyda. Matni ataylab farq qiladi (tiyinli "$ 1 234,50" —
+// kontragent hisobi; butun "$1 235" — ijara/hisobot), minus esa ikkalasida MINUS.
+export function formatUsdCents(value: number): string {
+    const cents = roundMoney(value * 100)
+    const abs = Math.abs(cents)
+    const whole = groupDigits(Math.floor(abs / 100).toString())
+    const frac = abs % 100
+    return `${cents < 0 ? MINUS : ""}$ ${whole}${frac ? `,${String(frac).padStart(2, "0")}` : ""}`
+}
+export const formatUsdInt = (value: number) => `$${formatMoneyIntRu(value)}`
 
 export interface CompactTier {
     /** Shu chegaradan (kiritilgan) boshlanadi */

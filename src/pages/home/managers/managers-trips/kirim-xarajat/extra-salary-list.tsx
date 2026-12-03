@@ -30,7 +30,7 @@ export function ExtraSalaryList({
                         <div className="flex flex-col divide-y rounded-md border">
                             {rows.map((r) => (
                                 <div key={r.key} className="flex items-center gap-3 px-3 py-2 text-sm">
-                                    <span className="whitespace-nowrap font-medium text-red-500 tabular-nums">−{formatMoney(r.amount)}</span>
+                                    <span className="whitespace-nowrap font-medium text-red-500 tabular-nums">-{formatMoney(r.amount)}</span>
                                     <span className="flex-1">{r.route}</span>
                                     {r.comment && <span className="text-muted-foreground">{r.comment}</span>}
                                     <span className="whitespace-nowrap text-muted-foreground">{r.date ? String(r.date).slice(0, 10) : "—"}</span>

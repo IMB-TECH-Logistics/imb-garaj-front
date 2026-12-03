@@ -65,7 +65,7 @@ function EntryList({
             <div className="pl-4 pr-12 pt-3 pb-[17px] shrink-0 border-b flex flex-wrap items-center gap-x-3">
                 <h3 className="text-xs font-semibold">{isIncome ? t("fin.debtor.owed_to_us") : t("fin.debtor.we_owe")}</h3>
                 <span className={cn("text-xs font-semibold", isIncome ? "text-emerald-500" : "text-red-500")}>
-                    {isIncome ? "+" : "−"}{fmt(total)}
+                    {isIncome ? "+" : "-"}{fmt(total)}
                 </span>
             </div>
             <div className="flex-1 overflow-y-auto">
@@ -90,7 +90,7 @@ function EntryList({
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-medium truncate">{e.name}</span>
                                 <span className={cn("text-xs font-semibold shrink-0", isIncome ? "text-emerald-500" : "text-red-500")}>
-                                    {isIncome ? "+" : "−"}{fmt(e.amount)}
+                                    {isIncome ? "+" : "-"}{fmt(e.amount)}
                                 </span>
                             </div>
                             <div className="flex items-center justify-between mt-0.5">

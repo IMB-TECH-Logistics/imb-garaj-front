@@ -92,7 +92,7 @@ export const LedgerTable = ({
                             : "text-green-600",
                         )}
                     >
-                        {row.original.dir === "in" ? "+" : "−"} {amountText(row.original.amount)}
+                        {row.original.dir === "in" ? "+" : "-"} {amountText(row.original.amount)}
                     </span>
                 ),
             },

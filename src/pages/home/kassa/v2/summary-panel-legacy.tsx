@@ -119,7 +119,7 @@ export const LegacySummaryPanel = ({ sm, ov, drivers, from_date, view, driver, l
                                     <div className="pl-6 mt-0.5 space-y-0.5 text-xs text-muted-foreground">
                                         <div className="flex justify-between gap-3">
                                             <span>{t("fin.kv2.unconfirmed_expense")}</span>
-                                            <span className="tabular-nums text-destructive">−{formatMoney(n(d.unconfirmed_salary))}</span>
+                                            <span className="tabular-nums text-destructive">-{formatMoney(n(d.unconfirmed_salary))}</span>
                                         </div>
                                         <div className="flex justify-between gap-3">
                                             <span>{t("fin.kv2.unconfirmed_left")}</span>

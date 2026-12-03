@@ -185,7 +185,7 @@ const FinanceStatisticMain = () => {
                         </CardHeader>
                         <CardContent>
                             <div className="text-xl font-bold tabular-nums">
-                                {isError ? "—" : <>{"signed" in c && c.signed && c.value > 0 ? "+" : ""}{"expense" in c && c.expense && c.value > 0 ? "−" : ""}{formatMoney(c.value)} {t("page.som")}</>}
+                                {isError ? "—" : <>{"signed" in c && c.signed && c.value > 0 ? "+" : ""}{"expense" in c && c.expense && c.value > 0 ? "-" : ""}{formatMoney(c.value)} {t("page.som")}</>}
                             </div>
                             {"hint" in c && c.hint && <p className="mt-1 text-xs opacity-75">{c.hint}</p>}
                         </CardContent>

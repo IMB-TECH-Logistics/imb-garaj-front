@@ -9,11 +9,11 @@ describe("moneyPayload (CLEAN-41): float xatosiz qiymatlarda eski Number() bilan
     const safe = [
         "0", "1", "1500", "1500000", "999999999", "1000000000", "1500.5", "0.5", "0.1", "0.2", "0.3", "1234.56", "100.25",
         "12.5", "0.01", "007", "007.50", "1500.50", "1500.0", "00", "-0", "-5", "-1500.25", "+5", ".5", "5.", "1e3", "1E+3", "2.5e-3",
-        "", "  ", "1 500 000", "1500 000", "123456789012345", 1500, 0.1, 1500.55, -3.5, 0, -0,
+        "", "  ", "1 500 000", "1500\u00a0000", "123456789012345", 1500, 0.1, 1500.55, -3.5, 0, -0,
     ]
     it.each(safe)("%s", (x) => {
         // JSON.stringify(Number("")) = "0"; "1 500 000" Number() NaN edi -> null; yangi: probel olib tashlanadi (FormNumberInput hech qachon probel bermaydi)
-        const s = typeof x === "string" ? x.replace(/[\s ]/g, "") : x
+        const s = typeof x === "string" ? x.replace(/[\s\u00a0]/g, "") : x
         expect(newText(x)).toBe(oldText(s))
     })
 
