@@ -26,6 +26,7 @@ export const ReceiptLineCard = ({ index, form, products, onRemove }: CardProps) 
         if (product?.is_serialized && !line?.lot && line?.quantity !== "1") {
             setValue(`lines.${index}.quantity`, "1")
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- narx/miqdor faqat mahsulot tanlanganda to'ldiriladi; line/qiymatlar qo'shilsa foydalanuvchi kiritganini qayta yozadi
     }, [product?.id])
 
     const used = !!line?.used

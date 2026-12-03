@@ -62,6 +62,7 @@ export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx |
                 kind: editing.category ? "office" : editing.vehicles?.length ? "vehicle" : "",
             }
             : blank)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- blank har renderda yangi obyekt: qo'shilsa form.reset har renderda yuradi va kiritilgan qiymat o'chadi
     }, [isOpen, editing])
     return (
         <>
@@ -150,6 +151,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
                 }
             :   empty,
         )
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- empty har renderda yangi obyekt: qo'shilsa form.reset har renderda yuradi va kiritilgan qiymat o'chadi
     }, [isOpen, editing])
     useEffect(() => {
         if (incomeType !== "investor" && form.getValues("source")) form.setValue("source", "")

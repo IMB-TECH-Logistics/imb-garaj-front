@@ -51,6 +51,7 @@ const FinanceReportDetail = ({ id }: { id: number }) => {
     const [feeUsd, setFeeUsd] = useState("")
     useEffect(
         () => setFeeUsd(r ? String(num(r.management_fee_usd)) : ""),
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- boshqaruv haqi maydoni faqat serverdagi qiymat o'zgarganda yangilanadi; r obyekti qo'shilsa har so'rov yangilanishida foydalanuvchi kiritgan USD qiymati o'chadi
         [r?.management_fee_usd],
     )
 
@@ -59,6 +60,7 @@ const FinanceReportDetail = ({ id }: { id: number }) => {
     })
     useEffect(() => {
         if (r) form.reset({ comment: r.comment })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- izoh formasi hisobot id/updated o'zgarganda to'ldiriladi; r obyekti qo'shilsa har so'rov yangilanishida kiritilgan izoh o'chadi
     }, [r?.id, r?.updated])
 
     const { mutate: save, isPending: saving } = usePatch({

@@ -128,6 +128,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
             salaries: Object.entries(salaries).map(([order, value]) => ({ order: Number(order), amount: Number(value) || 0 })),
             expenses: [],
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onChange ota-komponentning har renderda yangi funksiyasi; qo'shilsa ota setState -> qayta render -> onChange sikli
     }, [preview, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries])
 
     const { mutate: patch, isPending: saving } = usePatch({ meta: { skipGlobalError: true } })
@@ -135,10 +136,11 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     useEffect(() => {
         if (edit.isOpen && selected)
             form.reset({ amount: Number(selected.amount), category: selected.category ? String(selected.category) : "", comment: selected.comment ?? "" })
-    }, [edit.isOpen, selected])
+    }, [edit.isOpen, selected, form])
     const salaryForm = useForm<{ amount: number | "" }>({ defaultValues: { amount: "" } })
     useEffect(() => {
         if (salaryModal.isOpen && salaryRow) salaryForm.reset({ amount: salaries[salaryRow.order] ?? 0 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma modal ochilganda/qator almashganda to'ldiriladi; salaries qo'shilsa ochiq modaldagi kiritilgan summa qayta yoziladi
     }, [salaryModal.isOpen, salaryRow])
 
     const expenseCols = useMemo<ColumnDef<Expense>[]>(() => expenseColumns(t), [t])

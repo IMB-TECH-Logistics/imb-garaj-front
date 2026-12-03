@@ -108,6 +108,7 @@ export default function ExpenseDialog({ tripId, totalExpense, open, onClose }: E
             const { [PAGE_PARAM]: _p, ...rest } = search
             navigate({ search: looseSearch(rest), replace: true })
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dialog ochilganda sahifa parametri bir marta tozalanadi; search qo'shilsa dialog ichidagi sahifalash (page param) darhol o'chiriladi
     }, [tripId, open])
 
     const { data, isLoading } = useGet<ListResponse<ExpenseRow>>(

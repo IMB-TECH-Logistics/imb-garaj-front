@@ -11,7 +11,7 @@ import { formatMoney } from "@/lib/format-money"
 import { useVstFinance } from "@/hooks/use-vst-finance"
 import { ColumnDef } from "@tanstack/react-table"
 import { Download, X } from "lucide-react"
-import { ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import {
@@ -117,10 +117,11 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     const excelModal = useModal(EXCEL_MODAL)
     const detailModal = useModal(DETAIL_MODAL)
     const [detail, setDetail] = useState<KassaRow | null>(null)
-    const openDetail = (r: KassaRow) => {
+    const openDetailModal = detailModal.openModal
+    const openDetail = useCallback((r: KassaRow) => {
         setDetail(r)
-        detailModal.openModal()
-    }
+        openDetailModal()
+    }, [openDetailModal])
 
     const columns = useMemo<ColumnDef<KassaRow>[]>(
         () => [
@@ -187,7 +188,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                 ] as ColumnDef<KassaRow>[])
             :   []),
         ],
-        [t, vst, filtered],
+        [t, vst, filtered, openDetail],
     )
     return (
         <DataTable

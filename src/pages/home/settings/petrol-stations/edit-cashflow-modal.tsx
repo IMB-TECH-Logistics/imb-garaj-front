@@ -60,6 +60,7 @@ const EditCashFlowModal = () => {
             quantity: current.liters ?? "",
             comment: current.comment ?? "",
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma faqat yozuv id si o'zgarganda to'ldiriladi; current maydonlari qo'shilsa so'rov yangilanishida kiritilgan qiymat o'chadi
     }, [current?.id, reset])
 
     const { mutate, isPending } = usePatch({

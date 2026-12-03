@@ -9,7 +9,7 @@ import {
     VEHICLES,
 } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { toast } from "sonner"
 import i18n from "@/i18n/i18n"
@@ -200,9 +200,9 @@ export const useMonitoringData = ({ historical, dimension, filters, mode, truckS
                 : cargoItems,
         [cargoItems, mapBounds],
     )
-    const selectTracker = (imei: string | null) => {
+    const selectTracker = useCallback((imei: string | null) => {
         setTrackerImei(imei)
-    }
+    }, [setTrackerImei])
     return {
         gpsLive,
         drivers,

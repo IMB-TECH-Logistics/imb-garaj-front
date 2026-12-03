@@ -45,11 +45,15 @@ export default function VehicleTimeline({
     const from = search.from_date ? new Date(search.from_date) : monthFrom
     const to = search.to_date ? new Date(search.to_date) : monthTo
 
+    const fromMs = from.getTime()
+    const toMs = to.getTime()
     const days = useMemo(() => {
-        if (from > to) return []
-        const all = eachDayOfInterval({ start: from, end: to })
+        const start = new Date(fromMs)
+        const end = new Date(toMs)
+        if (start > end) return []
+        const all = eachDayOfInterval({ start, end })
         return all.slice(0, 62)
-    }, [from.getTime(), to.getTime()])
+    }, [fromMs, toMs])
 
     const { data: apiSegments = [] } = useGet<ApiStatusSegment[]>(
         MONITORING_STATUS_TIMELINE,

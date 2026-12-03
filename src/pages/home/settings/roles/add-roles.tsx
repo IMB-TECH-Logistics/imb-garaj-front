@@ -37,6 +37,7 @@ const AddRolesModal = () => {
             name: currentRole?.name ?? "",
             actions: currentRole?.actions ?? [],
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma rol id/huquqlar ro'yxati o'zgarganda to'ldiriladi; currentRole.name qo'shilsa nom tahriri o'chadi
     }, [currentRole?.id, currentRole?.actions?.join(","), reset])
 
     const onSuccess = () => {

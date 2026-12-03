@@ -71,6 +71,7 @@ export const TaxReport = ({
     useEffect(() => {
         setDraft(initial())
         setFeeUsd(String(num(r.management_fee_usd)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- qoralama faqat hisobot updated o'zgarganda serverdan qayta to'ldiriladi; initial/r maydonlari qo'shilsa har renderda foydalanuvchi kiritganini o'chiradi
     }, [r.updated])
 
     const base = initial()

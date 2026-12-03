@@ -88,7 +88,7 @@ export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { i
                 ),
             },
         ],
-        [t, isKassaV2, tripId, closePreview, stationUnit, fuelUnit],
+        [t, isKassaV2, tripId, closePreview, locked, stationUnit, fuelUnit],
     )
     const zapravkaCols = useMemo<ColumnDef<FinanceRow>[]>(
         () => [

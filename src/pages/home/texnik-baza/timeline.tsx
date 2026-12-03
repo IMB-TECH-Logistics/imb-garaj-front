@@ -49,6 +49,7 @@ const Timeline = ({ id }: { id: number }) => {
         setItems((prev) =>
             page === 1 ? data.results : [...prev, ...data.results],
         )
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sahifalar data kelganda qo'shiladi; page qo'shilsa page almashishi bilan eski data qayta qo'shilib dublikat bo'ladi
     }, [data])
 
     const changeFilter = (next: Filter) => {

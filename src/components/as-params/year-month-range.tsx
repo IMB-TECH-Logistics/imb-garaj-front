@@ -10,7 +10,7 @@ export default function ParamYearMonth({ from = "from_date", to = "to_date" }: {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as Record<string, string | undefined>
-    const now = new Date()
+    const now = useMemo(() => new Date(), [])
     const fromValue = search[from]
     const toValue = search[to]
 
@@ -22,12 +22,12 @@ export default function ParamYearMonth({ from = "from_date", to = "to_date" }: {
         if (isNaN(start.getTime()) || isNaN(end.getTime())) return null
         const whole = start.getDate() === 1 && format(endOfMonth(start), "yyyy-MM-dd") === format(end, "yyyy-MM-dd")
         return whole ? { year: start.getFullYear(), month: start.getMonth() + 1 } : null
-    }, [fromValue, toValue])
+    }, [fromValue, toValue, now])
 
     const years = useMemo(() => {
         const last = now.getFullYear()
         return Array.from({ length: last - 2023 + 1 }, (_, i) => ({ value: String(last - i), label: String(last - i) }))
-    }, [])
+    }, [now])
     const months = useMemo(
         () => Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: t(`fleet.months.m${pad(i + 1)}`) })),
         [t],

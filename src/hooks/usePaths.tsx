@@ -13,7 +13,7 @@ export const usePaths = () => {
     const { pathname } = useLocation()
     const { actions, data, isLoading } = useUser()
 
-    const safeActions: string[] = actions ?? []
+    const safeActions: string[] = useMemo(() => actions ?? [], [actions])
     const isSuperuser = data?.is_superuser
 
     const items = useItems()

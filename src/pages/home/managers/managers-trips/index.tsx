@@ -125,6 +125,7 @@ export default function ManagersTrips() {
             },
             replace: true,
         } as never)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ?create_trip parametri bir marta iste'mol qilinadi (createTripParam/isLoading gate); qolgan qiymatlar qo'shilsa param tozalangach modal qayta ochilishi mumkin
     }, [createTripParam, isLoading])
 
     const handleAdd = () => {

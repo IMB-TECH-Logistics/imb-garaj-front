@@ -144,7 +144,7 @@ export const OwedPart = () => {
                 ),
             },
         ]
-    }, [t, hasControl])
+    }, [t, hasControl, som, openPayment])
 
     const paymentCols = useMemo<ColumnDef<WhDebtPayment>[]>(
         () => [
@@ -177,7 +177,7 @@ export const OwedPart = () => {
                 cell: ({ row }) => <span>{row.original.comment || "—"}</span>,
             },
         ],
-        [t],
+        [t, som],
     )
 
     return (

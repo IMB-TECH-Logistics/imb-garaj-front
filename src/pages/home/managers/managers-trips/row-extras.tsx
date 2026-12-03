@@ -70,6 +70,7 @@ export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: numbe
         form.reset(editRow
             ? { amount: Number(editRow.amount), comment: editRow.comment ?? "", date: dayOf(editRow.created) }
             : { amount: "", comment: "", date: "" })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- forma modal ochilganda/qator id o'zgarganda to'ldiriladi; editRow obyekti qo'shilsa so'rov yangilanishida kiritilgan matn o'chadi
     }, [modal.isOpen, editRow?.id])
     const done = (msg: string) => {
         toast.success(msg)

@@ -81,7 +81,7 @@ const ActionForm = ({ item, action }: Props) => {
             setValue("odometer", odometer)
             suggestedOdometer.current = odometer
         }
-    }, [suggest])
+    }, [suggest, getValues, setValue])
 
     const { mutate, isPending } = usePost<ItemActionPayload, WhItemDetail>({
         onSuccess: () => {

@@ -89,6 +89,7 @@ const AddExpenseModal = ({ modalKey = "add-expense", vehicleId }: Props) => {
         if (current?.id || getValues("category")) return
         const tech = categories?.find((c) => c.code === TECH_INSPECTION_CODE)
         if (tech) setValue("category", tech.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- texnik ko'rik toifasi toifalar yuklanganda bir marta qo'yiladi; current?.id qo'shilsa tahrir/yaratish almashganda reset ustidan qayta yoziladi
     }, [categories])
 
     const categoryCode =

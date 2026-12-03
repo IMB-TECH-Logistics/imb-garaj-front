@@ -143,6 +143,7 @@ export function DataTable<TData>({
         onEdit,
         onUndo,
         onView,
+        onRedo,
         onFinished,
         rowAction,
         canUseActions,
@@ -159,6 +160,7 @@ export function DataTable<TData>({
         ) {
             setRowSelection(controlledRowSelection)
         }
+// eslint-disable-next-line react-hooks/exhaustive-deps -- controlled->ichki sinxron; rowSelection qo'shilsa foydalanuvchi tanlovi darhol controlled qiymatga qaytariladi
     }, [controlledRowSelection])
 
     const table = useReactTable({
@@ -202,16 +204,19 @@ export function DataTable<TData>({
         if (!onSelectedRowsChange) return
         const rows = table.getSelectedRowModel().rows.map((r) => r.original)
         onSelectedRowsChange(rows)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tanlov o'zgarishida bir marta xabar beriladi; onSelectedRowsChange/table qo'shilsa ota-komponent har renderida qayta chaqiriladi (takror setState)
     }, [rowSelection])
 
     React.useEffect(() => {
         table.resetRowSelection()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- faqat clearSelectionTrigger o'zgarganda tozalash; table qo'shilsa tanlov har renderda o'chadi
     }, [clearSelectionTrigger])
 
     React.useEffect(() => {
         if (onAllSelectedChange) {
             onAllSelectedChange(table.getIsAllRowsSelected())
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tanlov o'zgarishida bir marta xabar; onAllSelectedChange qo'shilsa ota-komponent har renderida qayta chaqiriladi
     }, [rowSelection])
 
     const SELECT_W = 32

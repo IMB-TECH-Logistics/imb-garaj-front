@@ -45,6 +45,7 @@ const BuxgalteriyaExcelModal = () => {
             from: search?.from_date ? new Date(search.from_date) : undefined,
             to: search?.to_date ? new Date(search.to_date) : undefined,
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- modal ochilgan paytdagi URL filtrlari nusxalanadi; search qo'shilsa ochiq modaldagi foydalanuvchi tahriri qayta yoziladi
     }, [isOpen])
 
     const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>("vehicles", {

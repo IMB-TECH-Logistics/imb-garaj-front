@@ -1,5 +1,5 @@
 import { parseDay } from "@/lib/today-iso"
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 import {
     Bar,
     Area,
@@ -87,7 +87,7 @@ export default function IncomeExpenseChart() {
         k: t("fin.units.thousand_short"),
     }
     const formatCompactT = (v: number) => formatCompact(v, units)
-    const monthName = (i: number) => t(`fin.months_short.${MONTH_KEYS[i]}`)
+    const monthName = useCallback((i: number) => t(`fin.months_short.${MONTH_KEYS[i]}`), [t])
 
     const isDaily = isMonthRange(search?.from_date, search?.to_date)
     const selectedMonth = isDaily ? parseDay(search.from_date as string).getMonth() : null
@@ -111,7 +111,7 @@ export default function IncomeExpenseChart() {
                 foyda: Number(r.foyda),
             }
         })
-    }, [raw, isDaily, t])
+    }, [raw, isDaily, monthName])
 
     const totals = useMemo(() => ({
         income: sumMoneyBy(chartData, (i) => i.tushum),

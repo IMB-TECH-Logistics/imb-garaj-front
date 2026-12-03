@@ -88,6 +88,7 @@ export type TripRow = TripOrderRow | TripLegRow | TripResidualRow | TripSummaryR
 
 export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExpense?: number | null) => void }) => {
     const { t } = useTranslation()
+    const onExpenseClick = opts?.onExpenseClick
     return useMemo<ColumnDef<TripRow>[]>(
         () => [
             {
@@ -218,7 +219,7 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                             className="font-bold text-red-500 underline cursor-pointer hover:text-primary"
                             onClick={(e) => {
                                 e.stopPropagation()
-                                opts?.onExpenseClick?.(data.trip_id, data.total_expense)
+                                onExpenseClick?.(data.trip_id, data.total_expense)
                             }}
                         >
                             {formatMoney(total)}
@@ -259,7 +260,7 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 },
             },
         ],
-        [t, opts?.onExpenseClick],
+        [t, onExpenseClick],
     )
 }
 

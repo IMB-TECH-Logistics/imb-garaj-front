@@ -6,7 +6,7 @@ import { useGet } from "@/hooks/useGet"
 import { formatMoney, formatNumber } from "@/lib/format-money"
 import { useSearch } from "@tanstack/react-router"
 import { ColumnDef } from "@tanstack/react-table"
-import { useMemo } from "react"
+import { useCallback, useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import type { OmborSearchParams, WhDebtHistoryRow, WhMyDebt } from "./types"
 import { fmtDate } from "./utils"
@@ -28,8 +28,10 @@ export const MinePart = () => {
         params: { page_size: 1 },
     })
 
-    const typeLabel = (type: WhDebtHistoryRow["type"]) =>
-        t(`wh.debt.type_${type}`)
+    const typeLabel = useCallback(
+        (type: WhDebtHistoryRow["type"]) => t(`wh.debt.type_${type}`),
+        [t],
+    )
 
     const columns = useMemo<ColumnDef<WhDebtHistoryRow>[]>(
         () => [
@@ -98,7 +100,7 @@ export const MinePart = () => {
                 cell: ({ row }) => <span>{row.original.comment || "—"}</span>,
             },
         ],
-        [t],
+        [t, som, typeLabel],
     )
 
     const creditors = overall?.creditors ?? data?.creditors ?? []

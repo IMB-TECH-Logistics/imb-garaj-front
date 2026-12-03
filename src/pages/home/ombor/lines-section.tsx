@@ -72,7 +72,7 @@ const LinesSection = forwardRef<HTMLDivElement, LinesSectionProps>(({ productId,
                 replace: true,
             })
         }
-    }, [filterKey])
+    }, [filterKey, navigate, search])
 
     const { data: catalog } = useCatalog()
     const { data: filterOptions } = useGet<WhWithdrawalFilters>(

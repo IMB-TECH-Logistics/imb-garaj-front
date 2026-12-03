@@ -35,6 +35,7 @@ export default function ThemeDataProvider({ children }: ThemeProviderProps) {
         if (!isMounted) {
             setIsMounted(true)
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount belgisi bir marta qo'yiladi; isMounted qo'shilsa effekt keraksiz ikkinchi marta yuradi (localStorage/theme qayta yoziladi)
     }, [themeColor, theme])
 
     if (!isMounted) {

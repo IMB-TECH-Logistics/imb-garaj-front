@@ -72,6 +72,7 @@ export default function LocationPicker({
     onChange,
     height = "320px",
 }: Props) {
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- boshlang'ich markaz faqat mount'da olinadi; keyingi o'zgarishlarni xarita o'zi boshqaradi
     const initial = useMemo(() => value ?? DEFAULT_CENTER, [])
     const [marker, setMarker] = useState<LatLng | null>(value ?? null)
 

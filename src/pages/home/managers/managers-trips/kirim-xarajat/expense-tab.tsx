@@ -40,6 +40,7 @@ export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { t
             onCategoryChange(first.name)
             onCategoryIdChange(first.id ?? null)
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- birinchi toifa bir marta tanlanadi; onCategoryChange/onCategoryIdChange (ota-komponent funksiyalari) qo'shilsa har renderda qayta ishlaydi
     }, [categoriesData])
 
     const { data: expensesData } = useGet<ListResponse<FinanceRow>>(

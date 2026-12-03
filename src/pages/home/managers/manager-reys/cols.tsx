@@ -225,6 +225,7 @@ export const useColumnsManagersOrders = (opts?: ColumnsOpts) => {
             },
             ]
         },
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- opts har renderda yangi obyekt; ishlatiladigan maydonlari alohida sanab o'tilgan, placeCell faqat canEditPoints/t ga bog'liq (ikkalasi bor)
         [opts?.onImageClick, opts?.onLegPay, opts?.onExtraPay, opts?.locked, opts?.vehicleId, canEditPoints, t, paymentTypesData],
     )
 }

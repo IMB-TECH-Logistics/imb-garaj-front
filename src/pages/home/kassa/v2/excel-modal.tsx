@@ -23,6 +23,7 @@ export const ExcelModal = () => {
             from: period.from_date ? new Date(period.from_date) : undefined,
             to: period.to_date ? new Date(period.to_date) : undefined,
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- modal ochilganda davr nusxalanadi; period qo'shilsa ochiq modaldagi tanlov qayta yoziladi
     }, [isOpen])
     const params = {
         from_date: range?.from ? format(range.from, "yyyy-MM-dd") : undefined,
