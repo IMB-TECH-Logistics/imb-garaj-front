@@ -1,4 +1,5 @@
 import { format } from "date-fns"
+import { formatNumberRu } from "@/lib/number-format"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -167,9 +168,7 @@ export default function TripTrackPage() {
                             />
                             <Row
                                 label={t("table.points")}
-                                value={(
-                                    polylineData?.count ?? 0
-                                ).toLocaleString()}
+                                value={formatNumberRu(polylineData?.count ?? 0, 0)}
                             />
                             <Row
                                 label={t("table.duration")}

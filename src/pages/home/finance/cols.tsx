@@ -2,7 +2,7 @@ import { formatMoney, formatMoneyText, formatNumber } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { roundTo } from "@/lib/number-format"
+import { roundMoneyUi, roundQty } from "@/lib/number-format"
 import { subMoney } from "@/lib/money-math"
 
 export interface OwnerStatistic {
@@ -35,8 +35,9 @@ export interface OwnerStatistic {
 const toNum = (v: string | number | null | undefined): number =>
     Number(v ?? 0) || 0
 
-const round3 = (v: string | number | null | undefined): number =>
-    roundTo(toNum(v), 3)
+// Pul (so'm/USD) — 3 xona (MONEY_UI_DECIMALS); km/litr — pul emas, roundQty.
+const moneyUi = (v: string | number | null | undefined): number => roundMoneyUi(toNum(v))
+const qty3 = (v: string | number | null | undefined): number => roundQty(toNum(v), 3)
 
 // Har bir mashinaning yagona `fuel` turi bor — o'lchov birligi doim shu qiymatdan
 // kelib chiqib aniqlanadi, hardcoded "litr" ishlatilmaydi.
@@ -89,7 +90,7 @@ export const useCostCols = () => {
                 cell: ({ row }) => {
                     const r = row.original
                     if (r.total_mileage == null) return <span>—</span>
-                    if (!r.mileage_gps) return <span>{round3(r.total_mileage)}</span>
+                    if (!r.mileage_gps) return <span>{qty3(r.total_mileage)}</span>
                     return (
                         <span
                             className="whitespace-nowrap"
@@ -99,7 +100,7 @@ export const useCostCols = () => {
                                 odo: formatMoneyText(r.odometer_estimate ?? 0),
                             })}
                         >
-                            ≈ {formatNumber(round3(r.total_mileage))}
+                            ≈ {formatNumber(qty3(r.total_mileage))}
                             {r.odometer_estimate != null && (
                                 <span className="block text-xs text-muted-foreground">
                                     {t("fin.cols.odometer_short", { odo: formatMoneyText(r.odometer_estimate) })}
@@ -119,7 +120,7 @@ export const useCostCols = () => {
                     return (
                         <span title={estimated ? (row.original.fuel_norm_per_100 != null ? t("fin.cols.fuel_norm_estimated", { rate: row.original.fuel_norm_per_100 }) : t("fin.cols.fuel_estimated")) : undefined}>
                             {estimated ? "≈ " : ""}
-                            {formatNumber(round3(row.original.fuel_consume))}{" "}
+                            {formatNumber(qty3(row.original.fuel_consume))}{" "}
                             {unitFor(row.original.fuel, t("fin.common.unit_liter"))}
                         </span>
                     )
@@ -147,7 +148,7 @@ export const useCostCols = () => {
                 accessorKey: "income",
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const v = round3(toNum(row.original.income))
+                    const v = moneyUi(toNum(row.original.income))
                     return <span className="text-green-600 font-medium">{v ? formatMoney(v) : "—"}</span>
                 },
             },
@@ -156,7 +157,7 @@ export const useCostCols = () => {
                 accessorKey: "expense",
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const v = round3(row.original.expense)
+                    const v = moneyUi(row.original.expense)
                     return <span className="text-red-600 font-medium">{v ? formatMoney(v) : "—"}</span>
                 },
             },
@@ -166,7 +167,7 @@ export const useCostCols = () => {
                 accessorFn: (r) => subMoney(toNum(r.income), toNum(r.expense)),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const profit = round3(subMoney(toNum(row.original.income), toNum(row.original.expense)))
+                    const profit = moneyUi(subMoney(toNum(row.original.income), toNum(row.original.expense)))
                     return <span className={`font-medium ${profit >= 0 ? "text-blue-600" : "text-red-600"}`}>{formatMoney(profit)}</span>
                 },
             },
@@ -176,7 +177,7 @@ export const useCostCols = () => {
                 accessorFn: (r) => subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense)),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const v = round3(subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)))
+                    const v = moneyUi(subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)))
                     return <span className="text-red-600 font-medium">{v ? formatMoney(v) : "—"}</span>
                 },
             },
@@ -187,7 +188,7 @@ export const useCostCols = () => {
                     subMoney(subMoney(toNum(r.income), toNum(r.expense)), subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense))),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const net = round3(
+                    const net = moneyUi(
                         subMoney(
                             subMoney(toNum(row.original.income), toNum(row.original.expense)),
                             subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)),
@@ -202,7 +203,7 @@ export const useCostCols = () => {
                 accessorFn: (r) => toNum(r.investor_expense),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const v = round3(row.original.investor_expense)
+                    const v = moneyUi(row.original.investor_expense)
                     return <span className="text-orange-600 font-medium">{v ? formatMoney(v) : "—"}</span>
                 },
             },
