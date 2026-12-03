@@ -8,7 +8,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query"
 import { Info } from "lucide-react"
 import { num } from "./api"
-import { formatIntRu } from "@/lib/number-format"
+import { formatMoneyIntRu } from "@/lib/number-format"
 
 export const VEHICLE_RENTS = "kontragent/vehicle-rents"
 export const RENT_ADD = "vehicle-rent-add"
@@ -39,7 +39,7 @@ export type RentPeriod = {
 }
 
 export const usd = (v: string | number) =>
-    `$${formatIntRu(num(v))}`
+    `$${formatMoneyIntRu(num(v))}`
 
 export const refreshKontragent = (qc: ReturnType<typeof useQueryClient>) =>
     qc.invalidateQueries({
