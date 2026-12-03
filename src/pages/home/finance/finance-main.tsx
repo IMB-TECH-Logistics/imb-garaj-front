@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DataTable } from "@/components/ui/datatable"
 import { OWNER_MAIN_STATISTIC, VEHICLES } from "@/constants/api-endpoints"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
@@ -160,7 +160,7 @@ const FinanceStatisticMain = () => {
             expense: true,
             ...(totals.trailerVehicleExpense
                 ? {
-                      hint: `${t("fin.finance_main.kind_truck")}: ${formatMoney(totals.totalVehicleExpense - totals.trailerVehicleExpense)} · ${t("fin.finance_main.kind_trailer")}: ${formatMoney(totals.trailerVehicleExpense)}`,
+                      hint: `${t("fin.finance_main.kind_truck")}: ${formatMoneyText(totals.totalVehicleExpense - totals.trailerVehicleExpense)} · ${t("fin.finance_main.kind_trailer")}: ${formatMoneyText(totals.trailerVehicleExpense)}`,
                   }
                 : {}),
         },
