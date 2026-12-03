@@ -12,6 +12,7 @@ import { useColumnsOrderPayment } from "./payments-cols"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 import type { OrderPaymentType } from '@/types/trip'
+import type { UrlSearch } from "@/lib/router-search"
 const TripDetailPayment = () => {
     const { t } = useTranslation()
     const { getData, setData } = useGlobalStore()
@@ -33,7 +34,7 @@ const orderId = Number(childId)
                 action: 1,
                 page: 1,
                 page_size: 10000,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

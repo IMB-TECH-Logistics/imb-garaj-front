@@ -41,7 +41,7 @@ const CountriesTable = () => {
                         <TableRow>
                             {columns.map(
                                 (
-                                    column: any,
+                                    column: (typeof columns)[number],
                                     index: Key | null | undefined,
                                 ) => (
                                     <TableHead

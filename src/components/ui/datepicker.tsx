@@ -24,8 +24,9 @@ export function DatePicker({
     className,
     isError,
 }: {
-    date: Date | any
-    setDate: any
+    date: Date | string | number | null | undefined
+    // Receives a "yyyy-MM-dd" string; callers type their setter as string or Date (looseSearch-style escape: never)
+    setDate: (date: never) => void
     placeholder?: string
     fullWidth?: boolean
     disabled?: boolean
@@ -68,7 +69,7 @@ export function DatePicker({
                     onSelect={(newDate) => {
                         if (newDate) {
                             setDate(
-                                format(new Date(newDate as Date), "yyyy-MM-dd"),
+                                format(new Date(newDate as Date), "yyyy-MM-dd") as never,
                             )
                             setOpen(false)
                         }

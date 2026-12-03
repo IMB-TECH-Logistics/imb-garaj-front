@@ -37,6 +37,7 @@ import EditCashFlowModal, {
 import TopUpModal from "./top-up-modal"
 import { type StationStats, StationStatsCards } from "./detail-stats"
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 
 const CASH_FLOW_DELETE_KEY = "petrol-cash-flow-delete"
@@ -53,7 +54,7 @@ const PetrolStationDetail = () => {
     const queryClient = useQueryClient()
     const { id } = useParams({ strict: false }) as { id: string }
     const stationId = Number(id)
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const activeTab = (search.tab as string) ?? "all"
     const activeAction =
         TABS.find((t) => t.key === activeTab)?.action ?? null
@@ -117,7 +118,7 @@ const PetrolStationDetail = () => {
 
     const setTab = (key: string) => {
         navigate({
-            search: (prev: any) => ({ ...prev, tab: key, page: 1 }),
+            search: (prev: UrlSearch) => ({ ...prev, tab: key, page: 1 }),
         } as never)
     }
 

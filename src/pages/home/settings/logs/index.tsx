@@ -15,6 +15,9 @@ import { getSectionLabel } from "./sections"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 import type { LogItem, LogSection } from '@/types/settings/logs'
+import type { UrlSearch } from "@/lib/router-search"
+
+type SelectableUser = { id: number; first_name?: string; last_name?: string; username?: string }
 
 const useActionOptions = () => {
     const { t } = useTranslation()
@@ -45,7 +48,7 @@ export default function LogsPage() {
     const search = useSearch({ strict: false }) as Record<string, unknown>
 
     const { data: logs, isLoading } = useGet<ListResponse<LogItem>>(LOGS_LIST, {
-        params: { ...search, ordering: (search as any).ordering },
+        params: { ...search, ordering: (search as UrlSearch).ordering },
     })
 
     // Tab sonlari sahifalanmaydi: section/page/page_size so'rovga ketmaydi (chuqur sahifada
@@ -55,7 +58,7 @@ export default function LogsPage() {
         page: _page,
         page_size: _pageSize,
         ...sectionParams
-    } = search as any
+    } = search as UrlSearch
     const { data: logs_sections } = useGet<LogSection[]>(LOGS_SECTION, {
         params: sectionParams,
     })
@@ -63,10 +66,10 @@ export default function LogsPage() {
     const [selected, setSelected] = useState<LogItem | null>(null)
     const cols = useLogsCols((log) => setSelected(log))
 
-    const { data: users } = useGet<any[]>(SETTINGS_SELECTABLE_USERS)
+    const { data: users } = useGet<SelectableUser[]>(SETTINGS_SELECTABLE_USERS)
     const userOptions = useMemo(
         () =>
-            (users || []).map((u: any) => ({
+            (users || []).map((u) => ({
                 value: u.id,
                 label:
                     [u.first_name, u.last_name].filter(Boolean).join(" ") ||

@@ -15,6 +15,7 @@ import AddCashflow from "./cashfow/add-cashflow"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 import type { TripOrdersRow, TripsOrders } from '@/types/trip'
+import type { UrlSearch } from "@/lib/router-search"
 
 const TripOrderMain = () => {
     const { t } = useTranslation()
@@ -39,7 +40,7 @@ const TripOrderMain = () => {
             params: {
                 trip: parentId,
                 page,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
             options: { retry: false },
         },

@@ -8,6 +8,7 @@ import { usePost } from "@/hooks/usePost"
 import { KONTRAGENT_PURCHASES, onApiError, useKontragents, useRefreshFinance } from "@/pages/home/kontragent/api"
 import { useSuppliersOn } from "@/hooks/use-vst-finance"
 import { type PaymentMethod, useBankEnabled } from "@/components/custom/payment-method"
+import type { ApiError } from "@/lib/api-error"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
@@ -143,7 +144,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
                     String(query.queryKey[0]).startsWith("warehouse/"),
             })
         },
-        onError: (error: any) => {
+        onError: (error: ApiError) => {
             const messages = collectErrors(error?.response?.data)
             setServerError(messages.join(" · ") || t("messages.error"))
         },

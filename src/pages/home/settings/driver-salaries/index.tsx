@@ -25,11 +25,12 @@ import CitiesModal from "./cities-modal"
 import EditSalaryModal from "./edit-salary-modal"
 import PrastoyCard from "./prastoy-card"
 import { looseSearch } from "@/lib/router-search"
+import type { UrlSearch } from "@/lib/router-search"
 
 const DriverSalariesPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_driver_salaries_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
 
     const { openModal: openBulkModal } = useModal("bulk-salary")

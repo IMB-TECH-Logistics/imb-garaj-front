@@ -13,6 +13,7 @@ import AddPaymentTypeModal from "./add-payment"
 import { useColumnsPaymentTable } from "./payment-cols"
 import type { ListResponse } from '@/types/others'
 import type { RolesType } from '@/types/settings/roles'
+import type { UrlSearch } from "@/lib/router-search"
 
 const PaymenTypePage = () => {
     const { t } = useTranslation()
@@ -25,7 +26,7 @@ const PaymenTypePage = () => {
                 search: search.payment_type,
                 page: search.page,
                 page_size: search.page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

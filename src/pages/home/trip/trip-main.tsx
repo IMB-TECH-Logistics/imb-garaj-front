@@ -16,6 +16,7 @@ import { formatMoney } from "@/lib/format-money"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 import type { TripRow } from '@/types/trip'
+import type { UrlSearch } from "@/lib/router-search"
 
 const ShiftStatisticMain = () => {
     const { t } = useTranslation()
@@ -36,7 +37,7 @@ const ShiftStatisticMain = () => {
             search: search.driver_name,
             page: search.page,
             page_size: search.page_size,
-            ordering: (search as any).ordering,
+            ordering: (search as UrlSearch).ordering,
         },
     })
     const { data: cashflowData } = useGet<any>(CASHFLOW_STATISTICS, {

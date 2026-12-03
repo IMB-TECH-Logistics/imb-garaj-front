@@ -25,7 +25,7 @@ export const useColumnsExpensesTable = () => {
                     const typeValue = row.original.type
 
                     const typeOption = expenseTypeOptions.find(
-                        (option: { value: any }) => option.value === typeValue,
+                        (option: { value: unknown }) => option.value === typeValue,
                     )
 
                     return (

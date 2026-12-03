@@ -45,7 +45,7 @@ export default function RouteNormsPage() {
         navigate({
             to: "/route-norms/$route",
             params: { route: row.id },
-            search: (prev: any) => ({ ...prev, route: undefined }),
+            search: (prev: UrlSearch) => ({ ...prev, route: undefined }),
         } as never)
 
     return (

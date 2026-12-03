@@ -128,7 +128,7 @@ const ZoneMap = ({ point, radius, onChange, defaultCenter }: Props) => {
                     longitude: initial.lng,
                     zoom: point ? 13 : 11,
                 }}
-                mapStyle={OSM_STYLE as any}
+                mapStyle={OSM_STYLE as never}
                 onClick={pick}
                 style={{ width: "100%", height: "100%" }}
             >

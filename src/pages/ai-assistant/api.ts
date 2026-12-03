@@ -104,7 +104,7 @@ export const apiSource: ChatSource = {
         try {
             await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
         } catch (e) {
-            throw Object.assign(e instanceof Error ? e : new Error("follow"), { afterSend: true, response: (e as any)?.response })
+            throw Object.assign(e instanceof Error ? e : new Error("follow"), { afterSend: true, response: (e as { response?: unknown } | null)?.response })
         }
     },
     async follow(convId, messageId, onUpdate, signal) {

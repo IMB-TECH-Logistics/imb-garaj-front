@@ -11,6 +11,9 @@ import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
+/** Column defs expose `accessorKey` only on some variants. */
+type ColKey = { accessorKey?: string }
+
 type OrderRow = {
     id: number
     loading: number | null
@@ -202,7 +205,7 @@ export default function AylanmaDetail() {
     // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga maydon javobda kelmaydi — 0 emas, ustun yashirin
     const showSalary = !!rawOrders?.length && rawOrders.some((o) => o.salary_paid_uzs !== undefined)
     const orderCols = useMemo(
-        () => (showSalary ? allOrderCols : allOrderCols.filter((c: any) => c.accessorKey !== "salary_paid_uzs" && c.id !== "salary_status")),
+        () => (showSalary ? allOrderCols : allOrderCols.filter((c) => (c as ColKey).accessorKey !== "salary_paid_uzs" && c.id !== "salary_status")),
         [allOrderCols, showSalary],
     )
 

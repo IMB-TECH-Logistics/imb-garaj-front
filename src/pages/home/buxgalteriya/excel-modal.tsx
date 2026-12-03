@@ -98,7 +98,7 @@ const BuxgalteriyaExcelModal = () => {
                         label={t("form.company_name")}
                         options={clientOptions}
                         value={client}
-                        setValue={(v: any) => setClient(toStr(v))}
+                        setValue={(v: unknown) => setClient(toStr(v))}
                         labelKey="name"
                         valueKey="id"
                     />
@@ -106,7 +106,7 @@ const BuxgalteriyaExcelModal = () => {
                         label={t("form.cargo_type")}
                         options={cargoTypeOptions}
                         value={cargoType}
-                        setValue={(v: any) => setCargoType(toStr(v))}
+                        setValue={(v: unknown) => setCargoType(toStr(v))}
                         labelKey="name"
                         valueKey="id"
                     />
@@ -114,7 +114,7 @@ const BuxgalteriyaExcelModal = () => {
                         label={t("form.loading_location")}
                         options={loadingOptions}
                         value={loading}
-                        setValue={(v: any) => setLoading(toStr(v))}
+                        setValue={(v: unknown) => setLoading(toStr(v))}
                         labelKey="name"
                         valueKey="id"
                     />
@@ -122,7 +122,7 @@ const BuxgalteriyaExcelModal = () => {
                         label={t("form.unloading_location")}
                         options={unloadingOptions}
                         value={unloading}
-                        setValue={(v: any) => setUnloading(toStr(v))}
+                        setValue={(v: unknown) => setUnloading(toStr(v))}
                         labelKey="name"
                         valueKey="id"
                     />
@@ -132,13 +132,13 @@ const BuxgalteriyaExcelModal = () => {
                         label={t("vst.vehicle_short")}
                         options={vehicleList}
                         value={searchText}
-                        setValue={(v: any) => setSearchText(toStr(v))}
+                        setValue={(v: unknown) => setSearchText(toStr(v))}
                         labelKey="truck_number"
                         valueKey="truck_number"
                     />
                     <DatePickerWithRange
                         date={dateRange}
-                        setDate={setDateRange as any}
+                        setDate={setDateRange}
                     />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">

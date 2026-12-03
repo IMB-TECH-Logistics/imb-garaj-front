@@ -17,6 +17,7 @@ import VehicleTrips from "./truck-trips"
 import ParamTabs from "@/components/as-params/tabs"
 import { MonthlyReport, VehicleExpenses } from "@/pages/home/finance/investor-report"
 import { type UrlSearch } from "@/lib/router-search"
+import type { ApiError } from "@/lib/api-error"
 
 function ViewPage() {
     const { t } = useTranslation()
@@ -34,7 +35,7 @@ function ViewPage() {
     const goBack = () =>
         navigate({ to: "/truck", search: { from_date: search?.from_date, to_date: search?.to_date } })
 
-    if (!id || (vehicleError as any)?.response?.status === 404) {
+    if (!id || (vehicleError as ApiError | null)?.response?.status === 404) {
         return (
             <div className="space-y-4 pb-6">
                 <Button variant="ghost" onClick={goBack}>

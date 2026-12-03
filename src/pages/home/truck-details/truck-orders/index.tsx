@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils"
 import TruckTripCashflowRow from "../truck-trip-cashflows"
 import type { ListResponse } from '@/types/others'
 import type { TripOrdersRow } from '@/types/trip'
+import type { ApiError } from "@/lib/api-error"
 
 const TruckTripOrderMain = () => {
     const { t } = useTranslation()
@@ -44,7 +45,7 @@ const TruckTripOrderMain = () => {
             },
         },
     )
-    const isNotFound = (error as any)?.response?.status === 404
+    const isNotFound = (error as ApiError | null)?.response?.status === 404
 
     const toggleExpand = (orderId: number) => {
         const isOpen = expandedOrderId === orderId

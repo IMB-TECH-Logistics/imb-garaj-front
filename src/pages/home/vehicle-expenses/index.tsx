@@ -18,6 +18,8 @@ import { useTranslation } from "react-i18next"
 import { OverviewState } from "../kassa/v2/overview-state"
 import AddVehicleExpenseModal, { VEHICLE_EXPENSE_MODAL, type VehicleExpense } from "./add-expense"
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
+import type { ApiError } from "@/lib/api-error"
 
 type SelectItem = { id: number | string; name: string }
 
@@ -27,7 +29,7 @@ const filterButtonProps = {
 
 export const VehicleExpenses = () => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const canControl = useHasAction("manager_cashflow_control")
     const { openModal } = useModal(VEHICLE_EXPENSE_MODAL)
     const { openModal: openDelete } = useModal("delete-vehicle-expense")
@@ -100,7 +102,7 @@ export const VehicleExpenses = () => {
                                 :   <b className="text-foreground" data-testid="vehicle-cashflows-total-pending">—</b>}
                             </span>
                             {isError && !data && (
-                                <OverviewState bare error status={(error as any)?.response?.status} onRetry={() => refetch()} />
+                                <OverviewState bare error status={(error as ApiError | null)?.response?.status} onRetry={() => refetch()} />
                             )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">

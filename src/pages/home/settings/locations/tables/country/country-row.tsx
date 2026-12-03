@@ -15,6 +15,7 @@ import { ChevronDown, MoreVertical, Pencil, Trash2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { CountriesDetailRow } from "../table-detail"
 import type { RolesType } from '@/types/settings/roles'
+import type { UrlSearch } from "@/lib/router-search"
 
 interface CountryRowTableType {
     countries: RolesType
@@ -34,7 +35,7 @@ export const CountryRowTable = ({
     const { openModal: openCreateModal } = useModal("country-modal")
     const { openModal: openDeleteModal } = useModal("delete-country")
 
-    const { country } = search as any
+    const { country } = search as UrlSearch
     const navigate = useNavigate()
 
     const cols = [

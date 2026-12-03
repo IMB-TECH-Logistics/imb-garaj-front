@@ -15,13 +15,14 @@ import AddCustomersModal from "./add-customers"
 import { useColumnsCustomersTable } from "./customers-cols"
 import type { CustomersType } from '@/types/settings'
 import type { ListResponse } from '@/types/others'
+import type { ParsedUrlSearch } from "@/lib/router-search"
 
 const Customers = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_customers_control")
     const search = useSearch({ strict: false })
     const navigate = useNavigate()
-    const onlyMissing = (search as any).customer_missing === "true" || (search as any).customer_missing === true
+    const onlyMissing = (search as ParsedUrlSearch).customer_missing === "true" || (search as ParsedUrlSearch).customer_missing === true
     const { data, isLoading } = useGet<ListResponse<CustomersType>>(
         SETTINGS_CUSTOMERS,
         {
@@ -29,7 +30,7 @@ const Customers = () => {
                 search: search.customer_search,
                 page: search.page,
                 page_size: search.page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as ParsedUrlSearch).ordering,
                 lat__isnull: onlyMissing ? true : undefined,
             },
         },

@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next"
 import { useCostCols } from "./cols"
 import type { CashflowRow } from '@/types/trip'
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 const TruckTripCashflowRow = () => {
     const { t } = useTranslation()
@@ -21,7 +22,7 @@ const TruckTripCashflowRow = () => {
                 order: orderId,
                 page: search.expense_page,
                 page_size: search.expense_page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

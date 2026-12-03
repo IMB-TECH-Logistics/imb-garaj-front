@@ -21,11 +21,12 @@ import {
 } from "./vehicles-cols"
 import type { ListResponse } from '@/types/others'
 import type { VehicleDetailType } from '@/types/vehicle'
+import type { UrlSearch } from "@/lib/router-search"
 
 const VehiclesPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_vehicles_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const isTrailers = search.tab === "trailers"
     const { data, isLoading } = useGet<ListResponse<VehicleDetailType>>(
         VEHICLES,

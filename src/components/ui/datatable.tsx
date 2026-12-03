@@ -173,7 +173,7 @@ export function DataTable<TData>({
         getPaginationRowModel: getPaginationRowModel({
             initialSync: true,
         }),
-        getRowId: (row: any) => String(row.id),
+        getRowId: (row) => String((row as { id?: unknown }).id),
         getSortedRowModel: getSortedRowModel(),
         getFilteredRowModel: getFilteredRowModel(),
         onColumnVisibilityChange: setColumnVisibility,
