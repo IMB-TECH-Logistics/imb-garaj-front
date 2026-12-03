@@ -1,9 +1,6 @@
-import ParamTabs from "@/components/as-params/tabs"
+import { DataTable } from "@/components/ui/datatable"
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { DataTable } from "@/components/ui/datatable"
 import {
     VEHICLE_DOCUMENT_ALERTS,
     VEHICLE_DOCUMENTS,
@@ -13,12 +10,8 @@ import {
 import { useHasAction } from "@/constants/useUser"
 import { useDocumentAlerts } from "@/hooks/use-document-alerts"
 import { useGet } from "@/hooks/useGet"
-import { useModal } from "@/hooks/useModal"
-import { useGlobalStore } from "@/store/global-store"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { ReactNode, useCallback } from "react"
 import { useTranslation } from "react-i18next"
-import TableHeader from "../table-header"
 import AddDocumentModal from "./add-document"
 import AddVehicleDocumentsModal from "./add-vehicle-documents"
 import DeleteVehicleDocumentsModal from "./delete-vehicle-documents"
@@ -26,21 +19,16 @@ import {
     useColumnsDriverDocuments,
     useColumnsVehicleDocuments,
 } from "./documents-cols"
+import { DocumentsHead } from "./documents-head"
+import { DocumentsTabs } from "./documents-tabs"
+import { useDocumentsActions } from "./use-documents-actions"
 import {
     DocTab,
     DriverDocumentsRow,
     VehicleDocumentsRow,
-    VehicleDocumentType,
 } from "./types"
 import type { ListResponse } from '@/types/others'
 import type { ParsedUrlSearch } from "@/lib/router-search"
-
-const CountBadge = ({ count }: { count: number }) =>
-    count > 0 && (
-        <span className="ml-1 rounded-full bg-red-600 text-white text-[11px] font-bold min-w-5 h-5 px-1.5 inline-flex items-center justify-center">
-            {count}
-        </span>
-    )
 
 const DocumentsPage = () => {
     const { t } = useTranslation()
@@ -67,65 +55,11 @@ const DocumentsPage = () => {
     const data = tab === "drivers" ? driversData : trucksData
     const isLoading = tab === "drivers" ? isLoadingDrivers : isLoadingTrucks
 
-    const { getData, setData, clearKey } = useGlobalStore()
-    const item = getData<VehicleDocumentType & { owner_name?: string | undefined }>(
-        VEHICLE_DOCUMENTS,
-    )
 
-    const { openModal: openCreateModal } = useModal("create")
-    const { openModal: openDeleteModal } = useModal("delete")
-
-    const openDriverDoc = useCallback(
-        (row: DriverDocumentsRow) => {
-            setData(VEHICLE_DOCUMENTS, {
-                ...(row.documents.driver_license ?? {}),
-                driver: row.id,
-                owner_name: row.full_name,
-                doc_type: "driver_license",
-            })
-            openCreateModal()
-        },
-        [setData, openCreateModal],
-    )
-
-    const deleteDriverDoc = useCallback(
-        (row: DriverDocumentsRow) => {
-            setData(VEHICLE_DOCUMENTS, {
-                ...(row.documents.driver_license ?? {}),
-                driver: row.id,
-                owner_name: row.full_name,
-                doc_type: "driver_license",
-            })
-            openDeleteModal()
-        },
-        [setData, openDeleteModal],
-    )
-
-    const { openModal: openVehicleDocsModal } = useModal("vehicle-docs")
-    const { openModal: openDeleteVehicleDocsModal } = useModal(
-        "delete-vehicle-docs",
-    )
-
-    const addVehicleDocs = useCallback(() => {
-        clearKey(VEHICLE_DOCUMENTS_TRUCKS)
-        openVehicleDocsModal()
-    }, [clearKey, openVehicleDocsModal])
-
-    const editVehicleDocs = useCallback(
-        (row: VehicleDocumentsRow) => {
-            setData(VEHICLE_DOCUMENTS_TRUCKS, row)
-            openVehicleDocsModal()
-        },
-        [setData, openVehicleDocsModal],
-    )
-
-    const deleteVehicleDocs = useCallback(
-        (row: VehicleDocumentsRow) => {
-            setData(VEHICLE_DOCUMENTS_TRUCKS, row)
-            openDeleteVehicleDocsModal()
-        },
-        [setData, openDeleteVehicleDocsModal],
-    )
+    const {
+        item, getData, openDriverDoc, deleteDriverDoc,
+        addVehicleDocs, editVehicleDocs, deleteVehicleDocs,
+    } = useDocumentsActions()
 
     const driverColumns = useColumnsDriverDocuments(
         hasControl,
@@ -158,25 +92,14 @@ const DocumentsPage = () => {
             `${vehicleRow.truck_number} — ${t("documents_page.documents_title")}`
         :   t("documents_page.add_title")
 
-    const head: ReactNode = (
-        <TableHeader
-            fileName={t("nav.documents")}
-            url="excel"
-            storeKey={hasControl ? VEHICLE_DOCUMENTS : undefined}
-            onAdd={
-                hasControl && tab === "vehicles" ? addVehicleDocs : undefined
-            }
-            searchKey="documents_search"
-            pageKey="page"
+    const head = (
+        <DocumentsHead
+            hasControl={hasControl}
+            tab={tab}
+            onAdd={addVehicleDocs}
             count={data?.count}
-            extraLeft={
-                <div className="flex items-center gap-2 shrink-0">
-                    <Switch id="doc-alert-switch" aria-label={t("documents_page.expired_only")} checked={onlyAlerts} onCheckedChange={toggleAlerts} />
-                    <Label htmlFor="doc-alert-switch" className="cursor-pointer text-sm">
-                        {t("documents_page.expired_only")}
-                    </Label>
-                </div>
-            }
+            onlyAlerts={onlyAlerts}
+            onToggleAlerts={toggleAlerts}
         />
     )
 
@@ -188,31 +111,7 @@ const DocumentsPage = () => {
 
     return (
         <>
-            <ParamTabs
-                paramName="tab"
-                dontCleanOthers={false}
-                className="mb-4"
-                options={[
-                    {
-                        value: "drivers",
-                        label: (
-                            <>
-                                {t("documents_page.tab_drivers")}
-                                <CountBadge count={alerts?.drivers ?? 0} />
-                            </>
-                        ),
-                    },
-                    {
-                        value: "vehicles",
-                        label: (
-                            <>
-                                {t("documents_page.tab_vehicles")}
-                                <CountBadge count={alerts?.vehicles ?? 0} />
-                            </>
-                        ),
-                    },
-                ]}
-            />
+            <DocumentsTabs alerts={alerts} />
             {tab === "drivers" ?
                 <DataTable
                     loading={isLoading}
