@@ -1,4 +1,5 @@
 import Modal from "@/components/custom/modal"
+import { formatNumberRu } from "@/lib/number-format"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { DataTable } from "@/components/ui/datatable"
@@ -57,7 +58,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                     row.original.amount_uzs ?
                         <div className="flex flex-col">
                             <span className="tabular-nums">{som(row.original.amount_uzs)}</span>
-                            <span className="text-xs text-muted-foreground">{t("investors.rate_short", { rate: num(row.original.rate).toLocaleString("ru") })}</span>
+                            <span className="text-xs text-muted-foreground">{t("investors.rate_short", { rate: formatNumberRu(num(row.original.rate)) })}</span>
                         </div>
                     :   "—",
             },

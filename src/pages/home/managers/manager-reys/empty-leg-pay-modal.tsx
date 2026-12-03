@@ -1,4 +1,5 @@
 import Modal from "@/components/custom/modal"
+import { formatNumberRu } from "@/lib/number-format"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
@@ -120,7 +121,7 @@ export default function EmptyLegPayModal({ leg }: { leg: EmptyLeg | null }) {
                     />
                     <p className="mt-1 text-xs text-muted-foreground">
                         {t("trips.empty_leg.gps_distance", {
-                            value: leg?.distance_km != null ? `${Number(leg.distance_km).toLocaleString("ru-RU", { maximumFractionDigits: 1 })} ${t("trips.units.km")}` : "—",
+                            value: leg?.distance_km != null ? `${formatNumberRu(Number(leg.distance_km), 1)} ${t("trips.units.km")}` : "—",
                         })}
                     </p>
                 </div>

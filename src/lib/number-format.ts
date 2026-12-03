@@ -72,8 +72,23 @@ export const roundMoney = (value: number, decimals = 0) => {
     return value < 0 && r !== 0 ? -r : r
 }
 
-// round3 nusxalari (pul, 3 xona): roundMoney(v, d)
+// Moliya jadvali/yig'indilari (finance/cols.tsx, finance-main.tsx) pulni 3 kasr xonagacha
+// ko'rsatadi (ekran qiymati; nima uchun aynan 3 — tarixiy, backend bilan solishtirilmagan). Bu qiymat
+// o'zgarmaydi — faqat nomi aniq: pul uchun roundMoneyUi, litr/km uchun roundQty.
+export const MONEY_UI_DECIMALS = 3
+export const roundMoneyUi = (value: number) => roundMoney(value, MONEY_UI_DECIMALS)
+
+// Pul BO'LMAGAN miqdorlar (km, litr, m3): qoida pul bilan bir xil (moduli bo'yicha yarim oshadi),
+// lekin nomi "pul emas"ligini ko'rsatadi.
+export const roundQty = (value: number, decimals = 3) => roundMoney(value, decimals)
+
+/** @deprecated roundMoneyUi (pul) yoki roundQty (km/litr) ishlating; eski import yo'li saqlandi. */
 export const roundTo = (value: number, decimals: number) => roundMoney(value, decimals)
+
+// Pul BO'LMAGAN sonlarni ru-RU ko'rinishida chiqarish (nuqta soni, km, miqdor, kurs).
+// NBSP saqlanadi (eski toLocaleString("ru-RU") bilan bir xil ekran).
+export const formatNumberRu = (value: number, maxFractionDigits = 3) =>
+    value.toLocaleString("ru-RU", { maximumFractionDigits: maxFractionDigits })
 
 // Intl (uz-UZ) — butun so'm; "-0" kabi Intl xatti-harakati o'zgarmaydi. Yarimlik moduli bo'yicha (G-78).
 const uzInt = new Intl.NumberFormat("uz-UZ")
@@ -87,8 +102,11 @@ export const formatIntRu = (value: number) =>
 export const formatMoneyIntRu = (value: number) =>
     (value < 0 ? -Math.round(-value) : Math.round(value)).toLocaleString("ru-RU").replace(/\u00a0/g, " ")
 
-// USD (CLEAN-151): ikki ko'rinish bitta joyda. Matni ataylab farq qiladi (tiyinli "$ 1 234,50" —
-// kontragent hisobi; butun "$1 235" — ijara/hisobot), minus esa ikkalasida MINUS.
+// USD (CLEAN-151): IKKI ko'rinish ATAYLAB farq qiladi — bu funksiya nomlarida ko'rinadi:
+//   formatUsdCents "$ 1 234,50" (tiyinli, probelli, vergulli) — kontragent/investor hisobi, tiyin muhim;
+//   formatUsdInt   "$1 235"     (butun, probelsiz belgi) — ijara/moliyaviy hisobot, ixcham jadval.
+// Ikkalasida minus MINUS, yarimlik moduli bo'yicha. Bitta ko'rinishga keltirish — biznes qarori (QOLDI:
+// qaysi sahifada tiyin ko'rinishi kerakligini mahsulot egasi belgilaydi).
 export function formatUsdCents(value: number): string {
     const cents = roundMoney(value * 100)
     const abs = Math.abs(cents)

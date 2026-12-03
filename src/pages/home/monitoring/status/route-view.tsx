@@ -1,4 +1,5 @@
 import { MONITORING_STATUS_ROUTE } from "@/constants/api-endpoints"
+import { formatNumberRu } from "@/lib/number-format"
 import { useGet } from "@/hooks/useGet"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -128,7 +129,7 @@ export default function RouteView({
                             />
                             <Row
                                 label={t("table.points")}
-                                value={points.length.toLocaleString()}
+                                value={formatNumberRu(points.length, 0)}
                             />
                         </CardContent>
                     </Card>

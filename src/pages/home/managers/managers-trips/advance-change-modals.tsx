@@ -1,4 +1,5 @@
 import type { ListResponse } from "@/types/others"
+import { advanceEditResolver, reasonResolver } from "@/lib/form-schemas/h2"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -71,9 +72,9 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
     const del = useModal(ADVANCE_DELETE_MODAL)
     const refresh = useRefreshFinance()
     const { mutate, isPending } = usePost({ meta: { skipGlobalError: true } })
-    const form = useForm<AdvanceEditForm>({ defaultValues: { source: KASSA_SOURCE, amount: "", date: "", payment_type: "", comment: "" } })
-    const delForm = useForm<{ comment: string }>({ defaultValues: { comment: "" } })
     const vst = useVstFinance()
+    const form = useForm<AdvanceEditForm>({ resolver: advanceEditResolver(t, vst), defaultValues: { source: KASSA_SOURCE, amount: "", date: "", payment_type: "", comment: "" } })
+    const delForm = useForm<{ comment: string }>({ resolver: reasonResolver(t, "comment", t("trips.row.reason")), defaultValues: { comment: "" } })
     const { data: kontragents } = useKontragents(undefined, vst && edit.isOpen)
     const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, { params: { page_size: 1000000 }, enabled: edit.isOpen })
     const currentSource = row?.advance_source?.id ?? KASSA_SOURCE

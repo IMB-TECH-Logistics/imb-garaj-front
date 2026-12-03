@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { kassaAdjustResolver } from "@/lib/form-schemas/h2"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -66,6 +67,7 @@ const CheckoutAdjustModal = ({
     )
 
     const form = useForm<FormValues>({
+        resolver: kassaAdjustResolver(t),
         defaultValues: {
             amount: "",
             comment: "",

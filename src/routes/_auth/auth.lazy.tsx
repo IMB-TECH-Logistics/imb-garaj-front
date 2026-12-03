@@ -1,4 +1,5 @@
 import { FormInput } from "@/components/form/input"
+import { authResolver } from "@/lib/form-schemas/h2"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -54,7 +55,7 @@ function AuthComponent() {
     const current = LANGS.find((l) => l.code === langCode) ?? LANGS[0]
 
     // GARAJ-06-AUTH-01: `disabled: isPending` xato kelgach maydon qiymatlarini formadan o'chirib yuborardi
-    const form = useForm<Form>()
+    const form = useForm<Form>({ resolver: authResolver(t) })
 
     const onSubmit = form.handleSubmit((data) => {
         if (isPending) return

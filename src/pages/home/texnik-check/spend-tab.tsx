@@ -1,4 +1,5 @@
 import { ParamCombobox } from "@/components/as-params/combobox"
+import { formatNumberRu } from "@/lib/number-format"
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import ParamTabs from "@/components/as-params/tabs"
 import { Badge } from "@/components/ui/badge"
@@ -34,7 +35,7 @@ const flatten = (row: VehicleExpenseRow): SpendRow[] => {
         ...base,
         id: `p${item.id}`,
         name: item.product_name,
-        quantity: `${toNumber(item.quantity).toLocaleString("ru-RU")} ${item.unit_name}`,
+        quantity: `${formatNumberRu(toNumber(item.quantity))} ${item.unit_name}`,
         product: Number(item.total) || 0,
         service: null,
         payStatus: null,

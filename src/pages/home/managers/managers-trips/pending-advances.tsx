@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { pendingEditResolver } from "@/lib/form-schemas/h2"
 import type { ErrorLike } from "@/lib/api-error"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
@@ -81,7 +82,7 @@ export default function PendingAdvances({ tripId }: { tripId?: number }) {
         { id: KASSA_SOURCE, name: t("trips.kirim.from_kassa") },
         ...(kontragents ?? []).map((k) => ({ id: String(k.id), name: k.name })),
     ]
-    const form = useForm<{ amount: number | ""; comment: string; source: string }>({ defaultValues: { amount: "", comment: "", source: KASSA_SOURCE } })
+    const form = useForm<{ amount: number | ""; comment: string; source: string }>({ resolver: pendingEditResolver(t, vst), defaultValues: { amount: "", comment: "", source: KASSA_SOURCE } })
     useEffect(() => {
         if (edit.isOpen && selected) form.reset({ amount: Number(selected.amount), comment: selected.comment ?? "", source: selected.advance_source?.id ?? KASSA_SOURCE })
     }, [edit.isOpen, selected, form])

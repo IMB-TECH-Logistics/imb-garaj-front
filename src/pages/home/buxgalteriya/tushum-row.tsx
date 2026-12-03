@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { tushumRowResolver } from "@/lib/form-schemas/h2"
 import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -65,6 +66,7 @@ export const TushumRow = ({
     const isNew = !initial
 
     const form = useForm<RowValues>({
+        resolver: tushumRowResolver(t),
         defaultValues: {
             amount: initialAmount(initial),
             payment_type: initial?.payment_type ?? null,

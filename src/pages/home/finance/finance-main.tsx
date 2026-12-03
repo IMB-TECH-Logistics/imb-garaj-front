@@ -21,7 +21,7 @@ import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
 import { useTranslation } from "react-i18next"
 import type { TripRow } from '@/types/trip'
-import { roundTo } from "@/lib/number-format"
+import { roundMoneyUi } from "@/lib/number-format"
 import { subMoney } from "@/lib/money-math"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
@@ -105,8 +105,7 @@ const FinanceStatisticMain = () => {
 
     const totals = useMemo(() => {
         const sums = statisticsPage?.totals
-        const round3 = (v: number) => roundTo(v, 3)
-        const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
+                const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
         const totalIncome = toNum(sums?.income)
         const totalExpense = toNum(sums?.expense)
         const totalInvestorExpense = toNum(sums?.investor_expense)
@@ -115,12 +114,12 @@ const FinanceStatisticMain = () => {
         const totalUnpriced = toNum(sums?.unpriced_count)
         return {
             totalUnpriced,
-            totalIncome: round3(totalIncome),
-            totalExpense: round3(totalExpense),
-            totalProfit: round3(totalProfit),
-            totalVehicleExpense: round3(totalVehicleExpense),
-            totalNet: round3(subMoney(totalProfit, totalVehicleExpense)),
-            totalInvestorExpense: round3(totalInvestorExpense),
+            totalIncome: roundMoneyUi(totalIncome),
+            totalExpense: roundMoneyUi(totalExpense),
+            totalProfit: roundMoneyUi(totalProfit),
+            totalVehicleExpense: roundMoneyUi(totalVehicleExpense),
+            totalNet: roundMoneyUi(subMoney(totalProfit, totalVehicleExpense)),
+            totalInvestorExpense: roundMoneyUi(totalInvestorExpense),
         }
     }, [statisticsPage?.totals])
 
