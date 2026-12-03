@@ -70,13 +70,13 @@ export default function ManagerReys() {
         (id === "all" ? t("reys_bulk.all_label") : null) ||
         [trip?.vehicle_number, trip?.driver_name].filter(Boolean).join(" - ") ||
         (tripError?.response?.status === 404 ? t("trips.reys_page.not_found") : "—")
-    const crumbVehicle = trip?.vehicle ?? getData("manager-trips-vehicle-id")
+    const crumbVehicle = trip?.vehicle ?? getData<number | string>("manager-trips-vehicle-id")
     const { data: vehiclesCount } = useGet<ListResponse<ManagerVehicles>>(MANAGERS_VEHICLES, { params: { page_size: 1 } })
     const { data: tripsCount } = useGet<ListResponse<ManagerTrips>>(MANAGERS_TRIPS, {
         params: { vehicle: crumbVehicle, page_size: 1 },
         enabled: !!crumbVehicle,
     })
-    const currentSelected = getData(MANAGERS_ORDERS)
+    const currentSelected = getData<{ id?: number }>(MANAGERS_ORDERS)
     const kind = (search as Record<string, unknown>).kind as string | undefined
     const { data } = useGet<ListResponse<ManagerOrders>>(`${MANAGERS_ORDERS}`, {
         options: { refetchOnMount: "always" },

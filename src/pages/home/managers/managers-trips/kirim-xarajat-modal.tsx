@@ -19,8 +19,8 @@ export default function KirimXarajatContent() {
     const { t } = useTranslation()
     const { getData } = useGlobalStore()
     const search = useSearch({ strict: false }) as UrlSearch
-    const tripItem = getData(`${MANAGERS_TRIPS}-moliya`)
-    const tripId = tripItem?.id ?? search.moliya_trip_id
+    const tripItem = getData<{ id?: number }>(`${MANAGERS_TRIPS}-moliya`)
+    const tripId = (tripItem?.id ?? search.moliya_trip_id) as number | undefined
 
     const initialTab = (search.moliya_tab as string) || "tushum"
     const [currentType, setCurrentType] = useState<"tushum" | "xarajat" | "t_hisob">(initialTab as "tushum" | "xarajat" | "t_hisob")

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 
 export function FormSelect<
     TForm extends FieldValues,
-    T extends Record<string, any>,
+    T extends object,
 >({
     name,
     label,
@@ -80,7 +80,7 @@ export function FormSelect<
     )
 }
 
-type thisProps<TForm extends FieldValues, T extends Record<string, any>> = {
+type thisProps<TForm extends FieldValues, T extends object> = {
     name: Path<TForm>
     label?: string
     options: T[]

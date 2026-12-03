@@ -44,7 +44,7 @@ type Props = {
 export default function ExpensesModal({ expenses }: Props) {
     const { t } = useTranslation()
     const { getData } = useGlobalStore()
-    const currentSelected = getData("expense-id")
+    const currentSelected = getData<{ id?: number }>("expense-id")
     const queryClient = useQueryClient()
 
     const { data: payments } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {

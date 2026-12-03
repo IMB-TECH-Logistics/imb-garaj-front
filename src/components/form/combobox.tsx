@@ -8,7 +8,7 @@ import { ClassNameValue } from "tailwind-merge"
 import { ButtonProps } from "../ui/button"
 import { cn } from "@/lib/utils"
 
-type ComboboxProps<TForm extends FieldValues, T extends Record<string, any>> = {
+type ComboboxProps<TForm extends FieldValues, T extends object> = {
     name: Path<TForm>
     label?: string
     placeholder?: string
@@ -33,7 +33,7 @@ type ComboboxProps<TForm extends FieldValues, T extends Record<string, any>> = {
 
 export function FormCombobox<
     TForm extends FieldValues,
-    T extends Record<string, any>,
+    T extends object,
 >({
     name,
     label,

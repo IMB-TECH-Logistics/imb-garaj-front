@@ -23,8 +23,8 @@ export default tseslint.config(
             'react-hooks/rules-of-hooks': 'error',
             'react-hooks/exhaustive-deps': 'warn',
             '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
-            // Existing-code noise: kept off to avoid mass changes (tracked in CLEAN-40: any 353).
-            '@typescript-eslint/no-explicit-any': 'off',
+            // Existing-code noise: kept off to avoid mass changes (any: 0 (CLEAN-40 yopildi), qoida error).
+            '@typescript-eslint/no-explicit-any': 'error',
             '@typescript-eslint/ban-ts-comment': 'off',
             '@typescript-eslint/no-empty-object-type': 'off',
             '@typescript-eslint/no-unused-expressions': 'off',

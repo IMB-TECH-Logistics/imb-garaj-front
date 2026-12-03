@@ -250,7 +250,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
             />
             <DeleteModal
                 path={MANAGERS_INCOMES}
-                id={useGlobalStore.getState().getData(MANAGERS_INCOMES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_INCOMES)?.id}
                 modalKey={`${MANAGERS_INCOMES}-thisob-delete`}
                 refetchKeys={[
                     MANAGERS_CASHFLOW,
@@ -261,7 +261,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
             />
             <DeleteModal
                 path={MANAGERS_EXPENSES}
-                id={useGlobalStore.getState().getData(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-thisob-delete`}
                 refetchKeys={[
                     MANAGERS_CASHFLOW,

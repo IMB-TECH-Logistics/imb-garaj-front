@@ -25,8 +25,10 @@ interface IProps<IForm extends FieldValues> {
     noPasswordToggle?: boolean
 }
 
-export function getNestedValue(obj: any, path: string): any {
-    return path.split(".").reduce((acc, key) => acc?.[key], obj)
+export type NestedFieldError = { message?: string; type?: string } | undefined
+
+export function getNestedValue(obj: unknown, path: string): NestedFieldError {
+    return path.split(".").reduce<unknown>((acc, key) => (acc as Record<string, unknown> | null | undefined)?.[key], obj) as NestedFieldError
 } 
 
 export function FormInput<IForm extends FieldValues>({
@@ -69,7 +71,7 @@ export function FormInput<IForm extends FieldValues>({
             )}
         >
             {label && (
-                <FieldLabel htmlFor={name} required={required} isError={error}>
+                <FieldLabel htmlFor={name} required={required} isError={!!error}>
                     {label}
                 </FieldLabel>
             )}

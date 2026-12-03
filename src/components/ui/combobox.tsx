@@ -19,7 +19,7 @@ import { ReactNode, useState } from "react"
 import { ClassNameValue } from "tailwind-merge"
 import { Skeleton } from "./skeleton"
 
-export type ComboboxProps<T extends Record<string, any>> = {
+export type ComboboxProps<T extends object> = {
     options: T[] | undefined
     value: string | number | null
     setValue: (val: string | number | null) => void
@@ -44,15 +44,15 @@ export type ComboboxProps<T extends Record<string, any>> = {
     contentClassName?: ClassNameValue
 }
 
-export function Combobox<T extends Record<string, any>>({
+export function Combobox<T extends object>({
     options,
     value,
     setValue,
     label,
     onAdd,
     isError,
-    labelKey = "label",
-    valueKey = "value",
+    labelKey = "label" as keyof T,
+    valueKey = "value" as keyof T,
     disabledKey,
     className,
     isLoading,
@@ -72,7 +72,7 @@ export function Combobox<T extends Record<string, any>>({
 
     const handleSelect = (option: T) => {
         const returnValue = option[valueKey]
-        setValue(returnValue)
+        setValue(returnValue as string | number | null)
         setOpen(false)
         setInputValue("")
         if (onSearchChange) {
@@ -185,7 +185,7 @@ export function Combobox<T extends Record<string, any>>({
                                         disabled={!!disabledKey && !!d[disabledKey]}
                                         onSelect={() => handleSelect(d)}
                                     >
-                                        {renderOption ? renderOption(d) : d[labelKey]}
+                                        {renderOption ? renderOption(d) : (d[labelKey] as ReactNode)}
                                         <CheckIcon
                                             className={cn(
                                                 "ml-auto h-4 w-4",

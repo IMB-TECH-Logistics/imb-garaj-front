@@ -111,7 +111,7 @@ export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCate
             </div>
             <DeleteModal
                 path={MANAGERS_INCOMES}
-                id={useGlobalStore.getState().getData(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-delete`}
                 refetchKeys={[MANAGERS_CASHFLOW, MANAGERS_EXPENSE_CATEGORIES]}
             />

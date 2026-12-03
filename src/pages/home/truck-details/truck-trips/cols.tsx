@@ -23,6 +23,7 @@ export interface OrderTripType {
     type: number
     total_mileage?: string | number | null
     fuel_consume?: string | number | null
+    activity?: number | null
 }
 
 export interface TripDailyStatisticType {
@@ -48,9 +49,46 @@ export interface TripDailyStatisticType {
     orders_trip: OrderTripType[]
 }
 
+type Money = number | string | null
+
+/** Barcha qator turlari uchun umumiy maydonlar. */
+interface TripRowBase {
+    id?: number | string
+    date?: string
+    start?: string | null
+    trip_id?: number
+    loading_name?: string
+    unloading_name?: string
+    client_name?: string | null
+    total_mileage?: string | number | null
+    fuel_consume?: string | number | null
+    income?: number | string | null
+    expense?: Money
+    salary_expense?: Money
+    fuel_expense?: Money
+    rest_expense?: Money
+    total_expense?: number | null
+    other_notes?: { text: string; amount: number }[]
+    /** Saralash kaliti (index.tsx da hisoblanadi). */
+    _at?: number
+}
+
+export type TripOrderRow = TripRowBase &
+    Omit<OrderTripType, "date" | "expense" | "income"> & {
+        is_leg?: false
+        is_residual?: false
+        is_summary?: false
+    }
+export type TripLegRow = TripRowBase & { is_leg: true; is_residual?: false; is_summary?: false }
+export type TripResidualRow = TripRowBase & { is_residual: true; is_leg?: false; is_summary?: false }
+export type TripSummaryRow = TripRowBase & { trip_id: number; is_summary: true; is_leg?: false; is_residual?: false }
+
+/** Reys / bo'sh yo'l (leg) / qoldiq (residual) / jami (summary) — `is_*` bayroqlari bo'yicha ajratiladi. */
+export type TripRow = TripOrderRow | TripLegRow | TripResidualRow | TripSummaryRow
+
 export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExpense?: number | null) => void }) => {
     const { t } = useTranslation()
-    return useMemo<ColumnDef<any>[]>(
+    return useMemo<ColumnDef<TripRow>[]>(
         () => [
             {
                 header: t("form.date"),
@@ -135,7 +173,7 @@ export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExp
                 id: key,
                 size: 110,
                 enableSorting: false,
-                cell: ({ row }: { row: { original: any } }) => {
+                cell: ({ row }: { row: { original: TripRow } }) => {
                     const data = row.original
                     const value = toNum(data[key])
                     if (!value) return <span className="text-muted-foreground">—</span>

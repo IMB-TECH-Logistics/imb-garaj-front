@@ -10,6 +10,7 @@ import type { ExtraPayTarget } from "./extra-pay-modal"
 import { formatFuel } from "@/pages/home/route-norms/format"
 
 import type { ManagerOrders } from '@/types/managers'
+import { looseSearch } from '@/lib/router-search'
 import { sumMoney } from "@/lib/money-math"
 import { ACTIVITY_COLORS, EMPTY_RUN_COLOR, STATUS_COLORS, isGarajOrTamirActivity, legsOf, startOf, tashkentDay } from "./cols-helpers"
 
@@ -203,7 +204,7 @@ export const gpsCell = (order: ManagerOrders, t: TFunction, opts: ColumnsOpts | 
     return (
         <Link
             to="/monitoring"
-            search={{ gpsveh: vehicle, hdays: `${from}_${to >= from ? to : from}`, hreys: r.id, hcolor: "trip" } as any}
+            search={looseSearch({ gpsveh: vehicle, hdays: `${from}_${to >= from ? to : from}`, hreys: r.id, hcolor: "trip" })}
             title={t("trips.reys_cols.open_on_monitoring")}
             className="inline-flex text-primary transition-colors hover:text-primary/80"
             onClick={(e) => e.stopPropagation()}

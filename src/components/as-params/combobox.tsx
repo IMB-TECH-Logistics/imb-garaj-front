@@ -23,7 +23,7 @@ import { Skeleton } from "../ui/skeleton"
 import type { SearchParams } from '@/types/root'
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
-type ParamComboboxProps<T extends Record<string, any>> = {
+type ParamComboboxProps<T extends object> = {
     options: T[]
     paramName: string
     label?: string
@@ -42,7 +42,7 @@ type ParamComboboxProps<T extends Record<string, any>> = {
     renderOption?: (item: T) => ReactNode
 }
 
-export function ParamCombobox<T extends Record<string, any>>({
+export function ParamCombobox<T extends object>({
     options=[],
     paramName,
     label,
@@ -50,8 +50,8 @@ export function ParamCombobox<T extends Record<string, any>>({
     className,
     asloClear = [],
     defaultOpt,
-    labelKey = "name",
-    valueKey = "id",
+    labelKey = "name" as keyof T,
+    valueKey = "id" as keyof T,
     isSearch = true,
     onSearchChange,
     skeletonCount = 5,
@@ -85,7 +85,7 @@ export function ParamCombobox<T extends Record<string, any>>({
             string,
             string | undefined
         >
-        updatedSearch[paramName] = returnValue
+        updatedSearch[paramName] = returnValue as string | undefined
         updatedSearch["page"] = undefined
 
         asloClear.forEach((key) => {
@@ -121,10 +121,10 @@ export function ParamCombobox<T extends Record<string, any>>({
 
     const rawOptions: T[] = Array.isArray(options)
         ? options
-        : Array.isArray((options as any)?.results)
-          ? (options as any).results
-          : Array.isArray((options as any)?.data)
-            ? (options as any).data
+        : Array.isArray((options as { results?: unknown } | undefined)?.results)
+          ? (options as { results: T[] }).results
+          : Array.isArray((options as { data?: unknown } | undefined)?.data)
+            ? (options as { data: T[] }).data
             : []
 
     const nameGroups = groupOptionsByName(rawOptions, labelKey, valueKey)
@@ -168,7 +168,7 @@ export function ParamCombobox<T extends Record<string, any>>({
                     )}
                     {...addButtonProps}
                 >
-                    {selectedOption?.[labelKey] ?? label}
+                    {(selectedOption?.[labelKey] as ReactNode) ?? label}
                     <ChevronDown className="ml-auto h-4 w-4 shrink-0 opacity-50" />
                 </Button>
             </PopoverTrigger>
@@ -211,7 +211,7 @@ export function ParamCombobox<T extends Record<string, any>>({
                                     >
                                         {renderOption ?
                                             renderOption(d)
-                                        :   d[labelKey as keyof T]}
+                                        :   (d[labelKey] as ReactNode)}
                                         <CheckIcon
                                             className={cn(
                                                 "ml-auto h-4 w-4",

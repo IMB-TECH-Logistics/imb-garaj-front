@@ -24,7 +24,7 @@ import type { ListResponse } from '@/types/others'
 import type { RolesType } from '@/types/settings/roles'
 
 interface CashflowForm {
-    payment_type: any
+    payment_type: string | number
     action: number
     amount: number
     category: number
