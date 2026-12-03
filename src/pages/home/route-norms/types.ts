@@ -70,7 +70,7 @@ export type RouteNormSummary = {
     routes_count: number
     pending_orders: number
     last_computed_at: string | null
-    deviation_levels?: DeviationLevels
+    deviation_levels?: DeviationLevels | undefined
 }
 
 export type RouteNormOrder = {

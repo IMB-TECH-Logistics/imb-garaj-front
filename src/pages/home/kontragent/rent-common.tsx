@@ -28,7 +28,7 @@ export type VehicleRent = {
     since: string | null
     price_usd: string
     price_rate: string | null
-    periods?: RentPeriod[]
+    periods?: RentPeriod[] | undefined
 }
 
 export type RentPeriod = {
@@ -79,7 +79,7 @@ export const InfoHint = ({ text }: { text: string }) => (
 
 export type HistoryRow = {
     key: string
-    periodId?: number
+    periodId?: number | undefined
     since: string | null
     monthly_usd: string
     vat_percent: string

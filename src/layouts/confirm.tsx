@@ -21,8 +21,8 @@ export const ConfirmContext = createContext<ConfirmContextProps | undefined>(
 )
 
 interface UseConfirmProps {
-    title?: ReactNode
-    description?: ReactNode
+    title?: ReactNode | undefined
+    description?: ReactNode | undefined
 }
 
 export const ConfirmProvider: React.FC<{ children: ReactNode }> = ({

@@ -18,13 +18,13 @@ import type { ApiError } from "@/lib/api-error"
 
 type TripDetail = {
     id: number
-    driver_name?: string | null
-    start?: string | null
-    end?: string | null
-    start_mileage?: number
-    end_mileage?: number
-    vehicle?: number
-    vehicle_number?: string | null
+    driver_name?: string | null | undefined
+    start?: string | null | undefined
+    end?: string | null | undefined
+    start_mileage?: number | undefined
+    end_mileage?: number | undefined
+    vehicle?: number | undefined
+    vehicle_number?: string | null | undefined
 }
 
 export default function TripTrackPage() {

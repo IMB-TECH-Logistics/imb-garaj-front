@@ -8,14 +8,14 @@ import { CirclePlus } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 interface TableHeaderProps {
-    storeKey?: string
+    storeKey?: string | undefined
     name: string
     searchKey: string
     pageKey: string
     modalKey: string
     disabled: boolean
-    title?: string
-    count?: number
+    title?: string | undefined
+    count?: number | undefined
 }
 
 const TableHeaderLocation = ({

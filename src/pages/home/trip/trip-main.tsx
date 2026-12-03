@@ -40,7 +40,7 @@ const ShiftStatisticMain = () => {
             ordering: (search as UrlSearch).ordering,
         },
     })
-    const { data: cashflowData } = useGet<{ total_cashflow?: number | string; checkout_balance?: number | string }>(CASHFLOW_STATISTICS, {
+    const { data: cashflowData } = useGet<{ total_cashflow?: number | string | undefined; checkout_balance?: number | string | undefined }>(CASHFLOW_STATISTICS, {
         enabled: canSeeCashflow,
         params: {
             page: search.page,

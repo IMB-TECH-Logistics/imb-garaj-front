@@ -19,10 +19,10 @@ export const buildQueryKey = (url: string, params?: Record<string, unknown>) => 
 }
 
 export type UseGetArgs<TData = unknown, TQueryFnData = unknown, TError = ApiError> = {
-    options?: Partial<UseQueryOptions<TQueryFnData, TError, TData>>
-    config?: Omit<AxiosRequestConfig, "params">
-    params?: Record<string, unknown>
-    enabled?: boolean
+    options?: Partial<UseQueryOptions<TQueryFnData, TError, TData>> | undefined
+    config?: Omit<AxiosRequestConfig, "params"> | undefined
+    params?: Record<string, unknown> | undefined
+    enabled?: boolean | undefined
 }
 
 export const getRequest = (url: string, config?: AxiosRequestConfig) =>

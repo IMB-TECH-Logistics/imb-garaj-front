@@ -27,7 +27,7 @@ const AddTrip = () => {
     const { data: vehicleData } = useGet<ListResponse<Truck>>(VEHICLES)
     const { data: driversData } = useGet<ListResponse<DriversType>>(SETTINGS_DRIVERS)
 
-    const currentShift = getData<TripFormData & { id?: number }>(MANAGERS_TRIPS)
+    const currentShift = getData<TripFormData & { id?: number | undefined }>(MANAGERS_TRIPS)
 
     const form = useForm<TripFormData>({
         resolver: zodResolver(useMemo(() => tripSchema(t), [t])) as never,
@@ -36,7 +36,7 @@ const AddTrip = () => {
             vehicle: currentShift?.vehicle,
             start: currentShift?.start,
             end: currentShift?.end,
-        },
+        } as never,
     })
 
     const { handleSubmit, control, reset, watch, setError } = form

@@ -10,13 +10,13 @@ export const REQUESTS = "checkout/kassa-v2/requests"
 export type RowExtras = {
     id: number
     amount: number
-    action?: number
-    comment?: string | null
-    history_count?: number
-    pending_change?: { id: number; type: "edit" | "delete" | "return"; amount: number | null } | null
-    created?: string | null
-    payment_type?: number | null
-    advance_source?: { id: string; name: string } | null
+    action?: number | undefined
+    comment?: string | null | undefined
+    history_count?: number | undefined
+    pending_change?: { id: number; type: "edit" | "delete" | "return"; amount: number | null } | null | undefined
+    created?: string | null | undefined
+    payment_type?: number | null | undefined
+    advance_source?: { id: string; name: string } | null | undefined
 }
 
 export const KASSA_SOURCE = "kassa"

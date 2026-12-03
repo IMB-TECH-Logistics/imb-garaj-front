@@ -32,24 +32,24 @@ export type ManualSalary = {
 export type OutOfRange = { id: number; date: string; label: string; amount: number | null; comment: string | null }
 
 export type Preview = {
-    out_of_range?: OutOfRange[]
+    out_of_range?: OutOfRange[] | undefined
     given: number
     earned: number
     spent: number
     due: number
-    carry_in?: number
-    carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[]
+    carry_in?: number | undefined
+    carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[] | undefined
     salary_default: number
     expenses: Expense[]
-    salary_orders?: SalaryOrder[]
-    empty_leg_salary?: EmptyLegSalary | null
-    extra_pay_salary?: ExtraPaySalary | null
-    manual_salary?: ManualSalary | null
+    salary_orders?: SalaryOrder[] | undefined
+    empty_leg_salary?: EmptyLegSalary | null | undefined
+    extra_pay_salary?: ExtraPaySalary | null | undefined
+    manual_salary?: ManualSalary | null | undefined
 }
 
-export type FlowRow = { id: number; action: number; amount: number; comment: string | null; created: string; loading_name: string | null; unloading_name: string | null; payment_type_name: string | null; category_code?: string | null }
+export type FlowRow = { id: number; action: number; amount: number; comment: string | null; created: string; loading_name: string | null; unloading_name: string | null; payment_type_name: string | null; category_code?: string | null | undefined }
 
-export type OrderRow = { id: number; loading_name: string; unloading_name: string; date?: string | null; status?: number }
+export type OrderRow = { id: number; loading_name: string; unloading_name: string; date?: string | null | undefined; status?: number | undefined }
 
 export type KassaCloseState = {
     ready: boolean
@@ -79,7 +79,7 @@ export const errorText = (e: unknown) => {
     return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : i18n.t("trips.row.error")
 }
 
-export const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string }) => (
+export const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string | undefined }) => (
     <div className={cn("flex items-center justify-between gap-3 py-1.5 text-sm", className)}>
         <span>{label}</span>
         <span className="tabular-nums whitespace-nowrap">{value}</span>

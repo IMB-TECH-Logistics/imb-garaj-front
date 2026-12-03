@@ -38,7 +38,7 @@ const sumLines = (lines: Line[]): Amt => ({
 
 /* ---------- UI ---------- */
 
-const M = ({ v, strong }: { v: Money; strong?: boolean }) => {
+const M = ({ v, strong }: { v: Money; strong?: boolean | undefined }) => {
     if (v === null || v === undefined) return <span className="text-muted-foreground">—</span>
     const val = num(v)
     return (
@@ -52,7 +52,7 @@ const M = ({ v, strong }: { v: Money; strong?: boolean }) => {
 const thisMonth = () => format(startOfMonth(todayDate()), "yyyy-MM-dd")
 const MONTHS = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"]
 
-const Kpi = ({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: Money; tone?: string }) => (
+const Kpi = ({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: Money; tone?: string | undefined }) => (
     <Card>
         <CardContent className="p-4">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -66,7 +66,7 @@ const Kpi = ({ icon, label, value, tone }: { icon: React.ReactNode; label: strin
     </Card>
 )
 
-const Tot = ({ label, a, className }: { label: string; a: Amt; className?: string }) => (
+const Tot = ({ label, a, className }: { label: string; a: Amt; className?: string | undefined }) => (
     <tr className={cn("border-b font-semibold", className)}>
         <td className="px-3 py-2">{label}</td>
         <td className="px-3 py-2 text-right"><M v={a.bank} strong /></td>

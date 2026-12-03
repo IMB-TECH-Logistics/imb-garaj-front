@@ -17,7 +17,7 @@ const REQUESTS = "checkout/kassa-v2/requests"
 const PENDING = 10
 const REJECTED = -10
 
-type CloseRequest = { id: number; kind: "qaytarish" | "berish"; status: number; amount: string; close?: { net: number | string; carried: number | string } | null }
+type CloseRequest = { id: number; kind: "qaytarish" | "berish"; status: number; amount: string; close?: { net: number | string; carried: number | string } | null | undefined }
 
 const errorText = (e: unknown) => {
     const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
@@ -29,7 +29,7 @@ const errorText = (e: unknown) => {
 
 const signed = (kind: string, amount: number) => (kind === "berish" ? -amount : amount)
 
-export default function CloseRequestRefresh({ tripId }: { tripId?: number }) {
+export default function CloseRequestRefresh({ tripId }: { tripId?: number | undefined }) {
     const { t } = useTranslation()
     const { data: user } = useUser()
     const isV2 = user?.kassa_mode === "driver_cash" && user?.kassa_version === 2

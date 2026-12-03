@@ -5,60 +5,60 @@ import type { PaginationProps } from "@/types/others"
 export interface DataTableProps<TData> {
     data: TData[] | undefined
     columns: ColumnDef<TData>[]
-    loading?: boolean
-    className?: string
-    deleteSelecteds?: (val: number[]) => void
-    onRightClick?: (val: TData) => void
-    selecteds_count?: boolean
-    selecteds_row?: boolean
-    onRowClick?: (data: TData) => void
-    disabled?: boolean
-    rowColor?: (data: TData) => string
-    isRowLocked?: (data: TData) => boolean
-    actionsDisabled?: boolean
-    actionsDisabledTitle?: string
-    rowEditDisabledTitle?: (data: TData) => string | undefined
-    paginationProps?: PaginationProps
+    loading?: boolean | undefined
+    className?: string | undefined
+    deleteSelecteds?: ((val: number[]) => void) | undefined
+    onRightClick?: ((val: TData) => void) | undefined
+    selecteds_count?: boolean | undefined
+    selecteds_row?: boolean | undefined
+    onRowClick?: ((data: TData) => void) | undefined
+    disabled?: boolean | undefined
+    rowColor?: ((data: TData) => string) | undefined
+    isRowLocked?: ((data: TData) => boolean) | undefined
+    actionsDisabled?: boolean | undefined
+    actionsDisabledTitle?: string | undefined
+    rowEditDisabledTitle?: ((data: TData) => string | undefined) | undefined
+    paginationProps?: PaginationProps | undefined
     cursorPagination?: {
         next: string | null | undefined
         previous: string | null | undefined
-        disabed?: boolean
-        changePageSize?: boolean
-        pageSizeParamName?: string
-        paramName?: string
-    }
+        disabed?: boolean | undefined
+        changePageSize?: boolean | undefined
+        pageSizeParamName?: string | undefined
+        paramName?: string | undefined
+    } | undefined
     limitOffsetPagination?: {
         next: string | null | undefined
         previous: string | null | undefined
-        disabed?: boolean
-        changePageSize?: boolean
-        pageSizeParamName?: string
-        paramName?: string
-    }
-    viewAll?: boolean
-    head?: React.ReactNode
+        disabed?: boolean | undefined
+        changePageSize?: boolean | undefined
+        pageSizeParamName?: string | undefined
+        paramName?: string | undefined
+    } | undefined
+    viewAll?: boolean | undefined
+    head?: React.ReactNode | undefined
     viewCount?: number | boolean | undefined
-    sortable?: boolean
-    manualSorting?: boolean
-    stickyHeader?: boolean
-    stickyActions?: boolean
-    stickyFirstColumn?: boolean
-    numeration?: boolean
-    wrapperClassName?: string
-    actionMenuMode?: boolean
-    onEdit?: (data: Row<TData>) => void
-    onDelete?: (data: Row<TData>) => void
-    onUndo?: (data: Row<TData>) => void
-    onView?: (data: Row<TData>) => void
-    onRedo?: (data: Row<TData>) => void
-    onFinished?: (data: Row<TData>) => void
-    rowAction?: (data: TData) => React.ReactNode
-    tableWrapperClassName?: string
-    skeletonRowCount?: number
-    onSelectedRowsChange?: (rows: TData[]) => void
-    actionPermissions?: string[]
-    height?: string
+    sortable?: boolean | undefined
+    manualSorting?: boolean | undefined
+    stickyHeader?: boolean | undefined
+    stickyActions?: boolean | undefined
+    stickyFirstColumn?: boolean | undefined
+    numeration?: boolean | undefined
+    wrapperClassName?: string | undefined
+    actionMenuMode?: boolean | undefined
+    onEdit?: ((data: Row<TData>) => void) | undefined
+    onDelete?: ((data: Row<TData>) => void) | undefined
+    onUndo?: ((data: Row<TData>) => void) | undefined
+    onView?: ((data: Row<TData>) => void) | undefined
+    onRedo?: ((data: Row<TData>) => void) | undefined
+    onFinished?: ((data: Row<TData>) => void) | undefined
+    rowAction?: ((data: TData) => React.ReactNode) | undefined
+    tableWrapperClassName?: string | undefined
+    skeletonRowCount?: number | undefined
+    onSelectedRowsChange?: ((rows: TData[]) => void) | undefined
+    actionPermissions?: string[] | undefined
+    height?: string | undefined
     clearSelectionTrigger?: unknown
-    controlledRowSelection?: RowSelectionState
-    onAllSelectedChange?: (allSelected: boolean) => void
+    controlledRowSelection?: RowSelectionState | undefined
+    onAllSelectedChange?: ((allSelected: boolean) => void) | undefined
 }

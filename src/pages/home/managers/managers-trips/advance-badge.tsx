@@ -3,9 +3,9 @@ import { formatMoneyText } from "@/lib/format-money"
 import { useTranslation } from "react-i18next"
 
 type Props = {
-    pending?: number | string | null
-    rejected?: { amount: number | string; reason: string | null } | null
-    compact?: boolean
+    pending?: number | string | null | undefined
+    rejected?: { amount: number | string; reason: string | null } | null | undefined
+    compact?: boolean | undefined
 }
 
 export default function AdvanceBadge({ pending, rejected, compact }: Props) {

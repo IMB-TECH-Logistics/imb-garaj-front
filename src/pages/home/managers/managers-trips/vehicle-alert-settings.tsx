@@ -48,7 +48,7 @@ export default function VehicleAlertSettingsContent() {
         enabled: !!id,
     })
 
-    const form = useForm<FormValues>({ values: data ? toForm(data) : undefined })
+    const form = useForm<FormValues>({ values: (data ? toForm(data) : undefined) as FormValues })
 
     const { mutate, isPending } = usePut({
         onSuccess: () => {

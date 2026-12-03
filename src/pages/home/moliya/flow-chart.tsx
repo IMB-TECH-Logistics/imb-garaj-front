@@ -12,7 +12,7 @@ type NodeData = {
     label: string
     value: number
     color: string
-    children?: NodeData[]
+    children?: NodeData[] | undefined
 }
 
 type ApiNode = {
@@ -20,7 +20,7 @@ type ApiNode = {
     label: string
     value: string | number
     color: string
-    children?: ApiNode[]
+    children?: ApiNode[] | undefined
 }
 
 function mapNode(node: ApiNode, isRoot: boolean): NodeData {

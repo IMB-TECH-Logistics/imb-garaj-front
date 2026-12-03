@@ -16,9 +16,9 @@ const STATUS_LABEL_KEY: Record<number, string> = {
 
 type Props = {
     items: VehicleTracking[]
-    loading?: boolean
-    activeId?: number | null
-    onSelect?: (vehicle: VehicleTracking) => void
+    loading?: boolean | undefined
+    activeId?: number | null | undefined
+    onSelect?: ((vehicle: VehicleTracking) => void) | undefined
 }
 
 export default function VehicleList({

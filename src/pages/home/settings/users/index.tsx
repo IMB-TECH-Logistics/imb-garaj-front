@@ -19,8 +19,8 @@ const UsersPage = () => {
     const search = useSearch({ strict: false })
     const navigate = useNavigate()
     const { t } = useTranslation()
-    const roleFilter = (search as { role?: (string | number)[] }).role
-    const { data: roles } = useGet<{ results?: { id: number; name: string }[] }>(SETTINGS_ROLES, {
+    const roleFilter = (search as { role?: (string | number)[] | undefined }).role
+    const { data: roles } = useGet<{ results?: { id: number; name: string }[] | undefined }>(SETTINGS_ROLES, {
         params: { page_size: 10000 },
     })
     const defaultApplied = useRef(false)

@@ -11,7 +11,7 @@ import type { ListResponse } from '@/types/others'
 
 // ──── Add from T hisob ────
 
-export function AddFromTAccount({ type, tripId, presetCategoryCode, defaultPaymentMethod, advanceId }: { type: "tushum" | "xarajat"; tripId?: number; presetCategoryCode?: string; defaultPaymentMethod?: number; advanceId?: number }) {
+export function AddFromTAccount({ type, tripId, presetCategoryCode, defaultPaymentMethod, advanceId }: { type: "tushum" | "xarajat"; tripId?: number | undefined; presetCategoryCode?: string | undefined; defaultPaymentMethod?: number | undefined; advanceId?: number | undefined }) {
     const { t } = useTranslation()
     const action: 1 | -1 = type === "xarajat" ? -1 : 1
     const { data: categoriesData } = useGet<ListResponse<Category>>(

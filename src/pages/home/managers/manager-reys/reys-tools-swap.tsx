@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next"
 import { Button } from "@/components/ui/button"
 import { MANAGERS_TRIPS } from "@/constants/api-endpoints"
 import { useConfirm } from "@/hooks/useConfirm"
@@ -15,7 +16,7 @@ export type SwapPreview = {
     impossible: { from_place: string; to_place: string; km: number; minutes: number; need_minutes: number }[]
 }
 
-export const hm = (t: (k: string, o?: Record<string, unknown>) => string, minutes: number) =>
+export const hm = (t: TFunction, minutes: number) =>
     minutes >= 60 ? t("reys_order.hm", { h: Math.floor(minutes / 60), m: minutes % 60 }) : t("reys_order.m", { m: minutes })
 
 /** ↑ / ↓ — qo'shni tugagan reys bilan o'rin (holat vaqtlari) almashtirish.
@@ -84,10 +85,10 @@ export function SwapArrows({
     disabled,
     title,
 }: {
-    onUp?: () => void
-    onDown?: () => void
-    disabled?: boolean
-    title?: string
+    onUp?: (() => void) | undefined
+    onDown?: (() => void) | undefined
+    disabled?: boolean | undefined
+    title?: string | undefined
 }) {
     const { t } = useTranslation()
     return (

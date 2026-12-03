@@ -25,7 +25,7 @@ import { ReceiptLinesSection, ReceiptMetaSection, ReceiptPaymentSection } from "
 export const RECEIPT_MODAL_KEY = "wh-receipt"
 export const RECEIPT_EDIT_MODAL_KEY = "wh-receipt-edit"
 
-const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
+const ReceiptForm = ({ receiptId }: { receiptId?: number | undefined }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal } = useModal(
@@ -42,7 +42,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
     const refreshFinance = useRefreshFinance()
     const pendingSupplier = useRef<{ supplier: number | null; paid: number; via: PaymentMethod } | null>(null)
     const purchase = usePost({
-        onSuccess: (data: { payment_request: number | null; bank_transaction?: number | null }) => {
+        onSuccess: (data: { payment_request: number | null; bank_transaction?: number | null | undefined }) => {
             if (data?.bank_transaction) toast.success(t("wh.receipt.bank_paid"))
             if (data?.payment_request) toast.success(t("wh.receipt.kassa_request_sent"))
             refreshFinance()
@@ -126,7 +126,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
     })()
 
     const onSaved = {
-        onSuccess: (data: { id?: number }) => {
+        onSuccess: (data: { id?: number | undefined }) => {
             const pending = pendingSupplier.current
             if (pending && data?.id && (pending.supplier || pending.paid > 0)) {
                 purchase.mutate(KONTRAGENT_PURCHASES, {
@@ -241,7 +241,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number }) => {
     )
 }
 
-const ReceiptModal = ({ receiptId }: { receiptId?: number }) => {
+const ReceiptModal = ({ receiptId }: { receiptId?: number | undefined }) => {
     const { t } = useTranslation()
     if (receiptId !== undefined) {
         return (

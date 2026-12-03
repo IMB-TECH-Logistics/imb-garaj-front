@@ -23,19 +23,19 @@ type ComboboxProps<T extends object> = {
     values: (string | number | null)[]
     // method syntax: bivariant, callers pass setState of different element types
     setValues(val: unknown[] | undefined): void
-    onAdd?: () => void
+    onAdd?: (() => void) | undefined
     label: string
-    isLoading?: boolean
-    isError?: boolean
-    className?: ClassNameValue
-    labelKey?: keyof T
-    skeletonCount?: number
-    valueKey?: keyof T
-    onSearchChange?: (val: string) => void
-    addButtonProps?: ButtonProps
-    allSelected?: boolean
-    isSearch?: boolean
-    hideSort?: boolean
+    isLoading?: boolean | undefined
+    isError?: boolean | undefined
+    className?: ClassNameValue | undefined
+    labelKey?: keyof T | undefined
+    skeletonCount?: number | undefined
+    valueKey?: keyof T | undefined
+    onSearchChange?: ((val: string) => void) | undefined
+    addButtonProps?: ButtonProps | undefined
+    allSelected?: boolean | undefined
+    isSearch?: boolean | undefined
+    hideSort?: boolean | undefined
 }
 
 export function MultiCombobox<T extends object>({

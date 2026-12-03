@@ -25,7 +25,7 @@ export const RequestsTable = ({ switcher, onReject, onPay, onEdit, actions }: {
     onReject: (r: KassaRequest) => void
     onPay: (r: KassaRequest) => void
     onEdit: (r: KassaRequest) => void
-    actions?: ReactNode
+    actions?: ReactNode | undefined
 }) => {
     const { t } = useTranslation()
     const { cashier } = useKassaRoles()

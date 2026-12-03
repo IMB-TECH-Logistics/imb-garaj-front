@@ -19,7 +19,7 @@ import type { ListResponse } from '@/types/others'
 
 // ──── Tab content components ────
 
-export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCategoryCodeChange }: { tripId?: number; onCategoryChange: (name: string | null) => void; onCategoryIdChange: (id: number | null) => void; onCategoryCodeChange: (code: string | null) => void }) {
+export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCategoryCodeChange }: { tripId?: number | undefined; onCategoryChange: (name: string | null) => void; onCategoryIdChange: (id: number | null) => void; onCategoryCodeChange: (code: string | null) => void }) {
     const { t } = useTranslation()
     const locked = useTripCashClosed(tripId)
     const lockedTitle = locked ? t("trips.reys_cols.trip_locked") : undefined
@@ -112,7 +112,7 @@ export function IncomeTab({ tripId, onCategoryChange, onCategoryIdChange, onCate
             </div>
             <DeleteModal
                 path={MANAGERS_INCOMES}
-                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-delete`}
                 refetchKeys={[MANAGERS_CASHFLOW, MANAGERS_EXPENSE_CATEGORIES]}
             />

@@ -8,7 +8,7 @@ import { SummaryCard } from "./summary-card"
 
 export type SummaryRowProps = {
     mode: "aylanma" | "haydovchi"
-    hideToggle?: boolean
+    hideToggle?: boolean | undefined
     access: SectionAccess
     filter: Section
     setFilter: (s: Section) => void
@@ -22,10 +22,10 @@ export type SummaryRowProps = {
     salaryCardExtra: number
     transferFuelSum: number
     profit: number | null
-    driverStat?: { return_fuel_amount_uzs?: number | string | null; return_fuel?: number | string | null } | null
+    driverStat?: { return_fuel_amount_uzs?: number | string | null | undefined; return_fuel?: number | string | null | undefined } | null | undefined
     fuelUnit: string
     locked: boolean
-    lockedTitle?: string
+    lockedTitle?: string | undefined
     openAvansModal: () => void
 }
 

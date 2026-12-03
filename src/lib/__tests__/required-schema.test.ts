@@ -2,7 +2,7 @@ import type { TFunction } from "i18next"
 import { describe, expect, it } from "vitest"
 import { nameSchema } from "../required-schema"
 
-const t = ((k: string, o?: { field?: string }) =>
+const t = ((k: string, o?: { field?: string | undefined }) =>
     `${k}:${o?.field ?? ""}`) as unknown as TFunction
 const MSG = "validation.required_field:Nomi"
 

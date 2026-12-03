@@ -70,13 +70,13 @@ export type PayerReportRow = {
 }
 
 export type PayerReportData = {
-    id?: number
+    id?: number | undefined
     payer: number
-    payer_name?: string
+    payer_name?: string | undefined
     from_date: string
     to_date: string
-    status?: number
-    status_display?: string
+    status?: number | undefined
+    status_display?: string | undefined
     rows: PayerReportRow[]
     total: string
     count: number

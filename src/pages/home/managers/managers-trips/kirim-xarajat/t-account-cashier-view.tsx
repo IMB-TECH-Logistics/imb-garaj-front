@@ -35,18 +35,18 @@ export type CashierViewProps = {
     handleDeleteExpense: (row: FinanceRow) => void
     handleDeleteIncome: (row: FinanceRow) => void
     startEdit: (row: FinanceRow) => void
-    startAdd: (type: "tushum" | "xarajat", preset?: { category?: string; method?: number; advance?: number }) => void
+    startAdd: (type: "tushum" | "xarajat", preset?: { category?: string | undefined; method?: number | undefined; advance?: number | undefined }) => void
     setSalaryEditRow: (row: FinanceRow | null) => void
     openSalaryRequest: () => void
     openAvansModal: () => void
     openReturn: () => void
     locked: boolean
-    lockedTitle?: string
+    lockedTitle?: string | undefined
     mixedCols: ColumnDef<FinanceRow>[]
     zapravkaCols: ColumnDef<FinanceRow>[]
-    latestAdvanceId?: number
+    latestAdvanceId?: number | undefined
     carryFrom: NonNullable<ClosePreview["carry_from"]>
-    tripId?: number
+    tripId?: number | undefined
     extraSalaryRows: ExtraSalaryRow[]
     onEditExtra: (target: ExtraPayTarget) => void
     onDeleteExtra: (target: ExtraPayTarget) => void

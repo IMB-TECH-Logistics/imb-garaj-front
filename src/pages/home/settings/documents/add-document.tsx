@@ -58,7 +58,7 @@ const AddDocumentModal = () => {
     const form = useForm<FormValues>({
         resolver: dynamicResolver((v) => documentSchema(t, isPrefilled, v?.doc_type === "driver_license")),
         defaultValues:
-            current?.doc_type ? current : { doc_type: TAB_DOC_TYPES[tab][0] },
+            (current?.doc_type ? current : { doc_type: TAB_DOC_TYPES[tab][0] }) as never,
     })
     const { handleSubmit, reset, control, watch, formState } = form
     const docType = watch("doc_type")

@@ -4,7 +4,7 @@ import { format, parseISO } from "date-fns"
 export type Kind = "mijoz" | "haydovchi" | "investor" | "taminotchi" | "zapravka" | "kontragent" | "ijara_dividend"
 export type Side = "debitor" | "kreditor"
 export type Money = string | number
-export type AgingApi = { d0_30: Money; d31_60: Money; d61_90: Money; d90p: Money; unknown?: Money }
+export type AgingApi = { d0_30: Money; d31_60: Money; d61_90: Money; d90p: Money; unknown?: Money | undefined }
 export type Row = {
     id: number | null
     key: string
@@ -30,7 +30,7 @@ export type Report = {
     debitor: SideData
     kreditor: SideData
     net: { bank: Money; naqd: Money; total: Money }
-    overdue_90: { total: Money; debitor?: Money; kreditor?: Money }
+    overdue_90: { total: Money; debitor?: Money | undefined; kreditor?: Money | undefined }
     check: {
         debitor_balance: Money
         debitor_report: Money

@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next"
 import { ContragentType, KONTRAGENT, Kontragent, kontragentUrl, useRefreshFinance } from "./api"
 import { AddContragentForm, CONTRAGENT_DELETE, CONTRAGENT_EDIT } from "./forms"
 
-export const EditDeleteActions = ({ row, listUrl, fixedType }: { row: Kontragent; listUrl: string; fixedType?: ContragentType }) => {
+export const EditDeleteActions = ({ row, listUrl, fixedType }: { row: Kontragent; listUrl: string; fixedType?: ContragentType | undefined }) => {
     const { t } = useTranslation()
     const refresh = useRefreshFinance()
     const qc = useQueryClient()

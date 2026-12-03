@@ -24,10 +24,10 @@ export const AddContragentForm = ({
     modalKey = CONTRAGENT_CREATE,
     initial,
 }: {
-    onCreated?: (id: number) => void
-    fixedType?: ContragentType
-    modalKey?: string
-    initial?: Kontragent
+    onCreated?: ((id: number) => void) | undefined
+    fixedType?: ContragentType | undefined
+    modalKey?: string | undefined
+    initial?: Kontragent | undefined
 }) => {
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)

@@ -25,7 +25,7 @@ const KASSA_SOURCE = "kassa"
 
 type AvansFormValues = { source: string; amount: string | number; payment_type: string | number; comment: string; date: string }
 
-export function AvansForm({ tripId }: { tripId?: number }) {
+export function AvansForm({ tripId }: { tripId?: number | undefined }) {
     const { t } = useTranslation()
     const { closeModal } = useModal("avans-berish")
     const vst = useVstFinance()

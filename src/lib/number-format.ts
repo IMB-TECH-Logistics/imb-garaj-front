@@ -14,23 +14,23 @@ export const groupDigits = (digits: string, sep = " ") =>
 
 export interface GroupedOptions {
     /** Kasr xonalari soni (0 = butun). Standart 0. */
-    decimals?: number
+    decimals?: number | undefined
     /** Kasr: true — doim `decimals` xonagacha to'ldiriladi ("1.50"); false — keraksiz nollar tashlanadi. Faqat kasr bo'lsa. */
-    pad?: boolean
+    pad?: boolean | undefined
     /** Minus belgisi. Standart MINUS ("-"): butun loyiha bitta belgi ishlatadi (CLEAN-151). */
-    minus?: string
+    minus?: string | undefined
     /** Mingliklar ajratgichi. Standart oddiy probel. */
-    sep?: string
+    sep?: string | undefined
     /**
      * "abs" (standart, G-78: backend ROUND_HALF_UP): avval modul, keyin Math.round — yarimlik doim
      *   moduli bo'yicha oshadi (-2.5 -> -3).
      * "signed" (eski): Math.round(v * f) / f — manfiy yarimlik (-2.5) yuqoriga ketadi (-2).
      */
-    roundOrder?: "abs" | "signed"
+    roundOrder?: "abs" | "signed" | undefined
     /** Minus belgisi qaysi qiymatga qarab qo'yiladi: "rounded" (standart; -0.4 -> "0") yoki "raw" (-0.4 -> "-0"). */
-    signOn?: "rounded" | "raw"
+    signOn?: "rounded" | "raw" | undefined
     /** NaN/Infinity: "zero" — 0 deb olinadi; "raw" (standart) — "NaN"/"Infinity" matni (eski toString xatti-harakati). */
-    nonFinite?: "zero" | "raw"
+    nonFinite?: "zero" | "raw" | undefined
 }
 
 export function formatGrouped(value: number, o: GroupedOptions = {}): string {

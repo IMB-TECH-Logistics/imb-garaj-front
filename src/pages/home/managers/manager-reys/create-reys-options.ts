@@ -40,9 +40,9 @@ export type Direction = {
     cargo_type_name: string
     payment_type: number
     amount: string | null
-    load_place_display?: string | null
-    unload_place_display?: string | null
-    no_price?: boolean
+    load_place_display?: string | null | undefined
+    unload_place_display?: string | null | undefined
+    no_price?: boolean | undefined
 }
 
 export const distinctOptions = (

@@ -36,7 +36,7 @@ const AddVehicleSettingsModal = () => {
     const queryClient = useQueryClient()
     const { closeModal } = useModal("create")
     const { getData, clearKey } = useGlobalStore()
-    const current = getData<Record<string, unknown> & { id?: number }>(VEHICLES)
+    const current = getData<Record<string, unknown> & { id?: number | undefined }>(VEHICLES)
 
     const { data: vehicleTypes } = useGet<ListResponse<{ id: number; name: string; type: string }>>(SETTINGS_VEHICLE_TYPE, {
         params: { page_size: 10000 },
@@ -45,11 +45,11 @@ const AddVehicleSettingsModal = () => {
         vehicleTypes?.results ?? []
     const truckModels = allTypes.filter((vt) => vt.type === "model")
     const truckTypes = allTypes.filter((vt) => vt.type === "truck")
-    const { data: drivers } = useGet<ListResponse<{ id: number; first_name?: string; last_name?: string }>>(SETTINGS_DRIVERS, {
+    const { data: drivers } = useGet<ListResponse<{ id: number; first_name?: string | undefined; last_name?: string | undefined }>>(SETTINGS_DRIVERS, {
         params: { page_size: 10000 },
     })
     const { data: owners } = useGet<
-        { id: number; first_name?: string | null; last_name?: string | null }[]
+        { id: number; first_name?: string | null | undefined; last_name?: string | null | undefined }[]
     >(SETTINGS_SELECTABLE_USERS)
     const ownerOptions = (owners ?? [])
         .map((u) => ({

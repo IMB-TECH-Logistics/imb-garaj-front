@@ -8,22 +8,22 @@ import { ButtonProps } from "../ui/button"
 
 type ComboboxProps<TForm extends FieldValues, T extends FieldValues> = {
     name: Path<TForm>
-    label?: string
-    placeholder?: string
+    label?: string | undefined
+    placeholder?: string | undefined
     options: T[] | undefined
-    required?: boolean
+    required?: boolean | undefined
     control: Control<TForm>
-    hideError?: boolean
-    onAdd?: () => void
-    labelKey?: keyof T
-    valueKey?: keyof T
-    skeletonCount?: number
-    isLoading?: boolean
-    onSearchChange?: (val: string) => void
-    addButtonProps?: ButtonProps
-    allSelected?: boolean
-    isSearch?: boolean
-    hideSort?: boolean
+    hideError?: boolean | undefined
+    onAdd?: (() => void) | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    skeletonCount?: number | undefined
+    isLoading?: boolean | undefined
+    onSearchChange?: ((val: string) => void) | undefined
+    addButtonProps?: ButtonProps | undefined
+    allSelected?: boolean | undefined
+    isSearch?: boolean | undefined
+    hideSort?: boolean | undefined
 }
 
 export function FormMultiCombobox<

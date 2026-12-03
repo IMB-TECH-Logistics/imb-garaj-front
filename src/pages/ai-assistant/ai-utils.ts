@@ -13,4 +13,4 @@ export const groupLabel = (iso: string) => {
 }
 
 export const errText = (e: unknown) =>
-    (e as { response?: { data?: { detail?: string } } } | undefined)?.response?.data?.detail || "Xatolik yuz berdi"
+    (e as { response?: { data?: { detail?: string | undefined } | undefined } | undefined } | undefined)?.response?.data?.detail || "Xatolik yuz berdi"

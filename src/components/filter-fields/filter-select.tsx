@@ -27,13 +27,13 @@ type Option = Record<string, unknown>
 
 interface IProps extends Props<Option> {
     filterKey: string
-    currentPageKey?: string
-    optLabel?: string
-    optValue?: string
-    label?: ReactNode
-    wrapperClassname?: string
-    pageKey?: string
-    onValueChange?: () => void
+    currentPageKey?: string | undefined
+    optLabel?: string | undefined
+    optValue?: string | undefined
+    label?: ReactNode | undefined
+    wrapperClassname?: string | undefined
+    pageKey?: string | undefined
+    onValueChange?: (() => void) | undefined
 }
 
 export default function FilterSelect({

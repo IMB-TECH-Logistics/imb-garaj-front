@@ -36,7 +36,7 @@ export type Status = {
     }
     manager_comment: string
     ttn_document_url: string
-    is_commented?: boolean
+    is_commented?: boolean | undefined
     by_card: number
     is_paid: {
         cash: boolean
@@ -51,7 +51,7 @@ export type Status = {
         id: number
         first_name: string
         last_name: string
-    }
+    } | undefined
     is_rental: boolean
     exist_images: boolean
     agent_checked_status: "new" | "waiting" | "approved" | "None"

@@ -40,7 +40,7 @@ export default function ExpenseEditForm() {
     const { getData, clearKey } = useGlobalStore()
     const { closeModal } = useModal(EXPENSE_EDIT_MODAL_KEY)
 
-    const editItem = getData<EditFormValues & { id?: number }>(EXPENSE_EDIT_STORE_KEY)
+    const editItem = getData<EditFormValues & { id?: number | undefined }>(EXPENSE_EDIT_STORE_KEY)
 
     const form = useForm<EditFormValues>({
         defaultValues: {

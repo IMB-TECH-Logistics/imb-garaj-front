@@ -51,7 +51,7 @@ export default function CreateManagerTrips() {
     const [driverAsk, setDriverAsk] = useState<FormData | null>(null)
     const [handoverInfo, setHandoverInfo] = useState(false)
 
-    const { data: startData } = useGet<{ end_mileage?: number | string | null; end_fuel?: number | string | null; end_mileage_image?: string | null }>(MANAGERS_TRIPS_START_DATA, {
+    const { data: startData } = useGet<{ end_mileage?: number | string | null | undefined; end_fuel?: number | string | null | undefined; end_mileage_image?: string | null | undefined }>(MANAGERS_TRIPS_START_DATA, {
         params: { vehicle_id: id },
         enabled: !isEdit && !!id,
         options: { staleTime: 0, gcTime: 0, refetchOnMount: "always" },
@@ -71,7 +71,7 @@ export default function CreateManagerTrips() {
         }
     }, [startData, isEdit, setValue])
 
-    const { data: driversData } = useGet<ListResponse<{ id: number; first_name?: string; last_name?: string }>>(SETTINGS_DRIVERS, {
+    const { data: driversData } = useGet<ListResponse<{ id: number; first_name?: string | undefined; last_name?: string | undefined }>>(SETTINGS_DRIVERS, {
         params: { page_size: 10000 },
     })
     const drivers = useMemo(() =>

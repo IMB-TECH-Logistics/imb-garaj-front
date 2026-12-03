@@ -20,7 +20,7 @@ export const useLedger = (id: number) => useGet<LedgerRow[]>(kontragentUrl(id, "
 
 // 02-PERF-152: sahifalangan daftar — filtrlar serverda, `balance` esa butun daftar bo'yicha hisoblangan holda keladi
 export type LedgerPage = { results: LedgerRow[]; count: number; total_pages: number }
-export type LedgerQuery = { page?: number; page_size?: number; dir?: string; kind?: string; from_date?: string; to_date?: string; search?: string }
+export type LedgerQuery = { page?: number | undefined; page_size?: number | undefined; dir?: string | undefined; kind?: string | undefined; from_date?: string | undefined; to_date?: string | undefined; search?: string | undefined }
 export const useLedgerPage = (id: number, params: LedgerQuery) =>
     useGet<LedgerPage>(kontragentUrl(id, "ledger"), { params: { ...params, page: params.page ?? 1 }, options: { placeholderData: keepPreviousData } })
 
@@ -34,12 +34,12 @@ export const LedgerTable = ({
     pageSizeParam = "page_size",
 }: {
     rows: LedgerRow[] | undefined
-    loading?: boolean
-    onlyCash?: boolean
-    hideBalance?: boolean
-    totalPages?: number
-    pageParam?: string
-    pageSizeParam?: string
+    loading?: boolean | undefined
+    onlyCash?: boolean | undefined
+    hideBalance?: boolean | undefined
+    totalPages?: number | undefined
+    pageParam?: string | undefined
+    pageSizeParam?: string | undefined
 }) => {
     const { t } = useTranslation()
     const refresh = useRefreshFinance()

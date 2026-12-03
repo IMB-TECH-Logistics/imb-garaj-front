@@ -19,12 +19,12 @@ const parseDay = (value?: string | null) => {
 }
 
 type Props = {
-    from?: string | null
-    to?: string | null
+    from?: string | null | undefined
+    to?: string | null | undefined
     onChange: (from?: string, to?: string) => void
-    clearable?: boolean
-    className?: string
-    selectClassName?: string
+    clearable?: boolean | undefined
+    className?: string | undefined
+    selectClassName?: string | undefined
 }
 
 export const YearMonthRange = ({ from: fromValue, to: toValue, onChange, clearable, className, selectClassName }: Props) => {
@@ -105,7 +105,7 @@ export const YearMonthRange = ({ from: fromValue, to: toValue, onChange, clearab
                     <Calendar
                         initialFocus
                         mode="range"
-                        defaultMonth={from}
+                        defaultMonth={from as Date}
                         selected={from || to ? { from, to } : undefined}
                         onSelect={(r) => emit(r?.from, r?.to ?? r?.from)}
                         numberOfMonths={2}

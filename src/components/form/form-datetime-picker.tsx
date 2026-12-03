@@ -199,13 +199,13 @@ export function FormDateTimePicker<TForm extends FieldValues>({
 
 interface thisProps<TForm extends FieldValues> {
     name: Path<TForm>
-    label?: string | ReactNode
-    disabled?: boolean
+    label?: string | ReactNode | undefined
+    disabled?: boolean | undefined
     control: Control<TForm>
-    required?: boolean
+    required?: boolean | undefined
     calendarProps?: CalendarProps | undefined
-    hideError?: boolean
-    placeholder?: string
-    minutesInterval?: number
-    addButtonProps?: ButtonProps
+    hideError?: boolean | undefined
+    placeholder?: string | undefined
+    minutesInterval?: number | undefined
+    addButtonProps?: ButtonProps | undefined
 }

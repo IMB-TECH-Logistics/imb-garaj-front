@@ -72,7 +72,7 @@ export default function ManagersTrips() {
     const isNotFound =
         vehicleError?.response?.status === 404 ||
         (isError && [400, 404].includes(error?.response?.status as number))
-    const currentItem = getData<{ id?: number }>("expense-id")
+    const currentItem = getData<{ id?: number | undefined }>("expense-id")
     const { data: expenses } = useGet<ListResponse<ExpensesManager>>(MANAGERS_CASHFLOW, {
         params: {
             trip: currentItem?.id,

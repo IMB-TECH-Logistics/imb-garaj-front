@@ -17,11 +17,11 @@ export type Kontragent = {
     id: number
     name: string
     phone: string
-    inn?: string
+    inn?: string | undefined
     type: ContragentType
     comment: string
-    dividend_share?: string
-    trip_collector?: boolean
+    dividend_share?: string | undefined
+    trip_collector?: boolean | undefined
     balance: string
     taken: string
     given: string
@@ -44,7 +44,7 @@ export type LedgerRow = {
     amount: string
     balance: string
     is_manual: boolean
-    editable?: boolean
+    editable?: boolean | undefined
     source: { type: "kassa" | "kassa_expense" | "request" | "receipt" | "sale" | "manual" | "report"; id: number | null }
 }
 
@@ -67,12 +67,12 @@ export type Summary = {
     they_owe_count: number
     supplier_debt: string
     suppliers: { id: number; name: string; debt: string }[]
-    stations?: { id: number; name: string; fuel_type: string; balance: string }[]
-    total_we_owe?: string
-    total_we_owe_count?: number
-    total_they_owe?: string
-    total_they_owe_count?: number
-    net?: string
+    stations?: { id: number; name: string; fuel_type: string; balance: string }[] | undefined
+    total_we_owe?: string | undefined
+    total_we_owe_count?: number | undefined
+    total_they_owe?: string | undefined
+    total_they_owe_count?: number | undefined
+    net?: string | undefined
 }
 
 export const num = (v: string | number | null | undefined) => Number(v) || 0

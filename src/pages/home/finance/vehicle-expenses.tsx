@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next"
 import { ExpenseItem, VehicleExpenseGroup, VehicleGroupRow, ExpensePage, SOURCE_LABEL_KEY, toNum, Money, useReportParams } from "./investor-report-parts"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
-export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) => {
+export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number | undefined }) => {
     const { t } = useTranslation()
     const params = useReportParams(vehicleId)
     const search = useSearch({ strict: false }) as UrlSearch
@@ -132,7 +132,7 @@ export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) 
 
     const openedItems = detailPage?.results ?? []
     const detailColumns = columns.filter(
-        (c) => (c as { accessorKey?: string }).accessorKey !== "truck_number",
+        (c) => (c as { accessorKey?: string | undefined }).accessorKey !== "truck_number",
     )
 
     return (

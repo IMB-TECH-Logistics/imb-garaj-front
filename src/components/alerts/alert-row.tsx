@@ -8,8 +8,8 @@ import type { AlertItem } from "./types"
 
 type Props = {
     alert: AlertItem
-    onOpenTrip?: (alert: AlertItem) => void
-    onResolve?: (alert: AlertItem) => void
+    onOpenTrip?: ((alert: AlertItem) => void) | undefined
+    onResolve?: ((alert: AlertItem) => void) | undefined
 }
 
 export function AlertRow({ alert, onOpenTrip, onResolve }: Props) {

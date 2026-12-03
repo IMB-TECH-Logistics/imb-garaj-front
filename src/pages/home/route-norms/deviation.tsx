@@ -26,7 +26,7 @@ export const FlagIcon = ({
     size = 14,
 }: {
     level: DeviationLevel
-    size?: number
+    size?: number | undefined
 }) => <Flag size={size} className={cn("shrink-0", FLAG_COLORS[level])} />
 
 export const FlagCount = ({
@@ -50,7 +50,7 @@ export const FlagCount = ({
 export function DeviationLegend({
     levels = DEFAULT_LEVELS,
 }: {
-    levels?: DeviationLevels
+    levels?: DeviationLevels | undefined
 }) {
     const { t } = useTranslation()
     return (

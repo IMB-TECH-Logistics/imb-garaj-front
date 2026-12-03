@@ -23,7 +23,7 @@ function ViewPage() {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as UrlSearch
-    const { id } = useParams({ strict: false }) as { id?: string }
+    const { id } = useParams({ strict: false }) as { id?: string | undefined }
     const canViewVehicle = useHasAction("settings_vehicles_view")
     // Barcha uch yorliq dashboard (financial_result) ma'lumoti — ruxsati yo'q bo'lsa yorliqlar ko'rsatilmaydi (G-57)
     const canViewResult = useHasAction("financial_result_view")

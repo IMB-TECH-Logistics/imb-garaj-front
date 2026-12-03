@@ -3,9 +3,9 @@ import type { WhProduct } from "./types"
 import { toNumber } from "./utils"
 
 export type LineValues = {
-    lot?: number
-    used?: boolean
-    orig_price?: string
+    lot?: number | undefined
+    used?: boolean | undefined
+    orig_price?: string | undefined
     product: number | ""
     quantity: string
     unit_price: string
@@ -15,10 +15,10 @@ export type LineValues = {
 export type FormValues = {
     date: string
     comment: string
-    price_fix_reason?: string
+    price_fix_reason?: string | undefined
     lines: LineValues[]
-    supplier?: number | ""
-    paid_now?: number | ""
+    supplier?: number | "" | undefined
+    paid_now?: number | "" | undefined
 }
 
 export type ReceiptLot = {

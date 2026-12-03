@@ -12,19 +12,19 @@ interface ParamTabsProps {
     options: Array<{
         value: string | number
         label: string | number | ReactNode
-        content?: React.ReactNode
-        badge?: number
-        className?: ClassNameValue
-        disabled?: boolean
+        content?: React.ReactNode | undefined
+        badge?: number | undefined
+        className?: ClassNameValue | undefined
+        disabled?: boolean | undefined
     }>
-    paramName?: string
-    disabled?: boolean
-    onAdd?: () => void
-    dontCleanOthers?: boolean
-    right?: ReactNode
-    is_visible?: boolean
-    onValueChange?: (val: string) => void
-    className?: ClassNameValue
+    paramName?: string | undefined
+    disabled?: boolean | undefined
+    onAdd?: (() => void) | undefined
+    dontCleanOthers?: boolean | undefined
+    right?: ReactNode | undefined
+    is_visible?: boolean | undefined
+    onValueChange?: ((val: string) => void) | undefined
+    className?: ClassNameValue | undefined
 }
 
 const ParamTabs: React.FC<ParamTabsProps> = ({
@@ -57,7 +57,7 @@ const ParamTabs: React.FC<ParamTabsProps> = ({
     if (!is_visible) return null
     return (
         <Tabs
-            value={currentTab as string | undefined}
+            value={currentTab as string}
             onValueChange={handleTabChange}
             className={options?.[0]?.content ? "space-y-4 w-full" : ""}
         >

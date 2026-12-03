@@ -37,7 +37,7 @@ export type ExpensePage<T> = {
 }
 
 export type MonthRow = {
-    id?: string
+    id?: string | undefined
     month: string
     trip_count: number
     order_count: number
@@ -47,7 +47,7 @@ export type MonthRow = {
     trip_profit: string | number
     vehicle_expense: string | number
     net: string | number
-    is_total?: boolean
+    is_total?: boolean | undefined
 }
 
 export const SOURCE_LABEL_KEY: Record<ExpenseItem["source"], string> = {
@@ -66,7 +66,7 @@ export const monthLabel = (m: string, t: (key: string) => string) => {
     return `${key ? t(`fin.months_full.${key}`) : mm} ${y}`
 }
 
-export const Money = ({ value, tone }: { value: string | number; tone?: "income" | "expense" | "auto" }) => {
+export const Money = ({ value, tone }: { value: string | number; tone?: "income" | "expense" | "auto" | undefined }) => {
     const n = toNum(value)
     const color =
         tone === "income" ? "text-green-600"

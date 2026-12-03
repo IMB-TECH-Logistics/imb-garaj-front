@@ -6,27 +6,27 @@ export type DirectionPrice = {
 }
 
 export type Direction = {
-    id?: number
+    id?: number | undefined
     owner: number | null
     load: number | null
     unload: number | null
-    load_place?: string | null
-    unload_place?: string | null
+    load_place?: string | null | undefined
+    unload_place?: string | null | undefined
     cargo_type: number | null
     payment_type: number | null
     distributor_id: number | null
-    distributor_name?: string | null
-    distributor_code?: string | null
-    distributor_district?: string | null
+    distributor_name?: string | null | undefined
+    distributor_code?: string | null | undefined
+    distributor_district?: string | null | undefined
     price: string | null
-    currency?: number
+    currency?: number | undefined
     valid_from: string | null
-    current_price?: DirectionPrice | null
-    prices?: DirectionPrice[]
-    owner_name?: string
-    load_name?: string
-    unload_name?: string
-    cargo_type_name?: string
+    current_price?: DirectionPrice | null | undefined
+    prices?: DirectionPrice[] | undefined
+    owner_name?: string | undefined
+    load_name?: string | undefined
+    unload_name?: string | undefined
+    cargo_type_name?: string | undefined
 }
 
 export type SelectItem = { id: number | string; name: string }

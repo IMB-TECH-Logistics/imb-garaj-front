@@ -17,14 +17,14 @@ import Modal from "./modal"
 interface IProps {
     path: string
     id: string | number | undefined
-    url?: string
-    name?: ReactNode
-    onSuccessAction?: () => void
-    modalKey?: string
-    disableRefetch?: boolean
-    refetchKey?: string
-    refetchKeys?: unknown[]
-    restorable?: boolean
+    url?: string | undefined
+    name?: ReactNode | undefined
+    onSuccessAction?: (() => void) | undefined
+    modalKey?: string | undefined
+    disableRefetch?: boolean | undefined
+    refetchKey?: string | undefined
+    refetchKeys?: unknown[] | undefined
+    restorable?: boolean | undefined
 }
 
 export default function DeleteModal({

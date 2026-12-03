@@ -290,6 +290,6 @@ const EditReysModal = () => {
 }
 
 /** Fields the backend returns but ReysOrder does not declare. */
-type ReysExtra = { direction?: number | null; out_of_contract?: boolean }
+type ReysExtra = { direction?: number | null | undefined; out_of_contract?: boolean | undefined }
 
 export default EditReysModal

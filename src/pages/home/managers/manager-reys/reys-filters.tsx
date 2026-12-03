@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next"
 
 type Option = { id: number | string; name: string }
 
-export const REYS_KIND_PARAMS: Record<string, { activity: number; type?: number }> = {
+export const REYS_KIND_PARAMS: Record<string, { activity: number; type?: number | undefined }> = {
     reys: { activity: 1, type: 1 },
     empty: { activity: 1, type: 2 },
     idle: { activity: 4 },
@@ -40,7 +40,7 @@ const filterButtonProps = {
     className: "w-auto gap-2 whitespace-nowrap font-normal !bg-background dark:!bg-secondary",
 }
 
-export default function ReysFilters({ trailing }: { trailing?: React.ReactNode } = {}) {
+export default function ReysFilters({ trailing }: { trailing?: React.ReactNode | undefined } = {}) {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as Record<string, string | undefined>

@@ -4,8 +4,8 @@ import { formatMoney } from "@/lib/format-money"
 
 export type FinanceRow = {
     id: number
-    return_id?: number
-    return_status?: number
+    return_id?: number | undefined
+    return_status?: number | undefined
     trip: number | null
     order: number | null
     loading_name: string | null
@@ -24,15 +24,15 @@ export type FinanceRow = {
     updated: string
     petrol_station: number | null
     petrol_station_name: string | null
-    added_after_close?: boolean
-    action?: number
-    category_code?: string | null
-    history_count?: number
-    pending_change?: { id: number; type: "edit" | "delete" | "return"; amount: number | null } | null
-    advance?: number | null
-    advance_spent?: number | null
-    advance_left?: number | null
-    advance_returned?: number | null
+    added_after_close?: boolean | undefined
+    action?: number | undefined
+    category_code?: string | null | undefined
+    history_count?: number | undefined
+    pending_change?: { id: number; type: "edit" | "delete" | "return"; amount: number | null } | null | undefined
+    advance?: number | null | undefined
+    advance_spent?: number | null | undefined
+    advance_left?: number | null | undefined
+    advance_returned?: number | null | undefined
 }
 
 // Backend javobdagi summa doim so'mda
@@ -45,10 +45,10 @@ export function formatAmount(row: FinanceRow) {
 }
 
 export type Category = {
-    id?: number
+    id?: number | undefined
     name: string
-    amount?: number
-    total_amount?: number
-    total_amount_uzs?: string
-    code?: string | null
+    amount?: number | undefined
+    total_amount?: number | undefined
+    total_amount_uzs?: string | undefined
+    code?: string | null | undefined
 }

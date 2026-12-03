@@ -12,7 +12,7 @@ import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
 /** Column defs expose `accessorKey` only on some variants. */
-type ColKey = { accessorKey?: string }
+type ColKey = { accessorKey?: string | undefined }
 
 type OrderRow = {
     id: number
@@ -27,7 +27,7 @@ type OrderRow = {
     salary_paid_uzs: string | number
     salary_given: boolean
     salary_tariff_uzs: string | number | null
-    salary_tariff_missing?: boolean
+    salary_tariff_missing?: boolean | undefined
 }
 
 const num = (v: unknown) => Number(v ?? 0) || 0
@@ -178,9 +178,9 @@ export default function AylanmaDetail() {
         tripId: string
     }
     const search = useSearch({ strict: false }) as {
-        name?: string
-        start?: string
-        end?: string
+        name?: string | undefined
+        start?: string | undefined
+        end?: string | undefined
     }
 
 
@@ -241,7 +241,7 @@ export default function AylanmaDetail() {
                             params: { id },
                             search: driverName
                                 ? ({ name: driverName } as never)
-                                : undefined,
+                                : (undefined as never),
                         })
                     }
                     className="shrink-0"

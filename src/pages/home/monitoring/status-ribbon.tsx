@@ -28,10 +28,10 @@ export default function StatusRibbon({
     onToggle,
 }: {
     vehicleId: number
-    vehicleLabel?: string | null
+    vehicleLabel?: string | null | undefined
     date: Date
-    active?: number | null
-    onToggle?: (status: number) => void
+    active?: number | null | undefined
+    onToggle?: ((status: number) => void) | undefined
 }) {
     const { t } = useTranslation()
     const dayParam = format(date, "yyyy-MM-dd")

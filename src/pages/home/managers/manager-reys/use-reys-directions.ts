@@ -7,8 +7,8 @@ import { distinctOptions, type Direction } from "./create-reys-options"
 type Pick1 = number | string | null | undefined
 
 interface ReysDirectionsArgs {
-    directionsResponse: { results?: Direction[] } | undefined
-    cargoTypesResponse: { results?: { id: number; name: string }[] } | undefined
+    directionsResponse: { results?: Direction[] | undefined } | undefined
+    cargoTypesResponse: { results?: { id: number; name: string }[] | undefined } | undefined
     isNaqd: boolean
     clientValue: Pick1
     loadingValue: Pick1

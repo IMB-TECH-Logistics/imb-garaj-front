@@ -12,18 +12,18 @@ const toNum = (v: unknown) => Number(v ?? 0) || 0
 export interface OrderTripType {
     date: string
     expense: number | string | null
-    salary_expense?: number | string | null
-    fuel_expense?: number | string | null
+    salary_expense?: number | string | null | undefined
+    fuel_expense?: number | string | null | undefined
     loading_name: string
     unloading_name: string
     cargo_type_name: string | null
-    load_at?: string | null
+    load_at?: string | null | undefined
     client_name: string | null
     income: number
     type: number
-    total_mileage?: string | number | null
-    fuel_consume?: string | number | null
-    activity?: number | null
+    total_mileage?: string | number | null | undefined
+    fuel_consume?: string | number | null | undefined
+    activity?: number | null | undefined
 }
 
 export interface TripDailyStatisticType {
@@ -33,14 +33,14 @@ export interface TripDailyStatisticType {
     end: string | null
     hidden_order_count: number
     total_expense: number | null
-    salary_expense?: number | string | null
-    fuel_expense?: number | string | null
-    other_salary?: number | string | null
-    other_fuel?: number | string | null
-    orders_fuel_consume?: number | string | null
-    legs_fuel_consume?: number | string | null
-    other_items?: { id: number; at: string; amount: number; category: string | null; comment: string }[]
-    empty_legs?: { id: number; date: string; start: string; idle_start: string | null; minutes: number; payment: number; idle_payment: number; from_place: string | null; to_place: string | null; km: number | null; fuel_consume: number | null }[]
+    salary_expense?: number | string | null | undefined
+    fuel_expense?: number | string | null | undefined
+    other_salary?: number | string | null | undefined
+    other_fuel?: number | string | null | undefined
+    orders_fuel_consume?: number | string | null | undefined
+    legs_fuel_consume?: number | string | null | undefined
+    other_items?: { id: number; at: string; amount: number; category: string | null; comment: string }[] | undefined
+    empty_legs?: { id: number; date: string; start: string; idle_start: string | null; minutes: number; payment: number; idle_payment: number; from_place: string | null; to_place: string | null; km: number | null; fuel_consume: number | null }[] | undefined
     other_income: number | string | null
     total_mileage: number
     start_mileage_image: string | null
@@ -53,40 +53,40 @@ type Money = number | string | null
 
 /** Barcha qator turlari uchun umumiy maydonlar. */
 interface TripRowBase {
-    id?: number | string
-    date?: string
-    start?: string | null
-    trip_id?: number
-    loading_name?: string
-    unloading_name?: string
-    client_name?: string | null
-    total_mileage?: string | number | null
-    fuel_consume?: string | number | null
-    income?: number | string | null
-    expense?: Money
-    salary_expense?: Money
-    fuel_expense?: Money
-    rest_expense?: Money
-    total_expense?: number | null
-    other_notes?: { text: string; amount: number }[]
+    id?: number | string | undefined
+    date?: string | undefined
+    start?: string | null | undefined
+    trip_id?: number | undefined
+    loading_name?: string | undefined
+    unloading_name?: string | undefined
+    client_name?: string | null | undefined
+    total_mileage?: string | number | null | undefined
+    fuel_consume?: string | number | null | undefined
+    income?: number | string | null | undefined
+    expense?: Money | undefined
+    salary_expense?: Money | undefined
+    fuel_expense?: Money | undefined
+    rest_expense?: Money | undefined
+    total_expense?: number | null | undefined
+    other_notes?: { text: string; amount: number }[] | undefined
     /** Saralash kaliti (index.tsx da hisoblanadi). */
-    _at?: number
+    _at?: number | undefined
 }
 
 export type TripOrderRow = TripRowBase &
     Omit<OrderTripType, "date" | "expense" | "income"> & {
-        is_leg?: false
-        is_residual?: false
-        is_summary?: false
+        is_leg?: false | undefined
+        is_residual?: false | undefined
+        is_summary?: false | undefined
     }
-export type TripLegRow = TripRowBase & { is_leg: true; is_residual?: false; is_summary?: false }
-export type TripResidualRow = TripRowBase & { is_residual: true; is_leg?: false; is_summary?: false }
-export type TripSummaryRow = TripRowBase & { trip_id: number; is_summary: true; is_leg?: false; is_residual?: false }
+export type TripLegRow = TripRowBase & { is_leg: true; is_residual?: false | undefined; is_summary?: false | undefined }
+export type TripResidualRow = TripRowBase & { is_residual: true; is_leg?: false | undefined; is_summary?: false | undefined }
+export type TripSummaryRow = TripRowBase & { trip_id: number; is_summary: true; is_leg?: false | undefined; is_residual?: false | undefined }
 
 /** Reys / bo'sh yo'l (leg) / qoldiq (residual) / jami (summary) — `is_*` bayroqlari bo'yicha ajratiladi. */
 export type TripRow = TripOrderRow | TripLegRow | TripResidualRow | TripSummaryRow
 
-export const useOrderCols = (opts?: { onExpenseClick?: (tripId: number, totalExpense?: number | null) => void }) => {
+export const useOrderCols = (opts?: { onExpenseClick?: ((tripId: number, totalExpense?: number | null) => void) | undefined }) => {
     const { t } = useTranslation()
     const onExpenseClick = opts?.onExpenseClick
     return useMemo<ColumnDef<TripRow>[]>(

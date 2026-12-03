@@ -3,7 +3,7 @@ import { VehicleDocumentsRow } from "./types"
 export type Photo = File | string | null
 
 export type FormValues = {
-    vehicle?: number
+    vehicle?: number | undefined
     truck_passport_number: string
     truck_passport_issued_date: string | null
     truck_passport_expires_date: string | null

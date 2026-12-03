@@ -10,7 +10,7 @@ export const Block = ({
 }: {
     label: string
     children: ReactNode
-    className?: string
+    className?: string | undefined
 }) => (
     <div className={`rounded-lg bg-muted/60 p-3 min-w-0 ${className ?? ""}`}>
         <div className="text-xs text-muted-foreground">{label}</div>

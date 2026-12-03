@@ -12,7 +12,7 @@ export default function DriverFormPage({
     onBack,
     onSaved,
 }: {
-    driverId?: number
+    driverId?: number | undefined
     onBack: () => void
     onSaved: (id: number) => void
 }) {

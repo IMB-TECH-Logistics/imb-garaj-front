@@ -23,7 +23,7 @@ export const useColumnsPaymentTable = () => {
                 header: t("form.method"),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const method = (row.original as { method?: number }).method as number
+                    const method = (row.original as { method?: number | undefined }).method as number
                     return (
                         <span className="text-xs px-2 py-0.5 rounded-md bg-muted font-medium">
                             {METHOD_KEYS[method] ? t(METHOD_KEYS[method]) : "—"}

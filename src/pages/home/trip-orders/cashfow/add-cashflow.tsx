@@ -46,7 +46,7 @@ const AddCashflow = () => {
     const { data: categoryData } = useGet<ExpenseCategory[]>(
         SETTINGS_SELECTABLE_EXPENSE_CATEGORY,
     )
-    const currentCashflow = getData<CashflowForm & { id?: number }>(
+    const currentCashflow = getData<CashflowForm & { id?: number | undefined }>(
         ORDER_CASHFLOWS,
     )
 
@@ -57,7 +57,7 @@ const AddCashflow = () => {
             category: currentCashflow?.category,
             comment: currentCashflow?.comment,
             payment_type: currentCashflow?.payment_type,
-        },
+        } as never,
         resolver: zodResolver(
             formSchema({
                 action: requiredValue(reqMsg.select(t, t("form.action_type"))),

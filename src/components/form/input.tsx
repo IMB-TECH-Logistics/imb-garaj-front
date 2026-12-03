@@ -14,18 +14,18 @@ import FieldLabel from "./form-label"
 interface IProps<IForm extends FieldValues> {
     methods: UseFormReturn<IForm>
     name: Path<IForm>
-    label?: string
-    required?: boolean
-    registerOptions?: RegisterOptions<IForm>
-    wrapperClassName?: ClassNameValue
-    hideError?: boolean
-    prefixIcon?: React.ReactNode
-    uppercase?: boolean // Added new prop
-    suffix?: React.ReactNode
-    noPasswordToggle?: boolean
+    label?: string | undefined
+    required?: boolean | undefined
+    registerOptions?: RegisterOptions<IForm> | undefined
+    wrapperClassName?: ClassNameValue | undefined
+    hideError?: boolean | undefined
+    prefixIcon?: React.ReactNode | undefined
+    uppercase?: boolean | undefined // Added new prop
+    suffix?: React.ReactNode | undefined
+    noPasswordToggle?: boolean | undefined
 }
 
-export type NestedFieldError = { message?: string; type?: string } | undefined
+export type NestedFieldError = { message?: string | undefined; type?: string | undefined } | undefined
 
 export function getNestedValue(obj: unknown, path: string): NestedFieldError {
     return path.split(".").reduce<unknown>((acc, key) => (acc as Record<string, unknown> | null | undefined)?.[key], obj) as NestedFieldError

@@ -26,7 +26,7 @@ export const StatCard = ({
     tone: string
     label: string
     value: React.ReactNode
-    valueClass?: string
+    valueClass?: string | undefined
 }) => (
     <Card className="h-full">
         <CardContent className="p-4 h-full flex items-center gap-3">
@@ -41,7 +41,7 @@ export const StatCard = ({
     </Card>
 )
 
-export const PetrolStatsGrid = ({ stats, isMixed, fuel }: { stats?: PetrolStats; isMixed: boolean; fuel: FuelType }) => {
+export const PetrolStatsGrid = ({ stats, isMixed, fuel }: { stats?: PetrolStats | undefined; isMixed: boolean; fuel: FuelType }) => {
     const { t } = useTranslation()
     return (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4">

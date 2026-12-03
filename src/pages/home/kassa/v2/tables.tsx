@@ -40,9 +40,9 @@ export { TripsTable } from "./trips-table"
 export { LedgerTable, DriverExpensesTable } from "./ledger-tables"
 
 export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onReject, onPay, group, groupLabel, onClearGroup }: {
-    group?: string | null
-    groupLabel?: string
-    onClearGroup?: () => void
+    group?: string | null | undefined
+    groupLabel?: string | undefined
+    onClearGroup?: (() => void) | undefined
     switcher: ReactNode
     actions: ReactNode
     onEdit: (r: KassaTx) => void
@@ -60,7 +60,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     const [kindF, setKindF] = useState("all")
     const [vehicle, setVehicle] = useState<number | null>(null)
     const byVehicle = group === "out_garaj"
-    const { data: vehiclesData } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
+    const { data: vehiclesData } = useGet<{ results?: { id: number; truck_number: string }[] | undefined } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
         params: { page_size: 10000 },
         enabled: byVehicle,
     })

@@ -193,8 +193,8 @@ export const useStationCashFlowColumns = () => {
             },
         ] as ColumnDef<StationCashFlowRow>[]).sort(
             (a, b) =>
-                COLUMN_ORDER.indexOf(String((a as { accessorKey?: string }).accessorKey ?? a.id)) -
-                COLUMN_ORDER.indexOf(String((b as { accessorKey?: string }).accessorKey ?? b.id)),
+                COLUMN_ORDER.indexOf(String((a as { accessorKey?: string | undefined }).accessorKey ?? a.id)) -
+                COLUMN_ORDER.indexOf(String((b as { accessorKey?: string | undefined }).accessorKey ?? b.id)),
         ),
         [t],
     )

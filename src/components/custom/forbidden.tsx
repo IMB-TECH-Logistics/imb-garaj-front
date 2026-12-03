@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { ShieldAlert } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-export default function Forbidden({ to = "/" }: { to?: string }) {
+export default function Forbidden({ to = "/" }: { to?: string | undefined }) {
     const { t } = useTranslation()
     return (
         <main className="grid place-items-center py-24">

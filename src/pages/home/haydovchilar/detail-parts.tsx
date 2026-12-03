@@ -7,7 +7,7 @@ export const InfoField = ({
 }: {
     label: string
     value: React.ReactNode
-    icon?: React.ReactNode
+    icon?: React.ReactNode | undefined
 }) => (
     <div className="text-sm leading-6 break-words flex items-start gap-2">
         {icon && (

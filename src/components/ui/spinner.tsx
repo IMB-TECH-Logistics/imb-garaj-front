@@ -2,8 +2,8 @@ const Spinner = ({
     size = "md",
     color = "primary",
 }: {
-    size?: "sm" | "md" | "lg" | "responsive";
-    color?: "primary" | "secondary" | "primary-foreground";
+    size?: "sm" | "md" | "lg" | "responsive" | undefined;
+    color?: "primary" | "secondary" | "primary-foreground" | undefined;
 }) => {
     return (
         <div

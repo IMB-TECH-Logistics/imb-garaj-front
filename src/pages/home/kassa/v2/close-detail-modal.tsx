@@ -31,16 +31,16 @@ import { KassaRow, tripPeriod } from "./kassa-rows"
 
 export const DETAIL_MODAL = "kassa-v2-close-detail"
 
-const DetailRow = ({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) => (
+const DetailRow = ({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string | undefined }) => (
     <div className={cn("flex items-center justify-between gap-3 py-2 text-sm", className)}>
         <span>{label}</span>
         {children}
     </div>
 )
 
-type ExpenseLine = { id: number; amount: number | string; category_name: string | null; station?: string | null; payment_type?: string | null; route?: string | null; comment: string | null; date: string }
+type ExpenseLine = { id: number; amount: number | string; category_name: string | null; station?: string | null | undefined; payment_type?: string | null | undefined; route?: string | null | undefined; comment: string | null; date: string }
 
-const ExpenseGroup = ({ title, note, rows }: { title: string; note?: string; rows: ExpenseLine[] }) => {
+const ExpenseGroup = ({ title, note, rows }: { title: string; note?: string | undefined; rows: ExpenseLine[] }) => {
     const total = sumMoney(rows.map((e) => Math.abs(n(e.amount))))
     return (
         <div className="flex items-baseline justify-between gap-2 px-3 py-2 border-b bg-muted/50">
@@ -50,7 +50,7 @@ const ExpenseGroup = ({ title, note, rows }: { title: string; note?: string; row
     )
 }
 
-const TripExpenses = ({ trip, modalKey = DETAIL_MODAL, legacyNote = false }: { trip: number; modalKey?: string; legacyNote?: boolean }) => {
+const TripExpenses = ({ trip, modalKey = DETAIL_MODAL, legacyNote = false }: { trip: number; modalKey?: string | undefined; legacyNote?: boolean | undefined }) => {
     const { t } = useTranslation()
     const { isOpen } = useModal(modalKey)
     const { data, isLoading } = useGet<ClosePreview>(`${KV2_TRIPS}/${trip}/close-preview`, { enabled: isOpen, options: { staleTime: 0 } })

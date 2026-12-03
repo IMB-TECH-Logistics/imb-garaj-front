@@ -32,7 +32,7 @@ const fmt = (value?: string | null) => {
     return isNaN(date.getTime()) ? "" : format(date, "dd.MM.yyyy")
 }
 
-export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders | null; vehicle?: number }) {
+export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders | null; vehicle?: number | undefined }) {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal } = useModal(MOVE_TRIP_MODAL_KEY)
@@ -78,7 +78,7 @@ export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders
                     close()
                 },
                 onError: (error: unknown) => {
-                    const d = (error as { response?: { data?: { detail?: string; trip?: string[] } } } | undefined)?.response?.data
+                    const d = (error as { response?: { data?: { detail?: string | undefined; trip?: string[] | undefined } | undefined } | undefined } | undefined)?.response?.data
                     toast.error(d?.detail || d?.trip?.[0] || t("reys_move.error"))
                 },
             },

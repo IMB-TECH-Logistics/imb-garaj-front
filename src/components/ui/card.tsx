@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import Spinner from "./spinner"
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-    loading?: boolean
+    loading?: boolean | undefined
 }
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(

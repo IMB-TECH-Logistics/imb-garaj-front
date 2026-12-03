@@ -11,9 +11,9 @@ export type TripRow = {
     vehicle_number: string | number
     driver_name: string | number
     orders_count: string | number
-    pending_order_count?: string | number
-    completed_order_count?: string | number
-    order_count?: string | number
+    pending_order_count?: string | number | undefined
+    completed_order_count?: string | number | undefined
+    order_count?: string | number | undefined
     id: number | string
     created: string
     updated: string
@@ -44,7 +44,7 @@ export type Truck = {
 
 
 export type TripsOrders = {
-    id?: string | number
+    id?: string | number | undefined
     loading: number
     unloading: number
     trip: number
@@ -56,9 +56,9 @@ export type DistrictType = {
 }
 
 export type TripOrdersRow = {
-    pending_time?: string | null
-    started_time?: string | null
-    completed_time?: string | null
+    pending_time?: string | null | undefined
+    started_time?: string | null | undefined
+    completed_time?: string | null | undefined
     name: string
     client_name: string
     created_at: string | number
@@ -70,13 +70,13 @@ export type TripOrdersRow = {
     updated: string
     loading: number
     unloading: number
-    load_lat?: number | null
-    load_lng?: number | null
-    unload_lat?: number | null
-    unload_lng?: number | null
+    load_lat?: number | null | undefined
+    load_lng?: number | null | undefined
+    unload_lat?: number | null | undefined
+    unload_lng?: number | null | undefined
     trip: number
-    driver?: number | null
-    trailer_number?: string | null
+    driver?: number | null | undefined
+    trailer_number?: string | null | undefined
     cargo_type: string | number
     direction: number | null
     date: string | number
@@ -88,46 +88,46 @@ export type TripOrdersRow = {
     status:number
     activity: number
     activity_display: string
-    external_id?: string | null
+    external_id?: string | null | undefined
     incomes?: {
-        id?: number
+        id?: number | undefined
         payment_type: number | null
         amount: number | string | null
-        cash_receiver?: "driver" | "kassa"
-    }[]
+        cash_receiver?: "driver" | "kassa" | undefined
+    }[] | undefined
     payments: [
         {
             amount: string | null
             payment_type: number | null
         },
     ]
-    images?: { id: number; image: string }[]
-    manual_income?: boolean
-    price_diff?: string | number
-    price_diff_by_client?: boolean
-    salary_amount?: number | string | null
-    extra_pay_amount?: number | string | null
-    extra_pay_comment?: string | null
-    extra_pay_paid_at?: string | null
+    images?: { id: number; image: string }[] | undefined
+    manual_income?: boolean | undefined
+    price_diff?: string | number | undefined
+    price_diff_by_client?: boolean | undefined
+    salary_amount?: number | string | null | undefined
+    extra_pay_amount?: number | string | null | undefined
+    extra_pay_comment?: string | null | undefined
+    extra_pay_paid_at?: string | null | undefined
 }
 
 export type CashflowRow = {
-    amount?: number | string
-    id?: number
-    created?: string
+    amount?: number | string | undefined
+    id?: number | undefined
+    created?: string | undefined
     updated: string
-    comment?: string | null
-    executor?: number
-    transaction?: number
-    order?: number
-    category?: number
-    technic?: string | number
-    end_time?: string | number
+    comment?: string | null | undefined
+    executor?: number | undefined
+    transaction?: number | undefined
+    order?: number | undefined
+    category?: number | undefined
+    technic?: string | number | undefined
+    end_time?: string | number | undefined
 }
 
 export type ExpenseCategory = {
-    id?: number | string
-    name?: string
+    id?: number | string | undefined
+    name?: string | undefined
 }
 
 export type OrderPaymentType = {

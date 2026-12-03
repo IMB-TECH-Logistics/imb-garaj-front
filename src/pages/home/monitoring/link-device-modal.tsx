@@ -59,7 +59,7 @@ export function LinkGpsIconButton({ vehicle }: { vehicle: { id: number; truck_nu
     )
 }
 
-export function LinkDeviceButton({ compact = false }: { compact?: boolean }) {
+export function LinkDeviceButton({ compact = false }: { compact?: boolean | undefined }) {
     const { openModal: openLinkModal } = useModal(LINK_MODAL)
     const { setData } = useGlobalStore()
     const openModal = () => {

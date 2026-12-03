@@ -17,13 +17,13 @@ const ORDER_STATUS_KEYS: Record<number, string> = {
 
 /** Axios-xato / server javobining biz o'qiydigan qismi (hammasi ixtiyoriy). */
 type ErrorLike = {
-  status?: number | string
-  code?: string
-  response?: { status?: number; data?: Record<string, unknown> & { detail?: string } }
+  status?: number | string | undefined
+  code?: string | undefined
+  response?: { status?: number | undefined; data?: Record<string, unknown> & { detail?: string | undefined } | undefined } | undefined
 }
 
 type TransitionData = {
-  status_transition?: { code?: string; from?: unknown; to?: unknown }
+  status_transition?: { code?: string | undefined; from?: unknown; to?: unknown } | undefined
 }
 
 function statusTransitionMessage(data: TransitionData): string | null {

@@ -15,8 +15,8 @@ export type PointSide = "load" | "unload"
 type Props = {
     orderId: number
     side: PointSide
-    lat?: number | null
-    lng?: number | null
+    lat?: number | null | undefined
+    lng?: number | null | undefined
     located: boolean
 }
 

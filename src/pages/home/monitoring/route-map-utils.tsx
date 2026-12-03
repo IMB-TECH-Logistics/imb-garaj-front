@@ -26,13 +26,13 @@ export type ColoredSegment = {
     points: MapPoint[]
     color: string
     /** km/h at each point; enables the speed tooltip on hover. */
-    speeds?: number[]
+    speeds?: number[] | undefined
     /** epoch ms at each point, shown next to the speed. */
-    times?: number[]
-    opacity?: number
+    times?: number[] | undefined
+    opacity?: number | undefined
 }
 
-export type RouteHover = { lat: number; lng: number; speed: number; time?: number }
+export type RouteHover = { lat: number; lng: number; speed: number; time?: number | undefined }
 
 export function nearestPoint(segment: ColoredSegment, lng: number, lat: number): RouteHover | null {
     if (!segment.speeds) return null
@@ -55,14 +55,14 @@ export type LiveMarker = {
     lat: number
     lng: number
     label: string
-    sub?: string
-    stale?: boolean
-    selected?: boolean
-    icon?: "truck"
-    tone?: "loaded" | "empty" | "jobless" | "garage" | "repair"
-    russia?: boolean
-    course?: number | null
-    onClick?: () => void
+    sub?: string | undefined
+    stale?: boolean | undefined
+    selected?: boolean | undefined
+    icon?: "truck" | undefined
+    tone?: "loaded" | "empty" | "jobless" | "garage" | "repair" | undefined
+    russia?: boolean | undefined
+    course?: number | null | undefined
+    onClick?: (() => void) | undefined
 }
 
 export type MapPoi = {
@@ -70,32 +70,32 @@ export type MapPoi = {
     lat: number
     lng: number
     kind: "stop"
-    title?: string
-    dimmed?: boolean
-    label?: string
-    highlight?: boolean
-    onClick?: () => void
+    title?: string | undefined
+    dimmed?: boolean | undefined
+    label?: string | undefined
+    highlight?: boolean | undefined
+    onClick?: (() => void) | undefined
 }
 
 export type RouteMapProps = {
-    points?: MapPoint[]
-    bbox?: [number, number, number, number] | null
-    markers?: LiveMarker[]
-    height?: string
-    className?: string
+    points?: MapPoint[] | undefined
+    bbox?: [number, number, number, number] | null | undefined
+    markers?: LiveMarker[] | undefined
+    height?: string | undefined
+    className?: string | undefined
     /** Render the line as a 2-stop gradient (start → end) instead of solid. */
-    gradient?: boolean
+    gradient?: boolean | undefined
     /** Solid line color (hex). Overrides gradient when set. */
-    lineColor?: string
+    lineColor?: string | undefined
     /** Draw the route as per-status colored sub-paths. Overrides the solid line. */
-    segments?: ColoredSegment[]
+    segments?: ColoredSegment[] | undefined
     /** Small markers drawn above the route, such as stops. */
-    pois?: MapPoi[]
+    pois?: MapPoi[] | undefined
     /** Closed outlines drawn in red, such as the garage yard. */
-    areas?: MapPoint[][]
+    areas?: MapPoint[][] | undefined
     /** Direction arrows along the route. */
-    arrows?: boolean
-    onBoundsChange?: (bounds: MapBounds) => void
+    arrows?: boolean | undefined
+    onBoundsChange?: ((bounds: MapBounds) => void) | undefined
 }
 
 export type MapBounds = { north: number; south: number; east: number; west: number }

@@ -19,8 +19,8 @@ export function HistoricalSummary({
     onOpenTrip,
 }: {
     data: RoutePolyline | undefined
-    loading?: boolean
-    onOpenTrip?: (tripId: number) => void
+    loading?: boolean | undefined
+    onOpenTrip?: ((tripId: number) => void) | undefined
 }) {
     const { t } = useTranslation()
     if (loading) {
@@ -99,8 +99,8 @@ function Stat({
 }: {
     label: string
     value: string
-    unit?: string
-    big?: boolean
+    unit?: string | undefined
+    big?: boolean | undefined
 }) {
     return (
         <div className="rounded-md border bg-muted/30 px-3 py-2">

@@ -64,10 +64,10 @@ export type KmSuggest = {
 export type ItemActionPayload = {
     action: ItemAction
     date: string
-    odometer?: number
-    km_driven?: number
-    km_source?: KmSource
-    comment?: string
+    odometer?: number | undefined
+    km_driven?: number | undefined
+    km_source?: KmSource | undefined
+    comment?: string | undefined
 }
 
 

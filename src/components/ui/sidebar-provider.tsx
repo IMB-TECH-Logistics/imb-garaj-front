@@ -7,9 +7,9 @@ import { SIDEBAR_COOKIE_MAX_AGE, SIDEBAR_COOKIE_NAME, SIDEBAR_KEYBOARD_SHORTCUT,
 const SidebarProvider = React.forwardRef<
     HTMLDivElement,
     React.ComponentProps<"div"> & {
-        defaultOpen?: boolean
-        open?: boolean
-        onOpenChange?: (open: boolean) => void
+        defaultOpen?: boolean | undefined
+        open?: boolean | undefined
+        onOpenChange?: ((open: boolean) => void) | undefined
     }
 >(
     (

@@ -26,7 +26,7 @@ import { ExpenseAmountSection, ExpenseCommentSection, ExpenseVehicleSection } fr
 import { LAST_KEY, type FormValues, type OtherVehicleOption, type OrderOption, type TripOption, type VehicleOption } from "./add-expense-types"
 import type { AxiosError } from "axios"
 
-type VehicleApiError = AxiosError<{ detail?: string; number?: string[]; fuel?: string[] }>
+type VehicleApiError = AxiosError<{ detail?: string | undefined; number?: string[] | undefined; fuel?: string[] | undefined }>
 
 const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const { t } = useTranslation()

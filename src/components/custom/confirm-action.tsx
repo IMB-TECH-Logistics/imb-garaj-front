@@ -18,9 +18,9 @@ export default function ConfirmAction({
     description,
     onConfirm,
 }: {
-    trigger: ReactElement<{ onClick?: () => void }>
+    trigger: ReactElement<{ onClick?: (() => void) | undefined }>
     title: string
-    description?: string
+    description?: string | undefined
     onConfirm: () => void
 }) {
     const { t } = useTranslation()

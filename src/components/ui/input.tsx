@@ -5,11 +5,11 @@ import { Eye, EyeOff, Search } from "lucide-react"
 
 export interface InputProps
     extends React.InputHTMLAttributes<HTMLInputElement> {
-    fullWidth?: boolean
-    suffix?: React.ReactNode
-    prefixIcon?: React.ReactNode
-    wrapperClassName?: string
-    noPasswordToggle?: boolean
+    fullWidth?: boolean | undefined
+    suffix?: React.ReactNode | undefined
+    prefixIcon?: React.ReactNode | undefined
+    wrapperClassName?: string | undefined
+    noPasswordToggle?: boolean | undefined
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(

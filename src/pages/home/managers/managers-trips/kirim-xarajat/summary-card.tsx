@@ -13,14 +13,14 @@ export function SummaryCard({
     sub,
     hideAmount,
 }: {
-    sub?: React.ReactNode
-    hideAmount?: boolean
+    sub?: React.ReactNode | undefined
+    hideAmount?: boolean | undefined
     label: string
     amountUzs: number
     variant: "income" | "expense" | "balance" | "advance"
-    unitUzs?: string
-    active?: boolean
-    onClick?: () => void
+    unitUzs?: string | undefined
+    active?: boolean | undefined
+    onClick?: (() => void) | undefined
 }) {
     return (
         <div

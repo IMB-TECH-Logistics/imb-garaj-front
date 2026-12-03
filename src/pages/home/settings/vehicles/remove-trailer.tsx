@@ -14,7 +14,7 @@ import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { VehicleDetailType } from '@/types/vehicle'
 
-const RemoveTrailerModal = ({ item }: { item?: VehicleDetailType }) => {
+const RemoveTrailerModal = ({ item }: { item?: VehicleDetailType | undefined }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal } = useModal("delete")

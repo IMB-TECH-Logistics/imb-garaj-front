@@ -32,7 +32,7 @@ export const KV2_DRIVERS = `${KV2}/drivers`
 export const KV2_CATEGORIES = `${KV2}/expense-categories`
 export const VEHICLES_LIST = "vehicles"
 
-export const useTripSummary = (opts?: { period?: boolean; open?: boolean; include?: number | null; enabled?: boolean }) => {
+export const useTripSummary = (opts?: { period?: boolean | undefined; open?: boolean | undefined; include?: number | null | undefined; enabled?: boolean | undefined }) => {
     const period = usePeriod()
     return useGet<TripSummary>(KV2_TRIPS_SUMMARY, {
         params: { ...(opts?.period === false ? {} : period), open: opts?.open ? 1 : undefined, include: opts?.include ?? undefined },
@@ -53,7 +53,7 @@ export const fmtDate = (iso: string | null | undefined) => {
 }
 
 export const usePeriod = () => {
-    const search = useSearch({ strict: false }) as { from_date?: string; to_date?: string; real?: string | number }
+    const search = useSearch({ strict: false }) as { from_date?: string | undefined; to_date?: string | undefined; real?: string | number | undefined }
     // Teskari oraliq (from > to) backendda 400 beradi: KassaPeriodFilter URL ni tuzatguncha so'rovlar joriy oy bilan ketadi.
     const reversed = isReversedRange(search.from_date, search.to_date)
     const now = todayDate()
@@ -85,7 +85,7 @@ const TX_PAGE_SIZE = 1000
  * (barcha tranzaksiyaning kichik qismi) yuklanadi. Natija avvalgi hisob (oddiy + aylanmalar) bilan aynan teng.
  * `enabled=false` bo'lsa hech narsa yuklanmaydi (faqat tranzaksiyalar yorlig'i ochiq bo'lganda kerak — GARAJ-02-PERF-150).
  */
-export const useTxTabCount = (period: { from_date?: string; to_date?: string }, enabled = true): number | undefined => {
+export const useTxTabCount = (period: { from_date?: string | undefined; to_date?: string | undefined }, enabled = true): number | undefined => {
     const { data: total } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params: { ...period, page_size: 1 }, enabled })
     const params = { ...period, kind: "yopish", page_size: TX_PAGE_SIZE }
     const { data: first } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params, enabled })
@@ -117,7 +117,7 @@ export const LOOSE_PAGE_SIZE = 100
  * 15 050 DOM qator. Endi `pages` ta sahifa (har biri LOOSE_PAGE_SIZE); jami son va kutilayotganlar soni serverdan (`count`, `pending_count`).
  * `kinds` — so'rov turlari bo'yicha filtr (server `kind=`); bo'sh massiv = hech narsa (so'rov yuborilmaydi).
  */
-export const useLooseRequests = (opts?: { kinds?: string[]; pages?: number }) => {
+export const useLooseRequests = (opts?: { kinds?: string[] | undefined; pages?: number | undefined }) => {
     const period = usePeriod()
     const { scope, pending } = useTenantRequest(KV2_REQUESTS)
     const pages = opts?.pages ?? 1
@@ -160,7 +160,7 @@ export const useOverview = () => useGet<Overview>(KV2_OVERVIEW, { params: usePer
 
 export const useKassaPost = (onDone?: () => void) => {
     const refresh = useRefreshKassa()
-    return usePost<unknown, { new_trip?: number | string; status?: string }>({
+    return usePost<unknown, { new_trip?: number | string | undefined; status?: string | undefined }>({
         onSuccess: () => {
             refresh()
             onDone?.()

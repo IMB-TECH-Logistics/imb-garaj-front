@@ -11,7 +11,7 @@ import type { useMonitoringData } from "./use-monitoring-data"
 
 type MonitoringHistory = ReturnType<typeof useMonitoringData>["history"]
 
-export function useReplayStatuses(selectedTracker: { vehicle?: number | null } | null, history: MonitoringHistory) {
+export function useReplayStatuses(selectedTracker: { vehicle?: number | null | undefined } | null, history: MonitoringHistory) {
     const replayTimeline = useGet<ApiStatusSegment[]>(MONITORING_STATUS_TIMELINE, {
         params: {
             vehicle: selectedTracker?.vehicle ?? undefined,
@@ -87,10 +87,10 @@ export function useReplayStatuses(selectedTracker: { vehicle?: number | null } |
                 status: s.status,
                 start: Date.parse(s.start),
                 end: Date.parse(s.end),
-                order: (s as { order_id?: number | null }).order_id ?? null,
-                from: (s as { from_place?: string | null }).from_place ?? null,
-                to: (s as { to_place?: string | null }).to_place ?? null,
-                routeKm: (s as { route_km?: number | null }).route_km ?? null,
+                order: (s as { order_id?: number | null | undefined }).order_id ?? null,
+                from: (s as { from_place?: string | null | undefined }).from_place ?? null,
+                to: (s as { to_place?: string | null | undefined }).to_place ?? null,
+                routeKm: (s as { route_km?: number | null | undefined }).route_km ?? null,
             })),
         [replaySegments],
     )

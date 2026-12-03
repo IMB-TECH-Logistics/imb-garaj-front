@@ -29,7 +29,7 @@ export function clusterRing(members: LiveMarker[]) {
     return `conic-gradient(${stops.join(", ")})`
 }
 
-export function ClusterBubble({ cluster, onClick }: { cluster: MarkerCluster; onClick?: () => void }) {
+export function ClusterBubble({ cluster, onClick }: { cluster: MarkerCluster; onClick?: (() => void) | undefined }) {
     const count = cluster.members.length
     const size = count >= 50 ? 32 : count >= 10 ? 28 : 24
     const offline = cluster.members.every((m) => m.stale)

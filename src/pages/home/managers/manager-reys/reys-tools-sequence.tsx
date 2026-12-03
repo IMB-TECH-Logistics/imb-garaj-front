@@ -32,7 +32,7 @@ export type SequencePlan = {
     skipped: { order: number; route: string; reason: string }[]
     applied: number
 }
-export function GpsSequenceModal({ tripId }: { tripId?: string }) {
+export function GpsSequenceModal({ tripId }: { tripId?: string | undefined }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_SEQUENCE_MODAL_KEY)

@@ -109,10 +109,10 @@ export type FuelTrip = {
 }
 
 export type FuelMonth = Record<string, unknown> & {
-    month?: string
-    km?: number | null
-    liters?: number | null
-    per_100km?: number | null
+    month?: string | undefined
+    km?: number | null | undefined
+    liters?: number | null | undefined
+    per_100km?: number | null | undefined
 }
 
 export type FuelConsumption = {

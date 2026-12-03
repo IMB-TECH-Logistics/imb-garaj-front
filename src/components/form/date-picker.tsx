@@ -50,7 +50,7 @@ export function FormDatePicker<TForm extends FieldValues>({
                                     field.value ?
                                         new Date(field.value)
                                     :   undefined,
-                            }}
+                            } as NonNullable<typeof calendarProps>}
                             date={
                                 field.value ? new Date(field.value) : undefined
                             }
@@ -76,14 +76,14 @@ export function FormDatePicker<TForm extends FieldValues>({
 
 interface thisProps<TForm extends FieldValues> {
     name: Path<TForm>
-    label?: string
-    disabled?: boolean
+    label?: string | undefined
+    disabled?: boolean | undefined
     control: Control<TForm>
-    required?: boolean
+    required?: boolean | undefined
     calendarProps?: CalendarProps | undefined
-    hideError?: boolean
-    placeholder?: string
-    fullWidth?: boolean
-    className?: ClassNameValue
-    addButtonProps?: ButtonProps
+    hideError?: boolean | undefined
+    placeholder?: string | undefined
+    fullWidth?: boolean | undefined
+    className?: ClassNameValue | undefined
+    addButtonProps?: ButtonProps | undefined
 }

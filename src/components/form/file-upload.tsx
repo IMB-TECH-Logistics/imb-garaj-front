@@ -15,17 +15,17 @@ import PasteInput from "./paste-input"
 type TProps<Form extends FieldValues> = {
     control: Control<Form>
     name: Path<Form>
-    label?: string
-    required?: boolean
-    wrapperClassName?: string
-    multiple?: boolean
-    isCompressed?: boolean
-    maxLength?: number
-    maxSize?: number
-    isPaste?: boolean
-    dropAccept?: string[]
-    hideError?: boolean
-    hideClearable?: boolean
+    label?: string | undefined
+    required?: boolean | undefined
+    wrapperClassName?: string | undefined
+    multiple?: boolean | undefined
+    isCompressed?: boolean | undefined
+    maxLength?: number | undefined
+    maxSize?: number | undefined
+    isPaste?: boolean | undefined
+    dropAccept?: string[] | undefined
+    hideError?: boolean | undefined
+    hideClearable?: boolean | undefined
 }
 
 type FileType<Multiple extends boolean> =

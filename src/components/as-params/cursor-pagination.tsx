@@ -9,7 +9,7 @@ import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 const CursorPagination: React.FC<
     PaginationProps & {
-        changePageSize?: boolean
+        changePageSize?: boolean | undefined
         next: string | null | undefined
         previous: string | null | undefined
     }

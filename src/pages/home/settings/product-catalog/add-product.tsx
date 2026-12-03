@@ -152,7 +152,7 @@ const AddProductModal = () => {
                         label={t("wh.min_quantity")}
                         control={control}
                         allowNegative={false}
-                        suffix={unitName ? ` ${unitName}` : undefined}
+                        suffix={(unitName ? ` ${unitName}` : undefined) as string}
                         wrapperClassName="md:col-span-1"
                     />
 

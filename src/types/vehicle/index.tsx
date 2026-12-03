@@ -4,29 +4,29 @@ export type VehicleRoleType = {
     name: string
     type: string
     owner:number
-    flow_type?: number
-    report_line?: string
-    for_trailer?: boolean
+    flow_type?: number | undefined
+    report_line?: string | undefined
+    for_trailer?: boolean | undefined
 }
 
 
 export type VehicleDetailType = {
-    trailer_capacity_tons?: number | null
+    trailer_capacity_tons?: number | null | undefined
     id: number
-    note?: string
-    trailer_note?: string
+    note?: string | undefined
+    trailer_note?: string | undefined
     driver_name: string
     trailer_type_name: string
     truck_type_name: string
-    truck_model_name?: string | null
+    truck_model_name?: string | null | undefined
     created: string
     updated: string
     truck_number: string
     truck_passport: string
-    stir?: string | null
+    stir?: string | null | undefined
     trailer_number: string
     fuel: string
-    truck_model?: number | null
+    truck_model?: number | null | undefined
     truck_type: number
     trailer_type: number
     driver: number

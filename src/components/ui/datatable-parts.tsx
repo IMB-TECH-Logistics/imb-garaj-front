@@ -81,8 +81,8 @@ export function DataTableSelectedCount<TData>({ table, deleteSelecteds }: Select
 
 type PaginationProps<TData> = Pick<DataTableProps<TData>, "paginationProps" | "cursorPagination" | "limitOffsetPagination"> & {
     table: ReactTable<TData>
-    disabled?: boolean
-    loading?: boolean
+    disabled?: boolean | undefined
+    loading?: boolean | undefined
 }
 
 export function DataTablePagination<TData>({ table, disabled, loading, paginationProps, cursorPagination, limitOffsetPagination }: PaginationProps<TData>) {

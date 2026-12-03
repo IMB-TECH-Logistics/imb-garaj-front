@@ -69,23 +69,23 @@ export type RoutePolyline = {
     distance_m: number
     first_at: string | null
     last_at: string | null
-    latest_at?: string | null
+    latest_at?: string | null | undefined
     bbox: [number, number, number, number] | null
     points: [number, number][]
 }
 
 export type DriverOption = {
     id: number
-    first_name?: string
-    last_name?: string
-    full_name?: string
+    first_name?: string | undefined
+    last_name?: string | undefined
+    full_name?: string | undefined
 }
 
 export type TripOption = {
     id: number
-    driver_name?: string | null
-    start?: string | null
-    end?: string | null
+    driver_name?: string | null | undefined
+    start?: string | null | undefined
+    end?: string | null | undefined
 }
 
 export type MonitoringFilters = {

@@ -141,7 +141,7 @@ export default function AiAssistant() {
                 cancelRef.current,
             )
         } catch (e) {
-            if ((e as { afterSend?: boolean } | null)?.afterSend) {
+            if ((e as { afterSend?: boolean | undefined } | null)?.afterSend) {
                 // Xabar serverga yetgan: yozuv va fayllarni qaytarmaymiz, faqat kuzatish uzilganini aytamiz
                 toast.error("Xabar yuborildi, lekin javobni kuzatish uzildi. Suhbatni qayta oching.")
                 const pid = pendingIdRef.current

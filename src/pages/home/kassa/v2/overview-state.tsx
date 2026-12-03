@@ -4,7 +4,7 @@ import { RefreshCw } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 // GARAJ-05-UI-13: overview yuklanmagan yoki xato bo'lsa panel «0 so'm» ko'rsatmasin
-export const OverviewState = ({ error, status, onRetry, bare }: { error: boolean; status?: number; onRetry: () => void; bare?: boolean }) => {
+export const OverviewState = ({ error, status, onRetry, bare }: { error: boolean; status?: number | undefined; onRetry: () => void; bare?: boolean | undefined }) => {
     const { t } = useTranslation()
     const body = error ? (
         <>

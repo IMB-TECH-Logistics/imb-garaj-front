@@ -26,11 +26,11 @@ export const useDownloadAsExcel = ({
     asyncJobs,
 }: {
     url: string
-    name?: string
-    fileType?: string
-    params?: Record<string, unknown>
+    name?: string | undefined
+    fileType?: string | undefined
+    params?: Record<string, unknown> | undefined
     /** Fon vazifalari bazaviy yo'li (masalan `checkout/kassa-v2/exports`): katta eksportni serverda fonda tayyorlaydi */
-    asyncJobs?: string
+    asyncJobs?: string | undefined
 }) => {
     const { scope } = useTenantRequest(url)
     const [isFetching, setIsFetching] = useState(false)
@@ -156,8 +156,8 @@ export const useDownloadAsExcel = ({
 
 type Arg = {
     data: Blob
-    name?: string
-    fileType?: string
+    name?: string | undefined
+    fileType?: string | undefined
 }
 
 function downloadAsExcel({

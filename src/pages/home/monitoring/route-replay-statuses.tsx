@@ -18,8 +18,8 @@ export function ReplayStatuses({
 }: {
     replay: RouteReplay
     statuses: ReplayStatus[]
-    focusKey?: string | null
-    onFocus?: (key: string | null) => void
+    focusKey?: string | null | undefined
+    onFocus?: ((key: string | null) => void) | undefined
 }) {
     const { t: tr } = useTranslation()
     const { start, end, time, active } = replay

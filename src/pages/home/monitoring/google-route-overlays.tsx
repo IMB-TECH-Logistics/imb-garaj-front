@@ -28,11 +28,11 @@ export function MapModeSwitch({ mapMode, onChange }: { mapMode: MapMode; onChang
 }
 
 type OverlaysProps = {
-    areas?: MapPoint[][]
+    areas?: MapPoint[][] | undefined
     fitting: boolean
     validSegments: ColoredSegment[]
-    points?: MapPoint[]
-    lineColor?: string
+    points?: MapPoint[] | undefined
+    lineColor?: string | undefined
     arrowPath: google.maps.LatLngLiteral[]
     setHover: (hover: RouteHover | null) => void
 }

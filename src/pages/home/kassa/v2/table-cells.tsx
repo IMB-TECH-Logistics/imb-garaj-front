@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next"
 import { roundMoney } from "@/lib/number-format"
 import { fmtDate, CloseBreakdown, money, n } from "./api"
 
-export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" }) => {
+export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" | undefined }) => {
     const x = n(v)
     if (roundMoney(x) === 0) return <span className="font-semibold tabular-nums whitespace-nowrap text-muted-foreground">0</span> // «±0» emas (GARAJ-06-UI-01)
     const sign = dir ? (dir === "in" ? "+" : "-") : x < 0 ? "-" : "+"
@@ -14,7 +14,7 @@ export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" }) =>
     return <span className={cn("font-semibold tabular-nums whitespace-nowrap", pos ? "text-green-600" : "text-destructive")}>{sign}{formatMoney(Math.abs(x))}</span>
 }
 
-export const Party = ({ name, trip, plate }: { name: string | null; trip: number | null; plate?: string | null }) => {
+export const Party = ({ name, trip, plate }: { name: string | null; trip: number | null; plate?: string | null | undefined }) => {
     const { t } = useTranslation()
     if (plate)
         return (
@@ -62,7 +62,7 @@ export const CloseLines = ({ c }: { c: CloseBreakdown }) => {
 
 export const DateCell = ({ v }: { v: string | null }) => <span className="whitespace-nowrap text-muted-foreground">{fmtDate(v)}</span>
 
-export const Head = ({ left, right }: { left: ReactNode; right?: ReactNode }) => (
+export const Head = ({ left, right }: { left: ReactNode; right?: ReactNode | undefined }) => (
     <div className="flex flex-wrap justify-between items-center gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">{left}</div>
         <div className="flex items-center gap-2 flex-wrap ml-auto">{right}</div>

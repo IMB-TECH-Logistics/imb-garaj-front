@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next"
 export type PaymentType = { id: number; name: string }
 
 type MatchedDirection = {
-    amount?: string | number | null
+    amount?: string | number | null | undefined
 }
 
 const NAQD_RE = /naqd/i
@@ -27,7 +27,7 @@ export const NaqdAmountField = ({
     matchedDirection,
 }: {
     methods: UseFormReturn<ReysFormValues>
-    matchedDirection?: MatchedDirection | null
+    matchedDirection?: MatchedDirection | null | undefined
 }) => {
     const { control, watch, setValue } = methods
 

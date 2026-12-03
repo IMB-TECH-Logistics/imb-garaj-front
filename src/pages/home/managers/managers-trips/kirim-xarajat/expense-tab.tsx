@@ -17,7 +17,7 @@ import { AddCategoryForm } from "./add-category-form"
 import { noReceiptRow, useExpenseCols } from "./columns"
 import type { ListResponse } from '@/types/others'
 
-export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { tripId?: number; onCategoryChange: (name: string | null) => void; onCategoryIdChange: (id: number | null) => void }) {
+export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { tripId?: number | undefined; onCategoryChange: (name: string | null) => void; onCategoryIdChange: (id: number | null) => void }) {
     const { t } = useTranslation()
     const locked = useTripCashClosed(tripId)
     const lockedTitle = locked ? t("trips.reys_cols.trip_locked") : undefined
@@ -111,7 +111,7 @@ export function ExpenseTab({ tripId, onCategoryChange, onCategoryIdChange }: { t
             </div>
             <DeleteModal
                 path={MANAGERS_EXPENSES}
-                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-xarajat-delete`}
                 refetchKeys={[MANAGERS_CASHFLOW, MANAGERS_EXPENSE_CATEGORIES]}
             />

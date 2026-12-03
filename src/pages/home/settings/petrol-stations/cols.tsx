@@ -13,15 +13,15 @@ export type PetrolStationRow = {
     latitude: number | null
     longitude: number | null
     balance: string | number | null
-    has_contract?: boolean
-    is_cash?: boolean
-    is_bank?: boolean
-    inn?: string
-    legal_name?: string
-    fuel_type?: FuelType
-    total_outcomes?: string | number | null
-    total_liters?: string | number | null
-    total_gas?: string | number | null
+    has_contract?: boolean | undefined
+    is_cash?: boolean | undefined
+    is_bank?: boolean | undefined
+    inn?: string | undefined
+    legal_name?: string | undefined
+    fuel_type?: FuelType | undefined
+    total_outcomes?: string | number | null | undefined
+    total_liters?: string | number | null | undefined
+    total_gas?: string | number | null | undefined
 }
 
 export const usePetrolStationColumns = (fuel: FuelType) => {

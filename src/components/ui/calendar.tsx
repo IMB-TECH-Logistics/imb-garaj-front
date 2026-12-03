@@ -105,13 +105,13 @@ function Calendar({
                                 React.Children.map(props.children, (child) => (
                                     <SelectItem
                                         value={
-                                            (child as React.ReactElement<{ value: string; children?: React.ReactNode }>)
+                                            (child as React.ReactElement<{ value: string; children?: React.ReactNode | undefined }>)
                                                 ?.props?.value
                                         }
                                         className="min-w-[var(--radix-popper-anchor-width)]"
                                     >
                                         {
-                                            (child as React.ReactElement<{ value: string; children?: React.ReactNode }>)
+                                            (child as React.ReactElement<{ value: string; children?: React.ReactNode | undefined }>)
                                                 ?.props?.children
                                         }
                                     </SelectItem>

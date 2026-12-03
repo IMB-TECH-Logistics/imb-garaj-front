@@ -11,8 +11,8 @@ export type InstalledItem = {
     unit_name: string
     factory_number: string | null
     quantity: string
-    unit_price?: string | number | null
-    total?: string | number | null
+    unit_price?: string | number | null | undefined
+    total?: string | number | null | undefined
     installed_at: string
     expires_at: string | null
     status: ItemStatus
@@ -24,7 +24,7 @@ export type GarageState = "garaj" | "remont"
 export type VehicleRow = {
     id: number
     truck_number: string
-    kind?: "truck" | "trailer"
+    kind?: "truck" | "trailer" | undefined
     driver_name: string | null
     expired: number
     expiring: number
@@ -33,7 +33,7 @@ export type VehicleRow = {
         state: GarageState | null
         since: string | null
         on_reys: boolean
-    } | null
+    } | null | undefined
 }
 
 export type InstalledPage = {

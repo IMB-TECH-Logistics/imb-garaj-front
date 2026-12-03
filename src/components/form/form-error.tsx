@@ -3,7 +3,7 @@ import { ReactNode } from "react"
 
 interface IProps {
     children: ReactNode
-    className?: string
+    className?: string | undefined
 }
 export default function FieldError({ children, className }: IProps) {
     return (

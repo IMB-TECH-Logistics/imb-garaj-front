@@ -38,10 +38,10 @@ const buttonVariants = cva(
 export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement>,
         VariantProps<typeof buttonVariants> {
-    asChild?: boolean
-    loading?: boolean
-    disabled?: boolean
-    icon?: React.ReactNode
+    asChild?: boolean | undefined
+    loading?: boolean | undefined
+    disabled?: boolean | undefined
+    icon?: React.ReactNode | undefined
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

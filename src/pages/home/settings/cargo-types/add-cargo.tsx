@@ -22,7 +22,7 @@ const AddCargoModal = () => {
 
     const form = useForm<RolesType>({
         resolver: zodResolver(nameSchema(t, t("form.cargo_type"))) as never,
-        defaultValues: currentRole,
+        defaultValues: currentRole as RolesType,
     })
 
     const { handleSubmit, reset } = form

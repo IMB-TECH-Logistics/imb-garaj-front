@@ -16,14 +16,14 @@ export type PreviewLine = {
     purpose: string
     action: Action
     label: string
-    petrol_station?: number | null
-    new_station_name?: string | null
-    fuel_type?: string
-    income_type?: IncomeType
-    kontragent?: number | null
-    new_kontragent_name?: string | null
-    new_kontragent_type?: string
-    request?: string | null
+    petrol_station?: number | null | undefined
+    new_station_name?: string | null | undefined
+    fuel_type?: string | undefined
+    income_type?: IncomeType | undefined
+    kontragent?: number | null | undefined
+    new_kontragent_name?: string | null | undefined
+    new_kontragent_type?: string | undefined
+    request?: string | null | undefined
     duplicate: boolean
 }
 
@@ -34,19 +34,19 @@ export type Choice = {
     label: string
     petrol_station: number | null
     new_station_name: string | null
-    fuel_type?: string
-    income_type?: IncomeType
-    kontragent?: number | null
-    new_kontragent_name?: string | null
-    new_kontragent_type?: string
-    request?: string | null
+    fuel_type?: string | undefined
+    income_type?: IncomeType | undefined
+    kontragent?: number | null | undefined
+    new_kontragent_name?: string | null | undefined
+    new_kontragent_type?: string | undefined
+    request?: string | null | undefined
 }
 
-export type StationOption = { id: number; name: string; fuel_type?: string }
+export type StationOption = { id: number; name: string; fuel_type?: string | undefined }
 
 export const NEW_STATION = "new"
 
 export const errorText = (e: unknown) => {
-    const x = e as { response?: { data?: { detail?: string; message?: string } }; message?: string } | undefined
+    const x = e as { response?: { data?: { detail?: string | undefined; message?: string | undefined } | undefined } | undefined; message?: string | undefined } | undefined
     return x?.response?.data?.detail || x?.response?.data?.message || x?.message || "Error"
 }

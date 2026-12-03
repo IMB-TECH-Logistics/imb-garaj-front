@@ -61,7 +61,7 @@ const AlertSettingsPage = () => {
 
     const form = useForm<FormValues>({
         resolver: zodResolver(schema),
-        values: data ? { ...data, oil_category: data.oil_category?.id ?? null } : undefined,
+        values: (data ? { ...data, oil_category: data.oil_category?.id ?? null } : undefined) as never,
     })
 
     const { mutate, isPending } = usePut({

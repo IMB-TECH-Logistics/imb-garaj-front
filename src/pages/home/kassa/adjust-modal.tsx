@@ -36,14 +36,14 @@ export type CheckoutEditing = {
     id: number
     amount: string
     comment: string | null
-    checkout_kind?: CheckoutKind
+    checkout_kind?: CheckoutKind | undefined
 }
 
 type Props = {
     modalKey: string
     kind: "income" | "expense"
-    editing?: CheckoutEditing
-    defaultCheckoutKind?: CheckoutKind
+    editing?: CheckoutEditing | undefined
+    defaultCheckoutKind?: CheckoutKind | undefined
 }
 
 const CheckoutAdjustModal = ({

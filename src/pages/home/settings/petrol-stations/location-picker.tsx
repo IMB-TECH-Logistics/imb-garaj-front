@@ -13,9 +13,9 @@ export type LatLng = { lat: number; lng: number }
 export type LocationInfo = { address: string; name: string }
 
 type Props = {
-    value?: LatLng | null
+    value?: LatLng | null | undefined
     onChange: (loc: LatLng, info: LocationInfo) => void
-    height?: string
+    height?: string | undefined
 }
 
 const DEFAULT_CENTER: LatLng = { lat: 41.31115, lng: 69.27969 }

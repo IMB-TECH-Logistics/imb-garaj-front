@@ -7,8 +7,8 @@ import { useTranslation } from "react-i18next"
 
 type Action = {
     name: string
-    key?: string
-    actions?: Action[]
+    key?: string | undefined
+    actions?: Action[] | undefined
 }
 
 type Module = {
@@ -20,7 +20,7 @@ export default function PermissionField({
     inherited = [],
 }: {
     /** Roldan meros qolgan kodlar: belgilangan va o‘zgartirib bo‘lmaydigan. */
-    inherited?: string[]
+    inherited?: string[] | undefined
 }) {
     const { t } = useTranslation()
     const form = useFormContext()

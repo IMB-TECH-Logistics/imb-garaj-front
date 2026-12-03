@@ -5,7 +5,7 @@ import { CirclePlus } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 interface TableHeaderProps {
-    storeKey?: string
+    storeKey?: string | undefined
     modalKey: string
 
     heading: string

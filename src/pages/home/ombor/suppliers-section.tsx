@@ -95,7 +95,7 @@ const SupplierDetail = ({ supplier }: { supplier: Kontragent }) => {
     const { openModal: openPay } = useModal(SUPPLIER_PAY)
     // 02-PERF-152: daftar sahifalab olinadi (URL: sup_page / sup_page_size — suppliers jadvalining o'z sahifasi bilan to'qnashmasin)
     const navigate = useNavigate()
-    const { sup_page, sup_page_size } = useSearch({ strict: false }) as { sup_page?: number; sup_page_size?: number }
+    const { sup_page, sup_page_size } = useSearch({ strict: false }) as { sup_page?: number | undefined; sup_page_size?: number | undefined }
     useEffect(() => {
         // Boshqa yetkazib beruvchi (yoki oyna qayta ochilganda) 1-sahifadan boshlanadi
         if (sup_page) navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, sup_page: undefined })), replace: true })

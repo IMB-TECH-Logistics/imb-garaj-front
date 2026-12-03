@@ -24,18 +24,18 @@ type NumLike = number | string | null | undefined
 
 /** Reys (aylanma) yaratish/tahrirlash formasi qiymatlari (useForm<TripFormValues>). Resolver dinamik, shuning uchun tur qo'lda. */
 export type TripFormValues = {
-    id?: number
+    id?: number | undefined
     driver: NumLike
     vehicle: NumLike
     start: string
-    end?: string | null
-    advance?: NumLike
-    start_mileage?: NumLike
-    start_fuel?: NumLike
-    end_mileage?: NumLike
-    end_fuel?: NumLike
-    start_mileage_image?: File | string | null
-    end_mileage_image?: File | string | null
+    end?: string | null | undefined
+    advance?: NumLike | undefined
+    start_mileage?: NumLike | undefined
+    start_fuel?: NumLike | undefined
+    end_mileage?: NumLike | undefined
+    end_fuel?: NumLike | undefined
+    start_mileage_image?: File | string | null | undefined
+    end_mileage_image?: File | string | null | undefined
 }
 
 export function buildTripFormData(values: TripFormValues) {

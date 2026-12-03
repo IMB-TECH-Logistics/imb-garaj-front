@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { z } from "zod"
 import { nameSchema, requiredSelect, requiredText, requiredTrimmedText } from "../required-schema"
 
-const t = ((k: string, o?: { field?: string; label?: string }) =>
+const t = ((k: string, o?: { field?: string | undefined; label?: string | undefined }) =>
     `${k}:${o?.field ?? o?.label ?? ""}`) as unknown as TFunction
 
 // Eski xulq: RHF built-in `required` (""/null/undefined = xato) + ixtiyoriy trim validate.

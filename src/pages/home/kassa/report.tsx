@@ -31,7 +31,7 @@ type MonthlyReportRow = {
     by_source: Record<string, number>
 }
 
-type ReportRow = MonthlyReportRow & { isTotal?: boolean }
+type ReportRow = MonthlyReportRow & { isTotal?: boolean | undefined }
 
 const SOURCE_LABEL_KEYS: Record<string, string> = {
     order_cashflow: "kassa.source_order_cashflow",

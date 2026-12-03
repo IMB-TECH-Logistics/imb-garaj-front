@@ -25,12 +25,12 @@ export function DatePickerWithRange({
 }: {
     date: DateRange | undefined;
     setDate: SelectRangeEventHandler;
-    disabled?: boolean;
+    disabled?: boolean | undefined;
 } & {
-    className?: React.HTMLAttributes<HTMLDivElement>;
-     addButtonProps?: ButtonProps
-     dateFormat?: string
-     startFreshOnOpen?: boolean
+    className?: React.HTMLAttributes<HTMLDivElement> | undefined;
+     addButtonProps?: ButtonProps | undefined
+     dateFormat?: string | undefined
+     startFreshOnOpen?: boolean | undefined
 }) {
     const { t } = useTranslation()
     const locale = useDateLocale()
@@ -76,7 +76,7 @@ export function DatePickerWithRange({
                     <Calendar
                         initialFocus
                         mode="range"
-                        defaultMonth={date?.from}
+                        defaultMonth={date?.from as Date}
                         selected={date}
                         onSelect={onSelect}
                         numberOfMonths={2}

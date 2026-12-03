@@ -77,8 +77,8 @@ export function Pin({
 }: {
     lat: number
     lng: number
-    pane?: keyof google.maps.MapPanes
-    offset?: PixelOffset
+    pane?: keyof google.maps.MapPanes | undefined
+    offset?: PixelOffset | undefined
     children: ReactNode
 }) {
     const position = useMemo(() => ({ lat, lng }), [lat, lng])

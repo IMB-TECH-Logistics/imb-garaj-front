@@ -22,7 +22,7 @@ const AddCountriesModal = () => {
 
     const form = useForm<RolesType>({
         resolver: zodResolver(nameSchema(t, t("form.country"))) as never,
-        defaultValues: currentRole,
+        defaultValues: currentRole as RolesType,
     })
 
     const { handleSubmit, reset } = form

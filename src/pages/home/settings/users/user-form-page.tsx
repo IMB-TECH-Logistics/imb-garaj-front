@@ -38,7 +38,7 @@ const UserFormPage = () => {
 
     const form = useForm<UserType>({
         resolver: zodResolver(userSchema(t, !!id, validateUsername)) as never,
-        values: id && userData ? { ...userData, password: "" } : undefined,
+        values: (id && userData ? { ...userData, password: "" } : undefined) as UserType,
         defaultValues: {
             first_name: "",
             last_name: "",

@@ -15,8 +15,8 @@ export type WhProduct = {
     unit_name: string
     is_serialized: boolean
     min_quantity: string | null
-    tire_km_limit?: number | null
-    serial_prefix?: string | null
+    tire_km_limit?: number | null | undefined
+    serial_prefix?: string | null | undefined
     life_years: number
     life_months: number
     life_days: number
@@ -92,32 +92,32 @@ export type WhLowStock = {
 export type WhTab = "receipts" | "withdrawals" | "units" | "products" | "stock"
 
 export type OmborSearchParams = {
-    product?: number
-    lot?: number
-    tab?: WhTab
-    receipt?: 1
-    page?: number
-    page_size?: number
-    lpage?: number
-    lpage_size?: number
-    from_date?: string
-    to_date?: string
-    tenant?: number
-    vehicle_plate?: string
-    section?: OmborSection
-    direction?: "in" | "out"
-    dtab?: "owed" | "mine"
-    creditor?: number
-    ppage?: number
-    ppage_size?: number
-    hpage?: number
-    hpage_size?: number
-    item?: number
-    istate?: string
-    icond?: string
-    ipage?: number
-    ipage_size?: number
-    search?: string
+    product?: number | undefined
+    lot?: number | undefined
+    tab?: WhTab | undefined
+    receipt?: 1 | undefined
+    page?: number | undefined
+    page_size?: number | undefined
+    lpage?: number | undefined
+    lpage_size?: number | undefined
+    from_date?: string | undefined
+    to_date?: string | undefined
+    tenant?: number | undefined
+    vehicle_plate?: string | undefined
+    section?: OmborSection | undefined
+    direction?: "in" | "out" | undefined
+    dtab?: "owed" | "mine" | undefined
+    creditor?: number | undefined
+    ppage?: number | undefined
+    ppage_size?: number | undefined
+    hpage?: number | undefined
+    hpage_size?: number | undefined
+    item?: number | undefined
+    istate?: string | undefined
+    icond?: string | undefined
+    ipage?: number | undefined
+    ipage_size?: number | undefined
+    search?: string | undefined
 }
 
 export type WhWithdrawalFilters = {
@@ -162,7 +162,7 @@ export type WhTransfer = {
     total: string
     executor_id: number | null
     executor_name: string
-    lines?: WhTransferLine[]
+    lines?: WhTransferLine[] | undefined
     created_at: string
 }
 
@@ -179,7 +179,7 @@ export type WhDebtor = {
 export type WhDebtPayment = {
     id: number
     tenant: number
-    tenant_name?: string
+    tenant_name?: string | undefined
     creditor: number
     creditor_name: string
     direction: "received" | "paid"

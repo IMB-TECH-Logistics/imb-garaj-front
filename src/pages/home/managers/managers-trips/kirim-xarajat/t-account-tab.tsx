@@ -35,7 +35,7 @@ import { useReturnRows } from "./use-return-rows"
 
 // ──── T hisob tab ────
 
-export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "aylanma" | "haydovchi"; onToggle: (m: "aylanma" | "haydovchi") => void; tripId?: number; hideToggle?: boolean }) {
+export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "aylanma" | "haydovchi"; onToggle: (m: "aylanma" | "haydovchi") => void; tripId?: number | undefined; hideToggle?: boolean | undefined }) {
     const { t } = useTranslation()
     const locked = useTripCashClosed(tripId)
     const lockedTitle = locked ? t("trips.reys_cols.trip_locked") : undefined
@@ -52,13 +52,13 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const [editRow, setEditRow] = useState<FinanceRow | null>(null)
     const [salaryEditRow, setSalaryEditRow] = useState<FinanceRow | null>(null)
     const [addType, setAddType] = useState<"tushum" | "xarajat">("tushum")
-    const [addPreset, setAddPreset] = useState<{ category?: string; method?: number; advance?: number }>({})
+    const [addPreset, setAddPreset] = useState<{ category?: string | undefined; method?: number | undefined; advance?: number | undefined }>({})
     const [selectedAdvance, setSelectedAdvance] = useState<number | null>(null)
     const { openModal: openAdd } = useModal("t-hisob-add")
     const { openModal: openSalaryRequest } = useModal(SALARY_REQUEST_MODAL)
     const { openModal: openReturn } = useModal(ADVANCE_RETURN_MODAL)
     const { clearKey } = useGlobalStore()
-    const startAdd = (type: "tushum" | "xarajat", preset: { category?: string; method?: number; advance?: number } = {}) => {
+    const startAdd = (type: "tushum" | "xarajat", preset: { category?: string | undefined; method?: number | undefined; advance?: number | undefined } = {}) => {
         clearKey(MANAGERS_EXPENSES)
         setAddType(type)
         setAddPreset(preset)
@@ -250,7 +250,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
             />
             <DeleteModal
                 path={MANAGERS_INCOMES}
-                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_INCOMES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_INCOMES)?.id}
                 modalKey={`${MANAGERS_INCOMES}-thisob-delete`}
                 refetchKeys={[
                     MANAGERS_CASHFLOW,
@@ -261,7 +261,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
             />
             <DeleteModal
                 path={MANAGERS_EXPENSES}
-                id={useGlobalStore.getState().getData<{ id?: number }>(MANAGERS_EXPENSES)?.id}
+                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_EXPENSES)?.id}
                 modalKey={`${MANAGERS_EXPENSES}-thisob-delete`}
                 refetchKeys={[
                     MANAGERS_CASHFLOW,

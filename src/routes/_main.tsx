@@ -37,7 +37,7 @@ export const Route = createFileRoute("/_main")({
             })
         }
     },
-    validateSearch: (s: { [SEARCH_KEY]?: string; tenant?: string }) => s,
+    validateSearch: (s: { [SEARCH_KEY]?: string | undefined; tenant?: string | undefined }) => s,
 })
 
 function TenantScopedOutlet() {

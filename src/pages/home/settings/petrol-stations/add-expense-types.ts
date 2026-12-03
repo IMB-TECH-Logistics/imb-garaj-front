@@ -15,14 +15,14 @@ export type OtherVehicleOption = {
 
 export type TripOption = {
     id: number
-    start?: string | null
-    driver_name?: string | null
+    start?: string | null | undefined
+    driver_name?: string | null | undefined
 }
 
 export type OrderOption = {
     id: number
-    loading_name?: string | null
-    unloading_name?: string | null
+    loading_name?: string | null | undefined
+    unloading_name?: string | null | undefined
 }
 
 // Har bir mashinaning yagona `fuel` turi bor — shu qiymatga qarab o'lchov birligi

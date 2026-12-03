@@ -17,7 +17,7 @@ export function CategoryTabs({
     selectedId: number | null
     onSelect: (cat: Category) => void
     onAdd: () => void
-    prefix?: string
+    prefix?: string | undefined
 }) {
     useTranslation()
     return (

@@ -38,8 +38,8 @@ export const StatCard = ({
     tone: string
     label: string
     value: React.ReactNode
-    hint?: React.ReactNode
-    valueClass?: string
+    hint?: React.ReactNode | undefined
+    valueClass?: string | undefined
 }) => (
     <Card className="h-full">
         <CardContent className="p-4 h-full flex items-center gap-3">

@@ -12,15 +12,15 @@ import {
 } from "../ui/dialog"
 
 type Props = {
-    modalKey?: string
-    title?: ReactNode
-    description?: ReactNode
-    children?: ReactNode
-    className?: ClassNameValue
-    classNameTitle?: ClassNameValue
-    classNameIcon?: ClassNameValue
-    closable?:boolean
-    titleInChildren?: boolean
+    modalKey?: string | undefined
+    title?: ReactNode | undefined
+    description?: ReactNode | undefined
+    children?: ReactNode | undefined
+    className?: ClassNameValue | undefined
+    classNameTitle?: ClassNameValue | undefined
+    classNameIcon?: ClassNameValue | undefined
+    closable?:boolean | undefined
+    titleInChildren?: boolean | undefined
     size?:
         | "max-w-lg"
         | "max-w-xl"
@@ -32,8 +32,8 @@ type Props = {
         | "max-w-[90%]"
         | "max-w-full"
         | "max-w-sm"
-        | "max-w-md"
-    onClose?: () => void
+        | "max-w-md" | undefined
+    onClose?: (() => void) | undefined
 }
 
 const Modal = ({
@@ -73,7 +73,7 @@ const Modal = ({
     }
 
     return (
-        <Dialog open={isOpen} onOpenChange={handleClose}>
+        <Dialog open={isOpen as boolean} onOpenChange={handleClose}>
             {isOpen && (
                 <DialogContent
                    onInteractOutside={(e) => {

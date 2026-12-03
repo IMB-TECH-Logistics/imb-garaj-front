@@ -41,7 +41,7 @@ export type EquityData = {
     unexplained: { total: Money; note: string }
     sources: Source[]
     report: { id: number; status: string; net: Money; dividends: Money } | null
-    bank_to_cash?: Money
+    bank_to_cash?: Money | undefined
 }
 
 export const MLN = 1_000_000
@@ -50,7 +50,7 @@ export const TOLERANCE = 1
 export const DEFAULT_BANK_TO_CASH = "0.88"
 
 // ---------- small UI ----------
-export const M = ({ v, strong, className }: { v: Money; strong?: boolean; className?: string }) => {
+export const M = ({ v, strong, className }: { v: Money; strong?: boolean | undefined; className?: string | undefined }) => {
     if (v === null || v === undefined) return <span className="text-muted-foreground">—</span>
     const n = num(v)
     return (

@@ -20,7 +20,7 @@ import type { UrlSearch } from "@/lib/router-search"
 interface CountryRowTableType {
     countries: RolesType
     index: number
-    colSpan?: number
+    colSpan?: number | undefined
 }
 
 export const CountryRowTable = ({

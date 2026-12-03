@@ -44,14 +44,14 @@ export type KassaSummaryData = {
 }
 
 type Props = {
-    activeGroup?: string
-    activeKind?: string
+    activeGroup?: string | undefined
+    activeKind?: string | undefined
     onGroup: (group: KassaSummaryGroup, data: KassaSummaryData) => void
     onKind: (kind: "cash" | "card") => void
     onDrivers: () => void
 }
 
-const Amount = ({ value, className }: { value?: string | number; className?: string }) => {
+const Amount = ({ value, className }: { value?: string | number | undefined; className?: string | undefined }) => {
     const { t } = useTranslation()
     return (
         <span className={cn("font-semibold tabular-nums text-right", className)}>
@@ -69,11 +69,11 @@ const Row = ({
     className,
 }: {
     label: ReactNode
-    value?: string | number
-    onClick?: () => void
-    active?: boolean
-    sub?: boolean
-    className?: string
+    value?: string | number | undefined
+    onClick?: (() => void) | undefined
+    active?: boolean | undefined
+    sub?: boolean | undefined
+    className?: string | undefined
 }) => {
     const content = (
         <>
@@ -96,7 +96,7 @@ const Row = ({
     )
 }
 
-const Block = ({ children, className }: { children: ReactNode; className?: string }) => (
+const Block = ({ children, className }: { children: ReactNode; className?: string | undefined }) => (
     <div className={cn("rounded-lg border bg-background dark:bg-card p-1.5 shadow-sm", className)}>
         {children}
     </div>

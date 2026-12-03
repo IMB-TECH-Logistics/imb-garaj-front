@@ -23,25 +23,25 @@ export type ComboboxProps<T extends object> = {
     options: T[] | undefined
     value: string | number | null
     setValue: (val: string | number | null) => void
-    onAdd?: () => void
+    onAdd?: (() => void) | undefined
     label: string
-    isLoading?: boolean
-    isError?: boolean
-    returnVal?: string
-    className?: ClassNameValue
-    labelKey?: keyof T
-    valueKey?: keyof T
-    disabledKey?: keyof T
-    skeletonCount?: number
-    onSearchChange?: (val: string) => void
-    addButtonProps?: ButtonProps
-    isSearch?: boolean
-    isClearIcon?: boolean
-    emptyText?: string
-    id?: string
-    ariaLabel?: string
-    renderOption?: (option: T) => ReactNode
-    contentClassName?: ClassNameValue
+    isLoading?: boolean | undefined
+    isError?: boolean | undefined
+    returnVal?: string | undefined
+    className?: ClassNameValue | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    disabledKey?: keyof T | undefined
+    skeletonCount?: number | undefined
+    onSearchChange?: ((val: string) => void) | undefined
+    addButtonProps?: ButtonProps | undefined
+    isSearch?: boolean | undefined
+    isClearIcon?: boolean | undefined
+    emptyText?: string | undefined
+    id?: string | undefined
+    ariaLabel?: string | undefined
+    renderOption?: ((option: T) => ReactNode) | undefined
+    contentClassName?: ClassNameValue | undefined
 }
 
 export function Combobox<T extends object>({

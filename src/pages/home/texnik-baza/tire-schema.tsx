@@ -42,7 +42,7 @@ const TireSchema = ({ id, axles, tires, canControl }: Props) => {
     const [layoutOpen, setLayoutOpen] = useState(false)
     const [installTarget, setInstallTarget] = useState<{
         position: string
-        old?: Tire
+        old?: Tire | undefined
     } | null>(null)
     const positions = positionsOf(axles)
 

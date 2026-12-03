@@ -9,8 +9,8 @@ export default function CodeConfirmForm() {
     const { t } = useTranslation()
     const form = useForm<{ password: string }>()
     const search = useSearch({ from: "__root__" }) as {
-        downloadUrl?: string
-        downloadParams?: Record<string, unknown>
+        downloadUrl?: string | undefined
+        downloadParams?: Record<string, unknown> | undefined
     }
     const downloadUrl = search?.downloadUrl ?? ""
 

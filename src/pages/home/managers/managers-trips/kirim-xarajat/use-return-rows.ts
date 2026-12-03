@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { FinanceRow } from "./types"
 
-export function useReturnRows({ tripId, hideToggle }: { tripId?: number; hideToggle?: boolean }) {
+export function useReturnRows({ tripId, hideToggle }: { tripId?: number | undefined; hideToggle?: boolean | undefined }) {
     const { t } = useTranslation()
     const { mutate: postReturnAction } = usePost({ meta: { skipGlobalError: true } })
-    const { data: returnsData, refetch: refetchReturns } = useGet<{ results: { id: number; status: number; amount: string; comment: string | null; created: string; target_cash_flow?: number | null }[] }>(
+    const { data: returnsData, refetch: refetchReturns } = useGet<{ results: { id: number; status: number; amount: string; comment: string | null; created: string; target_cash_flow?: number | null | undefined }[] }>(
         "checkout/kassa-v2/requests",
         { params: { trip: tripId, kind: "avans_qaytarish", status: "10,-10,20" }, enabled: !!tripId && !!hideToggle },
     )

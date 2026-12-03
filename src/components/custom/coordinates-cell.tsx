@@ -3,9 +3,9 @@ import { MapPin } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 type Props = {
-    lat?: number | null
-    lng?: number | null
-    radius?: number | null
+    lat?: number | null | undefined
+    lng?: number | null | undefined
+    radius?: number | null | undefined
 }
 
 const CoordinatesCell = ({ lat, lng, radius }: Props) => {

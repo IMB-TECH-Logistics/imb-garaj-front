@@ -13,7 +13,7 @@ type Props = {
     count: number | undefined
     loading: boolean
     head: ReactNode
-    pagination: { totalPages?: number; paramName: string; pageSizeParamName: string }
+    pagination: { totalPages?: number | undefined; paramName: string; pageSizeParamName: string }
     onOpen: (id: number) => void
 }
 

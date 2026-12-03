@@ -5,11 +5,11 @@ import { getGeoHeaders, startGeoTracking } from "@/lib/geo-location"
 
 declare module "axios" {
     interface InternalAxiosRequestConfig {
-        _retried?: boolean
-        _pageFill?: boolean
+        _retried?: boolean | undefined
+        _pageFill?: boolean | undefined
     }
     interface AxiosRequestConfig {
-        _pageFill?: boolean
+        _pageFill?: boolean | undefined
     }
 }
 
@@ -160,10 +160,10 @@ const fillPages = async (response: AxiosResponse): Promise<AxiosResponse> => {
     for (let page = 2; page <= wanted; page++) {
         const next = await axiosInstance.request({
             method: "get",
-            url: cfg.url,
+            url: cfg.url as string,
             params: { ...params, page, page_size: MAX_PAGE_SIZE },
             headers: cfg.headers,
-            signal: cfg.signal,
+            signal: cfg.signal as AbortSignal,
             _pageFill: true,
         })
         all.push(...(next.data?.results ?? []))

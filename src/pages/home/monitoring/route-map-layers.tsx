@@ -66,7 +66,7 @@ type LayersProps = {
     polylineFeature: ReturnType<typeof buildPolylineFeature>
     arrowFeatures: ReturnType<typeof buildArrowFeatures>
     gradient: boolean
-    lineColor?: string
+    lineColor?: string | undefined
 }
 
 export function RouteLayers({ areaFeatures, segmentFeatures, polylineFeature, arrowFeatures, gradient, lineColor }: LayersProps) {

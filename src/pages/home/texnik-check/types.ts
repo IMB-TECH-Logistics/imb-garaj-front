@@ -13,34 +13,34 @@ export type ExpenseItem = {
     unit_price: string
     total: string
     unit_name: string
-    factory_number?: string | null
-    odometer?: number | null
+    factory_number?: string | null | undefined
+    odometer?: number | null | undefined
 }
 
 export type SerialProduct = WhProduct & {
-    category?: number | null
-    category_name?: string | null
-    is_serialized?: boolean
+    category?: number | null | undefined
+    category_name?: string | null | undefined
+    is_serialized?: boolean | undefined
 }
 
 export type SerialLot = WhLot & {
-    factory_number?: string | null
-    state?: "in_stock" | "installed" | "repair" | "written_off"
-    condition?: "new" | "used"
+    factory_number?: string | null | undefined
+    state?: "in_stock" | "installed" | "repair" | "written_off" | undefined
+    condition?: "new" | "used" | undefined
 }
 
 export type ExpenseCategory = {
     id: number
     name: string
-    code?: string | null
+    code?: string | null | undefined
 }
 
 export type LineValues = {
     product: number | null
     lot: number | null
     quantity: string
-    odometer?: string
-    position?: string
+    odometer?: string | undefined
+    position?: string | undefined
 }
 
 export type ServiceValues = {

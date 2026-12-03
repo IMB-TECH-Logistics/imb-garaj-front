@@ -23,16 +23,16 @@ export type OrderCashflow = {
     order: number
     action: number
     amount: number | string
-    gross_amount?: number | string | null
+    gross_amount?: number | string | null | undefined
     payment_type: number
     category: number | null
-    comment?: string | null
+    comment?: string | null | undefined
 }
 
 export type RowValues = {
     amount: number | string
     payment_type: number | null
-    comment?: string | null
+    comment?: string | null | undefined
 }
 
 // Backend javobdagi summa doim so'mda (eski USD yozuvlarni ham server o'giradi)
@@ -58,7 +58,7 @@ export const TushumRow = ({
     orderId: number
     inheritedCategory: number | null
     onDone: () => void
-    onCancelDraft?: () => void
+    onCancelDraft?: (() => void) | undefined
 }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()

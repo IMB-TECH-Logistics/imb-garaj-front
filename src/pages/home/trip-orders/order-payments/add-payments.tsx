@@ -39,7 +39,7 @@ const AddPayment = () => {
     useGet<ExpenseCategory[]>(
         SETTINGS_SELECTABLE_EXPENSE_CATEGORY,
     )
-    const currentCashflow = getData<CashflowForm & { id?: number }>(
+    const currentCashflow = getData<CashflowForm & { id?: number | undefined }>(
         TRIPS_ORDERS_PAYMENT,
     )
 
@@ -51,7 +51,7 @@ const AddPayment = () => {
         defaultValues: {
             ...currentCashflow,
             order:childId,
-        },
+        } as never,
         resolver: zodResolver(
             formSchema({
                 amount: requiredValue(reqMsg.number(t, t("table.amount"))),

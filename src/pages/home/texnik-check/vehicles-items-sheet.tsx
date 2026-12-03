@@ -33,7 +33,7 @@ export const VehicleItemsSheet = ({
     onClose: () => void
     onOpenItem: (lot: number) => void
     onOpenExpense: (row: VehicleExpenseRow) => void
-    onAddExpense?: (vehicleId: number) => void
+    onAddExpense?: ((vehicleId: number) => void) | undefined
 }) => {
     const { t } = useTranslation()
     return (

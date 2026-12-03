@@ -17,9 +17,9 @@ export default function SeeInView({
     fullWidth = false,
 }: {
     url: string | null | undefined
-    className?: ClassNameValue
-    children?: React.ReactNode
-    fullWidth?: boolean
+    className?: ClassNameValue | undefined
+    children?: React.ReactNode | undefined
+    fullWidth?: boolean | undefined
 }) {
     return (
         <Dialog>

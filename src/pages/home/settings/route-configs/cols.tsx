@@ -11,50 +11,50 @@ export type DirectionPrice = {
     id: number
     price: string | number
     valid_from: string
-    created?: string
-    changed_by?: number | null
-    changed_by_name?: string | null
+    created?: string | undefined
+    changed_by?: number | null | undefined
+    changed_by_name?: string | null | undefined
 }
 
 export type DirectionRow = {
     id: number
-    distributor_id?: number | null
-    distributor_name?: string | null
-    distributor_code?: string | null
-    distributor_district?: string | null
-    owner?: number
+    distributor_id?: number | null | undefined
+    distributor_name?: string | null | undefined
+    distributor_code?: string | null | undefined
+    distributor_district?: string | null | undefined
+    owner?: number | undefined
     owner_name: string
     owner_code: string
-    load?: number
+    load?: number | undefined
     load_name: string
-    unload?: number
+    unload?: number | undefined
     unload_name: string
-    load_place?: string | null
-    unload_place?: string | null
-    load_city_name?: string | null
-    unload_city_name?: string | null
-    load_place_display?: string | null
-    unload_place_display?: string | null
-    cargo_type?: number
+    load_place?: string | null | undefined
+    unload_place?: string | null | undefined
+    load_city_name?: string | null | undefined
+    unload_city_name?: string | null | undefined
+    load_place_display?: string | null | undefined
+    unload_place_display?: string | null | undefined
+    cargo_type?: number | undefined
     cargo_type_name: string
-    payment_type?: number
+    payment_type?: number | undefined
     payment_type_name: string
     current_price: DirectionPrice | null
-    no_price?: boolean
-    pending_proposal?: PendingProposal | null
-    pending_proposals?: PendingProposal[]
-    prices?: DirectionPrice[]
-    driver_salary_amount?: string | null
-    driver_salary_valid_from?: string | null
-    driver_salary_history?: DriverSalaryHistoryItem[]
+    no_price?: boolean | undefined
+    pending_proposal?: PendingProposal | null | undefined
+    pending_proposals?: PendingProposal[] | undefined
+    prices?: DirectionPrice[] | undefined
+    driver_salary_amount?: string | null | undefined
+    driver_salary_valid_from?: string | null | undefined
+    driver_salary_history?: DriverSalaryHistoryItem[] | undefined
 }
 
 export type DriverSalaryHistoryItem = {
     id: number
     amount: string
     valid_from: string
-    created?: string
-    changed_by_full_name?: string | null
+    created?: string | undefined
+    changed_by_full_name?: string | null | undefined
 }
 
 export const formatDate = (s?: string | null) => {

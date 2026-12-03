@@ -28,7 +28,7 @@ const errorText = (e: unknown, fallback: string) => {
     return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : fallback
 }
 
-export default function MoveItemButton({ tripId, kind, id, locked }: { tripId?: number | null; kind: MoveKind; id: number; locked?: boolean }) {
+export default function MoveItemButton({ tripId, kind, id, locked }: { tripId?: number | null | undefined; kind: MoveKind; id: number; locked?: boolean | undefined }) {
     const { t } = useTranslation()
     const hasControl = useHasAction("manager_vehicles_control")
     const qc = useQueryClient()

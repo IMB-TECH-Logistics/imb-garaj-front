@@ -10,17 +10,17 @@ import { useTranslation } from "react-i18next"
 
 interface TableHeaderProps {
     fileName: string
-    storeKey?: string
+    storeKey?: string | undefined
     url: string
-    searchKey?: string
+    searchKey?: string | undefined
     pageKey: string
-    onAdd?: () => void
-    count?: number
-    title?: ReactNode
-    extraTitle?: ReactNode
-    extraLeft?: ReactNode
-    extraRight?: ReactNode
-    extraBeforeAdd?: ReactNode
+    onAdd?: (() => void) | undefined
+    count?: number | undefined
+    title?: ReactNode | undefined
+    extraTitle?: ReactNode | undefined
+    extraLeft?: ReactNode | undefined
+    extraRight?: ReactNode | undefined
+    extraBeforeAdd?: ReactNode | undefined
 }
 
 const TableHeader = ({

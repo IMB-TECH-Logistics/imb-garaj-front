@@ -8,8 +8,8 @@ export type TechCheckAlerts = {
     expired: number
     expiring: number
     results: VehicleExpenseRow[]
-    items_expired?: number
-    items_expiring?: number
+    items_expired?: number | undefined
+    items_expiring?: number | undefined
 }
 
 export const useTechCheckAlerts = () => {

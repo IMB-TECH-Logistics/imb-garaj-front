@@ -21,7 +21,7 @@ export const expenseParts = (row: Row) => {
     return { products, services, total: addMoney(products, services) }
 }
 
-export function ExpenseBreakdown({ row, size = "sm" }: { row: Row; size?: "sm" | "lg" }) {
+export function ExpenseBreakdown({ row, size = "sm" }: { row: Row; size?: "sm" | "lg" | undefined }) {
     const { t } = useTranslation()
     const { products, services, total } = expenseParts(row)
     const both = products > 0 && services > 0

@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"
 import { CONTRAGENT_TYPES, ContragentType, Kontragent, TYPE_STYLE, amountText, num, som, useKontragentSummary, useKontragents } from "./api"
 import { AddContragentForm, CONTRAGENT_CREATE } from "./forms"
 
-const Stat = ({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "red" | "green" }) => (
+const Stat = ({ label, value, sub, tone }: { label: string; value: string; sub?: string | undefined; tone?: "red" | "green" | undefined }) => (
     <Card>
         <CardContent className="p-4 flex flex-col gap-1">
             <span className="text-sm text-muted-foreground">{label}</span>
@@ -37,7 +37,7 @@ export const BalanceCell = ({ value }: { value: number }) => {
 }
 
 type RowType = ContragentType | "petrol"
-type Row = Omit<Kontragent, "type"> & { type: RowType; stationId?: number }
+type Row = Omit<Kontragent, "type"> & { type: RowType; stationId?: number | undefined }
 
 const ROW_STYLE: Record<RowType, string> = {
     ...TYPE_STYLE,

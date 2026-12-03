@@ -35,7 +35,7 @@ const AddTransport = () => {
     const queryClient = useQueryClient()
     const { getData, clearKey } = useGlobalStore()
     const { closeModal } = useModal("create")
-    const currentTruck = getData<TruckCreate & { id?: number }>(VEHICLES)
+    const currentTruck = getData<TruckCreate & { id?: number | undefined }>(VEHICLES)
 
     const { data: truckType } = useGet<TruckType[]>(SETTINGS_SELECTABLE_VEHICLE_TYPE, {
         params: {
@@ -64,7 +64,7 @@ const AddTransport = () => {
             truck_type: currentTruck?.truck_type,
             trailer_type: currentTruck?.trailer_type,
             driver: currentTruck?.driver,
-        },
+        } as never,
     })
 
 

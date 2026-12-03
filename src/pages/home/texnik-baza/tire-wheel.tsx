@@ -11,7 +11,7 @@ import type { Tire } from "./types"
 import { STATUS_WHEEL, fmtKm } from "./utils"
 
 export type WheelProps = {
-    tire?: Tire
+    tire?: Tire | undefined
     code: string
     label: (code: string) => string
     canControl: boolean

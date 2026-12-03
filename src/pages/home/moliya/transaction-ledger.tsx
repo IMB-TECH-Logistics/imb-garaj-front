@@ -33,7 +33,7 @@ type LedgerResponse = {
     total_pages: number
     page_size: number
     descriptions: string[]
-    opening_balance?: string | number
+    opening_balance?: string | number | undefined
     results: LedgerItem[]
 }
 

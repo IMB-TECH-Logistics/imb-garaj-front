@@ -108,11 +108,11 @@ export function ReplayMapControl({
     className,
 }: {
     replay: RouteReplay
-    statuses?: ReplayStatus[]
-    focusKey?: string | null
-    onFocus?: (key: string | null) => void
-    leading?: ReactNode
-    className?: string
+    statuses?: ReplayStatus[] | undefined
+    focusKey?: string | null | undefined
+    onFocus?: ((key: string | null) => void) | undefined
+    leading?: ReactNode | undefined
+    className?: string | undefined
 }) {
     const { t } = useTranslation()
     const { points, start, time, playing, active, position, totals } = replay
