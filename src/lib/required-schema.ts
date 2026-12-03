@@ -8,7 +8,7 @@ import { z } from "zod"
  */
 export function requiredText(t: TFunction, label: string) {
     const message = t("validation.required_field", { field: label })
-    return z.string({ required_error: message }).min(1, message)
+    return z.string({ required_error: message, invalid_type_error: message }).min(1, message)
 }
 
 export function nameSchema(t: TFunction, label: string) {
@@ -80,4 +80,26 @@ export function formSchema<S extends z.ZodRawShape>(shape: S) {
 export function dynamicResolver(build: (values: any) => z.ZodTypeAny): any {
     return (values: any, ctx: any, options: any) =>
         (zodResolver(build(values)) as any)(values, ctx, options)
+}
+
+/** FormTextarea(required) + trim tekshiruvi (resolve-alert kabi): bo'sh joyli matn ham xato. */
+export function requiredTrimmedText(t: TFunction, label: string) {
+    const message = t("validation.required_field", { field: label })
+    return z
+        .string({ required_error: message, invalid_type_error: message })
+        .min(1, message)
+        .refine((v) => !!v.trim(), message)
+}
+
+/** Majburiylik matnlari: komponentlardagi bilan bir xil. */
+export const reqMsg = {
+    input: (t: TFunction, label?: string, placeholder?: string) =>
+        t("validation.required_field", { field: label || placeholder || t("validation.required") }),
+    number: (t: TFunction, label?: string) =>
+        label ? t("validation.required_field", { field: label }) : t("validation.required"),
+    select: (t: TFunction, label?: string) =>
+        label ? t("ui.common.select_item", { label }) : t("ui.common.select_value"),
+    date: (t: TFunction) => t("ui.common.select_date"),
+    textarea: (t: TFunction, label?: string) =>
+        label ? t("validation.required_field", { field: label }) : t("validation.required"),
 }

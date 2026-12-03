@@ -9,6 +9,8 @@ import { usePost } from "@/hooks/usePost"
 import { kontragentUrl, onApiError, som, useRefreshFinance } from "@/pages/home/kontragent/api"
 import { format } from "date-fns"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -23,6 +25,18 @@ export const AddInvestmentForm = ({ investorId }: { investorId: number }) => {
     const { data: vehicles } = useGet<{ id: number; name: string }[]>("selectable/vehicle", { params: { model_name: "vehicle" }, enabled: isOpen })
     const form = useForm<InvestmentForm>({
         defaultValues: { date: format(new Date(), "yyyy-MM-dd"), kind: "cash", vehicle: "", amount_usd: "", rate: "", comment: "" },
+        resolver: (values, ctx, opts) => {
+            const gt = (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero")
+            return zodResolver(
+                formSchema({
+                    date: requiredValue(reqMsg.date(t)),
+                    kind: requiredValue(reqMsg.select(t, t("investors.fields.kind"))),
+                    ...(values.kind === "vehicle" ? { vehicle: requiredValue(reqMsg.select(t, t("investors.fields.vehicle"))) } : {}),
+                    amount_usd: requiredValue(reqMsg.number(t, t("investors.fields.amount_usd")), gt),
+                    ...(values.kind === "cash" ? { rate: requiredValue(reqMsg.number(t, t("investors.fields.rate")), gt) } : {}),
+                }),
+            )(values, ctx, opts)
+        },
     })
     const kind = form.watch("kind")
     const amount = Number(form.watch("amount_usd")) || 0
@@ -80,7 +94,6 @@ export const AddInvestmentForm = ({ investorId }: { investorId: number }) => {
                     thousandSeparator=" "
                     decimalScale={0}
                     allowNegative={false}
-                    registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
                 />
                 {kind === "cash" && (
                     <FormNumberInput
@@ -91,7 +104,6 @@ export const AddInvestmentForm = ({ investorId }: { investorId: number }) => {
                         thousandSeparator=" "
                         decimalScale={2}
                         allowNegative={false}
-                        registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
                     />
                 )}
             </div>

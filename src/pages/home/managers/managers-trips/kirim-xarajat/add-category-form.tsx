@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { nameSchema } from "@/lib/required-schema"
 import { useModal } from "@/hooks/useModal"
 import { toast } from "sonner"
 import { usePost } from "@/hooks/usePost"
@@ -13,7 +15,7 @@ import { useTranslation } from "react-i18next"
 export function AddCategoryForm({ flowType, modalKey = "add-category", type = 3, queryKey = MANAGERS_EXPENSE_CATEGORIES, onCreated }: { flowType: 1 | -1; modalKey?: string; type?: number; queryKey?: string; onCreated?: (id: number) => void }) {
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)
-    const form = useForm<{ name: string }>()
+    const form = useForm<{ name: string }>({ resolver: zodResolver(nameSchema(t, t("form.name"))) })
     const { handleSubmit, control, reset } = form
     const { mutate, isPending } = usePost()
     const queryClient = useQueryClient()

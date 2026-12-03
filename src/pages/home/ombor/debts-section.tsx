@@ -24,6 +24,8 @@ import { ColumnDef } from "@tanstack/react-table"
 import { Wallet } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type {
@@ -66,6 +68,12 @@ const PaymentForm = ({ debtor }: { debtor: WhDebtor }) => {
             date: todayISO(),
             comment: "",
         },
+        resolver: zodResolver(
+            formSchema({
+                amount: requiredValue(reqMsg.number(t, t("form.amount"))),
+                date: requiredValue(reqMsg.date(t)),
+            }),
+        ),
     })
     const { control, handleSubmit, watch } = form
     const amount = toNumber(watch("amount"))

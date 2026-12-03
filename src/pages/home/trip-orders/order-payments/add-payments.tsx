@@ -15,6 +15,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useParams, useSearch } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ExpenseCategory } from '@/types/trip'
@@ -50,6 +52,12 @@ const AddPayment = () => {
             ...currentCashflow,
             order:childId,
         },
+        resolver: zodResolver(
+            formSchema({
+                amount: requiredValue(reqMsg.number(t, t("table.amount"))),
+                payment_type: requiredValue(reqMsg.select(t, t("form.payment_type"))),
+            }),
+        ),
     })
 
     const { handleSubmit, control, reset } = form

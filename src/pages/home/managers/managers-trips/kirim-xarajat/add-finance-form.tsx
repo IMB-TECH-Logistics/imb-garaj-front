@@ -3,6 +3,8 @@ import { formatMoneyText } from "@/lib/format-money"
 import { formatDate } from "@/lib/format-date"
 import { useEffect, useMemo } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { format } from "date-fns"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -81,6 +83,14 @@ export function AddFinanceForm({
             deduct_from_balance: true,
             date: dayOf(editItem?.created),
         },
+        resolver: zodResolver(
+            formSchema({
+                ...(isFuel ? { quantity: requiredValue(reqMsg.number(t, t("trips.kirim.quantity_liters"))) } : {}),
+                amount: requiredValue(reqMsg.number(t, t("form.amount")), (v) => isWithinMoneyLimit(v) || t("validation.max_amount")),
+                ...(showOrderSelect && orderRequired ? { order: requiredValue(reqMsg.select(t, t("trips.kirim.order"))) } : {}),
+                comment: requiredValue(reqMsg.textarea(t, t("form.comment"))),
+            }),
+        ),
     })
     const { handleSubmit, control, reset, watch, setValue } = form
     const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, {
@@ -270,9 +280,6 @@ export function AddFinanceForm({
                         placeholder={t("trips.common.example_value", { value: "123 000" })}
                         thousandSeparator=" "
                         decimalScale={2}
-                        registerOptions={{
-                            validate: (v) => isWithinMoneyLimit(v) || t("validation.max_amount"),
-                        }}
                     />
                 </div>
                 {!(withStation && !isEdit) && (

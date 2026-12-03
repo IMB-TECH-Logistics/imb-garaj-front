@@ -10,6 +10,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { requiredSelect } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { ListResponse } from '@/types/others'
@@ -34,7 +37,10 @@ export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders
     const queryClient = useQueryClient()
     const { closeModal } = useModal(MOVE_TRIP_MODAL_KEY)
     const { mutate, isPending } = usePost({})
-    const { control, handleSubmit, reset, watch } = useForm<FormValues>({ defaultValues: { trip: "" } })
+    const { control, handleSubmit, reset, watch } = useForm<FormValues>({
+        defaultValues: { trip: "" },
+        resolver: zodResolver(z.object({ trip: requiredSelect(t, t("reys_confirm.trip_label")) }).passthrough()),
+    })
 
     const { data: trips, isLoading } = useGet<ListResponse<ManagerTrips>>(MANAGERS_TRIPS, {
         params: { vehicle, page_size: 50, ordering: "-id" },

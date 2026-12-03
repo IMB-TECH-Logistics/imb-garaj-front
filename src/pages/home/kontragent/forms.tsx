@@ -15,6 +15,9 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { reqMsg, requiredSelect, requiredText, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { CONTRAGENT_TYPES, ContragentType, EntryDir, EntryKind, KONTRAGENT, Kontragent, LedgerRow, kontragentUrl, num, onApiError, som, useRefreshFinance } from "./api"
@@ -43,7 +46,14 @@ export const AddContragentForm = ({
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)
     const refresh = useRefreshFinance()
+    const schema = z
+        .object({
+            name: requiredText(t, t("contragent.fields.name")),
+            ...(fixedType ? {} : { type: requiredSelect(t, t("contragent.fields.type")) }),
+        })
+        .passthrough()
     const form = useForm<{ name: string; phone: string; inn: string; type: ContragentType | ""; comment: string; trip_collector: boolean }>({
+        resolver: zodResolver(schema),
         defaultValues: initial ?
             { name: initial.name, phone: initial.phone, inn: initial.inn ?? "", type: initial.type, comment: initial.comment, trip_collector: !!initial.trip_collector }
         :   { name: "", phone: "", inn: "", type: fixedType ?? "", comment: "", trip_collector: false },
@@ -113,12 +123,22 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
     const { t } = useTranslation()
     const { closeModal } = useModal(CONTRAGENT_TX)
     const refresh = useRefreshFinance()
-    const form = useForm<{ date: string; amount: number | ""; comment: string }>({
-        defaultValues: { date: today(), amount: "", comment: "" },
-    })
     const [kind, setKind] = useState<DealKind>("cash")
     const isCash = kind === "cash"
     const limit = isCash && dir === "out" ? max : undefined
+    const form = useForm<{ date: string; amount: number | ""; comment: string }>({
+        defaultValues: { date: today(), amount: "", comment: "" },
+        resolver: zodResolver(
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) =>
+                    Number(v) <= 0 ? t("investors.errors.gt_zero")
+                    : limit !== undefined && Number(v) > limit ? `${t("investors.list.loan_left")}: ${som(limit)}`
+                    : true,
+                ),
+            }),
+        ),
+    })
     const bankEnabled = useBankEnabled()
     const [via, setVia] = useState<PaymentMethod>("kassa")
     const { mutate, isPending } = usePost({
@@ -190,12 +210,6 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                     decimalScale={0}
                     allowNegative={false}
                     isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT}
-                    registerOptions={{
-                        validate: (v: unknown) =>
-                            Number(v) <= 0 ? t("investors.errors.gt_zero")
-                            : limit !== undefined && Number(v) > limit ? `${t("investors.list.loan_left")}: ${som(limit)}`
-                            : true,
-                    }}
                 />
             </div>
             <FormTextarea name="comment" label={t("contragent.fields.comment")} methods={form} rows={3} />
@@ -222,6 +236,12 @@ export const CashForm = ({
     const refresh = useRefreshFinance()
     const form = useForm<{ date: string; amount: number | ""; comment: string }>({
         defaultValues: { date: today(), amount: dir === "out" && max ? max : "", comment: "" },
+        resolver: zodResolver(
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            }),
+        ),
     })
     const bankEnabled = useBankEnabled()
     const [via, setVia] = useState<PaymentMethod>("kassa")
@@ -267,7 +287,6 @@ export const CashForm = ({
                     decimalScale={0}
                     allowNegative={false}
                     isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= (max ?? MAX_AMOUNT)}
-                    registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
                 />
             </div>
             <FormTextarea name="comment" label={t("contragent.fields.comment")} methods={form} rows={3} />
@@ -284,6 +303,13 @@ export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
     const refresh = useRefreshFinance()
     const form = useForm<{ date: string; kind: EntryKind; amount: number | ""; comment: string }>({
         defaultValues: { date: row.date.slice(0, 10), kind: row.kind, amount: num(row.amount), comment: row.comment ?? "" },
+        resolver: zodResolver(
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                ...(row.is_manual ? { kind: requiredValue(reqMsg.select(t, t("contragent.fields.kind"))) } : {}),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            }),
+        ),
     })
     const kinds: EntryKind[] = ["goods", "service", "trip"]
     const { mutate, isPending } = usePatch({
@@ -333,7 +359,6 @@ export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
                 decimalScale={0}
                 allowNegative={false}
                 isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT}
-                registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero") }}
             />
             <FormTextarea name="comment" label={t("contragent.fields.comment")} methods={form} rows={3} />
             <div className="flex justify-end">
