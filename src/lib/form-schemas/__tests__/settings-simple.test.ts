@@ -323,3 +323,16 @@ describe("oddiy formalar: eski RHF qoidalari == zodResolver", () => {
         expect(r.errors.name).toBe('validation.required_field|{"field":"form.name"}')
     })
 })
+
+describe("userSchema — F14 (YANGI-1): bo'sh yuborishda xatolar sinxron chiqadi", () => {
+    it("bo'sh forma: 5 majburiy maydon xatosi, async kutishsiz (safeParse)", () => {
+        const validateUsername = (v: unknown) => !String(v ?? "").toLowerCase().startsWith("global.") || "reserved"
+        const r = userSchema(t, false, validateUsername).safeParse({
+            first_name: "", last_name: "", username: "", password: "", role: undefined, actions: [], inherits_role: true,
+        })
+        expect(r.success).toBe(false)
+        if (!r.success) {
+            expect(r.error.issues.map((i) => i.path[0]).sort()).toEqual(["first_name", "last_name", "password", "role", "username"])
+        }
+    })
+})
