@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form"
 
 // CLEAN-44 (H19): FileUpload bo'linishidan oldingi xulqni qotiruvchi snapshot + SUBMIT (forma qiymati/validatsiya) testi.
 const state = vi.hoisted(() => ({
-    uploader: null as null | { handleChange?: (v: unknown) => void; props: Record<string, unknown> },
+    uploader: null as null | { handleChange?: ((v: unknown) => void) | undefined; props: Record<string, unknown> },
     pasteFile: null as null | ((f: File) => void),
     pasteDisabled: undefined as unknown,
     compress: vi.fn(),
@@ -45,7 +45,7 @@ const mk = (name: string, size = 10, type = "image/png") => {
 
 function Harness(p: Record<string, unknown> & { initial?: unknown; disabled?: boolean }) {
     const { initial, ...rest } = p
-    const form = useForm<F>({ defaultValues: initial as F, disabled: p.disabled as boolean | undefined })
+    const form = useForm<F>({ defaultValues: initial as F, ...(p.disabled ? { disabled: true } : {}) })
     return (
         <form onSubmit={form.handleSubmit((v) => { submitted.push(v) })}>
             <FileUpload control={form.control} name={(rest.multiple ? "files" : "file") as "file"} {...(rest as object)} />

@@ -1,16 +1,14 @@
 import { useTranslation } from "react-i18next"
-import compressImg from "@/lib/compress-img"
 import { cn } from "@/lib/utils"
-import { X } from "lucide-react"
 import { useState } from "react"
 import { FileUploader } from "react-drag-drop-files"
 import { Control, FieldValues, Path, useController } from "react-hook-form"
-import { toast } from "sonner"
-import { Button } from "../ui/button"
-import Spinner from "../ui/spinner"
 import FieldError from "./form-error"
 import FieldLabel from "./form-label"
 import PasteInput from "./paste-input"
+import { makeFilesHandler } from "./file-upload-change"
+import { FileUploadList } from "./file-upload-list"
+import { fileUploadValidate } from "./file-upload-rules"
 
 type TProps<Form extends FieldValues> = {
     control: Control<Form>
@@ -46,7 +44,6 @@ export default function FileUpload<TForm extends FieldValues>({
     hideError = true,
     hideClearable = false,
 }: TProps<TForm>) {
-    const maxS = maxSize * 1024 * 1024
     const { t } = useTranslation()
     const [isCompressing, setIsCompressing] = useState(false)
     const {
@@ -57,44 +54,7 @@ export default function FileUpload<TForm extends FieldValues>({
         name,
         defaultValue: (multiple ? [] : undefined) as never,
         rules: {
-            validate: (val) => {
-                let err = ""
-                let valid = true
-
-                if (required && (!val || (multiple && val.length === 0))) {
-                    err = t("ui.common.field_required")
-                    valid = false
-                }
-
-                if (multiple && val) {
-                    const totalSize = val?.reduce(
-                        (prev: number, current: File) =>
-                            prev + (current?.size || 0),
-                        0,
-                    )
-                    if (val.length > maxLength) {
-                        err = t("ui.upload.max_files", { count: maxLength })
-                        valid = false
-                    }
-                    if (totalSize > maxS) {
-                        err =
-                            isCompressed ?
-                                t("ui.upload.images_size_compressed", { size: maxSize })
-                            :   t("ui.upload.images_size", { size: maxSize })
-                        valid = false
-                    }
-                }
-
-                if (!multiple && val && val.size > maxS) {
-                    err =
-                        isCompressed ?
-                            t("ui.upload.image_size_compressed", { size: maxSize })
-                        :   t("ui.upload.image_size", { size: maxSize })
-                    valid = false
-                }
-
-                return valid || err
-            },
+            validate: fileUploadValidate({ required, multiple, maxLength, maxSize, isCompressed, t }),
         },
     })
 
@@ -104,43 +64,8 @@ export default function FileUpload<TForm extends FieldValues>({
             :   []
         :   value
 
-    async function handleOnChange(files: File[]) {
-        if (!files?.length) return
+    const handleOnChange = makeFilesHandler({ t, multiple, isCompressed, fileArray, onChange, setIsCompressing })
 
-        const imageFiles = files.filter((f) => f.type.startsWith("image/"))
-        const nonImageFiles = files.filter((f) => !f.type.startsWith("image/"))
-
-        if (isCompressed && imageFiles.length > 0) {
-            setIsCompressing(true)
-            try {
-                const compressedFiles = await Promise.all(
-                    imageFiles.map((img) => compressImg(img)),
-                )
-                const validFiles = compressedFiles.filter(
-                    (f): f is File => !!f,
-                )
-
-                if (validFiles.length < imageFiles.length) {
-                    toast.error(
-                        t("ui.upload.prepare_failed"),
-                    )
-                }
-
-                const resultFiles = [...validFiles, ...nonImageFiles]
-                if (!resultFiles.length) return
-
-                onChange(
-                    multiple ? [...resultFiles, ...fileArray] : resultFiles[0],
-                )
-            } catch {
-                toast.error(t("ui.upload.compress_failed"))
-            } finally {
-                setIsCompressing(false)
-            }
-        } else {
-            onChange(multiple ? [...files, ...fileArray] : files[0])
-        }
-    }
 
     return (
         <fieldset
@@ -191,62 +116,13 @@ export default function FileUpload<TForm extends FieldValues>({
                 <FieldError>{fieldState.error?.message}</FieldError>
             )}
 
-            <article className={fileArray?.length ? "space-y-3 pt-4" : ""}>
-                {isCompressing && (
-                    <div className="grid place-items-center pb-3">
-                        <Spinner />
-                    </div>
-                )}
-                <div className={fileArray.length ? "pb-3" : ""}>
-                    {fileArray.map((file, index) => {
-                        if (!(file instanceof File)) {
-                            return null
-                        }
-                        const url = URL.createObjectURL(file)
-                        return (
-                            <main
-                                key={index}
-                                className="flex items-center justify-between gap-4"
-                            >
-                                <a
-                                    className="text-blue-500 inline-block truncate"
-                                    target="_blank"
-                                    href={url}
-                                    rel="noreferrer noopener"
-                                >
-                                    {file.name}
-                                </a>
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    className="!text-destructive"
-                                    icon={<X width={18} />}
-                                    onClick={() =>
-                                        onChange(
-                                            fileArray.filter(
-                                                (_, i) => i !== index,
-                                            ),
-                                        )
-                                    }
-                                    disabled={field.disabled}
-                                />
-                            </main>
-                        )
-                    })}
-                </div>
-                {fileArray.length > 0 && !hideClearable && (
-                    <div className="grid place-items-end">
-                        <Button
-                            variant={"destructive"}
-                            type="button"
-                            onClick={() => onChange([])}
-                            disabled={field.disabled}
-                        >
-                            {t("actions.reset")}
-                        </Button>
-                    </div>
-                )}
-            </article>
+            <FileUploadList
+                fileArray={fileArray}
+                isCompressing={isCompressing}
+                hideClearable={hideClearable}
+                disabled={field.disabled}
+                onChange={onChange}
+            />
         </fieldset>
     )
 }
