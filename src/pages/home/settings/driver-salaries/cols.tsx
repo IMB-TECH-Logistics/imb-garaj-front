@@ -50,7 +50,7 @@ export const routeLabel = (
         ViloyatTariff,
         "from_region" | "to_region" | "from_region_name" | "to_region_name"
     >,
-    internalLabel: (name: string) => string,
+    _internalLabel: (name: string) => string,
 ) =>
     `${row.from_region_name} → ${row.to_region_name}`
 

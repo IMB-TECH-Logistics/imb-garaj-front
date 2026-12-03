@@ -2,16 +2,14 @@ import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { InlineBreadcrumb } from "@/components/header/breadcrumbs"
 import ParamDateRange from "@/components/as-params/date-picker-range"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import { cn } from "@/lib/utils"
-import { BellRing, X } from "lucide-react"
+import { X } from "lucide-react"
 import { MANAGERS_CASHFLOW, MANAGERS_EXPENSES, MANAGERS_TRIPS, MANAGERS_VEHICLES, VEHICLES } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { formatMoney } from "@/lib/format-money"
 import { useGlobalStore } from "@/store/global-store"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
@@ -31,10 +29,10 @@ export default function ManagersTrips() {
     const search = useSearch({ strict: false })
     const { setData, getData, clearKey } = useGlobalStore()
     const { openModal: createTripModal } = useModal(MANAGERS_TRIPS)
-    const { openModal: editTripModal } = useModal(`${MANAGERS_TRIPS}-finished`)
+    useModal(`${MANAGERS_TRIPS}-finished`)
     const [finishTab, setFinishTab] = useState<"info" | "kassa">("info")
-    const { openModal: createExpenses } = useModal(MANAGERS_EXPENSES)
-    const { openModal: openAlertSettings } = useModal(VEHICLE_ALERT_SETTINGS_MODAL)
+    useModal(MANAGERS_EXPENSES)
+    useModal(VEHICLE_ALERT_SETTINGS_MODAL)
     const { openModal: deleteTrip } = useModal(`${MANAGERS_TRIPS}-delete`)
     const hasControl = useHasAction("manager_vehicles_control")
     const navigate = useNavigate()
@@ -132,15 +130,6 @@ export default function ManagersTrips() {
     const handleAdd = () => {
         clearKey(MANAGERS_TRIPS)
         createTripModal()
-    }
-    const handleUndo = (item: ManagerTrips) => {
-        setData("expense-id", item)
-        createExpenses()
-    }
-    const handleFinished = (item: ManagerTrips) => {
-        setData("finished", item)
-        setFinishTab("info")
-        editTripModal()
     }
     const handleMoliya = (item: ManagerTrips) => {
         setData(`${MANAGERS_TRIPS}-moliya`, item)

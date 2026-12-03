@@ -1,6 +1,5 @@
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DataTable } from "@/components/ui/datatable"
 import { OWNER_MAIN_STATISTIC, VEHICLES } from "@/constants/api-endpoints"
@@ -36,11 +35,10 @@ const FinanceStatisticMain = () => {
     const { t } = useTranslation()
     const search: any = useSearch({ strict: false })
     const navigate = useNavigate()
-    const params = useParams({ strict: false })
-    const { getData, setData, clearKey } = useGlobalStore()
-    const { openModal: openCreateModal, closeModal: closeCreateModal } =
-        useModal("create")
-    const { openModal: openDeleteModal } = useModal("delete")
+    useParams({ strict: false })
+    const { getData } = useGlobalStore()
+    useModal("create")
+    useModal("delete")
     const currentTrip = getData<TripRow>(VEHICLES)
 
     const currentDate = new Date()
@@ -86,20 +84,6 @@ const FinanceStatisticMain = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
 
-    const handleCreate = () => {
-        clearKey(VEHICLES)
-        openCreateModal()
-    }
-
-    const handleEdit = (item: any) => {
-        setData(VEHICLES, item)
-        openCreateModal()
-    }
-
-    const handleDelete = (row: { original: any }) => {
-        setData(VEHICLES, row.original)
-        openDeleteModal()
-    }
     const handleRowClick = (item: any) => {
         const id = item?.id
         if (!id) return

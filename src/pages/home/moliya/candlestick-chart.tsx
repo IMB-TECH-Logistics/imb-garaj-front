@@ -37,19 +37,6 @@ interface OHLCInfo {
   changePercent: number;
 }
 
-type TimeframeKey = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y' | 'ALL';
-
-const TIMEFRAMES: { key: TimeframeKey; label: string; days: number }[] = [
-  { key: '1D', label: '1D', days: 1 },
-  { key: '1W', label: '1W', days: 7 },
-  { key: '1M', label: '1M', days: 30 },
-  { key: '3M', label: '3M', days: 90 },
-  { key: '6M', label: '6M', days: 180 },
-  { key: '1Y', label: '1Y', days: 365 },
-  { key: '5Y', label: '5Y', days: 1825 },
-  { key: 'ALL', label: 'ALL', days: 9999 },
-];
-
 function timeToString(t: Time): string {
   if (typeof t === 'string') return t;
   if (typeof t === 'number') {
@@ -80,19 +67,6 @@ const formatSumFull = (v: number) =>
   formatIntUz(v) + ' ' + i18n.t('page.som');
 
 
-function formatDateShort(dateStr: string): string {
-  const date = new Date(dateStr + 'T00:00:00');
-  const months = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
-  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-}
-
-function formatDateDisplay(dateStr: string): string {
-  const date = new Date(dateStr + 'T00:00:00');
-  const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
-  const days = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
-  return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-}
-
 export default function CandlestickChart() {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -105,15 +79,12 @@ export default function CandlestickChart() {
   const [lastPrice, setLastPrice] = useState(0);
   const [priceChange, setPriceChange] = useState(0);
   const [priceChangePercent, setPriceChangePercent] = useState(0);
-  const [activeTimeframe, setActiveTimeframe] = useState<TimeframeKey>('1Y');
   const [crosshairData, setCrosshairData] = useState<OHLCInfo | null>(null);
-  const [allDates, setAllDates] = useState<string[]>([]);
-  const [candleData, setCandleData] = useState<CandlestickData[]>([]);
-  const [selectMode, setSelectMode] = useState(false);
-  const [selecting, setSelecting] = useState(false);
-  const [selBox, setSelBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const selBoxRef = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
-  const selStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [, setAllDates] = useState<string[]>([]);
+  const [, setCandleData] = useState<CandlestickData[]>([]);
+  const [selectMode] = useState(false);
+  const [, setSelecting] = useState(false);
+  const [, setSelBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const chartWrapRef = useRef<HTMLDivElement>(null);
 
   const today = getTodayStr();
@@ -135,34 +106,6 @@ export default function CandlestickChart() {
       })),
     [apiBalance],
   );
-
-  const isRange = dateFrom !== dateTo;
-
-  const rangeBalanceInfo = useMemo(() => {
-    if (candleData.length === 0 || allDates.length === 0) return null;
-    // Binary-ish search using sorted allDates
-    let fromIdx = allDates.findIndex((d) => d >= dateFrom);
-    if (fromIdx === -1) return null;
-    let toIdx = allDates.length - 1;
-    while (toIdx > 0 && allDates[toIdx] > dateTo) toIdx--;
-    if (toIdx < fromIdx) return null;
-
-    const fromCandle = candleData[fromIdx];
-    const toCandle = candleData[toIdx];
-    let high = -Infinity, low = Infinity;
-    for (let i = fromIdx; i <= toIdx; i++) {
-      if (candleData[i].high > high) high = candleData[i].high;
-      if (candleData[i].low < low) low = candleData[i].low;
-    }
-    return {
-      openBalance: fromCandle.open,
-      closeBalance: toCandle.close,
-      change: toCandle.close - fromCandle.open,
-      changePercent: ((toCandle.close - fromCandle.open) / fromCandle.open) * 100,
-      high,
-      low,
-    };
-  }, [dateFrom, dateTo, candleData, allDates]);
 
   const updateHighlight = useCallback(() => {
     if (!highlightSeriesRef.current || allDatesRef.current.length === 0) return;
@@ -356,99 +299,12 @@ export default function CandlestickChart() {
     }
   }, [selectMode]);
 
-  // Selection drag handlers
-  const handleSelMouseDown = useCallback((e: React.MouseEvent) => {
-    if (!selectMode || !chartWrapRef.current) return;
-    const rect = chartWrapRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    selStartRef.current = { x, y: 0 };
-    const box = { x, y: 0, w: 0, h: rect.height };
-    selBoxRef.current = box;
-    setSelecting(true);
-    setSelBox(box);
-  }, [selectMode]);
-
-  const handleSelMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!selecting || !selStartRef.current || !chartWrapRef.current) return;
-    const rect = chartWrapRef.current.getBoundingClientRect();
-    const curX = e.clientX - rect.left;
-    const startX = selStartRef.current.x;
-    const box = {
-      x: Math.min(startX, curX),
-      y: 0,
-      w: Math.abs(curX - startX),
-      h: rect.height,
-    };
-    selBoxRef.current = box;
-    setSelBox(box);
-  }, [selecting]);
-
-  const handleSelMouseUp = useCallback(() => {
-    const box = selBoxRef.current;
-    if (!selecting || !selStartRef.current || !chartRef.current || !box || box.w < 5) {
-      setSelecting(false);
-      setSelBox(null);
-      selBoxRef.current = null;
-      return;
-    }
-
-    const chart = chartRef.current;
-    const timeScale = chart.timeScale();
-
-    const leftTime = timeScale.coordinateToTime(box.x);
-    const rightTime = timeScale.coordinateToTime(box.x + box.w);
-
-    if (leftTime && rightTime) {
-      let from = timeToString(leftTime as Time);
-      let to = timeToString(rightTime as Time);
-      if (from > to) [from, to] = [to, from];
-
-      const availFrom = allDatesRef.current.find((d) => d >= from) ?? allDatesRef.current[0];
-      const availTo = [...allDatesRef.current].reverse().find((d) => d <= to) ?? allDatesRef.current[allDatesRef.current.length - 1];
-
-      if (availFrom && availTo && availFrom <= availTo) {
-        setDateFrom(availFrom);
-        setDateTo(availTo);
-      }
-    }
-
-    setSelecting(false);
-    setSelBox(null);
-    selBoxRef.current = null;
-    setSelectMode(false);
-  }, [selecting]);
-
-  const handleTimeframe = (tf: TimeframeKey) => {
-    setActiveTimeframe(tf);
-    if (!chartRef.current) return;
-    const timeScale = chartRef.current.timeScale();
-    const data = dataRef.current;
-    if (data.length === 0) return;
-    const spacingMap: Record<TimeframeKey, number> = {
-      '1D': 40, '1W': 24, '1M': 14, '3M': 8, '6M': 5, '1Y': 4, '5Y': 2, 'ALL': 1.5,
-    };
-    timeScale.applyOptions({ barSpacing: spacingMap[tf] });
-    if (tf === 'ALL') { timeScale.fitContent(); return; }
-    const found = TIMEFRAMES.find((t) => t.key === tf);
-    if (!found) return;
-    const lastTime = timeToString(data[data.length - 1].time);
-    const endDate = new Date(lastTime + 'T00:00:00');
-    const startDate = new Date(endDate);
-    startDate.setDate(startDate.getDate() - found.days);
-    const startStr = `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, '0')}-${String(startDate.getDate()).padStart(2, '0')}`;
-    timeScale.setVisibleRange({ from: startStr as Time, to: lastTime as Time });
-  };
-
   const ohlc = crosshairData;
   const displayPrice = ohlc ? ohlc.close : lastPrice;
   const displayChange = ohlc ? ohlc.change : priceChange;
   const displayChangePct = ohlc ? ohlc.changePercent : priceChangePercent;
   const isPositive = displayChange >= 0;
   const lastData = dataRef.current[dataRef.current.length - 1];
-
-  const daysInRange = useMemo(() => {
-    return allDates.filter((d) => d >= dateFrom && d <= dateTo).length;
-  }, [dateFrom, dateTo, allDates]);
 
   return (
     <div className="tv-layout">

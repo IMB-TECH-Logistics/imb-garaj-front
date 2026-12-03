@@ -1,7 +1,6 @@
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { InlineBreadcrumb } from "@/components/header/breadcrumbs"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import {
@@ -16,10 +15,9 @@ import {
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { formatMoney } from "@/lib/format-money"
 import { useGlobalStore } from "@/store/global-store"
 import { useParams, useSearch } from "@tanstack/react-router"
-import { ArrowRightLeft, Check, ChevronLeft, ChevronRight, Download, Plus, Route, X } from "lucide-react"
+import { ArrowRightLeft, Check, ChevronLeft, ChevronRight, Download, Plus, Route } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useColumnsManagersOrders } from "./cols"
@@ -52,7 +50,6 @@ export default function ManagerReys() {
     const { openModal: openTripModal } = useModal(MANAGERS_ORDERS)
     const { openModal: deleteModal } = useModal(`${MANAGERS_ORDERS}-delete`)
     const { setData, getData, clearKey } = useGlobalStore()
-    const item = getData(MANAGERS_VEHICLES)
     const { id } = useParams({ strict: false })
     const tripId = id && id !== "all" ? id : undefined
     const { data: trip, error: tripError } = useGet<{

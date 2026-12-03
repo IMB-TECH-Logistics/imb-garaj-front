@@ -36,8 +36,8 @@ const AddCashflow = () => {
     const queryClient = useQueryClient()
     const { getData, clearKey } = useGlobalStore()
     const { closeModal } = useModal("create-order-cashflow")
-    const search = useSearch({ strict: false })
-   const { parentId, childId } = useParams({ strict: false })
+    useSearch({ strict: false })
+   const { childId } = useParams({ strict: false })
 
     const { data: paymentTypes } = useGet<ListResponse<RolesType>>(
         SETTINTS_PAYMENT_TYPE,

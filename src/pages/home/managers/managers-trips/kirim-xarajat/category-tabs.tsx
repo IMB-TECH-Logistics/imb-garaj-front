@@ -19,7 +19,7 @@ export function CategoryTabs({
     onAdd: () => void
     prefix?: string
 }) {
-    const { t } = useTranslation()
+    useTranslation()
     return (
         <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar">
             {categories.map((cat, idx) => {

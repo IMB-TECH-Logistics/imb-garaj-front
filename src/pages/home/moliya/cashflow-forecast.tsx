@@ -8,7 +8,6 @@ import {
     ResponsiveContainer,
     Tooltip,
     ReferenceLine,
-    ReferenceArea,
 } from "recharts"
 import { useTranslation } from "react-i18next"
 import { useGet } from "@/hooks/useGet"

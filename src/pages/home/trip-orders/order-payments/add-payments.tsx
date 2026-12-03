@@ -34,9 +34,9 @@ const AddPayment = () => {
     const queryClient = useQueryClient()
     const { getData, clearKey } = useGlobalStore()
     const { closeModal } = useModal("create-order-payment")
-    const search = useSearch({ strict: false })
-     const { parentId, childId } = useParams({ strict: false })
-    const { data: categoryData } = useGet<ExpenseCategory[]>(
+    useSearch({ strict: false })
+     const { childId } = useParams({ strict: false })
+    useGet<ExpenseCategory[]>(
         SETTINGS_SELECTABLE_EXPENSE_CATEGORY,
     )
     const currentCashflow = getData<CashflowForm & { id?: number }>(

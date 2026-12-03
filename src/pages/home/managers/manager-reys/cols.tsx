@@ -62,10 +62,6 @@ export const useColumnsManagersOrders = (opts?: {
             const paymentTypeNames = new Map(
                 (paymentTypesData?.results ?? []).map((p) => [p.id, p.name]),
             )
-            const holatLabels: Record<number, string> = {
-                1: t("table.status_loaded"),
-                2: t("table.status_empty"),
-            }
             return [
             {
                 accessorKey: "date",

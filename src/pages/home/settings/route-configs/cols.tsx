@@ -64,13 +64,6 @@ export const formatDate = (s?: string | null) => {
     return format(d, "dd/MM/yyyy")
 }
 
-const formatDateTime = (s?: string | null) => {
-    if (!s) return "—"
-    const d = new Date(s)
-    if (isNaN(d.getTime())) return s
-    return format(d, "dd/MM/yyyy HH:mm")
-}
-
 
 export const useDirectionColumns = () => {
     const { t } = useTranslation()

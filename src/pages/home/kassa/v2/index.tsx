@@ -11,10 +11,7 @@ import {
     KassaTrip,
     KassaTx,
     KIND_DIR,
-    KV2_REQUESTS,
     n,
-    Paged,
-    STATUS,
     useTxTabCount,
     useLooseRequests,
     useKassaRoles,
@@ -84,7 +81,7 @@ const KassaV2 = () => {
     const [editing, setEditing] = useState<KassaRequest | null>(null)
     const [rejecting, setRejecting] = useState<KassaRequest | null>(null)
     const [paying, setPaying] = useState<KassaRequest | null>(null)
-    const [closing, setClosing] = useState<KassaTrip | null>(null)
+    const [closing] = useState<KassaTrip | null>(null)
     const [incomeRow, setIncomeRow] = useState<KassaTx | null>(null)
     const [incomeOut, setIncomeOut] = useState(false)
     const [reverseRow, setReverseRow] = useState<KassaTx | null>(null)
@@ -94,7 +91,7 @@ const KassaV2 = () => {
     const request = useModal(M.request)
     const reject = useModal(M.reject)
     const pay = useModal(M.pay)
-    const close = useModal(M.close)
+    useModal(M.close)
     const reverseM = useModal(M.reverse)
 
     const switcher = (
