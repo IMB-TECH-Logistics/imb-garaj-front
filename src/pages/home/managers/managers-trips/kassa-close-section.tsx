@@ -18,7 +18,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { ReactNode, useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { parseWholeAmount } from "@/lib/amount-input"
+import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import PendingAdvances from "./pending-advances"
@@ -186,7 +186,11 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     const due = preview ? Number(preview.due) : 0
     const net = due - salaryTotal - emptyLegAmount - extraPayAmount - manualAmount
     const [settle, setSettle] = useState<number | "">("")
-    useEffect(() => { setSettle(Math.abs(Math.round(net))) }, [net])
+    // Yozilayotgan matn (minglik ajratgichlar harfma-harf yozilishi mumkin); tekshiruv blur/saqlashda
+    const [settleRaw, setSettleRaw] = useState<string | null>(null)
+    const settleParsed = settleRaw === null ? null : parseWholeAmount(settleRaw)
+    const settleBad = !!settleParsed && !settleParsed.ok && settleParsed.reason !== "empty"
+    useEffect(() => { setSettle(Math.abs(Math.round(net))); setSettleRaw(null) }, [net])
     const settleNow = net > 0 ? Math.min(Number(settle) || 0, Math.round(net)) : Math.abs(Math.round(net))
     const carryOut = Math.abs(Math.round(net)) - settleNow
     const carryIn = Number(preview?.carry_in ?? 0)
@@ -202,14 +206,14 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
 
     useEffect(() => {
         onChange({
-            ready: !!preview && !preview.out_of_range?.length,
+            ready: !!preview && !preview.out_of_range?.length && !settleBad,
             amount: net,
             settle: settleNow,
             salary: salaryTotal + emptyLegAmount + extraPayAmount + manualAmount,
             salaries: Object.entries(salaries).map(([order, value]) => ({ order: Number(order), amount: Number(value) || 0 })),
             expenses: [],
         })
-    }, [preview, net, settleNow, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries])
+    }, [preview, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries])
 
     const { mutate: patch, isPending: saving } = usePatch({ meta: { skipGlobalError: true } })
     const form = useForm<{ amount: number | ""; category: string; comment: string }>({ defaultValues: { amount: "", category: "", comment: "" } })
@@ -429,20 +433,24 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                         <input
                             type="text"
                             inputMode="numeric"
-                            className="h-10 rounded-md border bg-background px-3 text-sm font-normal tabular-nums"
-                            value={settle === "" ? "" : money(Number(settle))}
+                            className={cn("h-10 rounded-md border bg-background px-3 text-sm font-normal tabular-nums", settleBad && "border-destructive")}
+                            value={settleRaw === null ? (settle === "" ? "" : money(Number(settle))) : displayAmountDraft(settleRaw, (d) => money(Number(d)))}
+                            aria-invalid={settleBad}
+                            onBlur={() => { if (settleParsed?.ok) setSettleRaw(null) }}
                             onChange={(e) => {
-                                const r = parseWholeAmount(e.target.value, { trailingSepIsFraction: true })
-                                if (!r.ok && r.reason === "empty") return setSettle("")
-                                if (!r.ok) {
-                                    // kasr/noto'g'ri kiritish jimgina 10 barobar bo'lmasin: rad etiladi, xabar chiqadi
-                                    toast.error(t(r.reason === "fraction" ? "validation.amount_whole" : "fin_report.tf.amount_invalid"), { id: "settle-amount" })
-                                    return
-                                }
-                                setSettle(Math.min(r.value, Math.abs(Math.round(net))))
+                                const max = Math.abs(Math.round(net))
+                                const raw = sanitizeAmountDraft(e.target.value)
+                                const r = parseWholeAmount(raw)
+                                if (!r.ok && r.reason === "empty") { setSettleRaw(""); return setSettle("") }
+                                if (r.ok) {
+                                    const v = Math.min(r.value, max)
+                                    setSettle(v)
+                                    setSettleRaw(/[.,]/.test(raw) ? raw : String(v))
+                                } else setSettleRaw(raw) // kasr/noto'g'ri: qizil xabar, saqlash bloklanadi
                             }}
                         />
                     </label>
+                    {settleBad && <p className="text-xs text-destructive">{t(settleParsed && !settleParsed.ok && settleParsed.reason === "fraction" ? "validation.amount_whole" : "fin_report.tf.amount_invalid")}</p>}
                     <p className="text-xs text-muted-foreground">{t("trips.kclose.settle_hint", { max: money(Math.abs(net)) })}</p>
                     {carryOut > 0 && (
                         <Row

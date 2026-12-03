@@ -86,3 +86,32 @@ describe("displayAmountDraft", () => {
         expect(displayAmountDraft("1500.5", groupDigits)).toBe("1500.5")
     })
 })
+
+// Kassa maydonlari (minglik ajratgichli harfma-harf yozish): har qadamda sanitize, so'ng parse
+const typeSeq = (text: string) => {
+    let draft = ""
+    const steps: string[] = []
+    for (const ch of text) { draft = sanitizeAmountDraft(draft + ch); steps.push(draft) }
+    return { draft, steps }
+}
+describe("harfma-harf yozish (kassa maydonlari)", () => {
+    it.each([
+        ["1,500,000", "1500000"],
+        ["1.500.000", "1500000"],
+        ["1 500 000", "1500000"],
+        ["1500000", "1500000"],
+        ["1,500", "1500"],
+    ])("%s -> %s", (text, want) => {
+        const { draft } = typeSeq(text)
+        expect(ok(draft)).toBe(want)
+    })
+    it("oraliq qadamlar jimgina o'zgarmaydi: 1, 1,5 1,50 -> 1,500", () => {
+        expect(typeSeq("1,500").steps).toEqual(["1", "1,", "1,5", "1,50", "1,500"])
+        expect(ok("1,")).toBe("1")
+        expect(ok("1,5")).toBe("fraction")
+        expect(ok("1,50")).toBe("fraction")
+    })
+    it.each(["1500.5", "1500,5", "1500.50", "1,500,000.5", "0,5"])("haqiqiy kasr %s rad", (text) => {
+        expect(ok(typeSeq(text).draft)).toBe("fraction")
+    })
+})
