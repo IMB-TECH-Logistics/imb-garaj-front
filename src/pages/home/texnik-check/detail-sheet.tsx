@@ -14,8 +14,8 @@ import { Block, DaysBadge, PAY_VARIANT } from "./detail-sheet-parts"
 type Props = {
     row: VehicleExpenseRow | null
     onClose: () => void
-    onEdit?: (row: VehicleExpenseRow) => void
-    onDelete?: (row: VehicleExpenseRow) => void
+    onEdit?: ((row: VehicleExpenseRow) => void) | undefined
+    onDelete?: ((row: VehicleExpenseRow) => void) | undefined
 }
 
 const ExpenseDetailSheet = ({ row, onClose, onEdit, onDelete }: Props) => {

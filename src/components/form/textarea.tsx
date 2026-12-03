@@ -14,12 +14,12 @@ import FieldLabel from "./form-label"
 interface IProps<IForm extends FieldValues> {
     methods: UseFormReturn<IForm>
     name: Path<IForm>
-    label?: string
-    required?: boolean
-    registerOptions?: RegisterOptions<IForm>
-    wrapperClassName?: ClassNameValue
-    hideError?: boolean
-    uppercase?: boolean
+    label?: string | undefined
+    required?: boolean | undefined
+    registerOptions?: RegisterOptions<IForm> | undefined
+    wrapperClassName?: ClassNameValue | undefined
+    hideError?: boolean | undefined
+    uppercase?: boolean | undefined
 }
 
 export function FormTextarea<IForm extends FieldValues>({

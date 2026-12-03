@@ -200,7 +200,7 @@ export const COLOR_BY_OPTIONS: { value: ColorBy; labelKey: string }[] = [
 ]
 
 
-export type TripSpan = { key: string; start: number; end: number; color: string; index: number; from?: string | null; to?: string | null; routeKm?: number | null; kind?: string | null; fuel?: number | null; externalId?: string | null }
+export type TripSpan = { key: string; start: number; end: number; color: string; index: number; from?: string | null | undefined; to?: string | null | undefined; routeKm?: number | null | undefined; kind?: string | null | undefined; fuel?: number | null | undefined; externalId?: string | null | undefined }
 
 export const STAGE_ORDER: Record<number, number> = { 0: 0, 1: 1, 5: 2, 6: 3, 7: 4 }
 

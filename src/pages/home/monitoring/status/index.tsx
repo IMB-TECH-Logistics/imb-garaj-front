@@ -12,10 +12,10 @@ import { looseSearch } from "@/lib/router-search"
 export default function StatusReport({
     onSelectOnMap,
 }: {
-    onSelectOnMap?: (vehicleId: number, status: number) => void
+    onSelectOnMap?: ((vehicleId: number, status: number) => void) | undefined
 }) {
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as Record<string, unknown> & { from_date?: string; to_date?: string }
+    const search = useSearch({ strict: false }) as Record<string, unknown> & { from_date?: string | undefined; to_date?: string | undefined }
 
     const sv = search?.sv as "timeline" | "route" | undefined
     const vehId = search?.sveh != null ? Number(search.sveh) : null

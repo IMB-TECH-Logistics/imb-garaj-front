@@ -32,8 +32,8 @@ const AddPetrolStationModal = ({
     defaultFuel = "methane",
     isBank = false,
 }: {
-    defaultFuel?: FuelType
-    isBank?: boolean
+    defaultFuel?: FuelType | undefined
+    isBank?: boolean | undefined
 }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()

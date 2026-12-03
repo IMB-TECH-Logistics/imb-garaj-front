@@ -16,12 +16,12 @@ import { useHasAction } from "@/constants/useUser"
 import { type UrlSearch } from "@/lib/router-search"
 
 export type RouteNormFilterParams = {
-    from_date?: string
-    to_date?: string
-    fuel_type?: string
-    vehicle?: string
-    driver?: string
-    search?: string
+    from_date?: string | undefined
+    to_date?: string | undefined
+    fuel_type?: string | undefined
+    vehicle?: string | undefined
+    driver?: string | undefined
+    search?: string | undefined
 }
 
 const CLEAR_KEYS = ["fuel_type", "vehicle", "driver", "search", "page"]
@@ -59,7 +59,7 @@ export const useRouteNormFilters = () => {
 
 type Props = {
     params: RouteNormFilterParams
-    ordering?: string
+    ordering?: string | undefined
     ready: boolean
 }
 

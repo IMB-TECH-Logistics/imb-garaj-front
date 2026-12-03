@@ -24,13 +24,13 @@ import { Check, Edit, Plus, Trash } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 export type ExpensesManager = {
-    backendId?: number
-    id?: number
+    backendId?: number | undefined
+    id?: number | undefined
     amount: number
     category: number
     payment_type: number
     comment: string
-    editable?: boolean
+    editable?: boolean | undefined
 }
 
 type FormValues = {
@@ -44,7 +44,7 @@ type Props = {
 export default function ExpensesModal({ expenses }: Props) {
     const { t } = useTranslation()
     const { getData } = useGlobalStore()
-    const currentSelected = getData<{ id?: number }>("expense-id")
+    const currentSelected = getData<{ id?: number | undefined }>("expense-id")
     const queryClient = useQueryClient()
 
     const { data: payments } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {

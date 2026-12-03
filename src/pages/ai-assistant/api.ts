@@ -44,9 +44,9 @@ type ApiMsg = {
     pending: boolean
     parts: ChatMessage["parts"]
     feedback: "up" | "down" | null
-    attachments?: Attachment[]
+    attachments?: Attachment[] | undefined
     created_at: string
-    queue?: number
+    queue?: number | undefined
 }
 
 const toMsg = (m: ApiMsg): ChatMessage => ({
@@ -83,7 +83,7 @@ export const apiSource: ChatSource = {
         const fd = new FormData()
         fd.append("file", file)
         const { data } = await axiosInstance.post("ai/attachments/", fd, {
-            signal,
+            signal: signal as AbortSignal,
             onUploadProgress: (e) => {
                 if (onProgress && e.total) onProgress(Math.min(99, Math.round((e.loaded / e.total) * 100)))
             },

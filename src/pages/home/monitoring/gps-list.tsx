@@ -19,12 +19,12 @@ export { TruckStatusFilterBar, NoGpsFilterButton, ConnectionFilterBar } from "./
 export type { ConnectionFilter } from "./gps-list-filters"
 type Props = {
     items: GpsLiveVehicle[]
-    orders?: Record<number, VehicleOrderBadge>
-    loading?: boolean
-    unavailable?: boolean
-    activeImei?: string | null
-    onSelect?: (item: GpsLiveVehicle) => void
-    unlinked?: UnlinkedVehicle[]
+    orders?: Record<number, VehicleOrderBadge> | undefined
+    loading?: boolean | undefined
+    unavailable?: boolean | undefined
+    activeImei?: string | null | undefined
+    onSelect?: ((item: GpsLiveVehicle) => void) | undefined
+    unlinked?: UnlinkedVehicle[] | undefined
 }
 
 export type UnlinkedVehicle = { id: number; truck_number: string; driver_name: string | null }

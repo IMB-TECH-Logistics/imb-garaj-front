@@ -26,7 +26,7 @@ export const useSeconds = (since?: string) => {
     return Math.max(0, Math.floor((now - start) / 1000))
 }
 
-export const ThinkingLabel = ({ since, label }: { since?: string; label?: string }) => {
+export const ThinkingLabel = ({ since, label }: { since?: string | undefined; label?: string | undefined }) => {
     const sec = useSeconds(since)
     const word = label || THINKING_WORDS[Math.floor(sec / 3) % THINKING_WORDS.length]
     return (
@@ -38,7 +38,7 @@ export const ThinkingLabel = ({ since, label }: { since?: string; label?: string
 }
 
 /* ---------- tool qadamlari ---------- */
-export const Steps = ({ steps, live, since }: { steps: ToolStep[]; live?: boolean; since?: string }) => {
+export const Steps = ({ steps, live, since }: { steps: ToolStep[]; live?: boolean | undefined; since?: string | undefined }) => {
     // null = foydalanuvchi bosmagan (standart: yopiq); bosilsa — o'sha holat saqlanadi
     const [open, setOpen] = useState<boolean | null>(null)
     const running = steps.find((s) => s.status === "running")

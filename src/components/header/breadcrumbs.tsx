@@ -16,11 +16,11 @@ import { useGlobalStore } from "@/store/global-store"
 
 type BreadcrumbEntry = {
     labelKey: string
-    path?: string
+    path?: string | undefined
     /** Key to resolve dynamic path from global store */
-    storeKey?: string
+    storeKey?: string | undefined
     /** Build path from stored value */
-    buildPath?: (storedValue: unknown) => string | undefined
+    buildPath?: ((storedValue: unknown) => string | undefined) | undefined
 }
 
 // Explicit breadcrumb trails for nested routes.
@@ -122,7 +122,7 @@ const withCount = (label: string, count?: number | null) =>
         </span>
     ) : label
 
-export function InlineBreadcrumb({ trailing, counts }: { trailing?: ReactNode; counts?: (number | null | undefined)[] }) {
+export function InlineBreadcrumb({ trailing, counts }: { trailing?: ReactNode | undefined; counts?: (number | null | undefined)[] | undefined }) {
     const trail = useBreadcrumbs()
 
     if (trail.length === 0) return null

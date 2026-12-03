@@ -17,7 +17,7 @@ import type { ListResponse } from '@/types/others'
 import type { LogItem, LogSection } from '@/types/settings/logs'
 import type { UrlSearch } from "@/lib/router-search"
 
-type SelectableUser = { id: number; first_name?: string; last_name?: string; username?: string }
+type SelectableUser = { id: number; first_name?: string | undefined; last_name?: string | undefined; username?: string | undefined }
 
 const useActionOptions = () => {
     const { t } = useTranslation()

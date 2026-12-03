@@ -28,7 +28,7 @@ const AddVehicleModal = () => {
 
     const form = useForm<VehicleRoleType>({
         resolver: zodResolver(vehicleTypeSchema(t)) as never,
-        defaultValues: currentRole,
+        defaultValues: currentRole as VehicleRoleType,
     })
 
     const { handleSubmit, reset } = form

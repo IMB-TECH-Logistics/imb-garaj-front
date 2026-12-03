@@ -30,7 +30,7 @@ const PAGE_KEY = "o_page"
 const PAGE_SIZE_KEY = "o_page_size"
 const LIST_KEYS = ["from_date", "to_date", "fuel_type", "vehicle", "driver", "search", "ordering", "page", "page_size"]
 
-const TAB_PARAMS: Record<OrdersTab, { in_norm?: string; flagged?: string }> = {
+const TAB_PARAMS: Record<OrdersTab, { in_norm?: string | undefined; flagged?: string | undefined }> = {
     in: { in_norm: "true" },
     out: { in_norm: "false" },
     all: {},
@@ -55,7 +55,7 @@ export default function RouteNormOrdersPage() {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as UrlSearch
-    const { route: routeId } = useParams({ strict: false }) as { route?: string }
+    const { route: routeId } = useParams({ strict: false }) as { route?: string | undefined }
     const columns = useOrderColumns()
     const { params, ready } = useRouteNormFilters()
     const route = parseRoute(routeId)

@@ -33,8 +33,8 @@ import type { ListResponse } from '@/types/others'
 type SelectItem = { id: number | string; name: string }
 
 type Props = {
-    modalKey?: string
-    vehicleId?: number
+    modalKey?: string | undefined
+    vehicleId?: number | undefined
 }
 
 const AddExpenseModal = ({ modalKey = "add-expense", vehicleId }: Props) => {

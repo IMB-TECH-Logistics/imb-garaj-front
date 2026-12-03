@@ -48,7 +48,7 @@ const BuxgalteriyaExcelModal = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- modal ochilgan paytdagi URL filtrlari nusxalanadi; search qo'shilsa ochiq modaldagi foydalanuvchi tahriri qayta yoziladi
     }, [isOpen])
 
-    const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>("vehicles", {
+    const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] | undefined } | { id: number; truck_number: string }[]>("vehicles", {
         params: { page_size: 10000 },
         enabled: !!isOpen,
     })

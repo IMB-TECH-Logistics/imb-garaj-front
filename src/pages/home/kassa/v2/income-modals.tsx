@@ -26,7 +26,7 @@ export const OFFICE_CATEGORY_MODAL = "kassa-office-category"
 
 export const inputCls = "h-9 rounded-md border bg-background px-2 text-sm w-full"
 
-export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx | null; out?: boolean }) => {
+export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx | null; out?: boolean | undefined }) => {
     const { t } = useTranslation()
     const amountRules = useAmountRules()
     const { closeModal, isOpen } = useModal(M.income)
@@ -41,11 +41,11 @@ export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx |
         { id: "vehicle", name: t("fin.kv2.expense_kind_vehicle") },
     ]
     const { data: vehicleOptions } = useGet<{ id: number; name: string }[]>("selectable/vehicle", { params: { model_name: "vehicle" }, enabled: isOpen && out })
-    const { data: categoryData } = useGet<{ results?: { id: number; name: string }[] } | { id: number; name: string }[]>(SETTINGS_EXPENSES, { params: { type: 4, page_size: 10000, ordering: "name" }, enabled: isOpen && out })
+    const { data: categoryData } = useGet<{ results?: { id: number; name: string }[] | undefined } | { id: number; name: string }[]>(SETTINGS_EXPENSES, { params: { type: 4, page_size: 10000, ordering: "name" }, enabled: isOpen && out })
     const categoryOptions = Array.isArray(categoryData) ? categoryData : categoryData?.results ?? []
     const post = useKassaPost(closeModal)
     const patch = useKassaPatch(closeModal)
-    const { data: users } = useGet<{ id: number; first_name?: string; last_name?: string; username?: string }[]>(SETTINGS_SELECTABLE_USERS, { params: { staff: 1 }, enabled: isOpen })
+    const { data: users } = useGet<{ id: number; first_name?: string | undefined; last_name?: string | undefined; username?: string | undefined }[]>(SETTINGS_SELECTABLE_USERS, { params: { staff: 1 }, enabled: isOpen })
     const userOptions = useMemo(() => {
         const names = (users ?? []).map((u) => [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || u.username || "").filter(Boolean)
         const current = editing?.source
@@ -215,7 +215,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
     )
 }
 
-export const IncomeModal = ({ editing, out = false }: { editing: KassaTx | null; out?: boolean }) => {
+export const IncomeModal = ({ editing, out = false }: { editing: KassaTx | null; out?: boolean | undefined }) => {
     const vst = useVstFinance()
     if (vst && !out) return <VstIncomeModal editing={editing} />
     return <LegacyIncomeModal editing={editing} out={out} />

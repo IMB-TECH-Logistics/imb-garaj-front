@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import type { ManagerOrders } from '@/types/managers'
 
-type LockProps = { locked: boolean; lockedTitle?: string }
+type LockProps = { locked: boolean; lockedTitle?: string | undefined }
 
 export function ReysHeadActions({ canReorder, locked, lockedTitle, openGpsSequence, openGpsRebuild, openLogisticsImport, handleAdd }: LockProps & {
     canReorder: boolean

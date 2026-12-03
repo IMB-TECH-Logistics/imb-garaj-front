@@ -23,7 +23,7 @@ const AddPaymentTypeModal = () => {
 
     const form = useForm<RolesType>({
         resolver: zodResolver(paymentTypeSchema(t)) as never,
-        defaultValues: currentPayment,
+        defaultValues: currentPayment as RolesType,
     })
 
     const { handleSubmit, reset, control } = form

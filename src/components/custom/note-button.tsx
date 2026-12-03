@@ -21,12 +21,12 @@ export const NoteButton = ({
     canEdit,
     title,
 }: {
-    value?: string | null
+    value?: string | null | undefined
     url: string
     payload: (text: string) => Record<string, unknown>
     refetchPrefix: string
     canEdit: boolean
-    title?: string
+    title?: string | undefined
 }) => {
     const { t } = useTranslation()
     const qc = useQueryClient()

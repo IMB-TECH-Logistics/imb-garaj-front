@@ -23,7 +23,7 @@ import { highlight, ProductHeader } from "./product-header"
 
 import type { ListResponse } from '@/types/others'
 
-type LinesSectionProps = { productId?: number; onClose?: () => void }
+type LinesSectionProps = { productId?: number | undefined; onClose?: (() => void) | undefined }
 
 const LinesSection = forwardRef<HTMLDivElement, LinesSectionProps>(({ productId, onClose }, ref) => {
     const { t } = useTranslation()

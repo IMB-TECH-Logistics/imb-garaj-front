@@ -24,9 +24,9 @@ export const STATUS_TRIP: Record<number, string> = {
 }
 
 export const useColumnsManagersTrips = (opts?: {
-    onMoliya?: (item: ManagerTrips) => void
-    onEdit?: (item: ManagerTrips) => void
-    onDelete?: (item: ManagerTrips) => void
+    onMoliya?: ((item: ManagerTrips) => void) | undefined
+    onEdit?: ((item: ManagerTrips) => void) | undefined
+    onDelete?: ((item: ManagerTrips) => void) | undefined
 }) => {
     const { t } = useTranslation()
     const { onMoliya, onEdit, onDelete } = opts || {}

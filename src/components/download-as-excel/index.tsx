@@ -8,12 +8,12 @@ import type { ButtonVariant } from '@/types/others'
 type Props = {
     url: string
     name: string
-    children?: ReactNode
-    icon?: ReactNode
-    variant?: ButtonVariant
-    className?: string
-    fileType?: string
-    params?: Record<string, unknown>
+    children?: ReactNode | undefined
+    icon?: ReactNode | undefined
+    variant?: ButtonVariant | undefined
+    className?: string | undefined
+    fileType?: string | undefined
+    params?: Record<string, unknown> | undefined
 }
 
 const DownloadAsExcel = ({

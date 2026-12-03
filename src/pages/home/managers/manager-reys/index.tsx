@@ -43,7 +43,7 @@ import { ReysPreviewDialog } from "./reys-preview-dialog"
 export default function ManagerReys() {
     const { t } = useTranslation()
     const search = useSearch({ strict: false })
-    const { name } = search as { name?: string }
+    const { name } = search as { name?: string | undefined }
     const { openModal: openTripModal } = useModal(MANAGERS_ORDERS)
     const { openModal: deleteModal } = useModal(`${MANAGERS_ORDERS}-delete`)
     const { setData, getData, clearKey } = useGlobalStore()
@@ -52,10 +52,10 @@ export default function ManagerReys() {
     const { data: trip, error: tripError } = useGet<{
         driver_name: string | null
         vehicle_number: string | null
-        vehicle?: number
-        pending_advance?: number | null
-        rejected_advance?: { amount: number; reason: string | null } | null
-        cash_closed?: boolean
+        vehicle?: number | undefined
+        pending_advance?: number | null | undefined
+        rejected_advance?: { amount: number; reason: string | null } | null | undefined
+        cash_closed?: boolean | undefined
     }>(`${MANAGERS_TRIPS}/${tripId}`, {
         enabled: !!tripId,
         options: { retry: false, refetchOnMount: "always" },
@@ -76,7 +76,7 @@ export default function ManagerReys() {
         params: { vehicle: crumbVehicle, page_size: 1 },
         enabled: !!crumbVehicle,
     })
-    const currentSelected = getData<{ id?: number }>(MANAGERS_ORDERS)
+    const currentSelected = getData<{ id?: number | undefined }>(MANAGERS_ORDERS)
     const kind = (search as Record<string, unknown>).kind as string | undefined
     const { data } = useGet<ListResponse<ManagerOrders>>(`${MANAGERS_ORDERS}`, {
         options: { refetchOnMount: "always" },
@@ -160,7 +160,7 @@ export default function ManagerReys() {
     )
     const neighbours = useMemo(() => {
         const list = rows.filter(isSwappable)
-        const map = new Map<number, { up?: ManagerOrders; down?: ManagerOrders }>()
+        const map = new Map<number, { up?: ManagerOrders | undefined; down?: ManagerOrders | undefined }>()
         list.forEach((r, i) => map.set(r.id, { up: list[i - 1], down: list[i + 1] }))
         return map
     }, [rows])

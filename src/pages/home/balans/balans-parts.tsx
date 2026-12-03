@@ -13,7 +13,7 @@ import { subMoney } from "@/lib/money-math"
 export const URL = "kontragent/balance-sheet"
 
 export type Money = string | number | null
-export type Detail = { id?: number; label: string; amount: Money; bank?: Money; naqd?: Money; other?: Money }
+export type Detail = { id?: number | undefined; label: string; amount: Money; bank?: Money | undefined; naqd?: Money | undefined; other?: Money | undefined }
 export type Row = {
     key: string
     label: string
@@ -38,7 +38,7 @@ export type Sheet = {
     difference: Money
 }
 
-export const M = ({ v, strong }: { v: Money; strong?: boolean }) =>
+export const M = ({ v, strong }: { v: Money; strong?: boolean | undefined }) =>
     v === null || v === undefined ? (
         <span className="text-muted-foreground">—</span>
     ) : (

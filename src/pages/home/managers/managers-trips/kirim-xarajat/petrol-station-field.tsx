@@ -14,7 +14,7 @@ export type PetrolStationOption = {
     name: string
     address: string
     balance: string | number | null
-    is_cash?: boolean
+    is_cash?: boolean | undefined
 }
 
 export function PetrolStationField({
@@ -22,7 +22,7 @@ export function PetrolStationField({
     current,
 }: {
     control: Control<FinanceFormValues>
-    current?: { id: number | null | undefined; name: string | null | undefined }
+    current?: { id: number | null | undefined; name: string | null | undefined } | undefined
 }) {
     const { t } = useTranslation()
     const { data } = useGet<ListResponse<PetrolStationOption>>(

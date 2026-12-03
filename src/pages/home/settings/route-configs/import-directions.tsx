@@ -16,7 +16,7 @@ import { ImportResponse } from "./import-types"
 const MODAL_KEY = "import-directions"
 
 type Props = {
-    templateParams?: Record<string, unknown>
+    templateParams?: Record<string, unknown> | undefined
 }
 
 export const ImportDirectionsButton = ({ templateParams }: Props) => {
@@ -78,7 +78,7 @@ const ImportDirectionsForm = ({ templateParams }: Props) => {
                 )
             }
         } catch (error) {
-            const resp = (error as { response?: { data?: { detail?: unknown } } } | null)?.response
+            const resp = (error as { response?: { data?: { detail?: unknown } | undefined } | undefined } | null)?.response
             const detail = resp?.data?.detail ?? resp?.data
             toast.error(typeof detail === "string" ? detail : t("settings.route_configs.import.read_error"))
         }

@@ -10,7 +10,7 @@ import { MonthRow, toNum, monthLabel, Money, useReportParams } from "./investor-
 export { VehicleExpenses } from "./vehicle-expenses"
 export { useInvestors } from "./investor-report-parts"
 export type { Investor } from "./investor-report-parts"
-export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number }) => {
+export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number | undefined }) => {
     const { t } = useTranslation()
     const params = useReportParams(vehicleId)
     const { data, isLoading } = useGet<MonthRow[]>(OWNER_MONTHLY_STATISTIC, {
@@ -99,7 +99,7 @@ export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number }) =>
                 data={rows}
                 loading={isLoading}
                 viewAll
-                rowColor={(row: { is_total?: boolean }) =>
+                rowColor={(row: { is_total?: boolean | undefined }) =>
                     row.is_total ? "!bg-slate-200 dark:!bg-slate-700 hover:!bg-slate-200 dark:hover:!bg-slate-700" : ""
                 }
             />

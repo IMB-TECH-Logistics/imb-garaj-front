@@ -60,7 +60,7 @@ export type MonthlyReport = {
     approved_at: string | null
     approved_by_name: string | null
     usd_rate: string | null
-    rate_missing?: boolean
+    rate_missing?: boolean | undefined
     rate_date: string | null
     owners: OwnerRow[]
     posted_at: string | null
@@ -72,7 +72,7 @@ export type MonthlyReport = {
 }
 
 export type VehicleRow = {
-    id?: number
+    id?: number | undefined
     truck_number: string
     trip_count: number
     order_count: number
@@ -123,8 +123,8 @@ export type OwnerRow = {
     dividend: string
     balance: string
     vehicles: OwnerVehicle[]
-    leasing?: string
-    leasing_vehicles?: { vehicle: number; plate: string; amount: string }[]
+    leasing?: string | undefined
+    leasing_vehicles?: { vehicle: number; plate: string; amount: string }[] | undefined
 }
 
 export type TaxParams = {
@@ -179,4 +179,4 @@ export type TaxCalc = Partial<
         | "fuel_cash",
         string
     >
-> & { bank_income_auto?: boolean; kassa?: Record<string, string> }
+> & { bank_income_auto?: boolean | undefined; kassa?: Record<string, string> | undefined }

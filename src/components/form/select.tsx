@@ -82,16 +82,16 @@ export function FormSelect<
 
 type thisProps<TForm extends FieldValues, T extends object> = {
     name: Path<TForm>
-    label?: string
+    label?: string | undefined
     options: T[]
-    disabled?: boolean
-    required?: boolean
-    setValue?: (val: string) => void
+    disabled?: boolean | undefined
+    required?: boolean | undefined
+    setValue?: ((val: string) => void) | undefined
     control: Control<TForm>
-    hideError?: boolean
-    labelKey?: keyof T
-    valueKey?: keyof T
-    renderOption?: (item: T) => ReactNode
-    placeholder?: string
-    className?: string
+    hideError?: boolean | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    renderOption?: ((item: T) => ReactNode) | undefined
+    placeholder?: string | undefined
+    className?: string | undefined
 }

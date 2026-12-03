@@ -5,7 +5,7 @@ import { Button, ButtonProps } from "../ui/button"
 import { looseSearch } from "@/lib/router-search"
 
 type Props = {
-    keys?: string[]
+    keys?: string[] | undefined
 }
 
 export default function FilterClearButton({

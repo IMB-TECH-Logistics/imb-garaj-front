@@ -16,7 +16,7 @@ export function ExtraSalaryList({
     rows: ExtraSalaryRow[]
     canControl: boolean
     locked: boolean
-    lockedTitle?: string
+    lockedTitle?: string | undefined
     onEdit: (target: ExtraPayTarget) => void
     onDelete: (target: ExtraPayTarget) => void
 }) {

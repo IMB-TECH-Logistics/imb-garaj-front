@@ -12,17 +12,17 @@ import { toast } from "sonner";
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 interface IProps {
-    name?: string;
-    dateFormat?: string;
-    className?: string;
+    name?: string | undefined;
+    dateFormat?: string | undefined;
+    className?: string | undefined;
     date?: DateRange | undefined;
     setDate?: SelectRangeEventHandler;
-    disabled?: boolean;
-    from?: string;
-    to?: string;
+    disabled?: boolean | undefined;
+    from?: string | undefined;
+    to?: string | undefined;
     defaultValue?: DateRange | undefined;
-    clearable?: boolean
-     addButtonProps?: ButtonProps
+    clearable?: boolean | undefined
+     addButtonProps?: ButtonProps | undefined
 }
 
 export function isValidDateParam(value?: string) {

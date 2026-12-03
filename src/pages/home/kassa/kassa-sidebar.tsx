@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next"
 import { RefObject } from "react"
 
 export type DriverRow = {
-    id?: number
+    id?: number | undefined
     full_name: string
     balance: string
 }

@@ -59,9 +59,9 @@ const sidebarMenuButtonVariants = cva(
 const SidebarMenuButton = React.forwardRef<
     HTMLButtonElement,
     React.ComponentProps<"button"> & {
-        asChild?: boolean
-        isActive?: boolean
-        tooltip?: string | React.ComponentProps<typeof TooltipContent>
+        asChild?: boolean | undefined
+        isActive?: boolean | undefined
+        tooltip?: string | React.ComponentProps<typeof TooltipContent> | undefined
     } & VariantProps<typeof sidebarMenuButtonVariants>
 >(
     (
@@ -125,8 +125,8 @@ SidebarMenuButton.displayName = "SidebarMenuButton"
 const SidebarMenuAction = React.forwardRef<
     HTMLButtonElement,
     React.ComponentProps<"button"> & {
-        asChild?: boolean
-        showOnHover?: boolean
+        asChild?: boolean | undefined
+        showOnHover?: boolean | undefined
     }
 >(({ className, asChild = false, showOnHover = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
@@ -177,7 +177,7 @@ SidebarMenuBadge.displayName = "SidebarMenuBadge"
 const SidebarMenuSkeleton = React.forwardRef<
     HTMLDivElement,
     React.ComponentProps<"div"> & {
-        showIcon?: boolean
+        showIcon?: boolean | undefined
     }
 >(({ className, showIcon = false, ...props }, ref) => {
     // Random width between 50 to 90%.
@@ -241,9 +241,9 @@ SidebarMenuSubItem.displayName = "SidebarMenuSubItem"
 const SidebarMenuSubButton = React.forwardRef<
     HTMLAnchorElement,
     React.ComponentProps<"a"> & {
-        asChild?: boolean
-        size?: "sm" | "md"
-        isActive?: boolean
+        asChild?: boolean | undefined
+        size?: "sm" | "md" | undefined
+        isActive?: boolean | undefined
     }
 >(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
     const Comp = asChild ? Slot : "a"

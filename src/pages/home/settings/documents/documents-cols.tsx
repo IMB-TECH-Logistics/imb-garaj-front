@@ -52,7 +52,7 @@ type CellProps = {
     doc: DocumentCell | null
     canEdit: boolean
     onClick: () => void
-    withPhotos?: boolean
+    withPhotos?: boolean | undefined
 }
 
 const DocCell = ({ doc, canEdit, onClick, withPhotos = true }: CellProps) => {

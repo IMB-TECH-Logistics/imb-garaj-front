@@ -24,7 +24,7 @@ export const Money = ({
     strong,
 }: {
     value: string | number
-    strong?: boolean
+    strong?: boolean | undefined
 }) => (
     <span
         className={cn(

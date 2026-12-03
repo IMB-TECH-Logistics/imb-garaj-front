@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { MapPinOff } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-export default function NoLocationBadge({ count }: { count?: number | null }) {
+export default function NoLocationBadge({ count }: { count?: number | null | undefined }) {
     const { t } = useTranslation()
     if (!count) return <span className="text-muted-foreground">-</span>
     return (

@@ -231,7 +231,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
                                                 allowNegative={false}
                                                 decimalScale={2}
                                                 suffix={
-                                                    unit ? ` ${unit}` : undefined
+                                                    (unit ? ` ${unit}` : undefined) as string
                                                 }
                                                 placeholder="0"
                                                 className={

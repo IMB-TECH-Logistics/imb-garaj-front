@@ -39,13 +39,13 @@ export function OutOfRangeWarning({ items }: { items: NonNullable<Preview["out_o
 }
 
 export function SalaryExtraItems({ emptyLegs, emptyLegAmount, emptyLegCols, extraPay, extraPayAmount, extraPayCols, manualSalary, manualAmount, manualCols }: {
-    emptyLegs?: EmptyLegSalary | null
+    emptyLegs?: EmptyLegSalary | null | undefined
     emptyLegAmount: number
     emptyLegCols: ColumnDef<EmptyLegSalary["legs"][number]>[]
-    extraPay?: ExtraPaySalary | null
+    extraPay?: ExtraPaySalary | null | undefined
     extraPayAmount: number
     extraPayCols: ColumnDef<ExtraPaySalary["orders"][number]>[]
-    manualSalary?: ManualSalary | null
+    manualSalary?: ManualSalary | null | undefined
     manualAmount: number
     manualCols: ColumnDef<ManualSalary["rows"][number]>[]
 }) {

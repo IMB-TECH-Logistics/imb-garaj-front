@@ -13,7 +13,7 @@ import type { TrackerHistory } from "./tracker-history"
 
 export type PanelProps = {
     history: TrackerHistory
-    children?: ReactNode
+    children?: ReactNode | undefined
 }
 
 export function ColorBySelect({ history, part }: { history: TrackerHistory; part: "header" | "legend" }) {

@@ -29,7 +29,7 @@ export const useSearchParam = (key: string) => {
 
 export const useMonitoringSearch = () => {
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as Record<string, unknown> & { truck_status?: TruckStatusFilter }
+    const search = useSearch({ strict: false }) as Record<string, unknown> & { truck_status?: TruckStatusFilter | undefined }
     const patchSearch = (patch: Record<string, unknown>) =>
         navigate({
             search: looseSearch((prev: Record<string, unknown>) => {

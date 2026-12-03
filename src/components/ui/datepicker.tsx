@@ -27,14 +27,14 @@ export function DatePicker({
     date: Date | string | number | null | undefined
     // Receives a "yyyy-MM-dd" string; callers type their setter as string or Date (looseSearch-style escape: never)
     setDate: (date: never) => void
-    placeholder?: string
-    fullWidth?: boolean
-    disabled?: boolean
+    placeholder?: string | undefined
+    fullWidth?: boolean | undefined
+    disabled?: boolean | undefined
     calendarProps?: CalendarProps | undefined
-    defaultValue?: Date
-    addButtonProps?: ButtonProps
-    className?: ClassNameValue
-    isError?: boolean
+    defaultValue?: Date | undefined
+    addButtonProps?: ButtonProps | undefined
+    className?: ClassNameValue | undefined
+    isError?: boolean | undefined
 }) {
     const [open, setOpen] = useState(false)
     return (

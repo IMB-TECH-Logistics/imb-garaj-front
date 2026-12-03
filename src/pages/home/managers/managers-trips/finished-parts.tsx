@@ -15,7 +15,7 @@ export const errorTextOf = (e: unknown, fallback: string) => {
 }
 
 export const unconfirmedCount = (e: unknown) => {
-    const v = (e as { response?: { data?: { unconfirmed_orders?: unknown } } } | undefined)?.response?.data?.unconfirmed_orders
+    const v = (e as { response?: { data?: { unconfirmed_orders?: unknown } | undefined } | undefined } | undefined)?.response?.data?.unconfirmed_orders
     const n = Number(Array.isArray(v) ? v[0] : v)
     return n > 0 ? n : null
 }

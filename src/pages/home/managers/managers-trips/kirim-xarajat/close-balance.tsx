@@ -36,7 +36,7 @@ export function DiffText({ diff }: { diff: number }) {
     )
 }
 
-export function CloseBalanceStrip({ tripId }: { tripId?: number }) {
+export function CloseBalanceStrip({ tripId }: { tripId?: number | undefined }) {
     const { t } = useTranslation()
     const { openModal } = useModal(MODAL_KEY)
     const { data } = useGet<{ balance: CloseBalance | null; changes: Change[] }>(

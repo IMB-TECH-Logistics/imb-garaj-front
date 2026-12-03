@@ -33,7 +33,7 @@ export function ArrowDownIcon() {
     )
 }
 
-export function StatCard({ label, value, icon, color, hint, failed, pending }: { label: string; value: number; icon: ReactNode; color: "blue" | "emerald" | "red"; hint?: string; failed?: boolean; pending?: boolean }) {
+export function StatCard({ label, value, icon, color, hint, failed, pending }: { label: string; value: number; icon: ReactNode; color: "blue" | "emerald" | "red"; hint?: string | undefined; failed?: boolean | undefined; pending?: boolean | undefined }) {
     const { t } = useTranslation()
     const colors = {
         blue: "text-blue-600 bg-blue-500/10",

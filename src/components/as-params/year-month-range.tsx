@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
-export default function ParamYearMonth({ from = "from_date", to = "to_date" }: { from?: string; to?: string }) {
+export default function ParamYearMonth({ from = "from_date", to = "to_date" }: { from?: string | undefined; to?: string | undefined }) {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as Record<string, string | undefined>

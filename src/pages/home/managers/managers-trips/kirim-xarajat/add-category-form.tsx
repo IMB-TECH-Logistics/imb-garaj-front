@@ -12,12 +12,12 @@ import { useTranslation } from "react-i18next"
 
 // ──── Add category form ────
 
-export function AddCategoryForm({ flowType, modalKey = "add-category", type = 3, queryKey = MANAGERS_EXPENSE_CATEGORIES, onCreated }: { flowType: 1 | -1; modalKey?: string; type?: number; queryKey?: string; onCreated?: (id: number) => void }) {
+export function AddCategoryForm({ flowType, modalKey = "add-category", type = 3, queryKey = MANAGERS_EXPENSE_CATEGORIES, onCreated }: { flowType: 1 | -1; modalKey?: string | undefined; type?: number | undefined; queryKey?: string | undefined; onCreated?: ((id: number) => void) | undefined }) {
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)
     const form = useForm<{ name: string }>({ resolver: zodResolver(nameSchema(t, t("form.name"))) })
     const { handleSubmit, reset } = form
-    const { mutate, isPending } = usePost<unknown, { id?: number }>()
+    const { mutate, isPending } = usePost<unknown, { id?: number | undefined }>()
     const queryClient = useQueryClient()
 
     const onSubmit = (data: { name: string }) => {
@@ -26,7 +26,7 @@ export function AddCategoryForm({ flowType, modalKey = "add-category", type = 3,
             type,
             flow_type: flowType,
         }, {
-            onSuccess: (res?: { id?: number }) => {
+            onSuccess: (res?: { id?: number | undefined }) => {
                 toast.success(t("toast.category_added"))
                 queryClient.invalidateQueries({ queryKey: [queryKey] })
                 if (res?.id) onCreated?.(res.id)

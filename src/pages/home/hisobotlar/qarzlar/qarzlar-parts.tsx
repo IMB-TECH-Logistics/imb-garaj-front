@@ -6,7 +6,7 @@ import { CheckCircle2, TriangleAlert } from "lucide-react"
 import { addMoney, sumMoney } from "@/lib/money-math"
 import { BUCKETS, BUCKET_BG, BUCKET_KEYS, KIND_LABEL, KIND_STYLE, type AgingApi, type Kind, type Money, type Report } from "./qarzlar-types"
 
-export const Amt = ({ v, className }: { v: Money | null | undefined; className?: string }) => {
+export const Amt = ({ v, className }: { v: Money | null | undefined; className?: string | undefined }) => {
     const n = num(v)
     if (v === null || v === undefined || n === 0) return <span className="text-muted-foreground">—</span>
     return (
@@ -23,7 +23,7 @@ export const KindBadge = ({ kind }: { kind: Kind }) => (
     </Badge>
 )
 
-export const Kpi = ({ title, value, tone, hint }: { title: string; value: number; tone?: "red" | "green"; hint?: string }) => (
+export const Kpi = ({ title, value, tone, hint }: { title: string; value: number; tone?: "red" | "green" | undefined; hint?: string | undefined }) => (
     <Card>
         <CardContent className="p-4">
             <div className="text-xs text-muted-foreground">{title}</div>

@@ -14,7 +14,7 @@ export const money = (v?: string | number | null) => (v == null || v === "" ? "�
 export const day = (v?: string | null) => (v ? format(new Date(v), "dd/MM/yyyy") : "—")
 export const moment = (v?: string | null) => (v ? format(new Date(v), "dd/MM/yyyy HH:mm") : "—")
 
-export type HistoryTarget = { directionId: number; currentPrice?: string | number | null }
+export type HistoryTarget = { directionId: number; currentPrice?: string | number | null | undefined }
 
 export const HistoryList = () => {
     const { t } = useTranslation()

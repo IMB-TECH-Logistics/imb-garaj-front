@@ -38,7 +38,7 @@ export const VehicleExpenses = () => {
 
     const { data: vehicles } = useGet<SelectItem[]>("selectable/vehicle", { params: { model_name: "vehicle" } })
     const { data: categories } = useGet<SelectItem[]>(SETTINGS_SELECTABLE_EXPENSE_CATEGORY, { params: { type: 1 } })
-    const { data, isLoading, isError, error, refetch } = useGet<ListResponse<VehicleExpense> & { total?: string | number }>(VEHICLES_CASHFLOWS, {
+    const { data, isLoading, isError, error, refetch } = useGet<ListResponse<VehicleExpense> & { total?: string | number | undefined }>(VEHICLES_CASHFLOWS, {
         params: {
             vehicle: search.vehicle,
             category: search.category,

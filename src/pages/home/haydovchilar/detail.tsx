@@ -19,7 +19,7 @@ import { DriverInfoTab } from "./detail-info"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 /** Column defs expose `accessorKey` only on some variants. */
-type ColKey = { accessorKey?: string }
+type ColKey = { accessorKey?: string | undefined }
 
 export default function HaydovchiDetail() {
     const { t } = useTranslation()

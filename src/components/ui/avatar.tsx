@@ -20,11 +20,11 @@ Avatar.displayName = AvatarPrimitive.Root.displayName;
 
 interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  className?: string;
-  max?: number;
-  total?: number;
-  custom?: boolean;
-  countClass?: string;
+  className?: string | undefined;
+  max?: number | undefined;
+  total?: number | undefined;
+  custom?: boolean | undefined;
+  countClass?: string | undefined;
 }
 
 const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(

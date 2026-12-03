@@ -5,7 +5,7 @@ import { Input } from "../ui/input"
 
 type TProps = {
     onFile: (file: File) => void
-    disabled?: boolean
+    disabled?: boolean | undefined
 }
 
 const extFromType = (type: string) =>

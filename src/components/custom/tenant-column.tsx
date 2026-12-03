@@ -11,7 +11,7 @@ export const useTenantColumns = <TData,>(
     const { t } = useTranslation()
     const hasTenant =
         isAllTenantsMode() &&
-        !!data?.some((row) => !!(row as { tenant_schema?: string })?.tenant_schema)
+        !!data?.some((row) => !!(row as { tenant_schema?: string | undefined })?.tenant_schema)
 
     return React.useMemo(
         () =>
@@ -26,7 +26,7 @@ export const useTenantColumns = <TData,>(
                                 variant="secondary"
                                 className="whitespace-nowrap px-2 py-0 font-medium"
                             >
-                                {(row.original as { tenant_name?: string })
+                                {(row.original as { tenant_name?: string | undefined })
                                     ?.tenant_name ?? "—"}
                             </Badge>
                         ),

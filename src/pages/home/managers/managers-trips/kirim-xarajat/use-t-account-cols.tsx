@@ -15,12 +15,12 @@ import { ReceiptCell } from "./columns"
 import { ClosePreview } from "./use-close-preview"
 import { FinanceRow, formatAmount } from "./types"
 
-export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { isKassaV2: boolean; tripId?: number; closePreview: ClosePreview | undefined; locked: boolean }) {
+export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { isKassaV2: boolean; tripId?: number | undefined; closePreview: ClosePreview | undefined; locked: boolean }) {
     const { t } = useTranslation()
-    const moliyaTrip = useGlobalStore.getState().getData(`${MANAGERS_TRIPS}-moliya`) as { fuel_type?: string; vehicle_fuel?: string; driver?: number } | undefined
+    const moliyaTrip = useGlobalStore.getState().getData(`${MANAGERS_TRIPS}-moliya`) as { fuel_type?: string | undefined; vehicle_fuel?: string | undefined; driver?: number | undefined } | undefined
     const fuelKind = String(moliyaTrip?.fuel_type ?? moliyaTrip?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : t("trips.units.liter")
-    const { data: stationsData } = useGet<ListResponse<{ id: number; fuel_type?: string | null }>>(
+    const { data: stationsData } = useGet<ListResponse<{ id: number; fuel_type?: string | null | undefined }>>(
         SETTINGS_PETROL_STATIONS,
         { params: { page_size: 10000 } },
     )

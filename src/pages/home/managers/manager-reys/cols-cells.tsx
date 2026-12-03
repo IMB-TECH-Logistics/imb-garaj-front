@@ -16,12 +16,12 @@ import { ACTIVITY_COLORS, EMPTY_RUN_COLOR, STATUS_COLORS, isGarajOrTamirActivity
 
 import type { TFunction } from "i18next"
 export type ColumnsOpts = {
-    onImageClick?: (images: { id: number; image: string }[]) => void
-    onLegPay?: (leg: EmptyLeg) => void
-    onExtraPay?: (target: ExtraPayTarget) => void
-    locked?: boolean
-    canEditPoints?: boolean
-    vehicleId?: number
+    onImageClick?: ((images: { id: number; image: string }[]) => void) | undefined
+    onLegPay?: ((leg: EmptyLeg) => void) | undefined
+    onExtraPay?: ((target: ExtraPayTarget) => void) | undefined
+    locked?: boolean | undefined
+    canEditPoints?: boolean | undefined
+    vehicleId?: number | undefined
 }
 
 export const activityCell = (order: ManagerOrders, t: TFunction) => {

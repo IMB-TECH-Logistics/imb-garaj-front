@@ -82,9 +82,9 @@ export const TexnikTabs = () => {
 
 const SpendTab = () => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as { from_date?: string; to_date?: string; vehicle_search?: string; sp_kind?: string }
+    const search = useSearch({ strict: false }) as { from_date?: string | undefined; to_date?: string | undefined; vehicle_search?: string | undefined; sp_kind?: string | undefined }
     const kind = search.sp_kind === "truck" || search.sp_kind === "trailer" ? search.sp_kind : undefined
-    const { data: vehicles } = useGet<{ id: number; kind?: "truck" | "trailer" }[]>(TECHNICAL_INSPECT_INSTALLED, { params: {} })
+    const { data: vehicles } = useGet<{ id: number; kind?: "truck" | "trailer" | undefined }[]>(TECHNICAL_INSPECT_INSTALLED, { params: {} })
     const kindOf = useMemo(() => new Map((vehicles ?? []).map((v) => [v.id, v.kind ?? "truck"])), [vehicles])
     const query = String(search.vehicle_search ?? "")
     const [text, setText] = useState("")

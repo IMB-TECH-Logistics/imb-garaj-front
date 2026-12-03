@@ -1,75 +1,75 @@
 export type SearchParams = {
-    page?: number
-    code?: number
-    filter?: string
-    year?: string
-    id?: string
-    position?: string | number
-    role_id?: string | number
-    status?: string
-    date?: string
-    employee?: number
-    office?: number
-    client?: string
-    is_archive?: string
-    page2?: string
-    page_size2?: string
-    route_id?: number
-    plan_id?: string
-    month?: string
-    region_id?: number
-    last_company_id?: number
-    search?: string
-    tabs?: "card" | "table"
-    day?: string
-    page_size?: string
-    task?: string
-    page_tabs?: string
-    distributor?: string
-    schedule?: string
-    start?: string
-    end?: string
-    start_date?: string
-    end_date?: string
-    pipeline?: number
-    region?: number
-    project?: string
-    companies?: string
-    worker?: string
-    departments?: string
-    selected_loading_place?: string
-    country?: number
-    region_search?: string
-    region_page?: string
-    region_page_size?: string
-    district_search?:string
-    order?:number|string
-    user_search?:string
-    first_name?:string
-    payment_type?:string
-    expense_type?:string
-    expense_page?: string | number
-    expense_page_size?: string | number
-    driver_search?:string
-    tier?:"A"|"B"|"C"|"D"
-    customer_search?:string
-    cargo_search?:string
-    unit_search?:string
-    catalog_search?:string
-    category_search?:string
-    country_search?:string
-    vehicle_search?:string
-    roles_search?:string
-    trip?:string|number
-    drivers? :string
-    truck_type?:string
-    from_date ?:string
-    to_date?:string
-    driver_name?:string
-    cashflow_search?:string
-    driver?:string
-    vehicle?:string
-    route_configs_search?:string
-    ordering?: string
+    page?: number | undefined
+    code?: number | undefined
+    filter?: string | undefined
+    year?: string | undefined
+    id?: string | undefined
+    position?: string | number | undefined
+    role_id?: string | number | undefined
+    status?: string | undefined
+    date?: string | undefined
+    employee?: number | undefined
+    office?: number | undefined
+    client?: string | undefined
+    is_archive?: string | undefined
+    page2?: string | undefined
+    page_size2?: string | undefined
+    route_id?: number | undefined
+    plan_id?: string | undefined
+    month?: string | undefined
+    region_id?: number | undefined
+    last_company_id?: number | undefined
+    search?: string | undefined
+    tabs?: "card" | "table" | undefined
+    day?: string | undefined
+    page_size?: string | undefined
+    task?: string | undefined
+    page_tabs?: string | undefined
+    distributor?: string | undefined
+    schedule?: string | undefined
+    start?: string | undefined
+    end?: string | undefined
+    start_date?: string | undefined
+    end_date?: string | undefined
+    pipeline?: number | undefined
+    region?: number | undefined
+    project?: string | undefined
+    companies?: string | undefined
+    worker?: string | undefined
+    departments?: string | undefined
+    selected_loading_place?: string | undefined
+    country?: number | undefined
+    region_search?: string | undefined
+    region_page?: string | undefined
+    region_page_size?: string | undefined
+    district_search?:string | undefined
+    order?:number|string | undefined
+    user_search?:string | undefined
+    first_name?:string | undefined
+    payment_type?:string | undefined
+    expense_type?:string | undefined
+    expense_page?: string | number | undefined
+    expense_page_size?: string | number | undefined
+    driver_search?:string | undefined
+    tier?:"A"|"B"|"C"|"D" | undefined
+    customer_search?:string | undefined
+    cargo_search?:string | undefined
+    unit_search?:string | undefined
+    catalog_search?:string | undefined
+    category_search?:string | undefined
+    country_search?:string | undefined
+    vehicle_search?:string | undefined
+    roles_search?:string | undefined
+    trip?:string|number | undefined
+    drivers? :string | undefined
+    truck_type?:string | undefined
+    from_date ?:string | undefined
+    to_date?:string | undefined
+    driver_name?:string | undefined
+    cashflow_search?:string | undefined
+    driver?:string | undefined
+    vehicle?:string | undefined
+    route_configs_search?:string | undefined
+    ordering?: string | undefined
 }
 

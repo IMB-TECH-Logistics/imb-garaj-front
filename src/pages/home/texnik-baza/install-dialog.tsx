@@ -37,7 +37,7 @@ type OldAction = "remove" | "repair" | "write_off"
 
 type Props = {
     id: number
-    target: { position: string; old?: Tire } | null
+    target: { position: string; old?: Tire | undefined } | null
     label: (code: string) => string
     onClose: () => void
 }
@@ -85,7 +85,7 @@ const InstallDialog = ({ id, target, label, onClose }: Props) => {
             onClose()
         },
         onError: (e: unknown) => {
-            const body = (e as { response?: { data?: Record<string, unknown> } })
+            const body = (e as { response?: { data?: Record<string, unknown> | undefined } | undefined })
                 ?.response?.data
             if (body && typeof body === "object") {
                 const next: Record<string, string> = {}

@@ -24,7 +24,7 @@ export const ProposalBadge = ({
     proposal,
     currentPrice,
     count = 1,
-}: ProposalTarget & { count?: number }) => {
+}: ProposalTarget & { count?: number | undefined }) => {
     const { t } = useTranslation()
     const canControl = useHasAction("settings_directions_control")
     const { approve, reject, busy } = useProposalActions()

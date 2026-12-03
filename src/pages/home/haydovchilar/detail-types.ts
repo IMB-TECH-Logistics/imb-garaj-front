@@ -14,31 +14,31 @@ export type DriverOverview = {
     experience: number
     hired_at: string | null
     experience_months: number | null
-    relative_phone_1?: string | null
-    relative_phone_2?: string | null
-    relative_contact_1?: string | null
-    relative_contact_2?: string | null
-    can_go_abroad?: boolean
-    note?: string
-    photo?: string | null
-    middle_name?: string | null
-    birth_date?: string | null
-    marital_status?: string | null
-    address?: string | null
-    license_issued_date?: string | null
-    license_categories?: string[] | null
-    has_adr?: boolean | null
-    has_international?: boolean | null
-    previous_jobs?: { company: string; position: string; period: string; leave_reason: string }[] | null
-    vehicle_brands?: string | null
-    can_repair?: boolean | null
-    ready_for_long_trips?: boolean | null
-    had_accident?: boolean | null
-    accident_note?: string | null
-    health?: string | null
-    health_note?: string | null
-    convicted?: boolean | null
-    convicted_note?: string | null
+    relative_phone_1?: string | null | undefined
+    relative_phone_2?: string | null | undefined
+    relative_contact_1?: string | null | undefined
+    relative_contact_2?: string | null | undefined
+    can_go_abroad?: boolean | undefined
+    note?: string | undefined
+    photo?: string | null | undefined
+    middle_name?: string | null | undefined
+    birth_date?: string | null | undefined
+    marital_status?: string | null | undefined
+    address?: string | null | undefined
+    license_issued_date?: string | null | undefined
+    license_categories?: string[] | null | undefined
+    has_adr?: boolean | null | undefined
+    has_international?: boolean | null | undefined
+    previous_jobs?: { company: string; position: string; period: string; leave_reason: string }[] | null | undefined
+    vehicle_brands?: string | null | undefined
+    can_repair?: boolean | null | undefined
+    ready_for_long_trips?: boolean | null | undefined
+    had_accident?: boolean | null | undefined
+    accident_note?: string | null | undefined
+    health?: string | null | undefined
+    health_note?: string | null | undefined
+    convicted?: boolean | null | undefined
+    convicted_note?: string | null | undefined
     completed_trips: number
     total_trips: number
     ongoing_trips: number
@@ -47,11 +47,11 @@ export type DriverOverview = {
     revenue_uzs: string | number
     salary_paid_uzs: string | number
     computed_balance_uzs: string | number
-    price_diff_uzs?: string | number
-    salary_balance_uzs?: string | number
-    salary_due_uzs?: string | number
-    price_diff_debt_uzs?: string | number
-    debt_total_uzs?: string | number
+    price_diff_uzs?: string | number | undefined
+    salary_balance_uzs?: string | number | undefined
+    salary_due_uzs?: string | number | undefined
+    price_diff_debt_uzs?: string | number | undefined
+    debt_total_uzs?: string | number | undefined
     total_distance_km: string | number
     total_fuel_liters: string | number
     fuel_per_100km: string | number
@@ -81,8 +81,8 @@ export type DriverTripRow = {
     orders_count: number
     income_uzs: string | number
     expense_uzs: string | number
-    driver_earnings?: string | number
-    salary_unpaid_uzs?: string | number
+    driver_earnings?: string | number | undefined
+    salary_unpaid_uzs?: string | number | undefined
     status: "completed" | "ongoing" | "pending"
 }
 

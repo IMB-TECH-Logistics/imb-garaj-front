@@ -9,7 +9,7 @@ export interface OwnerStatistic {
     id: number
     truck_type_name: string
     truck_number: string
-    model_name?: string | null
+    model_name?: string | null | undefined
     owner_name: string
     order_count_busy: number
     order_count_empty: number
@@ -17,16 +17,16 @@ export interface OwnerStatistic {
     fuel: string
     fuel_consume: number | null
     fuel_per_km: number
-    fuel_estimated?: boolean
-    mileage_gps?: boolean
-    fuel_norm_per_100?: number
-    gps_mileage?: number
-    odometer_estimate?: number
-    odometer_photo?: number | null
+    fuel_estimated?: boolean | undefined
+    mileage_gps?: boolean | undefined
+    fuel_norm_per_100?: number | undefined
+    gps_mileage?: number | undefined
+    odometer_estimate?: number | undefined
+    odometer_photo?: number | null | undefined
     income: string | number | null
     expense: string | number | null
     vehicle_expense: string | number | null
-    investor_expense?: string | number | null
+    investor_expense?: string | number | null | undefined
     owner_id: number | null
     unpriced_count: number
     cargo_type_name: string | null

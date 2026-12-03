@@ -4,8 +4,8 @@ type Theme = "dark" | "light" | "system"
 
 type ThemeProviderProps = {
     children: React.ReactNode
-    defaultTheme?: Theme
-    storageKey?: string
+    defaultTheme?: Theme | undefined
+    storageKey?: string | undefined
 }
 
 type ThemeProviderState = {

@@ -32,7 +32,7 @@ export type RebuildRow = {
 export type RebuildPlan = { locked: boolean; rows: RebuildRow[]; applied: number; found: number; total: number }
 
 /** GPS to'xtash joylari bo'yicha aylanmani qayta tiklash: ko'rish → qo'llash. */
-export function GpsRebuildModal({ tripId }: { tripId?: string }) {
+export function GpsRebuildModal({ tripId }: { tripId?: string | undefined }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_REBUILD_MODAL_KEY)

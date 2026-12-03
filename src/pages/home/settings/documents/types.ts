@@ -33,9 +33,9 @@ export type DriverDocumentsRow = {
 
 export type VehicleDocumentType = Partial<DocumentCell> & {
     doc_type: DocType
-    vehicle?: number
-    driver?: number
-    owner_name?: string
+    vehicle?: number | undefined
+    driver?: number | undefined
+    owner_name?: string | undefined
 }
 
 export type DocumentAlert = {

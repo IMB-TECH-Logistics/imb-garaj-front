@@ -73,7 +73,7 @@ const AddExpenses = () => {
                         amount: null,
                     },
                 ],
-        },
+        } as never,
     })
 
     const { handleSubmit, control, reset } = form

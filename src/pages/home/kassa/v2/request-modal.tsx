@@ -51,7 +51,7 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
     // To'liq aylanmalar ro'yxati o'rniga yengil `trips/summary/?open=1` (faqat yo'lda / avans kutilayotgan aylanmalar + tahrirlanayotgan so'rov aylanmasi)
     const { data: tripSummary } = useTripSummary({ period: false, open: true, include: editing?.trip, enabled: isOpen })
     const trips = tripSummary?.open
-    const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
+    const { data: vehicles } = useGet<{ results?: { id: number; truck_number: string }[] | undefined } | { id: number; truck_number: string }[]>(VEHICLES_LIST, {
         params: { page_size: 10000 },
         enabled: isOpen,
     })

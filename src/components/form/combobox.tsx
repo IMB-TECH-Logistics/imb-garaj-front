@@ -10,25 +10,25 @@ import { cn } from "@/lib/utils"
 
 type ComboboxProps<TForm extends FieldValues, T extends object> = {
     name: Path<TForm>
-    label?: string
-    placeholder?: string
+    label?: string | undefined
+    placeholder?: string | undefined
     options: T[] | undefined
-    required?: boolean
+    required?: boolean | undefined
     control: Control<TForm>
-    hideError?: boolean
-    onAdd?: () => void
-    labelKey?: keyof T
-    valueKey?: keyof T
-    skeletonCount?: number
-    isLoading?: boolean
-    onSearchChange?: (val: string) => void
-    className?: ClassNameValue
-    addButtonProps?: ButtonProps
-    isSearch?: boolean
-    sorting?: boolean
-    isClearIcon?: boolean
-    wrapperClassName?: string
-    emptyText?: string
+    hideError?: boolean | undefined
+    onAdd?: (() => void) | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    skeletonCount?: number | undefined
+    isLoading?: boolean | undefined
+    onSearchChange?: ((val: string) => void) | undefined
+    className?: ClassNameValue | undefined
+    addButtonProps?: ButtonProps | undefined
+    isSearch?: boolean | undefined
+    sorting?: boolean | undefined
+    isClearIcon?: boolean | undefined
+    wrapperClassName?: string | undefined
+    emptyText?: string | undefined
 }
 
 export function FormCombobox<

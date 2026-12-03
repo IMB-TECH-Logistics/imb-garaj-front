@@ -4,13 +4,13 @@ import { ExtraPayTarget } from "../../manager-reys/extra-pay-modal"
 
 export type ClosePreview = {
         due: number
-        carry_in?: number
-        carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[]
-        salary_orders?: { amount: number | null; tariff: number | null }[]
-        empty_leg_salary?: { amount: number; legs: { id: number; route: string; start: string | null; amount: number }[] } | null
-        extra_pay_salary?: { amount: number; orders: { order: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null
-        manual_salary?: { amount: number; rows: { id: number; date: string | null; comment: string | null; amount: number }[] } | null
-        paid_extra_salary?: { amount: number; rows: { kind: "order" | "idle"; id: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null
+        carry_in?: number | undefined
+        carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[] | undefined
+        salary_orders?: { amount: number | null; tariff: number | null }[] | undefined
+        empty_leg_salary?: { amount: number; legs: { id: number; route: string; start: string | null; amount: number }[] } | null | undefined
+        extra_pay_salary?: { amount: number; orders: { order: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null | undefined
+        manual_salary?: { amount: number; rows: { id: number; date: string | null; comment: string | null; amount: number }[] } | null | undefined
+        paid_extra_salary?: { amount: number; rows: { kind: "order" | "idle"; id: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null | undefined
 }
 
 export type ExtraSalaryRow = {
@@ -23,7 +23,7 @@ export type ExtraSalaryRow = {
     target: ExtraPayTarget
 }
 
-export function useClosePreview({ tripId, hideToggle, salarySum }: { tripId?: number; hideToggle?: boolean; salarySum: number }) {
+export function useClosePreview({ tripId, hideToggle, salarySum }: { tripId?: number | undefined; hideToggle?: boolean | undefined; salarySum: number }) {
     const { t } = useTranslation()
     const { data: closePreview } = useGet<ClosePreview>(
         `checkout/kassa-v2/trips/${tripId}/close-preview`,

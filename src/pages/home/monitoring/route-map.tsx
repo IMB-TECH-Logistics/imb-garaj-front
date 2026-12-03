@@ -162,7 +162,7 @@ function MapLibreRouteMap({
                 mapStyle={MAP_STYLE_URL}
                 style={{ width: "100%", height: "100%" }}
                 interactiveLayerIds={segmentFeatures ? ["route-seg-hit"] : []}
-                cursor={hover ? "pointer" : undefined}
+                cursor={(hover ? "pointer" : undefined) as string}
                 onMouseMove={(e) => {
                     const feature = e.features?.[0]
                     const segment = feature ? validSegments[feature.properties?.idx] : undefined

@@ -10,7 +10,7 @@ import { num, useKontragentSummary } from "@/pages/home/kontragent/api"
 import { useVstFinance } from "@/hooks/use-vst-finance"
 import { LegacySummaryPanel } from "./summary-panel-legacy"
 
-const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean; sub?: boolean; tone?: "green" | "red"; onClick?: () => void; active?: boolean }) => {
+const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean | undefined; sub?: boolean | undefined; tone?: "green" | "red" | undefined; onClick?: (() => void) | undefined; active?: boolean | undefined }) => {
     const { t } = useTranslation()
     return (
     <div
@@ -32,7 +32,7 @@ const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: Rea
     )
 }
 
-const Box = ({ children, className }: { children: ReactNode; className?: string }) => (
+const Box = ({ children, className }: { children: ReactNode; className?: string | undefined }) => (
     <div className={cn("rounded-lg border p-3 flex flex-col gap-1.5", className)}>{children}</div>
 )
 

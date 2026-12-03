@@ -25,7 +25,7 @@ import type { ApiError } from "@/lib/api-error"
 export const TRANSFER_MODAL_KEY = "wh-transfer"
 
 type FormProps = {
-    fromTenant?: number
+    fromTenant?: number | undefined
     tenants: TenantOption[]
 }
 

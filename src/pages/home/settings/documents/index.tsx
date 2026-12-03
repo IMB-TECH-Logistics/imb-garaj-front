@@ -68,7 +68,7 @@ const DocumentsPage = () => {
     const isLoading = tab === "drivers" ? isLoadingDrivers : isLoadingTrucks
 
     const { getData, setData, clearKey } = useGlobalStore()
-    const item = getData<VehicleDocumentType & { owner_name?: string }>(
+    const item = getData<VehicleDocumentType & { owner_name?: string | undefined }>(
         VEHICLE_DOCUMENTS,
     )
 

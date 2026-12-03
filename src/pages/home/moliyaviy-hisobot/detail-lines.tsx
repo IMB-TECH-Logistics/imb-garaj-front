@@ -29,12 +29,12 @@ export const Line = ({
 }: {
     label: ReactNode
     value: number
-    strong?: boolean
-    tone?: "head" | "total"
-    indent?: boolean
-    sub?: boolean
-    onClick?: () => void
-    open?: boolean
+    strong?: boolean | undefined
+    tone?: "head" | "total" | undefined
+    indent?: boolean | undefined
+    sub?: boolean | undefined
+    onClick?: (() => void) | undefined
+    open?: boolean | undefined
 }) => {
     const Tag = onClick ? "button" : "div"
     return (
@@ -141,7 +141,7 @@ export const TaxLine = ({
     label: string
     total: number
     manual: number
-    formula?: boolean
+    formula?: boolean | undefined
     editable: boolean
     saving: boolean
     onSave: (v: number) => void

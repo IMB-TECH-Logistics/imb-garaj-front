@@ -21,7 +21,7 @@ import { looseSearch } from "@/lib/router-search"
 import type { UrlSearch } from "@/lib/router-search"
 
 /** Column defs expose `accessorKey` only on some variants. */
-type ColKey = { accessorKey?: string }
+type ColKey = { accessorKey?: string | undefined }
 
 
 

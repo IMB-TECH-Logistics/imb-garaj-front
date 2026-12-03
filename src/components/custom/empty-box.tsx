@@ -6,8 +6,8 @@ export default function EmptyBox({
     data,
     height = "h-[75vh]",
 }: {
-    data?: unknown[]
-    height?: string
+    data?: unknown[] | undefined
+    height?: string | undefined
 }) {
     const { t } = useTranslation()
     if (data?.length) {

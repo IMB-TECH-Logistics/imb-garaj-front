@@ -9,8 +9,8 @@ import type { ListResponse } from '@/types/others'
 export type FormValues = Partial<
     Omit<VehicleDocumentType, "photo_front" | "photo_back">
 > & {
-    photo_front?: File | string | null
-    photo_back?: File | string | null
+    photo_front?: File | string | null | undefined
+    photo_back?: File | string | null | undefined
 }
 export const DocumentTargetSection = ({ control, docTypeOptions, isDriverDoc, drivers, vehicles }: {
     control: Control<FormValues>

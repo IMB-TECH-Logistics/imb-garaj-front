@@ -38,7 +38,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
     }, [query])
     const filtered = dirFilter !== "all" || kindFilter !== "all" || !!fromDate || !!toDate || !!search
     // Filtr o'zgarsa 1-sahifaga qaytamiz (02-PERF-152: filtrlar serverda)
-    const { page, page_size } = useSearch({ strict: false }) as { page?: number; page_size?: number }
+    const { page, page_size } = useSearch({ strict: false }) as { page?: number | undefined; page_size?: number | undefined }
     const firstRun = useRef(true)
     useEffect(() => {
         if (firstRun.current) {

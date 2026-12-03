@@ -18,7 +18,7 @@ const today = () => {
 }
 
 const errorText = (e: unknown, fallback: string) => {
-    const d = (e as { response?: { data?: unknown } } | null)?.response?.data as Record<string, unknown> | string | unknown[] | undefined
+    const d = (e as { response?: { data?: unknown } | undefined } | null)?.response?.data as Record<string, unknown> | string | unknown[] | undefined
     if (!d) return fallback
     if (typeof d === "string") return d
     if (Array.isArray(d)) return String(d[0])

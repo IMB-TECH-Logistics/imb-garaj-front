@@ -38,9 +38,9 @@ type AdvanceRequest = {
     comment: string | null
     rejected_comment: string | null
     created: string
-    advance_source?: { id: string; name: string | null } | null
-    external_source?: string | null
-    image?: string | null
+    advance_source?: { id: string; name: string | null } | null | undefined
+    external_source?: string | null | undefined
+    image?: string | null | undefined
 }
 
 const errorText = (e: unknown) => {
@@ -51,7 +51,7 @@ const errorText = (e: unknown) => {
     return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : i18n.t("trips.row.error")
 }
 
-export default function PendingAdvances({ tripId }: { tripId?: number }) {
+export default function PendingAdvances({ tripId }: { tripId?: number | undefined }) {
     const { t } = useTranslation()
     const { data: user } = useUser()
     const isV2 = user?.kassa_mode === "driver_cash" && user?.kassa_version === 2

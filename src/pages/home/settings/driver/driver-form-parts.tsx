@@ -76,7 +76,7 @@ export const CategoryPicker = ({ control, label }: { control: Control<DriverForm
     />
 )
 
-export type DriverFormValues = DriversType & { photo_file?: File | string | null }
+export type DriverFormValues = DriversType & { photo_file?: File | string | null | undefined }
 
 export type DriverSectionCtx = {
     form: UseFormReturn<DriverFormValues>
@@ -84,7 +84,7 @@ export type DriverSectionCtx = {
     sectionCls: string
     titleCls: string
     gridCls: string
-    currentDriver?: DriversType | null
+    currentDriver?: DriversType | null | undefined
     adultBefore: Date
     maritalOptions: { id: string; name: string }[]
     healthOptions: { id: string; name: string }[]

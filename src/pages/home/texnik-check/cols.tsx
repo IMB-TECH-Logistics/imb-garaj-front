@@ -15,16 +15,16 @@ export type VehicleExpenseRow = {
     category_code: string | null
     date: string
     lifespan: string
-    is_latest?: boolean
-    status?: "ok" | "expiring" | "expired" | null
-    days_left?: number | null
+    is_latest?: boolean | undefined
+    status?: "ok" | "expiring" | "expired" | null | undefined
+    days_left?: number | null | undefined
     comment: string
     amount: string | number | null
     warehouse_total: string | null
     items: ExpenseItem[]
-    services?: InspectionServiceRow[]
-    services_total?: string | null
-    payment_status?: number | null
+    services?: InspectionServiceRow[] | undefined
+    services_total?: string | null | undefined
+    payment_status?: number | null | undefined
     executor: number | null
     executor_name: string | null
     created: string

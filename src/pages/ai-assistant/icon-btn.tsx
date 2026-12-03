@@ -9,7 +9,7 @@ export const IconBtn = ({
     children: React.ReactNode
     title: string
     onClick: () => void
-    active?: boolean
+    active?: boolean | undefined
 }) => (
     <button
         type="button"

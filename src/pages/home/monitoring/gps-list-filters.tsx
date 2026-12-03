@@ -32,8 +32,8 @@ export function TruckStatusFilterBar({
     value: TruckStatusFilter
     onChange: (next: TruckStatusFilter) => void
     counts: Record<TruckStatusFilter, number>
-    className?: string
-    extra?: ReactNode
+    className?: string | undefined
+    extra?: ReactNode | undefined
 }) {
     const { t } = useTranslation()
     return (
@@ -148,8 +148,8 @@ export function ConnectionFilterBar({
     value: ConnectionFilter
     onChange: (next: ConnectionFilter) => void
     counts: Record<ConnectionFilter, number>
-    className?: string
-    bare?: boolean
+    className?: string | undefined
+    bare?: boolean | undefined
 }) {
     const { t } = useTranslation()
     return (

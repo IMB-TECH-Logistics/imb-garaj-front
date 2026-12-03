@@ -16,7 +16,7 @@ export const fmt = (value?: string | null) => {
 }
 
 export const errorText = (error: unknown, fallback: string) => {
-    const d = (error as { response?: { data?: { detail?: string; code?: string[] } } } | undefined)?.response?.data
+    const d = (error as { response?: { data?: { detail?: string | undefined; code?: string[] | undefined } | undefined } | undefined } | undefined)?.response?.data
     return d?.detail || d?.code?.[0] || fallback
 }
 

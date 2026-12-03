@@ -23,7 +23,7 @@ export type LogisticsAdvance = {
     amount: string
     comment: string | null
     rejected_comment: string | null
-    image?: string | null
+    image?: string | null | undefined
 }
 
 type Props = {

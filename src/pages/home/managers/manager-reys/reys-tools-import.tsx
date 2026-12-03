@@ -11,9 +11,9 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { LOGISTICS_IMPORT_MODAL_KEY, errorText, useRefreshTrip } from "./reys-tools-shared"
 
-export type ImportResult = { created: boolean; other_vehicle?: boolean; order: number; trip: number | null; vehicle: string | null; route: string; date: string | null }
+export type ImportResult = { created: boolean; other_vehicle?: boolean | undefined; order: number; trip: number | null; vehicle: string | null; route: string; date: string | null }
 
-export function LogisticsImportModal({ tripId }: { tripId?: string }) {
+export function LogisticsImportModal({ tripId }: { tripId?: string | undefined }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
@@ -49,7 +49,7 @@ export function LogisticsImportModal({ tripId }: { tripId?: string }) {
                     }
                 },
                 onError: (err: unknown) => {
-                    const data = (err as { response?: { data?: { archived?: boolean; order: number; detail: string } } } | undefined)?.response?.data
+                    const data = (err as { response?: { data?: { archived?: boolean | undefined; order: number; detail: string } | undefined } | undefined } | undefined)?.response?.data
                     if (data?.archived) {
                         setArchived({ order: data.order, detail: data.detail })
                         return

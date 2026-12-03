@@ -7,7 +7,7 @@ import { isActionsColumn, stickyLeftHead, edgeShadow } from "./datatable-utils"
 
 interface DataTableHeaderProps<TData> {
     table: TanTable<TData>
-    selecteds_row?: boolean
+    selecteds_row?: boolean | undefined
     numeration: boolean
     stickyHeader: boolean
     stickyActions: boolean
@@ -82,7 +82,7 @@ export function DataTableHeader<TData>({
                                                     header.column.columnDef
                                                         .meta as
                                                         | {
-                                                              hideSortIndicator?: boolean
+                                                              hideSortIndicator?: boolean | undefined
                                                           }
                                                         | undefined
                                                 )?.hideSortIndicator
@@ -103,7 +103,7 @@ export function DataTableHeader<TData>({
                                                             stickyFirstColumn &&
                                                                 index === 0 &&
                                                                 !isActionsColumn(header.column.id) && [stickyLeftHead, edgeShadow],
-                                                            (header.column.columnDef.meta as { className?: string } | undefined)?.className,
+                                                            (header.column.columnDef.meta as { className?: string | undefined } | undefined)?.className,
                                                         )}
                                                         style={{
                                                             ...(header.column.columnDef.size ? { width: header.column.columnDef.size } : {}),

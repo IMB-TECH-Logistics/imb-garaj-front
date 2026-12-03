@@ -10,13 +10,13 @@ import { n, usePeriod, Overview } from "./api"
 const COLS = "grid grid-cols-[minmax(0,1fr)_112px] items-stretch"
 const CELL = "flex items-center justify-end border-l border-muted-foreground/25 px-1.5 py-0.5"
 
-const Money = ({ value, className }: { value: number | null | undefined; className?: string }) => (
+const Money = ({ value, className }: { value: number | null | undefined; className?: string | undefined }) => (
     <span className={cn(CELL, "tabular-nums whitespace-nowrap", className)}>
         {value == null ? "—" : formatMoney(n(value))}
     </span>
 )
 
-const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean; sub?: boolean; tone?: "green" | "red"; onClick?: () => void; active?: boolean }) => {
+const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean | undefined; sub?: boolean | undefined; tone?: "green" | "red" | undefined; onClick?: (() => void) | undefined; active?: boolean | undefined }) => {
     const cash = value == null ? null : n(value)
     const size = sub ? "text-xs" : "text-[13px]"
     const weight = strong ? "font-semibold" : ""
@@ -48,7 +48,7 @@ const Head = () => {
     )
 }
 
-const Box = ({ children, className }: { children: ReactNode; className?: string }) => (
+const Box = ({ children, className }: { children: ReactNode; className?: string | undefined }) => (
     <div className={cn("rounded-lg border px-3 py-2 flex flex-col", className)}>{children}</div>
 )
 

@@ -27,7 +27,7 @@ export const splitErrorText = (e: unknown): string | null => {
     return Array.isArray(v) ? String(v[0]) : v ? String(v) : null
 }
 
-const PartView = ({ title, part, tripId }: { title: string; part: Part; tripId?: number }) => {
+const PartView = ({ title, part, tripId }: { title: string; part: Part; tripId?: number | undefined }) => {
     const { t } = useTranslation()
     const empty = !part.orders.length && !part.expenses.length && !part.advances.length && !part.requests.length
     const item = (key: string, left: string, right: string, kind: MoveKind, id: number) => (
@@ -61,7 +61,7 @@ const PartView = ({ title, part, tripId }: { title: string; part: Part; tripId?:
     )
 }
 
-export default function SplitPreview({ tripId, date }: { tripId?: number; date: string }) {
+export default function SplitPreview({ tripId, date }: { tripId?: number | undefined; date: string }) {
     const { t } = useTranslation()
     const { data, isLoading, error } = useGet<SplitPreviewData>(`checkout/kassa-v2/trips/${tripId}/split-preview`, {
         params: { date },

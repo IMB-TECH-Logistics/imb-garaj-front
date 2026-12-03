@@ -4,8 +4,8 @@ import { STATUS_DOT } from "./utils"
 
 type Props = {
     status: TechStatus
-    label?: string
-    className?: string
+    label?: string | undefined
+    className?: string | undefined
 }
 
 const StatusDot = ({ status, label, className }: Props) => (

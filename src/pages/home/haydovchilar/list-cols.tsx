@@ -33,13 +33,13 @@ export type DriverRow = {
     fuel_gas_per_100km: string | number
     coverage: number
     balance_uzs: string | number
-    salary_balance_uzs?: string | number
+    salary_balance_uzs?: string | number | undefined
     latest_trip_id: number | null
     latest_trip_end: string | null
     score: string | number
     tier: "A" | "B" | "C" | "D"
-    can_go_abroad?: boolean
-    note?: string
+    can_go_abroad?: boolean | undefined
+    note?: string | undefined
 }
 
 export const num = (v: unknown) => Number(v ?? 0) || 0

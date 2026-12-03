@@ -5,7 +5,7 @@ import type { LiveMarker, MapPoi } from "./route-map"
 import { RUSSIA_FLAG_GRADIENT } from "./types"
 
 export { ClusterMarker } from "./cluster-markers"
-export function RussiaFlag({ className }: { className?: string }) {
+export function RussiaFlag({ className }: { className?: string | undefined }) {
     const { t } = useTranslation()
     return (
         <span
@@ -233,7 +233,7 @@ const tooltipTime = new Intl.DateTimeFormat("en-GB", {
     second: "2-digit",
 })
 
-export function SpeedTooltip({ speed, time }: { speed: number; time?: number }) {
+export function SpeedTooltip({ speed, time }: { speed: number; time?: number | undefined }) {
     const { t } = useTranslation()
     return (
         <div className="pointer-events-none flex items-baseline gap-1.5 whitespace-nowrap rounded-md bg-slate-900/95 px-2 py-1 text-white shadow-lg">

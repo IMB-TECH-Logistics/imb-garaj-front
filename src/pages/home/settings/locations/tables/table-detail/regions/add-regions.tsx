@@ -55,7 +55,7 @@ const AddRegionsModal = ({ country_id }: AddRegionsModalProps) => {
             parent: currentRegion?.parent ?? "",
             address: currentRegion?.address ?? "",
             radius_m: currentRegion?.radius_m ?? DEFAULT_RADIUS,
-        },
+        } as never,
     })
 
     const [point, setPoint] = useState<ZonePoint | null>(

@@ -60,7 +60,7 @@ export const SALARY_REQUEST_MODAL = "salary-request"
 
 export type ExtraSalaryEditRow = { id: number; amount: number | string; comment: string | null; created: string }
 
-export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: number; driverId?: number; editRow?: ExtraSalaryEditRow | null; onDone?: () => void }) {
+export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: number | undefined; driverId?: number | undefined; editRow?: ExtraSalaryEditRow | null | undefined; onDone?: (() => void) | undefined }) {
     const { t } = useTranslation()
     const modal = useModal(SALARY_REQUEST_MODAL)
     const refresh = useRefreshFinance()
@@ -129,9 +129,9 @@ export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: numbe
 
 export const ADVANCE_RETURN_MODAL = "advance-return"
 
-type ReturnRequest = { id: number; status: number; amount: string; comment: string | null; rejected_comment: string | null; created: string; target_cash_flow?: number | null }
+type ReturnRequest = { id: number; status: number; amount: string; comment: string | null; rejected_comment: string | null; created: string; target_cash_flow?: number | null | undefined }
 
-export function AdvanceReturns({ tripId, advanceId }: { tripId?: number; advanceId: number }) {
+export function AdvanceReturns({ tripId, advanceId }: { tripId?: number | undefined; advanceId: number }) {
     const { t } = useTranslation()
     const { data } = useGet<{ results: ReturnRequest[] }>(REQUESTS, {
         params: { trip: tripId, kind: "avans_qaytarish", status: "10,-10,20" },

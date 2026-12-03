@@ -32,7 +32,7 @@ type TripOrder = {
     salary_given: boolean
 }
 
-export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "kassa"; onTabChange?: (t: "info" | "kassa") => void } = {}) {
+export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "kassa" | undefined; onTabChange?: ((t: "info" | "kassa") => void) | undefined } = {}) {
     const { t } = useTranslation()
     const { id } = useParams({ strict: false })
     const navigate = useNavigate()
@@ -50,7 +50,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const [closing, setClosing] = useState(false)
     const [closeDate, setCloseDate] = useState("")
     const [unconfirmed, setUnconfirmed] = useState<number | null>(null)
-    const fuelKind = String((item as { fuel_type?: string | null; vehicle_fuel?: string | null } | undefined)?.fuel_type ?? (item as { vehicle_fuel?: string | null } | undefined)?.vehicle_fuel ?? "").toLowerCase()
+    const fuelKind = String((item as { fuel_type?: string | null | undefined; vehicle_fuel?: string | null | undefined } | undefined)?.fuel_type ?? (item as { vehicle_fuel?: string | null | undefined } | undefined)?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : "litr"
 
     // majburiy maydonlar rejimga (IS_READY / kassa v2) va aylanma boshlanish yurishiga bog'liq
@@ -123,7 +123,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const headers = { "Content-Type": "multipart/form-data" }
 
     const { mutateAsync: patchTripAsync } = usePatch({ meta: { skipGlobalError: true } }, { headers })
-    const { mutateAsync: postCloseAsync } = usePost<unknown, { new_trip?: number | string; status?: string }>({ meta: { skipGlobalError: true } })
+    const { mutateAsync: postCloseAsync } = usePost<unknown, { new_trip?: number | string | undefined; status?: string | undefined }>({ meta: { skipGlobalError: true } })
 
     const errorText = (e: unknown) => errorTextOf(e, t("trips.row.error"))
 

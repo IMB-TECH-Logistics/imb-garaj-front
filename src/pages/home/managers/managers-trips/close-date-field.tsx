@@ -5,7 +5,7 @@ import { format, parseISO } from "date-fns"
 import { X } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
-export default function CloseDateField({ value, onChange, label, hint, placeholder }: { value?: string; onChange: (d: string) => void; label?: string; hint?: string; placeholder?: string }) {
+export default function CloseDateField({ value, onChange, label, hint, placeholder }: { value?: string | undefined; onChange: (d: string) => void; label?: string | undefined; hint?: string | undefined; placeholder?: string | undefined }) {
     const { t } = useTranslation()
     const today = parseISO(todayIso())
     return (

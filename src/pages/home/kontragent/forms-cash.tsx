@@ -21,7 +21,7 @@ import { CONTRAGENT_TX, CONTRAGENT_CASH, MAX_AMOUNT, today } from "./forms-const
 export type DealKind = "cash" | "goods" | "service" | "trip"
 export const DEAL_KINDS: DealKind[] = ["cash", "goods", "service", "trip"]
 
-export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: number; dir: EntryDir; max?: number }) => {
+export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: number; dir: EntryDir; max?: number | undefined }) => {
     const { t } = useTranslation()
     const { closeModal } = useModal(CONTRAGENT_TX)
     const refresh = useRefreshFinance()
@@ -130,8 +130,8 @@ export const CashForm = ({
 }: {
     contragentId: number
     dir: EntryDir
-    max?: number
-    modalKey?: string
+    max?: number | undefined
+    modalKey?: string | undefined
 }) => {
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)

@@ -3,7 +3,7 @@ import { MANAGERS_RUNS_FILTER_OPTIONS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useMemo } from "react"
 
-export type SelectOption = { id: number; name: string; code?: string }
+export type SelectOption = { id: number; name: string; code?: string | undefined }
 export type StatusOption = { value: number; label: string }
 
 type RunFilterOptions = {
@@ -18,10 +18,10 @@ type RunFilterOptions = {
 }
 
 type ScopeParams = {
-    from_date?: string
-    to_date?: string
-    search?: string
-    enabled?: boolean
+    from_date?: string | undefined
+    to_date?: string | undefined
+    search?: string | undefined
+    enabled?: boolean | undefined
 }
 
 const EMPTY: SelectOption[] = []

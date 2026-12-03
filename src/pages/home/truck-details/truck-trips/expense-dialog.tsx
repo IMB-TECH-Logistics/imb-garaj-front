@@ -32,7 +32,7 @@ type ExpenseRow = {
     comment: string | null
     category: number
     category_name: string
-    category_code?: string | null
+    category_code?: string | null | undefined
     payment_type: number | null
     payment_type_name: string
     created: string
@@ -85,7 +85,7 @@ const useExpenseViewCols = () => {
 
 interface ExpenseDialogProps {
     tripId: number | null
-    totalExpense?: number | null
+    totalExpense?: number | null | undefined
     open: boolean
     onClose: () => void
 }

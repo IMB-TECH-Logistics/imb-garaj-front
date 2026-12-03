@@ -24,7 +24,7 @@ export const DriverHead = ({ switcher, selected, setDriver, setView }: { switche
     )
 }
 
-export const ExpensesHead = ({ switcher, exp, setView, amount, filters }: { switcher: ReactNode; exp: Exp; setView: (v: "kassa") => void; amount?: number | null; filters?: ReactNode }) => {
+export const ExpensesHead = ({ switcher, exp, setView, amount, filters }: { switcher: ReactNode; exp: Exp; setView: (v: "kassa") => void; amount?: number | null | undefined; filters?: ReactNode | undefined }) => {
     const { t } = useTranslation()
     return (
     <div className="flex flex-wrap justify-between items-center gap-3 mb-3">

@@ -13,9 +13,9 @@ type Props = {
 }
 
 export const hasPriceDiff = (order?: {
-    manual_income?: boolean
-    price_diff?: string | number
-    price_diff_by_client?: boolean
+    manual_income?: boolean | undefined
+    price_diff?: string | number | undefined
+    price_diff_by_client?: boolean | undefined
 }) =>
     !!order?.manual_income &&
     (Number(order.price_diff ?? 0) !== 0 || !!order.price_diff_by_client)
@@ -27,7 +27,7 @@ export default function PriceDiff({ order }: Props) {
     const [byClient, setByClient] = useState(!!order.price_diff_by_client)
     const { mutate, isPending } = usePatch<
         { price_diff_by_client: boolean },
-        { price_diff?: string | number; price_diff_by_client?: boolean }
+        { price_diff?: string | number | undefined; price_diff_by_client?: boolean | undefined }
     >()
 
     if (!hasPriceDiff(order)) return null

@@ -30,7 +30,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
     const row = rows.find((r) => r.id === id)
     const { data: investments = [], isLoading: invLoading } = useGet<Investment[]>(kontragentUrl(id, "investments"))
     // 02-PERF-152: qarz daftari serverda `kind=cash` bilan filtrlanadi va sahifalanadi (URL: loan_page / loan_page_size)
-    const { loan_page, loan_page_size } = useSearch({ strict: false }) as { loan_page?: number; loan_page_size?: number }
+    const { loan_page, loan_page_size } = useSearch({ strict: false }) as { loan_page?: number | undefined; loan_page_size?: number | undefined }
     const { data: ledger, isLoading: ledgerLoading } = useLedgerPage(id, { kind: "cash", page: loan_page, page_size: loan_page_size })
     const { openModal: openInvestment } = useModal(INVESTMENT_CREATE)
     const { openModal: openLoanIn } = useModal(LOAN_IN)

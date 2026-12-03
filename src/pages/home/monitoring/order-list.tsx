@@ -25,9 +25,9 @@ const ACTIVE_STATUSES = new Set([1, 5, 6, 7])
 
 type Props = {
     items: OrderTracking[]
-    loading?: boolean
-    activeId?: number | null
-    onSelect?: (order: OrderTracking) => void
+    loading?: boolean | undefined
+    activeId?: number | null | undefined
+    onSelect?: ((order: OrderTracking) => void) | undefined
 }
 
 export default function OrderList({

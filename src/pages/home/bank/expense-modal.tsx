@@ -78,7 +78,7 @@ const fromRow = (r: BankEditRow): FormValues => ({
 
 const LOCKED: ExpenseType[] = ["bank_zapravka", "bank_kassaga"]
 
-const BankExpenseModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: BankEditRow | null }) => {
+const BankExpenseModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: BankEditRow | null | undefined }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(BANK_EXPENSE_MODAL)

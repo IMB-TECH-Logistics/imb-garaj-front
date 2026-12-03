@@ -37,7 +37,7 @@ export const rhfMin =
     }
 
 // ---------- ombor/transfer-modal ----------
-export type TransferStockRow = { product: number; unit_name?: string }
+export type TransferStockRow = { product: number; unit_name?: string | undefined }
 
 /** Qator miqdori yorlig'i tanlangan mahsulot birligiga bog'liq: unit_name. */
 export function transferResolver(t: TFunction, getStock: () => TransferStockRow[]) {

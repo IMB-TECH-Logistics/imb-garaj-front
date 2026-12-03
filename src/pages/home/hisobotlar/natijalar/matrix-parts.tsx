@@ -7,22 +7,22 @@ export type Line = {
     key: string
     label: string
     get: (r: MonthlyReport) => number
-    kind?: "head" | "total" | "indent"
-    expense?: boolean
-    margin?: boolean
-    hint?: string
-    hide?: (rs: MonthlyReport[]) => boolean
-    children?: Line[]
+    kind?: "head" | "total" | "indent" | undefined
+    expense?: boolean | undefined
+    margin?: boolean | undefined
+    hint?: string | undefined
+    hide?: ((rs: MonthlyReport[]) => boolean) | undefined
+    children?: Line[] | undefined
 }
 
-export const Amt = ({ v, strong, muted }: { v: number; strong?: boolean; muted?: boolean }) => (
+export const Amt = ({ v, strong, muted }: { v: number; strong?: boolean | undefined; muted?: boolean | undefined }) => (
     <span className={cn("tabular-nums whitespace-nowrap", strong && "font-semibold", muted && "text-muted-foreground", v < 0 && "text-destructive")}>
         {v < 0 ? "-" : ""}
         {amountText(Math.abs(v))}
     </span>
 )
 
-export const Delta = ({ cur, prev, expense }: { cur: number; prev: number | undefined; expense?: boolean }) => {
+export const Delta = ({ cur, prev, expense }: { cur: number; prev: number | undefined; expense?: boolean | undefined }) => {
     if (prev === undefined || prev === 0) return null
     const a = expense ? Math.abs(cur) : cur
     const b = expense ? Math.abs(prev) : prev
@@ -44,7 +44,7 @@ export const PERIODS = [
     { v: 0, l: "Hammasi" },
 ]
 
-export type Col = MonthlyReport & { _n?: number; _dist?: Record<string, number> }
+export type Col = MonthlyReport & { _n?: number | undefined; _dist?: Record<string, number> | undefined }
 
 // Sof foyda taqsimoti — hisobot ichidagi «Sof foyda taqsimoti» bilan bir xil (backend saqlagan qiymatlar)
 export const distOf = (r: MonthlyReport): Record<string, number> => {

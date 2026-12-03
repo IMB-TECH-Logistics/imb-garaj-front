@@ -15,7 +15,7 @@ const SPACES = /[\s\u00a0\u202f']/g
  * "1500.5", "1500,5", "0.5" -> `fraction` (kasr noldan farqli).
  * Bitta ajratgich va undan keyin aynan 3 raqam ("1,500", "1.500") — minglik (so'm summasi).
  */
-export function parseWholeAmount(raw: string, opts: { trailingSepIsFraction?: boolean } = {}): WholeAmount {
+export function parseWholeAmount(raw: string, opts: { trailingSepIsFraction?: boolean | undefined } = {}): WholeAmount {
     const s = raw.replace(SPACES, "")
     if (s === "") return { ok: false, reason: "empty" }
     // Qiymati qayta formatlanadigan maydonlar (state = son): yozib turib "1500." dagi nuqta yo'qolib,

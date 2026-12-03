@@ -1,6 +1,6 @@
 import { KassaRequest, KassaTx, KIND_DIR, n } from "./api"
 
-export type KassaRow = KassaTx & { req?: KassaRequest }
+export type KassaRow = KassaTx & { req?: KassaRequest | undefined }
 
 export const requestRow = (r: KassaRequest): KassaRow => ({
     id: -r.id,

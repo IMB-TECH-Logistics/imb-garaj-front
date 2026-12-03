@@ -17,9 +17,9 @@ type Props<IForm extends FieldValues> = {
     name: Path<IForm>
     label: string
     methods: UseFormReturn<IForm>
-    clearable?: boolean
-    maxSizeMB?: number
-    noPaste?: boolean
+    clearable?: boolean | undefined
+    maxSizeMB?: number | undefined
+    noPaste?: boolean | undefined
 }
 
 export default function VehicleImagePicker<IForm extends FieldValues>({

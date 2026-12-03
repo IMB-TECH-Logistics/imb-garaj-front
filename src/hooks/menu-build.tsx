@@ -20,7 +20,7 @@ import type { MenuItem } from "./menu-utils"
 
 type MenuFlags = {
     kassaV2: boolean
-    kassaDriverCash?: boolean
+    kassaDriverCash?: boolean | undefined
     investorsV1: boolean
     kontragentOn: boolean
     bankOn: boolean

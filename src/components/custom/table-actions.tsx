@@ -19,17 +19,17 @@ import {
 } from "../ui/dropdown-menu"
 
 type Props = {
-    menuMode?: boolean
-    onEdit?: () => void
-    onDelete?: () => void
-    onUndo?: () => void
-    onView?: () => void
-    onRedo?: () => void
-    onFinished?: () => void
-    className?: string
-    disabled?: boolean
-    disabledTitle?: string
-    editDisabledTitle?: string
+    menuMode?: boolean | undefined
+    onEdit?: (() => void) | undefined
+    onDelete?: (() => void) | undefined
+    onUndo?: (() => void) | undefined
+    onView?: (() => void) | undefined
+    onRedo?: (() => void) | undefined
+    onFinished?: (() => void) | undefined
+    className?: string | undefined
+    disabled?: boolean | undefined
+    disabledTitle?: string | undefined
+    editDisabledTitle?: string | undefined
 }
 
 export default function TableActions({

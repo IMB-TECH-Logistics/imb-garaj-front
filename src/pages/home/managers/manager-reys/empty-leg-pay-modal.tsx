@@ -18,9 +18,9 @@ import type { TripFuelState } from '@/types/managers'
 export const EMPTY_LEG_PAY_MODAL_KEY = "empty-leg-pay"
 
 export type EmptyLeg = {
-    id?: number
-    kind?: "before_trip" | "between_orders" | "to_garage"
-    alert_id?: number | null
+    id?: number | undefined
+    kind?: "before_trip" | "between_orders" | "to_garage" | undefined
+    alert_id?: number | null | undefined
     before_order: number | null
     after_order: number | null
     first: boolean
@@ -31,19 +31,19 @@ export type EmptyLeg = {
     end: string
     minutes: number
     distance_km: number | null
-    distance_km_manual?: number | null
-    km?: number | null
-    payment_amount?: number | string | null
-    payment_comment?: string | null
-    payment_by_name?: string | null
-    payment_at?: string | null
-    idle_payment_amount?: number | string | null
-    idle_payment_comment?: string | null
-    salary_paid_at?: string | null
-    locked?: boolean
-    fuel_amount?: number | null
-    fuel_state?: TripFuelState | null
-    fuel_type?: "diesel" | "methane" | null
+    distance_km_manual?: number | null | undefined
+    km?: number | null | undefined
+    payment_amount?: number | string | null | undefined
+    payment_comment?: string | null | undefined
+    payment_by_name?: string | null | undefined
+    payment_at?: string | null | undefined
+    idle_payment_amount?: number | string | null | undefined
+    idle_payment_comment?: string | null | undefined
+    salary_paid_at?: string | null | undefined
+    locked?: boolean | undefined
+    fuel_amount?: number | null | undefined
+    fuel_state?: TripFuelState | null | undefined
+    fuel_type?: "diesel" | "methane" | null | undefined
 }
 
 type FormValues = {

@@ -3,16 +3,16 @@ import { ReactNode } from "react"
 
 export interface MenuItem {
     label: string
-    icon?: ReactNode
+    icon?: ReactNode | undefined
     path: string
-    items?: MenuItem[]
-    pending?: boolean
-    allowKey?: string
-    allowKeys?: string[]
-    alwaysShow?: boolean
-    extraPaths?: string[]
-    badge?: number
-    ownerOnly?: boolean
+    items?: MenuItem[] | undefined
+    pending?: boolean | undefined
+    allowKey?: string | undefined
+    allowKeys?: string[] | undefined
+    alwaysShow?: boolean | undefined
+    extraPaths?: string[] | undefined
+    badge?: number | undefined
+    ownerOnly?: boolean | undefined
 }
 
 export const filterMenuItems = (

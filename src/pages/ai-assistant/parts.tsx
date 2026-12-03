@@ -58,7 +58,7 @@ export const Table = ({ table }: { table: TablePart }) => (
 export const fmtSize = (n: number) =>
     n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`
 
-export const FileIcon = ({ kind, className }: { kind: Attachment["kind"]; className?: string }) =>
+export const FileIcon = ({ kind, className }: { kind: Attachment["kind"]; className?: string | undefined }) =>
     kind === "excel" ? <FileSpreadsheet className={cn("text-emerald-600", className)} />
     : kind === "image" ? <ImageIcon className={cn("text-sky-600", className)} />
     : <FileText className={cn("text-rose-600", className)} />
@@ -69,8 +69,8 @@ export const FileCard = ({
     onDownload,
 }: {
     file: Attachment
-    onRemove?: () => void
-    onDownload?: () => void
+    onRemove?: (() => void) | undefined
+    onDownload?: (() => void) | undefined
 }) => (
     <div
         className={cn(

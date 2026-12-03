@@ -44,7 +44,7 @@ export const TaxReport = ({
     part,
 }: {
     report: MonthlyReport
-    overhead?: OverheadItem[]
+    overhead?: OverheadItem[] | undefined
     part: "inputs" | "calc"
 }) => {
     const { t } = useTranslation()

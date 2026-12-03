@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next"
 import { sumMoneyBy } from "@/lib/money-math"
 import { Line, Amt, Delta, PERIODS, Col, distOf, lastMonths, groupCols } from "./matrix-parts"
 
-export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; actions?: ReactNode }) {
+export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; actions?: ReactNode | undefined }) {
     const { t } = useTranslation()
     const { data: list = [], isLoading } = useGet<MonthlyReport[]>(MONTHLY_REPORTS)
     // ko'rinish tanlovlari URL'da — «orqaga» bosilganda tiklanadi

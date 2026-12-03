@@ -27,8 +27,8 @@ export default function Select<T extends object>({
 }: thisProps<T>) {
     return (
         <SelectRoot
-            disabled={disabled}
-            value={value?.toString()}
+            disabled={disabled as boolean}
+            value={value?.toString() as string}
             onValueChange={setValue}
         >
             <SelectTrigger
@@ -77,13 +77,13 @@ interface thisProps<T extends object> {
     setValue: (value: string) => void
     options: T[]
     label: string
-    className?: ClassNameValue
-    classNameItem?: ClassNameValue
-    disabled?: boolean
-    labelKey?: keyof T
-    valueKey?: keyof T
-    renderOption?: (item: T) => ReactNode
-    placeholder?: string
-    id?: string
-    ariaLabel?: string
+    className?: ClassNameValue | undefined
+    classNameItem?: ClassNameValue | undefined
+    disabled?: boolean | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    renderOption?: ((item: T) => ReactNode) | undefined
+    placeholder?: string | undefined
+    id?: string | undefined
+    ariaLabel?: string | undefined
 }

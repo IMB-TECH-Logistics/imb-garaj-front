@@ -25,11 +25,11 @@ export type { KassaCloseState } from "./kassa-close-types"
 
 
 export default function KassaCloseSection({ tripId, onChange, tech, closeDate }: {
-    tripId?: number
+    tripId?: number | undefined
     onChange: (s: KassaCloseState) => void
-    tech?: ReactNode
-    closeDate?: string
-    onCloseDateChange?: (d: string) => void
+    tech?: ReactNode | undefined
+    closeDate?: string | undefined
+    onCloseDateChange?: ((d: string) => void) | undefined
 }) {
     const { t } = useTranslation()
     const previewUrl = `checkout/kassa-v2/trips/${tripId}/close-preview`

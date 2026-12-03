@@ -26,20 +26,20 @@ import { looseSearch, type UrlSearch } from "@/lib/router-search"
 type ParamComboboxProps<T extends object> = {
     options: T[]
     paramName: string
-    label?: string
-    labelKey?: keyof T
-    valueKey?: keyof T
-    isError?: boolean
-    className?: string
-    asloClear?: string[]
-    defaultOpt?: T
-    isSearch?: boolean
-    isLoading?: boolean
-    skeletonCount?: number
-    onSearchChange?: (val: string) => void
-    handleSelectItem?: (option: SearchParams) => void
-    addButtonProps?: ButtonProps
-    renderOption?: (item: T) => ReactNode
+    label?: string | undefined
+    labelKey?: keyof T | undefined
+    valueKey?: keyof T | undefined
+    isError?: boolean | undefined
+    className?: string | undefined
+    asloClear?: string[] | undefined
+    defaultOpt?: T | undefined
+    isSearch?: boolean | undefined
+    isLoading?: boolean | undefined
+    skeletonCount?: number | undefined
+    onSearchChange?: ((val: string) => void) | undefined
+    handleSelectItem?: ((option: SearchParams) => void) | undefined
+    addButtonProps?: ButtonProps | undefined
+    renderOption?: ((item: T) => ReactNode) | undefined
 }
 
 export function ParamCombobox<T extends object>({

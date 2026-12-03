@@ -18,8 +18,8 @@ export type Transaction = {
     driver_name: string | null
     vehicle_plate: string | null
     source: string | null
-    is_unconfirmed?: boolean
-    awaiting_order_completion?: boolean
+    is_unconfirmed?: boolean | undefined
+    awaiting_order_completion?: boolean | undefined
 }
 
 export const useTransactionCols = () => {

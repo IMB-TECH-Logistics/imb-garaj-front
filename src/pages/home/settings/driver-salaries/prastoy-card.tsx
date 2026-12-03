@@ -19,7 +19,7 @@ type FormValues = { amount: string | null; valid_from: string | null }
 
 interface Props {
     amount: string | null
-    validFrom?: string | null
+    validFrom?: string | null | undefined
     canEdit: boolean
 }
 

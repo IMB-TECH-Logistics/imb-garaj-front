@@ -7,22 +7,22 @@ import { isActionsColumn, stickyLeftBody, edgeShadow } from "./datatable-utils"
 interface DataTableBodyProps<TData> {
     table: TanTable<TData>
     columnsCount: number | undefined
-    selecteds_row?: boolean
+    selecteds_row?: boolean | undefined
     numeration: boolean
     stickyActions: boolean
     stickyFirstColumn: boolean
     numLeft: number
     firstColLeft: number
-    isRowLocked?: (data: TData) => boolean
-    onRightClick?: (val: TData) => void
-    rowColor?: (data: TData) => string
-    onRowClick?: (data: TData) => void
+    isRowLocked?: ((data: TData) => boolean) | undefined
+    onRightClick?: ((val: TData) => void) | undefined
+    rowColor?: ((data: TData) => string) | undefined
+    onRowClick?: ((data: TData) => void) | undefined
     search: Record<string, unknown>
     paramName: string
-    totalPages?: number
+    totalPages?: number | undefined
 }
 
-const tenantOf = (original: unknown) => (original as { tenant_schema?: string } | null | undefined)?.tenant_schema
+const tenantOf = (original: unknown) => (original as { tenant_schema?: string | undefined } | null | undefined)?.tenant_schema
 
 export function DataTableBody<TData>({
     table,
@@ -126,7 +126,7 @@ export function DataTableBody<TData>({
                                                                 "group-hover:before:bg-zinc-200/90 dark:group-hover:before:bg-secondary",
                                                             ],
                                                         pinLeft && [stickyLeftBody(index), edgeShadow],
-                                                        (cell.column.columnDef.meta as { className?: string } | undefined)?.className,
+                                                        (cell.column.columnDef.meta as { className?: string | undefined } | undefined)?.className,
                                                     )}
                                                     style={pinLeft ? { left: firstColLeft } : undefined}
                                                 >

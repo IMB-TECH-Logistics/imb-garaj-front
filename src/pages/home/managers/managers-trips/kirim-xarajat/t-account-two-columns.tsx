@@ -21,9 +21,9 @@ export function TAccountTwoColumns({
     incomeRows: FinanceRow[]
     expenseRows: FinanceRow[]
     isDriver: boolean
-    tripId?: number
+    tripId?: number | undefined
     locked: boolean
-    lockedTitle?: string
+    lockedTitle?: string | undefined
     startAdd: (type: "tushum" | "xarajat") => void
     startEdit: (row: FinanceRow) => void
     setAdvRow: (row: FinanceRow) => void

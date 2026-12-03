@@ -22,14 +22,14 @@ export { RequestModal } from "./request-modal"
 
 
 
-const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string }) => (
+const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string | undefined }) => (
     <div className={cn("flex items-center justify-between gap-3 py-1.5 text-sm", className)}>
         <span>{label}</span>
         <span className="tabular-nums whitespace-nowrap">{value}</span>
     </div>
 )
 
-type ExpenseEdit = { raw?: string; id: number; amount: number; category: number | null; comment: string | null; date: string }
+type ExpenseEdit = { raw?: string | undefined; id: number; amount: number; category: number | null; comment: string | null; date: string }
 
 export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
     const { t } = useTranslation()
@@ -77,7 +77,7 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                     expenses: expenses.map((x) => ({ id: x.id, amount: x.amount, category: x.category, comment: x.comment })),
                     ...(closeDate ? { date: closeDate } : {}),
                 }, {
-                    onSuccess: (res?: { new_trip?: number | string; status?: string }) => res?.new_trip ? toast.success(t("trips.finish.closed_new_trip", { id: trip.id, new: res.new_trip })) : toast.success(res?.status === "yopildi" ? t("fin.kv2.close_toast_direct") : t("fin.kv2.close_toast_sent")),
+                    onSuccess: (res?: { new_trip?: number | string | undefined; status?: string | undefined }) => res?.new_trip ? toast.success(t("trips.finish.closed_new_trip", { id: trip.id, new: res.new_trip })) : toast.success(res?.status === "yopildi" ? t("fin.kv2.close_toast_direct") : t("fin.kv2.close_toast_sent")),
                     onError: onErr,
                 })
             }}

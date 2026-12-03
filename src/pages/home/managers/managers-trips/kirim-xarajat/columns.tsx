@@ -9,7 +9,7 @@ import { FinanceRow, formatAmount } from "./types"
 
 // ──── Columns ────
 
-export const useIncomeCols = (opts?: { withCategory?: boolean }) => {
+export const useIncomeCols = (opts?: { withCategory?: boolean | undefined }) => {
     const { t } = useTranslation()
     return useMemo<ColumnDef<FinanceRow>[]>(
         () => [
@@ -79,7 +79,7 @@ export const ReceiptCell = ({ row }: { row: FinanceRow }) => {
     )
 }
 
-export const useExpenseCols = (opts?: { isFuel?: boolean; withCategory?: boolean }) => {
+export const useExpenseCols = (opts?: { isFuel?: boolean | undefined; withCategory?: boolean | undefined }) => {
     const { t } = useTranslation()
     return useMemo<ColumnDef<FinanceRow>[]>(
         () => [

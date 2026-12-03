@@ -14,15 +14,15 @@ import FieldError from "./form-error";
 interface IProps<IForm extends FieldValues> {
     control: Control<IForm>;
     name: Path<IForm>;
-    label?: string;
-    required?: boolean;
-    registerOptions?: RegisterOptions<IForm>;
-    formatOptions?: Intl.NumberFormatOptions;
-    wrapperClassName?: string;
-    decimalSeparator?: string;
-    thousandSeparator?: string;
-    hideError?: boolean;
-    format?: string;
+    label?: string | undefined;
+    required?: boolean | undefined;
+    registerOptions?: RegisterOptions<IForm> | undefined;
+    formatOptions?: Intl.NumberFormatOptions | undefined;
+    wrapperClassName?: string | undefined;
+    decimalSeparator?: string | undefined;
+    thousandSeparator?: string | undefined;
+    hideError?: boolean | undefined;
+    format?: string | undefined;
 }
 
 export function FormFormatNumberInput<IForm extends FieldValues>({

@@ -5,14 +5,14 @@ export type ReplayStatus = {
     status: number
     start: number
     end: number
-    order?: number | null
-    from?: string | null
-    to?: string | null
-    routeKm?: number | null
-    rowKey?: string | null
-    kind?: string | null
-    fuel?: number | null
-    externalId?: string | null
+    order?: number | null | undefined
+    from?: string | null | undefined
+    to?: string | null | undefined
+    routeKm?: number | null | undefined
+    rowKey?: string | null | undefined
+    kind?: string | null | undefined
+    fuel?: number | null | undefined
+    externalId?: string | null | undefined
 }
 
 export const RATE = 900

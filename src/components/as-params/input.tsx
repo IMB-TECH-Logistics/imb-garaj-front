@@ -6,9 +6,9 @@ import { DEBOUNCETIME } from "@/constants/default"
 import { looseSearch } from "@/lib/router-search"
 
 type ParamInputProps = {
-    searchKey?: string
-    pageKey?: string
-    onEnter?: (value: string) => void
+    searchKey?: string | undefined
+    pageKey?: string | undefined
+    onEnter?: ((value: string) => void) | undefined
 } & InputProps
 
 export default function ParamInput({

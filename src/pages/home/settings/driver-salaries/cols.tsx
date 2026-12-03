@@ -20,10 +20,10 @@ export type ViloyatTariff = {
     valid_from: string | null
     history: TariffHistoryItem[]
     upcoming: TariffHistoryItem | null
-    from_is_city?: boolean
-    to_is_city?: boolean
-    orders_count?: number
-    unpriced_count?: number
+    from_is_city?: boolean | undefined
+    to_is_city?: boolean | undefined
+    orders_count?: number | undefined
+    unpriced_count?: number | undefined
 }
 
 export type ViloyatTariffRow = ViloyatTariff & { id: string }
@@ -31,10 +31,10 @@ export type ViloyatTariffRow = ViloyatTariff & { id: string }
 export type ViloyatTariffsResponse = {
     results: ViloyatTariff[]
     viloyats: { id: number; name: string }[]
-    cities?: { id: number; name: string; viloyat: number; viloyat_name: string }[]
-    recent_days?: number
-    prastoy_daily_amount?: string | null
-    prastoy_valid_from?: string | null
+    cities?: { id: number; name: string; viloyat: number; viloyat_name: string }[] | undefined
+    recent_days?: number | undefined
+    prastoy_daily_amount?: string | null | undefined
+    prastoy_valid_from?: string | null | undefined
 }
 
 export const localTodayIso = () => todayIso()

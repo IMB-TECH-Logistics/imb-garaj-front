@@ -14,7 +14,7 @@ export type ReysTripInfoSectionProps = {
     setValue: UseFormSetValue<ReysFormValues>
     watch: UseFormWatch<ReysFormValues>
     isLogisticsOrder: boolean
-    currentTripOrder?: TripOrdersRow
+    currentTripOrder?: TripOrdersRow | undefined
     isReysActivity: boolean
     isCityOnlyActivity: boolean
     isGarajOrTamirActivity: boolean

@@ -16,7 +16,7 @@ type Props = {
     point: ZonePoint | null
     radius: number
     onChange: (point: ZonePoint) => void
-    defaultCenter?: ZonePoint | null
+    defaultCenter?: ZonePoint | null | undefined
 }
 
 const DEFAULT_CENTER = { lat: 41.31115, lng: 69.27969 }

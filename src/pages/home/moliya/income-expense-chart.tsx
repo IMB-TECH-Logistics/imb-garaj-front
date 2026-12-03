@@ -53,9 +53,9 @@ function isMonthRange(from?: string, to?: string) {
 }
 
 type TooltipArgs = {
-    active?: boolean
-    label?: string
-    payload?: { dataKey: string; name: string; value: number; color?: string; stroke?: string; payload?: { year?: number } }[]
+    active?: boolean | undefined
+    label?: string | undefined
+    payload?: { dataKey: string; name: string; value: number; color?: string | undefined; stroke?: string | undefined; payload?: { year?: number | undefined } | undefined }[] | undefined
 }
 
 function CustomTooltip({ active, payload, label }: TooltipArgs) {

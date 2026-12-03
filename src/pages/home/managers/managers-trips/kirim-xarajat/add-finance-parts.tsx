@@ -33,22 +33,22 @@ export const financeFormValues = (editItem?: FinanceRow): FinanceFormValues => (
     receipt: null,
     order: editItem?.order ?? "",
     petrol_station: editItem?.petrol_station ?? "",
-    from_region: (editItem as (FinanceRow & { from_region?: number | null }) | undefined)?.from_region ?? "",
-    to_region: (editItem as (FinanceRow & { to_region?: number | null }) | undefined)?.to_region ?? "",
+    from_region: (editItem as (FinanceRow & { from_region?: number | null | undefined }) | undefined)?.from_region ?? "",
+    to_region: (editItem as (FinanceRow & { to_region?: number | null | undefined }) | undefined)?.to_region ?? "",
     deduct_from_balance: true,
     date: dayOf(editItem?.created),
 })
 
 export function buildFinanceFormData(p: {
     data: FinanceFormValues
-    tripId?: number
+    tripId?: number | undefined
     selectedCategoryId: number | null
     action: 1 | -1
     isEdit: boolean
     withStation: boolean
     showOrderSelect: boolean
-    advanceId?: number
-    editItem?: FinanceRow
+    advanceId?: number | undefined
+    editItem?: FinanceRow | undefined
 }) {
     const { data, tripId, selectedCategoryId, action, isEdit, withStation, showOrderSelect, advanceId, editItem } = p
     const fd = new FormData()
@@ -72,7 +72,7 @@ export function buildFinanceFormData(p: {
 
 export function SalaryRouteBox({ regionOptions, salaryLookup, fromRegion, toRegion, deductFromBalance, setValue, control }: {
     regionOptions: { id: number; name: string }[]
-    salaryLookup: ListResponse<{ current_amount?: { amount?: number | string } }> | undefined
+    salaryLookup: ListResponse<{ current_amount?: { amount?: number | string | undefined } | undefined }> | undefined
     fromRegion: NumLike
     toRegion: NumLike
     deductFromBalance: boolean

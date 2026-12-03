@@ -65,7 +65,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
     onPay: (r: KassaRequest) => void
     onReject: (r: KassaRequest) => void
     onReverse: (r: KassaTx) => void
-    actions?: ReactNode
+    actions?: ReactNode | undefined
 }) => {
     const { t } = useTranslation()
     const { cashier } = useKassaRoles()

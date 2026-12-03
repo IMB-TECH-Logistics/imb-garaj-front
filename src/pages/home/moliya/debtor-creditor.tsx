@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next"
 import { formatIntUz } from "@/lib/number-format"
 import { type UrlSearch } from "@/lib/router-search"
 
-type Entry = { name: string; amount: number; days: number; note?: string }
+type Entry = { name: string; amount: number; days: number; note?: string | undefined }
 
 type PartnerItem = { id: number; name: string; amount: string | number; days: number; note: string }
 type PartnerResponse = { results: PartnerItem[]; total: string | number }

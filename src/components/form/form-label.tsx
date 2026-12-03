@@ -4,9 +4,9 @@ import { ReactNode } from "react"
 interface IProps {
     children: ReactNode
     required: boolean
-    htmlFor?: string
+    htmlFor?: string | undefined
     isError: boolean
-    className?:string
+    className?:string | undefined
 }
 
 export default function FieldLabel({

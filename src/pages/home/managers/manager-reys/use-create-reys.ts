@@ -33,7 +33,7 @@ export const useReysLookups = (id: string | undefined) => {
         `${MANAGERS_TRIPS}/${id}`,
         { enabled: !!id && id !== "all" },
     )
-    const { data: driversData } = useGet<ListResponse<{ id: number; first_name: string; last_name?: string }>>(
+    const { data: driversData } = useGet<ListResponse<{ id: number; first_name: string; last_name?: string | undefined }>>(
         SETTINGS_DRIVERS,
         { params: { page_size: 10000 } },
     )

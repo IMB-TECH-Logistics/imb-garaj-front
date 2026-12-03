@@ -16,7 +16,7 @@ export const INVESTOR_CREATE = "investor-create"
 
 export const pct = (v: number) => `${v.toFixed(1).replace(".", ",").replace(/,0$/, "")}%`
 
-export const StatCard = ({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "warn" }) => (
+export const StatCard = ({ label, value, sub, tone }: { label: string; value: string; sub?: string | undefined; tone?: "warn" | undefined }) => (
     <Card>
         <CardContent className="p-4 flex flex-col gap-1">
             <span className="text-sm text-muted-foreground">{label}</span>

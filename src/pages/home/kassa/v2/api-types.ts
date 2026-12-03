@@ -38,32 +38,32 @@ export type Overview = {
     summary: {
         opening: number | null
         closing: number
-        drivers_opening?: number
-        drivers_closing?: number
-        income: { total: number; external: number; trip_cash: number; reversals: number; loans?: number; vst_trips?: number }
-        expense: { total: number; cash: number; fuel?: number; other?: number; salary_cash?: number; by_category?: ExpenseByCategory[]; oylik?: number; garaj: number; reversals: number }
-        other_expense?: { total: number; garaj: number; chiqim: number; ombor?: number; ofis?: number; kontragent?: number; ofis_by_category?: { id: number; name: string; amount: number }[] }
-        income_by_type?: { vst: number; investor: number; other: number } | null
-        income_by_kontragent?: { id: number; name: string; amount: number }[] | null
+        drivers_opening?: number | undefined
+        drivers_closing?: number | undefined
+        income: { total: number; external: number; trip_cash: number; reversals: number; loans?: number | undefined; vst_trips?: number | undefined }
+        expense: { total: number; cash: number; fuel?: number | undefined; other?: number | undefined; salary_cash?: number | undefined; by_category?: ExpenseByCategory[] | undefined; oylik?: number | undefined; garaj: number; reversals: number }
+        other_expense?: { total: number; garaj: number; chiqim: number; ombor?: number | undefined; ofis?: number | undefined; kontragent?: number | undefined; ofis_by_category?: { id: number; name: string; amount: number }[] | undefined } | undefined
+        income_by_type?: { vst: number; investor: number; other: number } | null | undefined
+        income_by_kontragent?: { id: number; name: string; amount: number }[] | null | undefined
         drivers: { net: number; given: number; trip_cash: number; cash: number; returned: number }
     }
     balance: number
     start_balance: number | null
     started_at: string | null
     income: { total: number; external: number; trips: number; drivers: number; reversals: number }
-    outcome: { total: number; avans: number; farq: number; oylik?: number; garaj: number; reversals: number }
+    outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; garaj: number; reversals: number }
     drivers: {
         id: number
         name: string
         plate: string | null
         balance: number
-        held?: number
-        unconfirmed_expense?: number
-        unconfirmed_salary?: number
-        unconfirmed_total?: number
-        unconfirmed_left?: number
-        dismissed?: boolean
-        dismissed_at?: string | null
+        held?: number | undefined
+        unconfirmed_expense?: number | undefined
+        unconfirmed_salary?: number | undefined
+        unconfirmed_total?: number | undefined
+        unconfirmed_left?: number | undefined
+        dismissed?: boolean | undefined
+        dismissed_at?: string | null | undefined
     }[]
     drivers_total: number
     pending_requests: number
@@ -77,26 +77,26 @@ export type KassaTx = {
     kind_label: string
     expense_type: string | null
     party: string | null
-    source?: string | null
+    source?: string | null | undefined
     driver: number | null
     trip: number | null
     comment: string | null
     executor_name: string | null
     created: string
     // server hisoblagan shu yozuvdan keyingi kassa qoldig'i (yaratish/tahrir javobida null)
-    balance?: string | null
+    balance?: string | null | undefined
     edited_at: string | null
     reversed: { at: string; reason: string; by: string | null } | null
     reversal_of: number | null
-    close?: (CloseBreakdown & { id: number; request: number }) | null
-    can_reverse?: boolean
-    can_edit?: boolean
-    vehicles?: { id: number; plate: string | null }[]
-    plate?: string | null
-    category?: number | null
-    category_name?: string | null
-    income_type?: "vst" | "investor" | "other" | null
-    kontragent?: number | null
+    close?: (CloseBreakdown & { id: number; request: number }) | null | undefined
+    can_reverse?: boolean | undefined
+    can_edit?: boolean | undefined
+    vehicles?: { id: number; plate: string | null }[] | undefined
+    plate?: string | null | undefined
+    category?: number | null | undefined
+    category_name?: string | null | undefined
+    income_type?: "vst" | "investor" | "other" | null | undefined
+    kontragent?: number | null | undefined
 }
 
 export type KassaRequest = {
@@ -112,7 +112,7 @@ export type KassaRequest = {
     trip: number | null
     vehicle: number | null
     vehicle_number: string | null
-    plate?: string | null
+    plate?: string | null | undefined
     expense_type: ExpenseType | null
     expense_type_label: string | null
     warehouse: string | null
@@ -123,12 +123,12 @@ export type KassaRequest = {
     paid_by_name: string | null
     paid_at: string | null
     created: string
-    close?: CloseBreakdown | null
-    trip_end?: string | null
-    can_manage?: boolean
-    reverse_tx?: number | null
-    can_unreject?: boolean
-    advance_source?: { id: string; name: string | null } | null
+    close?: CloseBreakdown | null | undefined
+    trip_end?: string | null | undefined
+    can_manage?: boolean | undefined
+    reverse_tx?: number | null | undefined
+    can_unreject?: boolean | undefined
+    advance_source?: { id: string; name: string | null } | null | undefined
 }
 
 export type KassaTrip = {
@@ -143,10 +143,10 @@ export type KassaTrip = {
     given: number
     avans_request: KassaRequest | null
     close_request: KassaRequest | null
-    close_amount?: number | string | null
-    salary_paid?: number | string
-    carried?: number | string
-    left_after_close?: number | string | null
+    close_amount?: number | string | null | undefined
+    salary_paid?: number | string | undefined
+    carried?: number | string | undefined
+    left_after_close?: number | string | null | undefined
 }
 
 // `kassa-v2/trips/summary/` — aylanmalar jadvali uchun yengil ma'lumot (to'liq ro'yxatsiz)
@@ -155,7 +155,7 @@ export type TripSummary = {
     by_status: Partial<Record<TripStatus, number>>
     plates: string[]
     request_ids: number[]
-    open?: { id: number; driver: number | null; driver_name: string | null; plate: string | null; status: TripStatus }[]
+    open?: { id: number; driver: number | null; driver_name: string | null; plate: string | null; status: TripStatus }[] | undefined
 }
 
 export type CloseBreakdown = {
@@ -191,10 +191,10 @@ export type LedgerRow = {
     trip: number | null
     comment: string | null
     date: string
-    reversed?: boolean
+    reversed?: boolean | undefined
 }
 
-export type Paged<T> = { results: T[]; total_pages?: number; count?: number; pending_ids?: number[]; pending_count?: number; totals?: { income: string | number; outcome: string | number; net: string | number } }
+export type Paged<T> = { results: T[]; total_pages?: number | undefined; count?: number | undefined; pending_ids?: number[] | undefined; pending_count?: number | undefined; totals?: { income: string | number; outcome: string | number; net: string | number } | undefined }
 export type ExpenseByCategory = { id: number | null; name: string | null; code: string | null; amount: number | string }
 
-export type DriverExpense = { id: number | string; date: string; amount: number | string; category: string | null; driver: string | null; plate: string | null; trip: number | null; comment: string | null; loading?: string | null; unloading?: string | null; order_date?: string | null }
+export type DriverExpense = { id: number | string; date: string; amount: number | string; category: string | null; driver: string | null; plate: string | null; trip: number | null; comment: string | null; loading?: string | null | undefined; unloading?: string | null | undefined; order_date?: string | null | undefined }

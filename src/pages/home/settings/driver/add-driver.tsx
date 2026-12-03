@@ -25,10 +25,10 @@ export const DriverForm = ({
     page = false,
     onCancel,
 }: {
-    currentDriver?: DriversType | null
+    currentDriver?: DriversType | null | undefined
     onDone: (saved: DriversType) => void
-    page?: boolean
-    onCancel?: () => void
+    page?: boolean | undefined
+    onCancel?: (() => void) | undefined
 }) => {
     const { t } = useTranslation()
     const sectionCls = page ? "md:col-span-2 px-4 py-6 border rounded-2xl bg-card shadow-sm" : "md:col-span-2 rounded-lg border bg-muted/20 p-4"

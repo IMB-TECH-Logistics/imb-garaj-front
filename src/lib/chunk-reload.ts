@@ -10,7 +10,7 @@ export const reloadOnce = () => {
 }
 
 export const isChunkError = (error: unknown) => {
-    const msg = String((error as { message?: string })?.message ?? error ?? "")
+    const msg = String((error as { message?: string | undefined })?.message ?? error ?? "")
     return (
         /Failed to fetch dynamically imported module/i.test(msg) ||
         /Importing a module script failed/i.test(msg) ||

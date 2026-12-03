@@ -10,9 +10,9 @@ import type { TripTracking } from "./types"
 
 type Props = {
     items: TripTracking[]
-    loading?: boolean
-    activeId?: number | null
-    onSelect?: (trip: TripTracking) => void
+    loading?: boolean | undefined
+    activeId?: number | null | undefined
+    onSelect?: ((trip: TripTracking) => void) | undefined
 }
 
 export default function TripList({

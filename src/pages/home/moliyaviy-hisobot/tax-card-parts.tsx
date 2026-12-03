@@ -12,7 +12,7 @@ import { toast } from "sonner"
 import { OverheadItem } from "./api"
 import { Money } from "./index"
 
-export const InfoTip = ({ text }: { text?: ReactNode }) =>
+export const InfoTip = ({ text }: { text?: ReactNode | undefined }) =>
     text ?
         <TooltipProvider delayDuration={100}>
             <Tooltip>
@@ -43,12 +43,12 @@ export const Row = ({
 }: {
     label: ReactNode
     value: string | number | undefined
-    strong?: boolean
-    tone?: "total" | "head"
-    sub?: boolean
-    hint?: ReactNode
-    open?: boolean
-    onClick?: () => void
+    strong?: boolean | undefined
+    tone?: "total" | "head" | undefined
+    sub?: boolean | undefined
+    hint?: ReactNode | undefined
+    open?: boolean | undefined
+    onClick?: (() => void) | undefined
 }) => {
     const Tag = onClick ? "button" : "div"
     return (
@@ -118,10 +118,10 @@ export const Section = ({
     right,
     children,
 }: {
-    n?: number
+    n?: number | undefined
     title: ReactNode
-    note?: ReactNode
-    right?: ReactNode
+    note?: ReactNode | undefined
+    right?: ReactNode | undefined
     children: ReactNode
 }) => (
     <Card>

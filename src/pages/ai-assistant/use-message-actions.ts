@@ -4,7 +4,7 @@ import { errText } from "./ai-utils"
 import type { ActionProposal, Conversation, FeatureRequest, MessagePart } from "./types"
 
 /** Part as patched by callers: they read proposal/feature without narrowing on `type`. */
-type LoosePart = MessagePart & { proposal?: ActionProposal; feature?: FeatureRequest }
+type LoosePart = MessagePart & { proposal?: ActionProposal | undefined; feature?: FeatureRequest | undefined }
 
 export function useMessageActions(
     active: Conversation | null,
@@ -35,7 +35,7 @@ export function useMessageActions(
             if (res.status === "failed") toast.error(res.error || "Bajarilmadi — ruxsat yo'q yoki xato")
         } catch (e) {
             // 409 — taklif hozir boshqa so'rov bilan bajarilmoqda yoki allaqachon bajarilgan
-            if ((e as { response?: { status?: number } } | null)?.response?.status === 409) {
+            if ((e as { response?: { status?: number | undefined } | undefined } | null)?.response?.status === 409) {
                 toast.error("Taklif hozir bajarilmoqda yoki allaqachon bajarilgan")
             } else {
                 toast.error(errText(e))

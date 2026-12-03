@@ -65,7 +65,7 @@ const fromRow = (r: BankEditRow): FormValues => ({
     comment: r.comment || "",
 })
 
-const BankIncomeModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: BankEditRow | null }) => {
+const BankIncomeModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: BankEditRow | null | undefined }) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(BANK_INCOME_MODAL)

@@ -37,13 +37,13 @@ export function AddFinanceForm({
     defaultPaymentMethod,
     advanceId,
 }: {
-    advanceId?: number
-    defaultPaymentMethod?: number
-    modalKey?: string
+    advanceId?: number | undefined
+    defaultPaymentMethod?: number | undefined
+    modalKey?: string | undefined
     type: "tushum" | "xarajat"
     categoryName: string
     isFuel: boolean
-    tripId?: number
+    tripId?: number | undefined
     selectedCategoryId: number | null
     selectedCategoryCode: string | null
     action: 1 | -1
@@ -76,17 +76,17 @@ export function AddFinanceForm({
         ),
     })
     const { handleSubmit, control, reset, watch, setValue } = form
-    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string; method?: number }>>(SETTINTS_PAYMENT_TYPE, {
+    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string; method?: number | undefined }>>(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 1000000 },
     })
     useEffect(() => {
         if (isEdit || !defaultPaymentMethod) return
-        const list = (paymentTypes?.results ?? paymentTypes ?? []) as unknown as { id: number; method?: number }[]
+        const list = (paymentTypes?.results ?? paymentTypes ?? []) as unknown as { id: number; method?: number | undefined }[]
         const match = Array.isArray(list) ? list.find((x) => x.method === defaultPaymentMethod) : undefined
         if (match) setValue("payment_type", match.id)
     }, [paymentTypes, defaultPaymentMethod, isEdit, setValue])
 
-    const { data: ordersData } = useGet<ListResponse<{ id: number; loading: number; unloading: number; loading_name: string; unloading_name: string; date?: string }>>(
+    const { data: ordersData } = useGet<ListResponse<{ id: number; loading: number; unloading: number; loading_name: string; unloading_name: string; date?: string | undefined }>>(
         MANAGERS_ORDERS,
         { params: { trip: tripId, page_size: 10000 }, enabled: showOrderSelect && !!tripId },
     )
@@ -113,7 +113,7 @@ export function AddFinanceForm({
         }
     }, [isSalaryExpense, isEdit, selectedOrderId, ordersData, setValue])
 
-    const { data: salaryLookup } = useGet<ListResponse<{ current_amount?: { amount?: number | string } }>>(
+    const { data: salaryLookup } = useGet<ListResponse<{ current_amount?: { amount?: number | string | undefined } | undefined }>>(
         DRIVER_SALARIES,
         {
             params: {

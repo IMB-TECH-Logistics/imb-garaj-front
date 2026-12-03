@@ -17,7 +17,7 @@ export const LedgerTable = ({ head, driver }: { head: ReactNode; driver: number 
     const navigate = useNavigate()
     const paging = usePaging()
     // 02-PERF-61 / 08-PERF-52: daftar sahifalab olinadi; `balance` butun daftar bo'yicha keladi
-    const { data, isLoading } = useGet<{ balance: number; rows: LedgerRow[]; count?: number; total_pages?: number }>(`${KV2_DRIVERS}/${driver}/ledger`, {
+    const { data, isLoading } = useGet<{ balance: number; rows: LedgerRow[]; count?: number | undefined; total_pages?: number | undefined }>(`${KV2_DRIVERS}/${driver}/ledger`, {
         params: { page: paging.page ?? 1, page_size: paging.page_size },
         options: { placeholderData: keepPreviousData },
     })

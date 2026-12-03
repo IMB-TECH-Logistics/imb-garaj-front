@@ -8,9 +8,9 @@ import { FormInput } from "./input"
 interface PasswordFieldProps<IForm extends FieldValues> {
     methods: UseFormReturn<IForm>
     name: Path<IForm>
-    label?: string
-    required?: boolean
-    placeholder?: string
+    label?: string | undefined
+    required?: boolean | undefined
+    placeholder?: string | undefined
 }
 
 export function PasswordField<IForm extends FieldValues>({

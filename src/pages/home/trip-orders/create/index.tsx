@@ -73,7 +73,7 @@ const AddTripOrders = () => {
                         amount: null,
                     },
                 ],
-        },
+        } as never,
     })
 
     const { handleSubmit, control, reset } = form

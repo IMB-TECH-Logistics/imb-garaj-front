@@ -19,13 +19,13 @@ import FieldError from "./form-error"
 interface IProps<IForm extends FieldValues> {
     control: Control<IForm>
     name: Path<IForm>
-    label?: string
-    required?: boolean
-    registerOptions?: RegisterOptions<IForm>
-    formatOptions?: Intl.NumberFormatOptions
-    wrapperClassName?: string
-    decimalSeparator?: string
-    hideError?: boolean
+    label?: string | undefined
+    required?: boolean | undefined
+    registerOptions?: RegisterOptions<IForm> | undefined
+    formatOptions?: Intl.NumberFormatOptions | undefined
+    wrapperClassName?: string | undefined
+    decimalSeparator?: string | undefined
+    hideError?: boolean | undefined
 }
 
 export function FormNumberInput<IForm extends FieldValues>({
@@ -127,14 +127,14 @@ export function FormNumberInput<IForm extends FieldValues>({
                         (wholeError || showFrac) && "border-red-600 focus:border-border !ring-red-600",
                     )}
                     thousandSeparator={thousandSeparator}
-                    decimalSeparator={decimalSeparator}
+                    decimalSeparator={decimalSeparator as string}
                     allowedDecimalSeparators={whole ? ["."] : [".", ","]}
                     getInputRef={(el: HTMLInputElement | null) => {
                         inputEl.current = el
                         ref(el)
                     }}
                     {...props}
-                    {...field}
+                    {...(field as NumericFormatProps)}
                     {...(frac ? {
                         decimalScale: relaxedScale(scale),
                         onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
@@ -185,7 +185,7 @@ export function FormNumberInput<IForm extends FieldValues>({
                             props.onBlur?.(e)
                         },
                     } : {})}
-                    {...(whole ? {
+                    {...((whole ? {
                         decimalScale: undefined,
                         isAllowed: (v: { value: string; floatValue: number | undefined; formattedValue: string }) => {
                             if (hasFraction(v.value)) {
@@ -247,7 +247,7 @@ export function FormNumberInput<IForm extends FieldValues>({
                             field.onBlur()
                             props.onBlur?.(e)
                         },
-                    } : {})}
+                    } : {}) as NumericFormatProps)}
                     onValueChange={(val) => {
                         if (whole) {
                             if (val.value === "") comma.current = COMMA_FRESH

@@ -17,14 +17,14 @@ export const STALE_THRESHOLD_SECONDS = 5 * 60
 
 type DimensionRowProps = {
     primary: ReactNode
-    secondary?: ReactNode
-    metaRight?: ReactNode
+    secondary?: ReactNode | undefined
+    metaRight?: ReactNode | undefined
     secondsSince: number | null
-    active?: boolean
-    onClick?: () => void
-    index?: number
-    badge?: ReactNode
-    action?: ReactNode
+    active?: boolean | undefined
+    onClick?: (() => void) | undefined
+    index?: number | undefined
+    badge?: ReactNode | undefined
+    action?: ReactNode | undefined
 }
 
 export function DimensionRow({
@@ -101,7 +101,7 @@ export function DimensionRow({
     )
 }
 
-export function DimensionListSkeleton({ rows = 5 }: { rows?: number }) {
+export function DimensionListSkeleton({ rows = 5 }: { rows?: number | undefined }) {
     return (
         <div className="flex flex-col gap-2">
             {Array.from({ length: rows }).map((_, i) => (
@@ -116,7 +116,7 @@ export function DimensionEmpty({
     hint,
 }: {
     title: string
-    hint?: string
+    hint?: string | undefined
 }) {
     return (
         <div className="flex h-full flex-col items-center justify-center gap-2 py-10 text-center">

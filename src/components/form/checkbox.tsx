@@ -56,11 +56,11 @@ export function FormCheckbox<TForm extends FieldValues>({
 
 interface thisProps<TForm extends FieldValues> {
     name: Path<TForm>
-    label?: string | ReactNode
-    disabled?: boolean
+    label?: string | ReactNode | undefined
+    disabled?: boolean | undefined
     control: Control<TForm>
-    required?: boolean
-    hideError?: boolean
-    wrapperClass?: ClassNameValue
-    className?: ClassNameValue
+    required?: boolean | undefined
+    hideError?: boolean | undefined
+    wrapperClass?: ClassNameValue | undefined
+    className?: ClassNameValue | undefined
 }
