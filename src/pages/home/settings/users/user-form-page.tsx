@@ -1,7 +1,4 @@
 import type { ListResponse } from "@/types/others"
-import { PasswordField } from "@/components/form/password-field"
-import { FormCombobox } from "@/components/form/combobox"
-import FormInput from "@/components/form/input"
 import { Button } from "@/components/ui/button"
 import { SETTINGS_ROLES, SETTINGS_USERS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
@@ -14,15 +11,14 @@ import { ArrowLeft } from "lucide-react"
 import { useQueryClient } from "@tanstack/react-query"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { userSchema } from "@/lib/form-schemas/settings-simple"
-import { Controller, FormProvider, useForm, useWatch } from "react-hook-form"
+import { FormProvider, useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner"
-import { Switch } from "@/components/ui/switch"
-import PermissionField from "./permission-field"
 import { useTranslation } from "react-i18next"
 import { validateUsername } from "@/lib/reserved-username"
 import type { RolesType } from '@/types/settings/roles'
 import type { UserType } from '@/types/settings'
 import type { ApiError } from "@/lib/api-error"
+import { UserLoginSection, UserPersonalSection, UserRoleSection } from "./user-form-sections"
 
 const UserFormPage = () => {
     const { t } = useTranslation()
@@ -132,92 +128,9 @@ const UserFormPage = () => {
                     onSubmit={handleSubmit(onSubmit)}
                     className="grid grid-cols-1 md:grid-cols-2 gap-4"
                 >
-                    <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("settings.users.personal_info")}</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <FormInput
-                                required
-                                name="first_name"
-                                maxLength={50}
-                                label={t("form.first_name")}
-                                methods={form}
-                                placeholder={`${t("form.example")}: Ali`}
-                            />
-
-                            <FormInput
-                                required
-                                name="last_name"
-                                maxLength={50}
-                                label={t("form.last_name")}
-                                methods={form}
-                                placeholder={`${t("form.example")}: Aliyev`}
-                            />
-                        </div>
-                    </section>
-
-                    <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("settings.common.login_and_password")}</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                            <FormInput
-                                required
-                                name="username"
-                                registerOptions={{ validate: validateUsername }}
-                                label={t("auth.username")}
-                                methods={form}
-                                placeholder={`${t("form.example")}: ali1`}
-                            />
-
-                            <PasswordField
-                                required={!id}
-                                name="password"
-                                label={t("auth.password")}
-                                methods={form}
-                                placeholder={
-                                    id
-                                        ? t("form.enter_to_change")
-                                        : `${t("form.example")}: SecurePass123!`
-                                }
-                            />
-                        </div>
-                    </section>
-
-                    <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                        <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("settings.users.role_and_permissions")}</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <FormCombobox
-                                options={userRole?.results ?? []}
-                                required
-                                name="role"
-                                control={form.control}
-                                labelKey="name"
-                                valueKey="id"
-                                label={t("form.user_role")}
-                            />
-
-                            {!isDriver && (
-                                <label className="flex items-center justify-between gap-3 self-end rounded-lg border px-3 h-10">
-                                    <span className="text-sm font-medium">{t("settings.users.inherit_role")}</span>
-                                    <Controller
-                                        name="inherits_role"
-                                        control={form.control}
-                                        render={({ field }) => (
-                                            <Switch
-                                                aria-label={t("settings.users.inherit_role")}
-                                                checked={field.value ?? true}
-                                                onCheckedChange={(checked) => field.onChange(checked)}
-                                            />
-                                        )}
-                                    />
-                                </label>
-                            )}
-
-                            {!isDriver && (
-                                <div className="md:col-span-2">
-                                    <PermissionField inherited={inheritedActions} />
-                                </div>
-                            )}
-                        </div>
-                    </section>
+                    <UserPersonalSection form={form} />
+                    <UserLoginSection form={form} isEdit={!!id} />
+                    <UserRoleSection form={form} roles={userRole} isDriver={isDriver} inheritedActions={inheritedActions} />
 
                     <div className="md:col-span-2 flex justify-end pt-4">
                         <Button
