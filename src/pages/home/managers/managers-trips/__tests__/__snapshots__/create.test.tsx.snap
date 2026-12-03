@@ -1,0 +1,110 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > SUBMIT tahrir: haydovchi o'zgarmasa PATCH; o'zgarsa so'raladi, fix/handover 1`] = `
+[
+  [
+    "start",
+    "2026-11-01",
+  ],
+  [
+    "driver",
+    "1",
+  ],
+  [
+    "vehicle",
+    "3",
+  ],
+  [
+    "start_mileage",
+    "500",
+  ],
+  [
+    "start_fuel",
+    "10",
+  ],
+  [
+    "end_mileage",
+    "800",
+  ],
+]
+`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > SUBMIT tahrir: haydovchi o'zgarmasa PATCH; o'zgarsa so'raladi, fix/handover 2`] = `
+{
+  "isEdit": true,
+  "showStart": true,
+  "startMileageLabel": "table.start_mileage",
+}
+`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > SUBMIT tahrir: haydovchi o'zgarmasa PATCH; o'zgarsa so'raladi, fix/handover 3`] = `
+[
+  [
+    "start",
+    "2026-11-01",
+  ],
+  [
+    "driver",
+    "2",
+  ],
+  [
+    "vehicle",
+    "3",
+  ],
+  [
+    "start_mileage",
+    "500",
+  ],
+  [
+    "start_fuel",
+    "10",
+  ],
+  [
+    "end_mileage",
+    "800",
+  ],
+  [
+    "driver_change",
+    "fix",
+  ],
+]
+`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > SUBMIT yaratish: POST manager/trips FormData; resolver opts 1`] = `
+[
+  [
+    "start",
+    "2026-12-01",
+  ],
+  [
+    "driver",
+    "undefined",
+  ],
+  [
+    "vehicle",
+    "3",
+  ],
+  [
+    "start_mileage",
+    "1000",
+  ],
+  [
+    "start_fuel",
+    "50.5",
+  ],
+]
+`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > SUBMIT yaratish: POST manager/trips FormData; resolver opts 2`] = `
+{
+  "isEdit": false,
+  "showStart": true,
+  "startMileageLabel": "table.start_mileage",
+}
+`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > snapshot: tahrir 1`] = `"<div class="max-h-[80vh] overflow-y-auto pr-2 pl-2 no-scrollbar-x"><form class="space-y-3"><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><div class="grid grid-cols-1 gap-4"><i data-val="1" data-combo="driver|[{&quot;id&quot;:1,&quot;first_name&quot;:&quot;Ali&quot;,&quot;last_name&quot;:&quot;Valiyev&quot;,&quot;full_name&quot;:&quot;Ali Valiyev&quot;},{&quot;id&quot;:2,&quot;first_name&quot;:&quot;Sher&quot;,&quot;full_name&quot;:&quot;Sher&quot;}]|full_name|id|form.driver|true"></i></div></section><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><div class="grid grid-cols-1 gap-4"><i data-date="start|form.start_date|true|true"></i><i data-num="start_mileage|table.start_mileage|true|undefined|false|undefined|undefined|"></i><i data-mi="start_mileage_image|undefined|500"></i><i data-num="start_fuel|trips.create_trip.fuel_liters|undefined|2|false|undefined|undefined|true,true,false"></i></div></section><i data-end="1793473200000|undefined|800"></i><div class="flex justify-end"><button data-loading="false">actions.save</button></div></form><i data-dlg="false|false"></i></div>"`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > snapshot: yangi reys (start-data bilan to'lgan) 1`] = `"<div class="max-h-[80vh] overflow-y-auto pr-2 pl-2 no-scrollbar-x"><form class="space-y-3"><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><h3 class="mb-3 text-sm font-semibold text-muted-foreground">trips.create_trip.driver_and_advance</h3><div class="grid grid-cols-1 gap-4"><i data-val="undefined" data-combo="driver|[{&quot;id&quot;:1,&quot;first_name&quot;:&quot;Ali&quot;,&quot;last_name&quot;:&quot;Valiyev&quot;,&quot;full_name&quot;:&quot;Ali Valiyev&quot;},{&quot;id&quot;:2,&quot;first_name&quot;:&quot;Sher&quot;,&quot;full_name&quot;:&quot;Sher&quot;}]|full_name|id|form.driver|true"></i><i data-num="advance|form.advance|undefined|2|false| |trips.create_trip.example_advance|"></i></div></section><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><h3 class="mb-3 text-sm font-semibold text-muted-foreground">trips.create_trip.start_section</h3><div class="grid grid-cols-1 gap-4"><i data-date="start|form.start_date|true|true"></i><i data-num="start_mileage|table.start_mileage|true|undefined|false|undefined|undefined|"></i><i data-mi="start_mileage_image|http://img/1.png|1000"></i><i data-num="start_fuel|trips.create_trip.fuel_liters|undefined|2|false|undefined|undefined|true,true,false"></i></div></section><div class="flex justify-end"><button data-loading="false">actions.save</button></div></form><i data-dlg="false|false"></i></div>"`;
+
+exports[`CreateManagerTrips (CLEAN-44 H21) > snapshot: yangi reys, start-data yo'q 1`] = `"<div class="max-h-[80vh] overflow-y-auto pr-2 pl-2 no-scrollbar-x"><form class="space-y-3"><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><h3 class="mb-3 text-sm font-semibold text-muted-foreground">trips.create_trip.driver_and_advance</h3><div class="grid grid-cols-1 gap-4"><i data-val="undefined" data-combo="driver|[{&quot;id&quot;:1,&quot;first_name&quot;:&quot;Ali&quot;,&quot;last_name&quot;:&quot;Valiyev&quot;,&quot;full_name&quot;:&quot;Ali Valiyev&quot;},{&quot;id&quot;:2,&quot;first_name&quot;:&quot;Sher&quot;,&quot;full_name&quot;:&quot;Sher&quot;}]|full_name|id|form.driver|true"></i><i data-num="advance|form.advance|undefined|2|false| |trips.create_trip.example_advance|"></i></div></section><section class="md:col-span-2 rounded-lg border bg-muted/20 p-4"><h3 class="mb-3 text-sm font-semibold text-muted-foreground">trips.create_trip.start_section</h3><div class="grid grid-cols-1 gap-4"><i data-date="start|form.start_date|true|true"></i><i data-num="start_mileage|table.start_mileage|true|undefined|false|undefined|undefined|"></i><i data-mi="start_mileage_image|undefined|undefined"></i><i data-num="start_fuel|trips.create_trip.fuel_liters|undefined|2|false|undefined|undefined|true,true,false"></i></div></section><div class="flex justify-end"><button data-loading="false">actions.save</button></div></form><i data-dlg="false|false"></i></div>"`;
