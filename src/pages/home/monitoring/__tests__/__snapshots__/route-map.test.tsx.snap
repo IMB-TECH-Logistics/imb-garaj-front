@@ -1,0 +1,426 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MapLibreRouteMap render snapshots > cluster zoom and single marker click 1`] = `
+[
+  "map:create",
+  "map.fitBounds:[[[69.2,41.3],[69.9,41.9]],{"padding":96,"duration":700,"maxZoom":12}]",
+  "stopPropagation",
+  "map.fitBounds:[[[69.2,41.3],[69.2001,41.3001]],{"padding":96,"duration":600,"maxZoom":18}]",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > context menu picks point, copy, Esc and outside click close > copy 1`] = `
+[
+  [
+    "41.123457, 69.987654",
+  ],
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > context menu picks point, copy, Esc and outside click close > document listeners 1`] = `
+{
+  "add": [
+    "pointerdown:true",
+    "keydown:undefined",
+    "pointerdown:true",
+    "keydown:undefined",
+    "pointerdown:true",
+    "keydown:undefined",
+  ],
+  "rem": [
+    "pointerdown:true",
+    "keydown:undefined",
+    "pointerdown:true",
+    "keydown:undefined",
+    "pointerdown:true",
+    "keydown:undefined",
+  ],
+}
+`;
+
+exports[`MapLibreRouteMap render snapshots > context menu picks point, copy, Esc and outside click close > log 1`] = `
+[
+  "map:create",
+  "toast.success:mon.coords_copied",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > context menu picks point, copy, Esc and outside click close > popup open 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-popup="41.123456789,69.987654321" class="maplibregl-popup">
+<button data-close="true">
+</button>
+<div class="flex flex-col gap-1.5 pr-3 text-xs text-slate-900">
+<span class="font-medium text-slate-500">mon.picked_point</span>
+<code class="select-all font-mono text-[13px]">41.123457, 69.987654</code>
+<div class="flex gap-1.5">
+<button type="button" class="rounded bg-slate-900 px-2 py-1 font-medium text-white hover:bg-slate-700">mon.copy_coords</button>
+<a href="https://www.google.com/maps?q=41.123457,69.987654" target="_blank" rel="noreferrer" class="rounded border border-slate-300 px-2 py-1 font-medium text-slate-700 hover:bg-slate-100">Google Maps</a>
+</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > fits on signature change only, and logs unmount cleanup 1`] = `
+[
+  "map:create",
+  "map.fitBounds:[[[69.2,41.3],[69.6,41.5]],{"padding":96,"duration":700,"maxZoom":12}]",
+  "map.flyTo:[{"center":[69.21,41.31],"zoom":13,"duration":700}]",
+  "map:remove",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > long press timer: opens popup, cancel, cleanup on unmount > clearTimeout calls 1`] = `2`;
+
+exports[`MapLibreRouteMap render snapshots > long press timer: opens popup, cancel, cleanup on unmount > log 1`] = `
+[
+  "map:create",
+  "map:remove",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > onLoad, move end, hover, cursor > bounds 1`] = `
+[
+  [
+    {
+      "east": 2,
+      "north": 4,
+      "south": 3,
+      "west": 1,
+    },
+  ],
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > onLoad, move end, hover, cursor > hovered 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="pointer" data-layers="[&quot;route-seg-hit&quot;]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="route-segments" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;color&quot;:&quot;#f00&quot;,&quot;idx&quot;:0},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}}]}">
+<span data-layer="route-seg-casing" data-type="line">
+</span>
+<span data-layer="route-seg-stroke" data-type="line">
+</span>
+<span data-layer="route-seg-hit" data-type="line">
+</span>
+</div>
+<div data-marker="41.4,69.3,bottom,[0,-10]">
+<div class="pointer-events-none flex items-baseline gap-1.5 whitespace-nowrap rounded-md bg-slate-900/95 px-2 py-1 text-white shadow-lg">
+<span class="font-mono text-sm font-bold tabular-nums">20</span>
+<span class="text-[11px] text-slate-300">mon.units.kmh</span>
+<span class="font-mono text-[11px] tabular-nums text-slate-400">06:00:00</span>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > onLoad, move end, hover, cursor > left 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[&quot;route-seg-hit&quot;]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="route-segments" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;color&quot;:&quot;#f00&quot;,&quot;idx&quot;:0},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}}]}">
+<span data-layer="route-seg-casing" data-type="line">
+</span>
+<span data-layer="route-seg-stroke" data-type="line">
+</span>
+<span data-layer="route-seg-hit" data-type="line">
+</span>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > onLoad, move end, hover, cursor > log 1`] = `
+[
+  "map:create",
+  "map.setLayoutProperty:l1:text-field",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant clustered > effect log 1`] = `
+[
+  "map:create",
+  "map.fitBounds:[[[69.2,41.3],[69.9,41.9]],{"padding":96,"duration":700,"maxZoom":12}]",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant clustered 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-marker="41.30005,69.20005,center,null">
+<button type="button" title="mon.markers.vehicles_count" class="grid place-items-center rounded-full p-[3px] shadow-md shadow-slate-900/30 transition will-change-transform hover:scale-110" style="width: 24px; height: 24px;">
+<span class="grid h-full w-full place-items-center rounded-full bg-white text-[11px] font-bold tabular-nums text-slate-900 dark:bg-slate-900 dark:text-white">2</span>
+</button>
+</div>
+<div data-marker="41.9,69.9,center,null">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-10 w-10 rounded-full bg-emerald-500/30 animate-ping">
+</span>
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-7 w-7 rounded-full bg-emerald-500/40 animate-pulse">
+</span>
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-emerald-500 bg-white/95 dark:bg-slate-900/95">
+<span class="h-2 w-2 rounded-full bg-emerald-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-emerald-500">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-white">M3</div>
+</button>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant empty > effect log 1`] = `
+[
+  "map:create",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant empty 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant gradient > effect log 1`] = `
+[
+  "map:create",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant gradient 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="route-line" data-src="{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}}">
+<span data-layer="route-line-casing" data-type="line">
+</span>
+<span data-layer="route-line-stroke" data-type="line">
+</span>
+</div>
+<div data-source="route-arrows" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}}]}">
+<span data-layer="route-arrows-layer" data-type="symbol">
+</span>
+</div>
+<div data-marker="41.3,69.2,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+<div data-marker="41.4,69.3,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-rose-500 ring-rose-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-rose-600">actions.finish</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant markers > effect log 1`] = `
+[
+  "map:create",
+  "map.fitBounds:[[[69.2,41.3],[69.6,41.5]],{"padding":96,"duration":700,"maxZoom":12}]",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant markers 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-marker="41.3,69.2,center,null">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-10 w-10 rounded-full bg-emerald-500/30 animate-ping">
+</span>
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-7 w-7 rounded-full bg-emerald-500/40 animate-pulse">
+</span>
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-emerald-500 bg-white/95 dark:bg-slate-900/95 ring-4 ring-primary/40">
+<span class="h-2 w-2 rounded-full bg-emerald-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-emerald-500">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-white">M1</div>
+</button>
+</div>
+<div data-marker="41.5,69.6,center,null">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-slate-400/60 bg-slate-200/85 dark:border-slate-600 dark:bg-slate-800/85">
+<span class="h-2 w-2 rounded-full bg-slate-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-slate-400">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-slate-200/85 text-slate-700 dark:bg-slate-800/85 dark:text-slate-300">M2</div>
+</button>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant points > effect log 1`] = `
+[
+  "map:create",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant points 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950 extra" style="height: 300px;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="route-line" data-src="{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.25,41.35],[69.3,41.4]]}}">
+<span data-layer="route-line-casing" data-type="line">
+</span>
+<span data-layer="route-line-stroke" data-type="line">
+</span>
+</div>
+<div data-marker="41.3,69.2,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+<div data-marker="41.4,69.3,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-rose-500 ring-rose-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-rose-600">actions.finish</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant poisAreas > effect log 1`] = `
+[
+  "map:create",
+  "map.fitBounds:[[[69,41],[70,42]],{"padding":80,"duration":700,"maxZoom":14}]",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant poisAreas 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="areas" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;Polygon&quot;,&quot;coordinates&quot;:[[[69.1,41.1],[69.2,41.1],[69.2,41.2],[69.1,41.1],[69.1,41.1]]]}}]}">
+<span data-layer="areas-fill" data-type="fill">
+</span>
+<span data-layer="areas-line" data-type="line">
+</span>
+</div>
+<div data-marker="41.3,69.2,center,null">
+<button type="button" title="T" class="flex cursor-pointer flex-col items-center transition hover:scale-110">
+<span class="grid place-items-center rounded-md border-2 border-white font-mono font-bold shadow-md h-6 w-6 bg-amber-500 text-[11px] text-amber-950">P</span>
+<span class="mt-0.5 whitespace-nowrap rounded px-1 py-px font-mono shadow-md bg-slate-950/90 text-[10px] font-semibold text-white">L</span>
+</button>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant segments > effect log 1`] = `
+[
+  "map:create",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant segments 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[&quot;route-seg-hit&quot;]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-source="route-segments" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;color&quot;:&quot;#f00&quot;,&quot;idx&quot;:0},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}},{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{&quot;color&quot;:&quot;#f00&quot;,&quot;idx&quot;:1},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[70.2,41.3],[70.3,41.4]]}}]}">
+<span data-layer="route-seg-casing" data-type="line">
+</span>
+<span data-layer="route-seg-stroke" data-type="line">
+</span>
+<span data-layer="route-seg-hit" data-type="line">
+</span>
+</div>
+<div data-source="route-arrows" data-src="{&quot;type&quot;:&quot;FeatureCollection&quot;,&quot;features&quot;:[{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[69.2,41.3],[69.3,41.4]]}},{&quot;type&quot;:&quot;Feature&quot;,&quot;properties&quot;:{},&quot;geometry&quot;:{&quot;type&quot;:&quot;LineString&quot;,&quot;coordinates&quot;:[[70.2,41.3],[70.3,41.4]]}}]}">
+<span data-layer="route-arrows-layer" data-type="symbol">
+</span>
+</div>
+<div data-marker="41.3,69.2,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+<div data-marker="41.5,69.4,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-rose-500 ring-rose-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-rose-600">actions.finish</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant singlePoint > effect log 1`] = `
+[
+  "map:create",
+]
+`;
+
+exports[`MapLibreRouteMap render snapshots > variant singlePoint 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div data-testid="map" data-cursor="undefined" data-layers="[]" data-style="https://tiles.openfreemap.org/styles/positron">
+<div data-nav="bottom-right,false">
+</div>
+<div data-marker="41.3,69.2,center,null">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+</div>
+<div class="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(8,14,28,0.18)_100%)] mix-blend-multiply dark:[background:radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.45)_100%)]">
+</div>
+</div>"
+`;

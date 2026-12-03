@@ -1,27 +1,23 @@
-import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
-import { Combobox } from "@/components/ui/combobox"
-import Select from "@/components/ui/select"
 import { TECH_BASE, WAREHOUSE_PRODUCTS } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
-import { cn } from "@/lib/utils"
 import { useQueryClient } from "@tanstack/react-query"
-import { Plus, Trash2 } from "lucide-react"
-import { Fragment, useMemo } from "react"
+import { Plus } from "lucide-react"
+import { useMemo } from "react"
 import type { UseFormReturn } from "react-hook-form"
 import { useFieldArray, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { fmtDate, isPast } from "../ombor/utils"
 import type { VehicleExpenseRow } from "./cols"
 import type { Passport } from "../texnik-baza/types"
 import { positionsOf } from "../texnik-baza/utils"
 import { usePositionLabel } from "../texnik-baza/tire-schema"
 import type { ExpenseForm, SerialProduct } from "./types"
 import type { LineCheckResult } from "./use-line-check"
-import { GRID, ProductOption, LotOption } from "./warehouse-lines-parts"
+import { buildProducts } from "./warehouse-lines-parts"
+import { WarehouseLineRow } from "./warehouse-lines-row"
 
-import { LinesHeader, SerialLotOption, StockErrorRow } from "./warehouse-lines-extra"
+import { LinesHeader } from "./warehouse-lines-extra"
 import type { ListResponse } from '@/types/others'
 
 type Props = {
@@ -57,28 +53,7 @@ const WarehouseLines = ({ form, current, check }: Props) => {
         params: { in_stock: 1, page_size: 10000 },
     })
 
-    const products = useMemo<ProductOption[]>(() => {
-        const map = new Map<number, ProductOption>()
-        data?.results.forEach((p) =>
-            map.set(p.id, {
-                id: p.id,
-                name: p.name,
-                unit_name: p.unit_name,
-                is_serialized: !!p.is_serialized,
-            }),
-        )
-        current?.items?.forEach((item) => {
-            if (!map.has(item.product)) {
-                map.set(item.product, {
-                    id: item.product,
-                    name: item.product_name,
-                    unit_name: "",
-                    is_serialized: !!item.factory_number,
-                })
-            }
-        })
-        return [...map.values()]
-    }, [data, current])
+    const products = useMemo(() => buildProducts(data?.results, current), [data, current])
 
     const changeProduct = (index: number, value: unknown) => {
         const next = value ? Number(value) : null
@@ -135,141 +110,21 @@ const WarehouseLines = ({ form, current, check }: Props) => {
                         {fields.map((field, index) => {
                             const line = lines[index]
                             if (!line) return null
-                            const c = check.checks[index]
-                            const product = products.find(
-                                (p) => p.id === line.product,
-                            )
-                            const unit = product?.unit_name ?? ""
-                            const lots =
-                                line.product ? check.lotsOf(line.product) : []
-                            const serialized = !!product?.is_serialized
-                            const auto = !serialized
-                            const lotOptions: LotOption[] = (lots ?? []).map((l) => ({
-                                id: l.id,
-                                factory_number: l.factory_number,
-                                condition: l.condition,
-                                disabled:
-                                    isPast(l.expires_at) ||
-                                    check.availableOf(l) <= 0 ||
-                                    (serialized &&
-                                        lines.some(
-                                            (o, i) =>
-                                                i !== index && o.lot === l.id,
-                                        )),
-                                name: serialized ?
-                                    (l.factory_number ?? l.lot_number)
-                                :   [
-                                    l.lot_number,
-                                    l.expires_at ? fmtDate(l.expires_at) : "",
-                                    `${check.availableOf(l)} ${unit}`.trim(),
-                                ]
-                                    .filter(Boolean)
-                                    .join(" · "),
-                            }))
-
                             return (
-                                <Fragment key={field.id}>
-                                    <div className={GRID}>
-                                        <Combobox
-                                            options={products}
-                                            value={line.product}
-                                            setValue={(v) =>
-                                                changeProduct(index, v)
-                                            }
-                                            label={t("wh.tech.choose_product")}
-                                            valueKey="id"
-                                            labelKey="name"
-                                            isError={c?.product}
-                                            className={cn(
-                                                "min-w-0",
-                                                auto && "sm:col-span-2",
-                                            )}
-                                        />
-                                        {!auto && <Combobox
-                                            options={lotOptions}
-                                            value={line.lot}
-                                            setValue={(v) =>
-                                                changeLot(index, v)
-                                            }
-                                            label={
-                                                serialized ?
-                                                    t("texnik.serial.choose_piece")
-                                                :   t("wh.tech.choose_lot")
-                                            }
-                                            contentClassName={
-                                                serialized ? "min-w-72" : undefined
-                                            }
-                                            renderOption={
-                                                serialized ?
-                                                    (o: LotOption) => <SerialLotOption option={o} />
-                                                :   undefined
-                                            }
-                                            valueKey="id"
-                                            labelKey="name"
-                                            disabledKey="disabled"
-                                            isError={c?.lot}
-                                            className="min-w-0"
-                                            addButtonProps={{
-                                                disabled: !line.product,
-                                            }}
-                                        />}
-                                        {serialized ?
-                                            <FormNumberInput
-                                                key="odometer"
-                                                hideError
-                                                control={control}
-                                                name={`items.${index}.odometer`}
-                                                allowNegative={false}
-                                                decimalScale={0}
-                                                placeholder={t("texnik.serial.odometer")}
-                                            />
-                                        :   <FormNumberInput
-                                                key="quantity"
-                                                hideError
-                                                control={control}
-                                                name={`items.${index}.quantity`}
-                                                allowNegative={false}
-                                                decimalScale={2}
-                                                suffix={
-                                                    (unit ? ` ${unit}` : undefined) as string
-                                                }
-                                                placeholder="0"
-                                                className={
-                                                    c?.quantity || c?.stock ?
-                                                        "!border-destructive"
-                                                    :   undefined
-                                                }
-                                            />
-                                        }
-                                        <Button
-                                            type="button"
-                                            variant="ghost"
-                                            size="icon"
-                                            className="size-8 shrink-0 !text-red-500"
-                                            title={t("actions.delete")}
-                                            icon={<Trash2 size={16} />}
-                                            onClick={() => remove(index)}
-                                        />
-                                    </div>
-                                    {serialized && positionOptions.length > 0 && (
-                                        <div className="-mt-1.5 sm:max-w-sm">
-                                            <Select
-                                                value={line.position ?? ""}
-                                                setValue={(v) =>
-                                                    update(index, {
-                                                        ...lines[index]!,
-                                                        position: v,
-                                                    })
-                                                }
-                                                options={positionOptions}
-                                                label={t("tb.position_optional")}
-                                            />
-                                        </div>
-                                    )}
-                                    {c?.stock && (
-                                        <StockErrorRow />
-                                    )}
-                                </Fragment>
+                                <WarehouseLineRow
+                                    key={field.id}
+                                    index={index}
+                                    line={line}
+                                    lines={lines}
+                                    check={check}
+                                    products={products}
+                                    positionOptions={positionOptions}
+                                    control={control}
+                                    changeProduct={changeProduct}
+                                    changeLot={changeLot}
+                                    update={update}
+                                    remove={remove}
+                                />
                             )
                         })}
                     </>
