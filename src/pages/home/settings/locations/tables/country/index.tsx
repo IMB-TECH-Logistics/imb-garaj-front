@@ -41,14 +41,14 @@ const CountriesTable = () => {
                         <TableRow>
                             {columns.map(
                                 (
-                                    column: (typeof columns)[number],
+                                    column: { header?: unknown },
                                     index: Key | null | undefined,
                                 ) => (
                                     <TableHead
                                         key={index}
                                         className="whitespace-nowrap"
                                     >
-                                        {column.header}
+                                        {column.header as import("react").ReactNode}
                                     </TableHead>
                                 ),
                             )}

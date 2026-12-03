@@ -8,7 +8,8 @@ import { useTranslation } from "react-i18next"
 import type { Control } from "react-hook-form"
 import type { FormValues, OtherVehicleOption } from "./add-expense-types"
 
-type Fn = (...args: any[]) => void
+// bivariant on purpose: callers pass react-query mutate functions with their own option types
+type Fn = { bivarianceHack(url: string, payload?: unknown): void }["bivarianceHack"]
 
 type Props = {
     control: Control<FormValues>
@@ -169,7 +170,7 @@ export const OtherVehiclePanel = ({
                                         ...(newComment.trim()
                                             ? { comment: newComment.trim() }
                                             : {}),
-                                    } as any
+                                    }
                                     if (editingId) {
                                         updateOtherVehicle(
                                             `${PETROL_STATIONS_OTHER_VEHICLES}/${editingId}`,

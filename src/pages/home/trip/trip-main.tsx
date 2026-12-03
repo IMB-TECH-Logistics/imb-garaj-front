@@ -40,7 +40,7 @@ const ShiftStatisticMain = () => {
             ordering: (search as UrlSearch).ordering,
         },
     })
-    const { data: cashflowData } = useGet<any>(CASHFLOW_STATISTICS, {
+    const { data: cashflowData } = useGet<{ total_cashflow?: number | string; checkout_balance?: number | string }>(CASHFLOW_STATISTICS, {
         enabled: canSeeCashflow,
         params: {
             page: search.page,
@@ -60,7 +60,7 @@ const ShiftStatisticMain = () => {
         openCreateModal()
     }
 
-    const handleDelete = (row: { original: any }) => {
+    const handleDelete = (row: { original: TripRow }) => {
         setData(MANAGERS_TRIPS, row.original)
         openDeleteModal()
     }

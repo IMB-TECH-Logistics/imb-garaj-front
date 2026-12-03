@@ -41,10 +41,10 @@ const EditReysModal = () => {
             cargo_type: current?.cargo_type ?? null,
             vehicle: null,
             date: current?.date ?? "",
-            direction: (current as any)?.direction ?? null,
+            direction: (current as ReysExtra | undefined)?.direction ?? null,
             status: current?.status != null ? String(current.status) : null,
             type: current?.type ?? null,
-            out_of_contract: (current as any)?.out_of_contract ?? false,
+            out_of_contract: (current as ReysExtra | undefined)?.out_of_contract ?? false,
         },
     })
 
@@ -288,5 +288,8 @@ const EditReysModal = () => {
         </form>
     )
 }
+
+/** Fields the backend returns but ReysOrder does not declare. */
+type ReysExtra = { direction?: number | null; out_of_contract?: boolean }
 
 export default EditReysModal

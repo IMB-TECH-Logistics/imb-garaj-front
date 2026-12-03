@@ -98,8 +98,8 @@ const AddTripOrders = () => {
     const isPending = creating || updating
 
     const onSubmit = (data: TripOrdersRow) => {
-        const formattedIncomes = data.incomes!.map((p: any) => {
-            const payment: any = {
+        const formattedIncomes = data.incomes!.map((p) => {
+            const payment = {
                 currency: 1,
                 amount: String(p.amount),
                 payment_type: p.payment_type,
