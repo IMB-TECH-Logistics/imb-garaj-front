@@ -46,6 +46,10 @@ type Direction = {
     pending_proposal?: PendingProposal | null
     pending_proposals?: PendingProposal[]
     prices?: DirectionPrice[]
+    distributor_id?: number | null
+    distributor_name?: string | null
+    distributor_code?: string | null
+    distributor_district?: string | null
     created?: string
     updated?: string
 }

@@ -264,6 +264,7 @@ export default function GoogleRouteMap({
             markers.forEach((m) => bounds.extend({ lat: m.lat, lng: m.lng }))
             map.fitBounds(bounds, 96)
         }
+        return undefined
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [map, fitSignature, refitTick])
 

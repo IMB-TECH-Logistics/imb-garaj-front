@@ -36,6 +36,7 @@ export interface ManagerTrips {
     start_mileage: number
     end_mileage: number
     fuel: number
+    end_fuel?: number | null
     start: string
     end: string
     fuel_consume: number

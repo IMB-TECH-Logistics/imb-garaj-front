@@ -202,7 +202,10 @@ export function AdvanceChangeModals({ row }: { row: RowExtras | null }) {
                     className="flex flex-col gap-3"
                     onSubmit={form.handleSubmit((v) => {
                         const body = editPayload(v)
-                        if (!body) return toast.error(t("trips.row.nothing_changed"))
+                        if (!body) {
+                            toast.error(t("trips.row.nothing_changed"))
+                            return
+                        }
                         mutate(REQUESTS, body, {
                             onSuccess: () => {
                                 toast.success(t("trips.row.edit_sent"))

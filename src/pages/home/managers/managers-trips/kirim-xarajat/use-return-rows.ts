@@ -26,8 +26,14 @@ export function useReturnRows({ tripId, hideToggle }: { tripId?: number; hideTog
                 created: r.created,
             }) as unknown as FinanceRow)
     const returnRowAction = (row: FinanceRow, kind: "edit" | "delete") => {
-        if (row.return_status === 20) return toast.info(t("trips.kirim.cashier_accepted_info"))
-        if (kind === "edit") return toast.info(t("trips.kirim.cancel_and_resend"))
+        if (row.return_status === 20) {
+            toast.info(t("trips.kirim.cashier_accepted_info"))
+            return
+        }
+        if (kind === "edit") {
+            toast.info(t("trips.kirim.cancel_and_resend"))
+            return
+        }
         postReturnAction(`checkout/kassa-v2/requests/${row.return_id}/cancel`, {}, {
             onSuccess: () => {
                 toast.success(t("trips.kirim.return_cancelled"))

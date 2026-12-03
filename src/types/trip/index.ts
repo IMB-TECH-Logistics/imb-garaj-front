@@ -70,6 +70,10 @@ export type TripOrdersRow = {
     updated: string
     loading: number
     unloading: number
+    load_lat?: number | null
+    load_lng?: number | null
+    unload_lat?: number | null
+    unload_lng?: number | null
     trip: number
     driver?: number | null
     trailer_number?: string | null
