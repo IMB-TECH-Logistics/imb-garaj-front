@@ -194,7 +194,7 @@ export type LedgerRow = {
     reversed?: boolean | undefined
 }
 
-export type Paged<T> = { results: T[]; total_pages?: number | undefined; count?: number | undefined; pending_ids?: number[] | undefined; pending_count?: number | undefined; totals?: { income: string | number; outcome: string | number; net: string | number } | undefined }
+export type Paged<T> = { results: T[]; total_pages?: number | undefined; count?: number | undefined; pending_ids?: number[] | undefined; pending_count?: number | undefined; close_stats?: { rows: number; closes: number } | undefined; totals?: { income: string | number; outcome: string | number; net: string | number } | undefined }
 export type ExpenseByCategory = { id: number | null; name: string | null; code: string | null; amount: number | string }
 
 export type DriverExpense = { id: number | string; date: string; amount: number | string; category: string | null; driver: string | null; plate: string | null; trip: number | null; comment: string | null; loading?: string | null | undefined; unloading?: string | null | undefined; order_date?: string | null | undefined }

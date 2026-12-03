@@ -75,37 +75,17 @@ export const useRefreshKassa = () => {
         })
 }
 
-// Backend sahifani 1000 qatorga kesadi (HeavyListPagination).
-const TX_PAGE_SIZE = 1000
-
 /**
  * «Tranzaksiyalar» yorlig'idagi son uchun davr tranzaksiyalarining HAMMASINI yuklamaymiz (72 500 yozuvda 74 so'rov, ~46 s).
- * Jadvalning o'zi serverdan sahifalab oladi. Son = server `count` − (aylanma yozuvlari) + (aylanmalar soni):
- * aylanma qatorlari jadvalda bittaga birlashtiriladi (mergeCloses), shuning uchun faqat `kind=yopish` yozuvlari
- * (barcha tranzaksiyaning kichik qismi) yuklanadi. Natija avvalgi hisob (oddiy + aylanmalar) bilan aynan teng.
+ * Son = server `count` − (aylanma yozuvlari) + (aylanmalar soni): aylanma qatorlari jadvalda bittaga birlashtiriladi (mergeCloses).
+ * Yopish yozuvlari va aylanmalar sonini server `close_stats=1` bilan bitta so'rovda beradi (oldin `kind=yopish` yozuvlari
+ * 1000 talik sahifalar bilan yuklanardi: 2 ketma-ket so'rov, ~0,8 MB). Natija avvalgi hisob bilan aynan teng.
  * `enabled=false` bo'lsa hech narsa yuklanmaydi (faqat tranzaksiyalar yorlig'i ochiq bo'lganda kerak — GARAJ-02-PERF-150).
  */
 export const useTxTabCount = (period: { from_date?: string | undefined; to_date?: string | undefined }, enabled = true): number | undefined => {
-    const { data: total } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params: { ...period, page_size: 1 }, enabled })
-    const params = { ...period, kind: "yopish", page_size: TX_PAGE_SIZE }
-    const { data: first } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params, enabled })
-    const extraPages = enabled ? Math.max((first?.total_pages ?? 1) - 1, 0) : 0
-    const rest = useQueries({
-        queries: Array.from({ length: extraPages }, (_, i) => {
-            const pageParams = { ...params, page: i + 2 }
-            return {
-                queryKey: buildQueryKey(KV2_TRANSACTIONS, pageParams),
-                queryFn: (): Promise<Paged<KassaTx>> => getRequest(KV2_TRANSACTIONS, { params: pageParams }),
-                staleTime: 1000 * 5 * 60,
-                enabled,
-            }
-        }),
-        combine: (results) => (results.every((r) => r.data) ? results.flatMap((r) => r.data!.results) : undefined),
-    })
-    if (!enabled || !total || !first || !rest) return undefined
-    const closed = [...first.results, ...rest].filter((t) => t.close)
-    const closes = new Set(closed.map((t) => t.close!.id))
-    return (total.count ?? 0) - closed.length + closes.size
+    const { data } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params: { ...period, page_size: 1, close_stats: 1 }, enabled })
+    if (!enabled || !data?.close_stats) return undefined
+    return (data.count ?? 0) - data.close_stats.rows + data.close_stats.closes
 }
 
 /** Kassa jadvalida bir martada ko'rsatiladigan "erkin" (kutilayotgan / qaytarish mumkin) so'rovlar soni; qolgani «Yana» tugmasi bilan. */
