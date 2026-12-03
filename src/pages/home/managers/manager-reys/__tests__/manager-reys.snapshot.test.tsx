@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render } from "@testing-library/react"
 import type { ReactNode } from "react"
