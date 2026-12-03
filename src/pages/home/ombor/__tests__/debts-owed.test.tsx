@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
     getCalls: [] as unknown[][],
     opened: [] as string[],
     invalidate: vi.fn(),
-    tables: [] as Array<{ onDelete?: (r: { original: Row }) => void }>,
+    tables: [] as Array<{ onDelete?: ((r: { original: Row }) => void) | undefined }>,
 }))
 
 vi.mock("react-i18next", async (orig) => ({
