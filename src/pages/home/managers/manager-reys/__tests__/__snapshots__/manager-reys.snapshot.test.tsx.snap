@@ -1,0 +1,534 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ManagerReys render snapshot > bo'sh ro'yxat (huquqsiz, name qidiruv) 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:false,&quot;edit&quot;:false,&quot;ra&quot;:false}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[null,null,0]"><span>Nom</span></nav><i data-m="filters"></i></div></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null}</i><i data-m="gps-seq">{}</i><i data-m="gps-rebuild">{}</i><i data-m="import">{}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > faqat reorder huquqi + yopiq kassa 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:true,&quot;title&quot;:&quot;trips.reys_cols.trip_locked&quot;,&quot;pages&quot;:{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:false,&quot;edit&quot;:false,&quot;ra&quot;:true}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[3,4,2]"><span>01A - Ali</span></nav><i data-m="filters"></i></div><i data-m="fuel">{"liters":120}</i><div class="mt-2"><i data-m="advance">{"rejected":{"amount":5,"reason":"x"}}</i></div></div><div data-row="-2000000000" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2000000000</b><span data-a="action"></span></div><div data-row="-600000012" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-600000012</b><span data-a="action"></span></div><div data-row="1" data-locked="false" data-color="" data-edit-title="undefined"><b>1</b><span data-a="action"><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></div><div data-row="2" data-locked="false" data-color="" data-edit-title="undefined"><b>2</b><span data-a="action"><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></div><div data-row="-2" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2</b><span data-a="action"></span></div><div data-row="3" data-locked="false" data-color="" data-edit-title="undefined"><b>3</b><span data-a="action"><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="trips.reys_cols.trip_locked" title="trips.reys_cols.trip_locked" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null,"vehicle":9}</i><i data-m="gps-seq">{"tripId":"7"}</i><i data-m="gps-rebuild">{"tripId":"7"}</i><i data-m="import">{"tripId":"7"}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > filtr: kind=empty, tartiblash, sahifa 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:true,&quot;edit&quot;:true,&quot;ra&quot;:true}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[3,4,2]"><span>01A - Ali</span></nav><i data-m="filters"><div class="flex flex-wrap items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.gps_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.gps_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.rebuild_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.rebuild_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.import_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>reys_order.import_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>actions.add</button></div></i></div><i data-m="fuel">{"liters":120}</i><div class="mt-2"><i data-m="advance">{"pending":5,"rejected":null}</i></div></div><div data-row="1" data-locked="false" data-color="" data-edit-title="undefined"><b>1</b><span data-a="action"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_confirm.approve" title="reys_confirm.approve"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check text-green-600"><path d="M20 6 9 17l-5-5"></path></svg> </button></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-2" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="2" data-locked="false" data-color="" data-edit-title="undefined"><b>2</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button></span></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-600000012" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-600000012</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="3" data-locked="false" data-color="" data-edit-title="undefined"><b>3</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button></span></span><button data-b="edit">e</button><button data-b="del">d</button></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null,"vehicle":9}</i><i data-m="gps-seq">{"tripId":"7"}</i><i data-m="gps-rebuild">{"tripId":"7"}</i><i data-m="import">{"tripId":"7"}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > filtr: kind=empty, tartiblash, sahifa 2`] = `
+[
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "page_size": 1,
+      },
+    },
+    "url": "manager/vehicles",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "page_size": 1,
+        "vehicle": 9,
+      },
+    },
+    "url": "manager/trips",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "activity": 1,
+        "cargo_type": undefined,
+        "client": undefined,
+        "from_date": undefined,
+        "is_integration": undefined,
+        "loading": undefined,
+        "ordering": "date",
+        "page": 2,
+        "page_size": 10,
+        "search": undefined,
+        "status": undefined,
+        "to_date": undefined,
+        "trip": "7",
+        "type": 2,
+        "unloading": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "activity": 1,
+        "page_size": 1,
+        "trip": "7",
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/empty-legs",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/fuel",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/garage-visits",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "page_size": 1,
+      },
+    },
+    "url": "manager/vehicles",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "page_size": 1,
+        "vehicle": 9,
+      },
+    },
+    "url": "manager/trips",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "activity": 1,
+        "cargo_type": undefined,
+        "client": undefined,
+        "from_date": undefined,
+        "is_integration": undefined,
+        "loading": undefined,
+        "ordering": "date",
+        "page": 2,
+        "page_size": 10,
+        "search": undefined,
+        "status": undefined,
+        "to_date": undefined,
+        "trip": "7",
+        "type": 2,
+        "unloading": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "activity": 1,
+        "page_size": 1,
+        "trip": "7",
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/empty-legs",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/fuel",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/garage-visits",
+  },
+]
+`;
+
+exports[`ManagerReys render snapshot > ma'lumot bilan, hamma huquq 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:true,&quot;edit&quot;:true,&quot;ra&quot;:true}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[3,4,2]"><span>01A - Ali</span></nav><i data-m="filters"><div class="flex flex-wrap items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.gps_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.gps_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.rebuild_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.rebuild_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.import_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>reys_order.import_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>actions.add</button></div></i></div><i data-m="fuel">{"liters":120}</i><div class="mt-2"><i data-m="advance">{"pending":5,"rejected":null}</i></div></div><div data-row="-2000000000" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2000000000</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-600000012" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-600000012</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="1" data-locked="false" data-color="" data-edit-title="undefined"><b>1</b><span data-a="action"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_confirm.approve" title="reys_confirm.approve"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check text-green-600"><path d="M20 6 9 17l-5-5"></path></svg> </button></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="2" data-locked="false" data-color="" data-edit-title="undefined"><b>2</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_up" title="reys_order.move_up"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_down" title="reys_order.move_down"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-2" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="3" data-locked="false" data-color="" data-edit-title="undefined"><b>3</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_up" title="reys_order.move_up"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_down" title="reys_order.move_down" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></span><button data-b="edit">e</button><button data-b="del">d</button></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null,"vehicle":9}</i><i data-m="gps-seq">{"tripId":"7"}</i><i data-m="gps-rebuild">{"tripId":"7"}</i><i data-m="import">{"tripId":"7"}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > ma'lumot bilan, hamma huquq 2`] = `
+[
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "page_size": 1,
+      },
+    },
+    "url": "manager/vehicles",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "page_size": 1,
+        "vehicle": 9,
+      },
+    },
+    "url": "manager/trips",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "activity": undefined,
+        "cargo_type": undefined,
+        "client": undefined,
+        "from_date": undefined,
+        "is_integration": undefined,
+        "loading": undefined,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "status": undefined,
+        "to_date": undefined,
+        "trip": "7",
+        "type": undefined,
+        "unloading": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "activity": 1,
+        "page_size": 1,
+        "trip": "7",
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/empty-legs",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/fuel",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/garage-visits",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "page_size": 1,
+      },
+    },
+    "url": "manager/vehicles",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "page_size": 1,
+        "vehicle": 9,
+      },
+    },
+    "url": "manager/trips",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "activity": undefined,
+        "cargo_type": undefined,
+        "client": undefined,
+        "from_date": undefined,
+        "is_integration": undefined,
+        "loading": undefined,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "status": undefined,
+        "to_date": undefined,
+        "trip": "7",
+        "type": undefined,
+        "unloading": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": {
+        "activity": 1,
+        "page_size": 1,
+        "trip": "7",
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/empty-legs",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/fuel",
+  },
+  {
+    "opts": {
+      "enabled": true,
+      "params": undefined,
+    },
+    "url": "manager/trips/7/garage-visits",
+  },
+]
+`;
+
+exports[`ManagerReys render snapshot > ma'lumot bilan, hamma huquq 3`] = `
+[
+  "canEditPoints",
+  "locked",
+  "onExtraPay",
+  "onImageClick",
+  "onLegPay",
+  "vehicleId",
+]
+`;
+
+exports[`ManagerReys render snapshot > tanlov: edit/delete/approve/leg-pay/image tugmalari 1`] = `
+{
+  "activity": 1,
+  "date": "2026-11-02",
+  "id": 2,
+  "loading_name": "L2",
+  "status": 2,
+  "trip_confirmed": true,
+  "type": 1,
+  "unloading_name": "U2",
+}
+`;
+
+exports[`ManagerReys render snapshot > tanlov: edit/delete/approve/leg-pay/image tugmalari 2`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:true,&quot;edit&quot;:true,&quot;ra&quot;:true}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[3,4,2]"><span>01A - Ali</span></nav><i data-m="filters"><div class="flex flex-wrap items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.gps_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.gps_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.rebuild_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-route"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>reys_order.rebuild_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2" title="reys_order.import_title">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>reys_order.import_button</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>actions.add</button></div></i></div><i data-m="fuel">{"liters":120}</i><div class="mt-2"><i data-m="advance">{"pending":5,"rejected":null}</i></div></div><div data-row="-2000000000" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2000000000</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-600000012" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-600000012</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="1" data-locked="false" data-color="" data-edit-title="undefined"><b>1</b><span data-a="action"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_confirm.approve" title="reys_confirm.approve"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check text-green-600"><path d="M20 6 9 17l-5-5"></path></svg> </button></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="2" data-locked="false" data-color="" data-edit-title="undefined"><b>2</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_up" title="reys_order.move_up"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_down" title="reys_order.move_down"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="-2" data-locked="true" data-color="text-muted-foreground italic" data-edit-title="undefined"><b>-2</b><span data-a="action"></span><button data-b="edit">e</button><button data-b="del">d</button></div><div data-row="3" data-locked="false" data-color="" data-edit-title="undefined"><b>3</b><span data-a="action"><span class="inline-flex items-center gap-2"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_move.title" title="reys_move.title"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left text-blue-600"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg> </button><span class="inline-flex items-center gap-1"><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_up" title="reys_order.move_up"> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg> </button><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground text-muted-foreground rounded-md gap-2 h-3 p-0" aria-label="reys_order.move_down" title="reys_order.move_down" disabled=""> <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> </button></span></span></span><button data-b="edit">e</button><button data-b="del">d</button></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.edit_trip"><i data-m="add-trip"></i></i><i data-m="approve">{"id":1,"activity":1,"type":1,"status":2,"date":"2026-11-01","loading_name":"L1","unloading_name":"U1","trip_confirmed":false}</i><i data-m="move">{"order":{"id":3,"activity":1,"type":1,"status":2,"date":"2026-11-03","loading_name":"L3","unloading_name":"U3","trip_confirmed":true},"vehicle":9}</i><i data-m="gps-seq">{"tripId":"7"}</i><i data-m="gps-rebuild">{"tripId":"7"}</i><i data-m="import">{"tripId":"7"}</i><i data-m="leg">{"id":11}</i><i data-m="extra">{"order":2}</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete","id":2}</i><i data-m="preview">{"i":[{"id":1,"image":"/a.jpg"}],"x":0}</i>"`;
+
+exports[`ManagerReys render snapshot > tanlov: edit/delete/approve/leg-pay/image tugmalari 3`] = `
+[
+  [
+    "manager/orders",
+  ],
+  [
+    "manager/orders-delete",
+  ],
+  [
+    "approve-key",
+  ],
+  [
+    "move-key",
+  ],
+  [
+    "move-key",
+  ],
+  [
+    "leg-key",
+  ],
+  [
+    "extra-key",
+  ],
+]
+`;
+
+exports[`ManagerReys render snapshot > tanlov: edit/delete/approve/leg-pay/image tugmalari 4`] = `
+[
+  [
+    "7",
+    2,
+    1,
+  ],
+  [
+    "7",
+    2,
+    3,
+  ],
+  [
+    "7",
+    3,
+    2,
+  ],
+]
+`;
+
+exports[`ManagerReys render snapshot > tanlov: edit/delete/approve/leg-pay/image tugmalari 5`] = `
+[
+  [
+    "manager/orders",
+  ],
+  [
+    "manager/orders-delete",
+  ],
+  [
+    "approve-key",
+  ],
+  [
+    "move-key",
+  ],
+  [
+    "move-key",
+  ],
+  [
+    "leg-key",
+  ],
+  [
+    "extra-key",
+  ],
+  [
+    "manager/orders",
+  ],
+]
+`;
+
+exports[`ManagerReys render snapshot > xato: reys topilmadi 404 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:false,&quot;edit&quot;:false,&quot;ra&quot;:false}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[null,null,null]"><span>trips.reys_page.not_found</span></nav><i data-m="filters"></i></div></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null}</i><i data-m="gps-seq">{"tripId":"7"}</i><i data-m="gps-rebuild">{"tripId":"7"}</i><i data-m="import">{"tripId":"7"}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > yuklanish (hamma bo'sh, reys 'all') 1`] = `"<div data-t="table" data-flags="{&quot;locked&quot;:false,&quot;pages&quot;:{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;},&quot;manual&quot;:true,&quot;del&quot;:false,&quot;edit&quot;:false,&quot;ra&quot;:false}"><div class="mb-4"><div class="flex flex-wrap items-center justify-between gap-2"><nav data-counts="[null,null,null]"><span>reys_bulk.all_label</span></nav><i data-m="filters"></i></div></div></div><i data-m="modal" data-key="manager/orders" data-title="trips.reys_page.add_trip"><i data-m="add-trip"></i></i><i data-m="approve">null</i><i data-m="move">{"order":null}</i><i data-m="gps-seq">{}</i><i data-m="gps-rebuild">{}</i><i data-m="import">{}</i><i data-m="leg">null</i><i data-m="extra">null</i><i data-m="delete">{"path":"manager/orders","modalKey":"manager/orders-delete"}</i><i data-m="preview">{"i":[],"x":null}</i>"`;
+
+exports[`ManagerReys render snapshot > yuklanish (hamma bo'sh, reys 'all') 2`] = `
+[
+  {
+    "opts": {
+      "enabled": false,
+      "params": undefined,
+    },
+    "url": "manager/trips/undefined",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "page_size": 1,
+      },
+    },
+    "url": "manager/vehicles",
+  },
+  {
+    "opts": {
+      "enabled": false,
+      "params": {
+        "page_size": 1,
+        "vehicle": undefined,
+      },
+    },
+    "url": "manager/trips",
+  },
+  {
+    "opts": {
+      "enabled": undefined,
+      "params": {
+        "activity": undefined,
+        "cargo_type": undefined,
+        "client": undefined,
+        "from_date": undefined,
+        "is_integration": undefined,
+        "loading": undefined,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "status": undefined,
+        "to_date": undefined,
+        "trip": undefined,
+        "type": undefined,
+        "unloading": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": false,
+      "params": {
+        "activity": 1,
+        "page_size": 1,
+        "trip": undefined,
+      },
+    },
+    "url": "manager/orders",
+  },
+  {
+    "opts": {
+      "enabled": false,
+      "params": undefined,
+    },
+    "url": "manager/trips/undefined/empty-legs",
+  },
+  {
+    "opts": {
+      "enabled": false,
+      "params": undefined,
+    },
+    "url": "manager/trips/undefined/fuel",
+  },
+  {
+    "opts": {
+      "enabled": false,
+      "params": undefined,
+    },
+    "url": "manager/trips/undefined/garage-visits",
+  },
+]
+`;
