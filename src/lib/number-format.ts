@@ -79,6 +79,10 @@ export const formatIntUz = (value: number) => uzInt.format(value < 0 ? -Math.rou
 export const formatIntRu = (value: number) =>
     Math.round(value).toLocaleString("ru-RU").replace(/ /g, " ")
 
+// Pul (USD) uchun ru-RU: yarimlik moduli bo'yicha (G-78); "-0" xulqi formatIntRu bilan bir xil.
+export const formatMoneyIntRu = (value: number) =>
+    (value < 0 ? -Math.round(-value) : Math.round(value)).toLocaleString("ru-RU").replace(/\u00a0/g, " ")
+
 export interface CompactTier {
     /** Shu chegaradan (kiritilgan) boshlanadi */
     min: number

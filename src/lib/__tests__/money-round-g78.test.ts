@@ -104,3 +104,17 @@ describe("ombor lineAmountCents (HALF_UP)", () => {
         expect(lineAmountCents("2", "3")).toBe(600n)
     })
 })
+
+import { formatIntRu, formatMoneyIntRu } from "../number-format"
+describe("formatMoneyIntRu (USD, G-78)", () => {
+    it("eski formatIntRu bilan faqat manfiy yarimda farq", () => {
+        for (const v of [0, 1, 2.4, 2.5, 1000.5, 1234567.49, -7, -2.4, -1234.6]) {
+            expect(formatMoneyIntRu(v)).toBe(formatIntRu(v))
+        }
+        expect(formatIntRu(-2.5)).toBe("-2")
+        expect(formatMoneyIntRu(-2.5)).toBe("-3")
+        expect(formatMoneyIntRu(-1000.5)).toBe("-1 001")
+        expect(formatMoneyIntRu(1000.5)).toBe("1 001")
+        expect(roundMoney(-0.5)).toBe(-1)
+    })
+})

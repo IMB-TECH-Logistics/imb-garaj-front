@@ -9,13 +9,13 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { OverheadItem } from "./api"
 import { Money } from "./index"
-import { formatIntRu, groupDigits } from "@/lib/number-format"
+import { formatMoneyIntRu, groupDigits, roundMoney } from "@/lib/number-format"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 
 export const USD_RE = /^\d{0,6}(\.\d{0,2})?$/
 
 export const usd = (v: string | number) =>
-    `$${formatIntRu(num(v))}`
+    `$${formatMoneyIntRu(num(v))}`
 
 export const Line = ({
     label,
@@ -151,7 +151,7 @@ export const TaxLine = ({
     const [draft, setDraft] = useState("")
     const kassa = total - manual
     const start = () => {
-        setDraft(manual ? String(Math.round(manual)) : "")
+        setDraft(manual ? String(roundMoney(manual)) : "")
         setEditing(true)
     }
     const submit = () => {
