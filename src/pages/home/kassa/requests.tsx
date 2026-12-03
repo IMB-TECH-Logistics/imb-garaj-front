@@ -12,7 +12,7 @@ import { useConfirm } from "@/hooks/useConfirm"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { handleFormError } from "@/lib/show-form-errors"
 import { useQueryClient } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
@@ -105,7 +105,7 @@ const CheckoutRequests = ({ switcher }: Props) => {
     const handleApprove = async (row: CheckoutRequest) => {
         const ok = await confirm({
             title: t("kassa.approve"),
-            description: formatMoney(Number(row.amount)),
+            description: formatMoneyText(Number(row.amount)),
         })
         if (!ok) return
         decide(

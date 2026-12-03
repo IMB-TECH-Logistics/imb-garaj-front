@@ -173,7 +173,7 @@ const BankPage = () => {
                 modalKey={BANK_DELETE_MODAL}
                 path={BANK_TRANSACTIONS}
                 id={edit?.id}
-                name={edit ? `${formatMoney(Number(edit.amount))} · ${edit.source || ""}` : ""}
+                name={edit ? `${formatMoneyText(Number(edit.amount))} · ${edit.source || ""}` : ""}
                 disableRefetch
                 refetchKeys={[BANK_OVERVIEW, BANK_TRANSACTIONS]}
             />

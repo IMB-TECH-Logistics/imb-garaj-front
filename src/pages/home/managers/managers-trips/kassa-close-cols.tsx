@@ -1,5 +1,5 @@
 import { formatDateTime } from "@/lib/format-date"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
 
 import type { TFunction } from "i18next"
@@ -35,7 +35,7 @@ export const salaryColumns = (t: TFunction, salaries: Record<number, number>): C
 export const emptyLegColumns = (t: TFunction): ColumnDef<EmptyLegSalary["legs"][number]>[] => [
     { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(Number(row.original.amount))}</span> },
     { header: t("form.direction"), accessorKey: "route" },
-    { header: t("trips.units.km_title"), accessorKey: "km", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.km != null ? `${formatMoney(Number(row.original.km))} ${t("trips.units.km")}` : "—"}</span> },
+    { header: t("trips.units.km_title"), accessorKey: "km", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.km != null ? `${formatMoneyText(Number(row.original.km))} ${t("trips.units.km")}` : "—"}</span> },
     { header: t("form.date"), accessorKey: "start", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.start ?? undefined)}</span> },
 ]
 

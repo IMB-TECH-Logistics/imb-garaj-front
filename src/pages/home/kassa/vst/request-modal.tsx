@@ -14,7 +14,7 @@ import {
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoneyText } from "@/lib/format-money"
 import { handleFormError } from "@/lib/show-form-errors"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useMemo } from "react"
@@ -83,7 +83,7 @@ const VstRequestModal = () => {
             (overview?.drivers.items ?? [])
                 .map((d) => ({
                     id: d.driver_id,
-                    name: `${d.full_name} · ${formatMoney(Number(d.balance))}`,
+                    name: `${d.full_name} · ${formatMoneyText(Number(d.balance))}`,
                 }))
                 .sort((a, b) => a.name.localeCompare(b.name)),
         [overview],
