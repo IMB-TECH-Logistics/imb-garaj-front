@@ -11,11 +11,12 @@ import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { vehicleSettingsSchema, MIN_VEHICLE_YEAR } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 
-const MIN_VEHICLE_YEAR = 1950
 
 const LEGACY_PHOTO_KEY = /^(truck|license|trailer)_(front|back)$/
 
@@ -57,6 +58,7 @@ const AddVehicleSettingsModal = () => {
         .filter((u) => u.full_name)
 
     const form = useForm({
+        resolver: zodResolver(vehicleSettingsSchema(t)) as never,
         defaultValues: current || { fuel: "methane" },
     })
 

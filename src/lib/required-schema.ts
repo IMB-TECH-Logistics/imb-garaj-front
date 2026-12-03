@@ -13,3 +13,64 @@ export function requiredText(t: TFunction, label: string) {
 export function nameSchema(t: TFunction, label: string) {
     return z.object({ name: requiredText(t, label) }).passthrough()
 }
+
+/**
+ * RHF `required` semantikasi: undefined, null, "" va bo'sh massiv — bo'sh;
+ * bo'sh joy, 0 va false — to'ldirilgan hisoblanadi.
+ */
+/**
+ * `validate` — RHF `registerOptions.validate` kabi: required o'tgandan keyingina
+ * ishlaydi; true o'tadi, string xato matni, false (matnsiz) xato.
+ */
+export function requiredValue(message: string, validate?: (v: any) => true | string | boolean) {
+    return z.any().superRefine((v, ctx) => {
+        const empty =
+            v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)
+        if (empty) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message })
+            return
+        }
+        if (validate) {
+            const r = validate(v)
+            if (r !== true) {
+                ctx.addIssue({ code: z.ZodIssueCode.custom, message: typeof r === "string" ? r : "" })
+            }
+        }
+    })
+}
+
+/** required bo'lmagan maydon uchun validate (bo'sh qiymatda ham RHF validate ishlaydi). */
+export function optionalValidated(validate: (v: any) => true | string | boolean) {
+    return z.any().superRefine((v, ctx) => {
+        const r = validate(v)
+        if (r !== true) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: typeof r === "string" ? r : "" })
+        }
+    })
+}
+
+/** FormInput / FormNumberInput required matni. */
+export function requiredField(
+    t: TFunction,
+    label: string,
+    validate?: (v: any) => true | string | boolean,
+) {
+    return requiredValue(t("validation.required_field", { field: label }), validate)
+}
+
+/** FormCombobox required matni. */
+export function requiredSelect(t: TFunction, label?: string) {
+    return requiredValue(
+        label ? t("ui.common.select_item", { label }) : t("ui.common.select_value"),
+    )
+}
+
+/** FormDatePicker required matni. */
+export function requiredDate(t: TFunction) {
+    return requiredValue(t("ui.common.select_date"))
+}
+
+/** Sxemada yo'q maydonlar (id va h.k.) payloadda saqlanadi. */
+export function formSchema<S extends z.ZodRawShape>(shape: S) {
+    return z.object(shape).passthrough()
+}

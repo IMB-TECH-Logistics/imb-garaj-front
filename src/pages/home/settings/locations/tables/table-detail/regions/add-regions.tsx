@@ -10,6 +10,8 @@ import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { regionSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -46,6 +48,7 @@ const AddRegionsModal = ({ country_id }: AddRegionsModalProps) => {
     )
 
     const form = useForm<RegionsType>({
+        resolver: zodResolver(regionSchema(t)) as never,
         defaultValues: {
             ...currentRegion,
             country: currentRegion?.country,

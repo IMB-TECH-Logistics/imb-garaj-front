@@ -13,6 +13,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { Check, History, SquarePen, X } from "lucide-react"
 import { useEffect } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { proposalEditSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -174,6 +176,7 @@ const EditForm = () => {
     const { closeModal } = useModal(EDIT_MODAL)
     const { approve, busy } = useProposalActions()
     const form = useForm<{ price: number | ""; valid_from: string }>({
+        resolver: zodResolver(proposalEditSchema(t)) as never,
         defaultValues: { price: "", valid_from: "" },
     })
     useEffect(() => {
