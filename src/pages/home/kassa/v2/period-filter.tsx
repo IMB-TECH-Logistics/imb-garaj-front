@@ -9,6 +9,15 @@ import { todayDate } from "@/lib/today-iso"
 
 const DAY = "yyyy-MM-dd"
 
+/** Davr URL ga yoziladigan search. Standart davrni BIRINCHI marta yozishda (keepPage) `?page=N` havolasi saqlanadi;
+ *  foydalanuvchi davrni o'zi o'zgartirsa 1-sahifaga qaytadi. */
+export const rangeSearch = (search: Record<string, unknown>, start: string | undefined, end: string | undefined, keepPage: boolean) => ({
+    ...search,
+    from_date: start,
+    to_date: end,
+    page: keepPage ? search.page : undefined,
+})
+
 export const KassaPeriodFilter = () => {
     const navigate = useNavigate()
     const { t } = useTranslation()
@@ -16,8 +25,8 @@ export const KassaPeriodFilter = () => {
     const from = search.from_date as string | undefined
     const to = search.to_date as string | undefined
 
-    const setRange = (start?: string, end?: string, replace = false) =>
-        navigate({ search: { ...search, from_date: start, to_date: end, page: undefined } as never, replace })
+    const setRange = (start?: string, end?: string, replace = false, keepPage = false) =>
+        navigate({ search: rangeSearch(search, start, end, keepPage) as never, replace })
 
     const reversed = isReversedRange(from, to)
 
@@ -30,7 +39,7 @@ export const KassaPeriodFilter = () => {
         }
         if (!from && !to) {
             const now = todayDate()
-            setRange(format(startOfMonth(now), DAY), format(endOfMonth(now), DAY), true)
+            setRange(format(startOfMonth(now), DAY), format(endOfMonth(now), DAY), true, true)
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- setRange har renderda yangi funksiya; qo'shilsa navigate URL yangilanguncha takror chaqiriladi (qo'sh navigatsiya)
     }, [from, to, reversed])
