@@ -1,114 +1,28 @@
 import { addMoney, subMoney, sumMoney } from "@/lib/money-math"
 import DeleteModal from "@/components/custom/delete-modal"
-import Modal from "@/components/custom/modal"
-import { FormNumberInput } from "@/components/form/number-input"
-import FormTextarea from "@/components/form/textarea"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { MANAGERS_CASHFLOW, MANAGERS_EXPENSES, MANAGERS_ORDERS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
-import { formatDateTime } from "@/lib/format-date"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { useQueryClient } from "@tanstack/react-query"
 import { ColumnDef } from "@tanstack/react-table"
 import { ReactNode, useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 import { useTranslation } from "react-i18next"
-import i18n from "@/i18n/i18n"
 import PendingAdvances from "./pending-advances"
 import SplitPreview from "./split-preview"
-import { formatGrouped, roundMoney } from "@/lib/number-format"
+import { roundMoney } from "@/lib/number-format"
+import { ExpenseEditModal, SalaryEditModal } from "./kassa-close-modals"
+import { advanceColumns, emptyLegColumns, expenseColumns, extraPayColumns, incomeColumns, manualColumns, salaryColumns } from "./kassa-close-cols"
+import { COMPACT, DELETE_MODAL, EDIT_MODAL, ORDER_STATUS, Row, SALARY_MODAL, minus, money, route, type EmptyLegSalary, type Expense, type ExtraPaySalary, type FlowRow, type KassaCloseState, type ManualSalary, type OrderRow, type Preview, type SalaryOrder } from "./kassa-close-types"
+export type { KassaCloseState } from "./kassa-close-types"
 
-type Expense = { id: number; amount: number; category: number | null; category_name: string | null; comment: string | null; date: string }
-
-type SalaryOrder = { order: number; route: string; date: string | null; status_label: string | null; tariff: number | null; amount: number | null }
-
-type EmptyLegSalary = {
-    label: string
-    count: number
-    amount: number
-    legs: { id: number; route: string; start: string | null; end: string | null; km: number | null; amount: number }[]
-}
-
-type ExtraPaySalary = {
-    label: string
-    count: number
-    amount: number
-    orders: { order: number; route: string; date: string | null; comment: string | null; amount: number }[]
-}
-
-type ManualSalary = {
-    label: string
-    count: number
-    amount: number
-    rows: { id: number; date: string | null; comment: string | null; amount: number }[]
-}
-
-type OutOfRange = { id: number; date: string; label: string; amount: number | null; comment: string | null }
-
-type Preview = {
-    out_of_range?: OutOfRange[]
-    given: number
-    earned: number
-    spent: number
-    due: number
-    carry_in?: number
-    carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[]
-    salary_default: number
-    expenses: Expense[]
-    salary_orders?: SalaryOrder[]
-    empty_leg_salary?: EmptyLegSalary | null
-    extra_pay_salary?: ExtraPaySalary | null
-    manual_salary?: ManualSalary | null
-}
-
-type FlowRow = { id: number; action: number; amount: number; comment: string | null; created: string; loading_name: string | null; unloading_name: string | null; payment_type_name: string | null; category_code?: string | null }
-
-type OrderRow = { id: number; loading_name: string; unloading_name: string; date?: string | null; status?: number }
-
-export type KassaCloseState = {
-    ready: boolean
-    amount: number
-    settle: number
-    salary: number
-    salaries: { order: number; amount: number }[]
-    expenses: { id: number; amount: number; category: number | null; comment: string | null }[]
-}
-
-
-const EDIT_MODAL = "kassa-close-expense-edit"
-const DELETE_MODAL = "kassa-close-expense-delete"
-const SALARY_MODAL = "kassa-close-salary-edit"
-const ORDER_STATUS: Record<number, string> = { [-1]: "status.draft", 0: "trips.status.pending", 1: "trips.status.started", 5: "trips.status.loading", 6: "trips.status.on_road", 7: "trips.status.unloading", 2: "trips.status.finished", 3: "trips.status.cancelled", 4: "trips.status.archived" }
-
-const COMPACT = "min-w-0"
-const money = (v: number) => formatGrouped(v, { minus: "−", signOn: "raw" })
-// Yaxlitlangach 0 bo'lsa «−0» emas «0» (GARAJ-06-UI-01)
-const minus = (v: number) => (roundMoney(v) === 0 ? "0" : `−${money(v)}`)
-
-const errorText = (e: any) => {
-    const d = e?.response?.data
-    if (!d) return i18n.t("trips.row.error")
-    if (d.detail) return String(d.detail)
-    const first = Object.values(d)[0]
-    return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : i18n.t("trips.row.error")
-}
-
-const Row = ({ label, value, className }: { label: ReactNode; value: ReactNode; className?: string }) => (
-    <div className={cn("flex items-center justify-between gap-3 py-1.5 text-sm", className)}>
-        <span>{label}</span>
-        <span className="tabular-nums whitespace-nowrap">{value}</span>
-    </div>
-)
-
-const route = (a?: string | null, b?: string | null) => [a, b].filter(Boolean).join(" → ") || "—"
 
 export default function KassaCloseSection({ tripId, onChange, tech, closeDate }: {
     tripId?: number
@@ -227,48 +141,16 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
         if (salaryModal.isOpen && salaryRow) salaryForm.reset({ amount: salaries[salaryRow.order] ?? 0 })
     }, [salaryModal.isOpen, salaryRow])
 
-    const expenseCols = useMemo<ColumnDef<Expense>[]>(() => [
-        { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="text-red-500 font-medium whitespace-nowrap">−{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("form.applies_to"), accessorKey: "category_name", cell: ({ row }) => row.original.category_name || "—" },
-        { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.date)}</span> },
-    ], [t])
-    const advanceCols = useMemo<ColumnDef<FlowRow>[]>(() => [
-        { header: t("form.amount_total"), accessorKey: "amount", meta: { className: "w-px whitespace-nowrap" }, cell: ({ row }) => <span className="text-green-600 font-medium whitespace-nowrap">+{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("trips.kclose.what_for"), id: "kind", meta: { className: "w-full" }, cell: ({ row }) => row.original.comment || t("trips.kclose.advance") },
-        { header: t("form.date"), accessorKey: "created", meta: { className: "w-px whitespace-nowrap" }, cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.created)}</span> },
-    ], [t])
-    const incomeCols = useMemo<ColumnDef<FlowRow>[]>(() => [
-        { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="text-green-600 font-medium whitespace-nowrap">+{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("trips.kclose.trip"), id: "route", cell: ({ row }) => route(row.original.loading_name, row.original.unloading_name) },
-        { header: t("form.date"), accessorKey: "created", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.created)}</span> },
-    ], [t])
-    const salaryCols = useMemo<ColumnDef<SalaryOrder>[]>(() => [
-        { header: t("trips.kclose.salary"), id: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(salaries[row.original.order] ?? 0)}</span> },
-        { header: t("trips.kclose.trip"), accessorKey: "route" },
-        { header: t("trips.kclose.state"), accessorKey: "status_label", cell: ({ row }) => row.original.status_label || "—" },
-        { header: t("trips.kclose.by_tariff"), accessorKey: "tariff", cell: ({ row }) => <span className="text-muted-foreground whitespace-nowrap">{row.original.tariff != null ? formatMoney(Number(row.original.tariff)) : "—"}</span> },
-        { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{row.original.date || "—"}</span> },
-    ], [salaries, t])
+    const expenseCols = useMemo<ColumnDef<Expense>[]>(() => expenseColumns(t), [t])
+    const advanceCols = useMemo<ColumnDef<FlowRow>[]>(() => advanceColumns(t), [t])
+    const incomeCols = useMemo<ColumnDef<FlowRow>[]>(() => incomeColumns(t), [t])
+    const salaryCols = useMemo<ColumnDef<SalaryOrder>[]>(() => salaryColumns(t, salaries), [salaries, t])
 
-    const emptyLegCols = useMemo<ColumnDef<EmptyLegSalary["legs"][number]>[]>(() => [
-        { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("form.direction"), accessorKey: "route" },
-        { header: t("trips.units.km_title"), accessorKey: "km", cell: ({ row }) => <span className="whitespace-nowrap">{row.original.km != null ? `${formatMoney(Number(row.original.km))} ${t("trips.units.km")}` : "—"}</span> },
-        { header: t("form.date"), accessorKey: "start", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.start ?? undefined)}</span> },
-    ], [t])
+    const emptyLegCols = useMemo<ColumnDef<EmptyLegSalary["legs"][number]>[]>(() => emptyLegColumns(t), [t])
 
-    const extraPayCols: ColumnDef<ExtraPaySalary["orders"][number]>[] = [
-        { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("trips.kclose.trip"), accessorKey: "route" },
-        { header: t("form.comment"), accessorKey: "comment", cell: ({ row }) => row.original.comment || "—" },
-        { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{row.original.date || "—"}</span> },
-    ]
+    const extraPayCols: ColumnDef<ExtraPaySalary["orders"][number]>[] = extraPayColumns(t)
 
-    const manualCols: ColumnDef<ManualSalary["rows"][number]>[] = [
-        { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(Number(row.original.amount))}</span> },
-        { header: t("form.comment"), accessorKey: "comment", cell: ({ row }) => row.original.comment || "—" },
-        { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{row.original.date || "—"}</span> },
-    ]
+    const manualCols: ColumnDef<ManualSalary["rows"][number]>[] = manualColumns(t)
 
     if (isLoading || !preview) return <p className="text-sm text-muted-foreground">{t("trips.kclose.loading")}</p>
 
@@ -463,52 +345,9 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                 </section>
             )}
 
-            <Modal modalKey={EDIT_MODAL} title={t("trips.kclose.edit_expense")} size="max-w-md">
-                <form
-                    className="flex flex-col gap-3"
-                    onSubmit={form.handleSubmit((v) => {
-                        if (!selected) return
-                        patch(`${MANAGERS_EXPENSES}/${selected.id}`, { amount: Number(v.amount), category: v.category ? Number(v.category) : null, comment: v.comment || null }, {
-                            onSuccess: () => { toast.success(t("trips.kclose.expense_changed")); refresh(); edit.closeModal() },
-                            onError: (e: unknown) => toast.error(errorText(e)),
-                        })
-                    })}
-                >
-                    <FormNumberInput required control={form.control} name="amount" label={t("form.amount_total")} thousandSeparator=" " allowNegative={false} registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("kassa.amount_gt_zero") }} />
-                    <label className="flex flex-col gap-1.5 text-sm font-medium">
-                        {t("form.applies_to")}
-                        <select {...form.register("category")} className="h-10 rounded-md border bg-background px-3 text-sm font-normal">
-                            {catList.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                        </select>
-                    </label>
-                    <FormTextarea label={t("form.comment")} name="comment" methods={form} />
-                    <div className="flex justify-end">
-                        <Button type="submit" className="min-w-32" loading={saving}>{t("actions.save")}</Button>
-                    </div>
-                </form>
-            </Modal>
+            <ExpenseEditModal form={form} selected={selected} patch={patch} saving={saving} refresh={refresh} edit={edit} catList={catList} />
 
-            <Modal modalKey={SALARY_MODAL} title={t("trips.kclose.edit_salary")} size="max-w-md">
-                <form
-                    className="flex flex-col gap-3"
-                    onSubmit={salaryForm.handleSubmit((v) => {
-                        if (!salaryRow) return
-                        setSalaries((s) => ({ ...s, [salaryRow.order]: Number(v.amount) || 0 }))
-                        salaryModal.closeModal()
-                    })}
-                >
-                    <p className="text-sm text-muted-foreground">
-                        {t("trips.kclose.salary_hint", {
-                            route: salaryRow?.route,
-                            tariff: salaryRow?.tariff != null ? `${money(Number(salaryRow.tariff))} ${t("trips.units.som")}` : t("trips.kclose.not_set"),
-                        })}
-                    </p>
-                    <FormNumberInput control={salaryForm.control} name="amount" label={t("trips.kclose.salary")} thousandSeparator=" " allowNegative={false} />
-                    <div className="flex justify-end">
-                        <Button type="submit" className="min-w-32">{t("actions.save")}</Button>
-                    </div>
-                </form>
-            </Modal>
+            <SalaryEditModal salaryForm={salaryForm} salaryRow={salaryRow} setSalaries={setSalaries} salaryModal={salaryModal} />
 
             <DeleteModal path={MANAGERS_EXPENSES} id={selected?.id} modalKey={DELETE_MODAL} onSuccessAction={refresh} />
         </div>
