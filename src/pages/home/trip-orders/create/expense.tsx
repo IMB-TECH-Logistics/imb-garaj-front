@@ -1,129 +1,15 @@
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { Button } from "@/components/ui/button"
-import {
-    SETTINGS_SELECTABLE_CARGO_TYPE,
-    SETTINGS_SELECTABLE_CLIENT,
-    SETTINGS_SELECTABLE_DISTRICT,
-    SETTINGS_SELECTABLE_PAYMENT_TYPE,
-    MANAGERS_ORDERS,
-} from "@/constants/api-endpoints"
-import { useGet } from "@/hooks/useGet"
-import { useModal } from "@/hooks/useModal"
-import { usePatch } from "@/hooks/usePatch"
-import { usePost } from "@/hooks/usePost"
-import { useGlobalStore } from "@/store/global-store"
-import { useQueryClient } from "@tanstack/react-query"
-import { useParams } from "@tanstack/react-router"
-import { useFieldArray, useForm } from "react-hook-form"
-import { useMemo } from "react"
-import { tripOrdersResolver } from "@/lib/form-schemas/r10b"
-import { toast } from "sonner"
-import { FormNumberInput } from "@/components/form/number-input"
-import { Plus, X } from "lucide-react"
-import { useTranslation } from "react-i18next"
-import type { DistrictType, TripOrdersRow } from '@/types/trip'
-
-type ClientType = {
-    id: number | string
-    name: string
-}
+import { Plus } from "lucide-react"
+import { ExpenseIncomeRow } from "./expense-income-row"
+import { useExpensesForm } from "./use-expenses-form"
 
 const AddExpenses = () => {
-    const { t } = useTranslation()
-    const queryClient = useQueryClient()
-    const { getData, clearKey } = useGlobalStore()
-    const { closeModal } = useModal("add-expenses")
-    const currentTripOrder = getData<TripOrdersRow>(MANAGERS_ORDERS)
-    const { parentId } = useParams({ strict: false })
-
-    const { data: districtsData } = useGet<DistrictType[]>(
-        SETTINGS_SELECTABLE_DISTRICT,
-        { params: { model_name: "district" } },
-    )
-    const { data: clientData } = useGet<ClientType[]>(
-        SETTINGS_SELECTABLE_CLIENT,
-        { params: { model_name: "client" } },
-    )
-    const { data: paymentType } = useGet<ClientType[]>(
-        SETTINGS_SELECTABLE_PAYMENT_TYPE,
-        { params: { model_name: "payment-type" } },
-    )
-    const { data: cargoType } = useGet<ClientType[]>(
-        SETTINGS_SELECTABLE_CARGO_TYPE,
-        { params: { model_name: "cargo-type" } },
-    )
-
-    const form = useForm<TripOrdersRow>({
-        resolver: useMemo(() => tripOrdersResolver(t), [t]),
-        defaultValues: {
-            loading: currentTripOrder?.loading,
-            unloading: currentTripOrder?.unloading,
-            trip: currentTripOrder?.trip,
-            date: currentTripOrder?.date,
-            type: currentTripOrder?.type,
-            client: currentTripOrder?.client,
-            cargo_type: currentTripOrder?.cargo_type,
-            incomes: currentTripOrder?.incomes?.length
-                ? currentTripOrder.incomes
-                : [
-                    {
-
-                        payment_type: null,
-                        amount: null,
-                    },
-                ],
-        } as never,
-    })
-
-    const { handleSubmit, control, reset } = form
-
-    const { fields, append, remove } = useFieldArray({
-        control,
-        name: "incomes",
-    })
-
-    const onSuccess = () => {
-        toast.success(
-            currentTripOrder?.id ? t("toast.updated") : t("toast.added"),
-        )
-        reset()
-        clearKey(MANAGERS_ORDERS)
-        closeModal()
-        queryClient.refetchQueries({ queryKey: [MANAGERS_ORDERS] })
-    }
-
-    const { mutate: create, isPending: creating } = usePost({ onSuccess })
-    const { mutate: update, isPending: updating } = usePatch({ onSuccess })
-    const isPending = creating || updating
-
-    const onSubmit = (data: TripOrdersRow) => {
-        const formattedIncomes = data.incomes!.map((p) => {
-            const payment = {
-                currency: 1,
-                amount: String(p.amount),
-                payment_type: p.payment_type,
-            }
-            return payment
-        })
-
-        const formattedData = {
-            loading: data.loading,
-            unloading: data.unloading,
-            date: data.date,
-            type: data.type,
-            client: data.client,
-            trip: parentId,
-            cargo_type: data?.cargo_type,
-            incomes: formattedIncomes,
-        }
-
-        if (currentTripOrder?.id) {
-            update(`${MANAGERS_ORDERS}/${currentTripOrder.id}`, formattedData)
-        } else {
-            create(MANAGERS_ORDERS, formattedData)
-        }
-    }
+    const {
+        t, control, handleSubmit, onSubmit, fields, append, remove, isPending,
+        districtsData, clientData, paymentType, cargoType,
+    } = useExpensesForm()
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-2 gap-4 max-h-[65vh] overflow-y-auto no-scrollbar-x">
@@ -189,56 +75,17 @@ const AddExpenses = () => {
                 placeholder={t("form.cargo_type")}
             />
             <div className="col-span-2 flex flex-col gap-4">
-                {fields.map((field, index) => {
-                    return (
-                        <div
-                            key={field.id}
-                            className="grid grid-cols-2 gap-4 border rounded-lg p-4 relative"
-                        >
-                            <span className="col-span-2 font-medium text-sm text-muted-foreground">
-                                {t("trips.orders.payment_n", { n: index + 1 })}
-                            </span>
-
-
-                            <FormCombobox
-                                required
-                                label={t("form.payment_type")}
-                                name={`incomes.${index}.payment_type`}
-                                wrapperClassName="col-span-2"
-                                control={control}
-                                options={paymentType || undefined}
-                                valueKey="id"
-                                labelKey="name"
-                                placeholder={t("trips.orders.select_payment_type")}
-                            />
-                            <div className="flex gap-3 col-span-2">
-                                <div className="flex-1 min-w-0">
-                                    <FormNumberInput
-                                        decimalScale={2}
-                                        required
-                                        name={`incomes.${index}.amount`}
-                                        thousandSeparator=" "
-                                        label={t("table.amount")}
-                                        placeholder="12 206 000 UZS"
-                                        control={control}
-                                    />
-                                </div>
-                            </div>
-
-                            {fields.length > 1 && (
-                                <Button aria-label={t("actions.close")}
-                                    type="button"
-                                    variant="destructive"
-                                    size="icon"
-                                    className="absolute top-3 right-3"
-                                    onClick={() => remove(index)}
-                                >
-                                    <X className="w-4 h-4" />
-                                </Button>
-                            )}
-                        </div>
-                    )
-                })}
+                {fields.map((field, index) => (
+                    <ExpenseIncomeRow
+                        key={field.id}
+                        t={t}
+                        control={control}
+                        index={index}
+                        paymentType={paymentType}
+                        canRemove={fields.length > 1}
+                        onRemove={() => remove(index)}
+                    />
+                ))}
 
                 <Button
                     type="button"
