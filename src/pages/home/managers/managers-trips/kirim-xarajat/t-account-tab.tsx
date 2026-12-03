@@ -1,37 +1,24 @@
-import Modal from "@/components/custom/modal"
-import DeleteModal from "@/components/custom/delete-modal"
-import { MANAGERS_CASHFLOW, MANAGERS_CASHFLOW_DRIVER_STAT, MANAGERS_CASHFLOW_TRIP_STAT, MANAGERS_EXPENSE_CATEGORIES, MANAGERS_EXPENSES, MANAGERS_INCOMES } from "@/constants/api-endpoints"
 import { useUser } from "@/constants/useUser"
 import { useModal } from "@/hooks/useModal"
-import { useGlobalStore } from "@/store/global-store"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { toast } from "sonner"
-import ExtraPayModal from "../../manager-reys/extra-pay-modal"
 import { useTripCashClosed } from "../use-trip-cash-closed"
-import {
-    ADVANCE_ACTION, ADVANCE_DELETE_MODAL, ADVANCE_EDIT_MODAL, ADVANCE_RETURN_MODAL,
-    AdvanceChangeModals, SALARY_REQUEST_MODAL, SalaryRequestModal,
-} from "../row-extras"
-import { AddFinanceForm } from "./add-finance-form"
-import { AddFromTAccount } from "./add-from-t-account"
-import { AvansForm } from "./avans-form"
+import { ADVANCE_ACTION } from "../row-extras"
 import { useExpenseCols, useIncomeCols } from "./columns"
-import { ExtraDeleteModal } from "./extra-delete-modal"
 import { ModeToggle } from "./mode-toggle"
 import { CashierView } from "./t-account-cashier-view"
-import { SECTION_ORDER, Section, sectionOfRow, useSectionAccess } from "./t-account-access"
+import { SECTION_ORDER, Section, useSectionAccess } from "./t-account-access"
 import { SummaryRow } from "./t-account-summary-row"
+import { TAccountModals } from "./t-account-modals"
 import { TAccountTwoColumns } from "./t-account-two-columns"
 import { CloseBalanceStrip } from "./close-balance"
 import { isCashExpense, sumOf } from "./t-account-utils"
-import { FinanceRow } from "./types"
 import { useClosePreview } from "./use-close-preview"
+import { useTAccountActions } from "./use-t-account-actions"
 import { useTAccountCols } from "./use-t-account-cols"
 import { useTAccountData } from "./use-t-account-data"
 import { useExtraPay } from "./use-extra-pay"
 import { useKassaSync } from "./use-kassa-sync"
-import { useReturnRows } from "./use-return-rows"
 
 // ──── T hisob tab ────
 
@@ -40,30 +27,9 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const locked = useTripCashClosed(tripId)
     const lockedTitle = locked ? t("trips.reys_cols.trip_locked") : undefined
     const { openModal: openAvansModal } = useModal("avans-berish")
-    const { setData } = useGlobalStore()
     const { data: me } = useUser()
     const isKassaV2 = me?.kassa_mode === "driver_cash" && me?.kassa_version === 2
-    const { openModal: openDeleteIncomeModal } = useModal(`${MANAGERS_INCOMES}-thisob-delete`)
-    const { openModal: openDeleteExpenseModal } = useModal(`${MANAGERS_EXPENSES}-thisob-delete`)
-    const { openModal: openAdvEdit } = useModal(ADVANCE_EDIT_MODAL)
-    const { openModal: openAdvDelete } = useModal(ADVANCE_DELETE_MODAL)
-    const { openModal: openRowEdit } = useModal("t-hisob-edit")
-    const [advRow, setAdvRow] = useState<FinanceRow | null>(null)
-    const [editRow, setEditRow] = useState<FinanceRow | null>(null)
-    const [salaryEditRow, setSalaryEditRow] = useState<FinanceRow | null>(null)
-    const [addType, setAddType] = useState<"tushum" | "xarajat">("tushum")
-    const [addPreset, setAddPreset] = useState<{ category?: string | undefined; method?: number | undefined; advance?: number | undefined }>({})
     const [selectedAdvance, setSelectedAdvance] = useState<number | null>(null)
-    const { openModal: openAdd } = useModal("t-hisob-add")
-    const { openModal: openSalaryRequest } = useModal(SALARY_REQUEST_MODAL)
-    const { openModal: openReturn } = useModal(ADVANCE_RETURN_MODAL)
-    const { clearKey } = useGlobalStore()
-    const startAdd = (type: "tushum" | "xarajat", preset: { category?: string | undefined; method?: number | undefined; advance?: number | undefined } = {}) => {
-        clearKey(MANAGERS_EXPENSES)
-        setAddType(type)
-        setAddPreset(preset)
-        openAdd()
-    }
     const access = useSectionAccess()
     const { extraTarget, setExtraTarget, extraDelete, setExtraDelete, openExtraPay, extraDeleteModal, deletingExtra, removeExtra } = useExtraPay()
     const [filter, setFilter] = useState<Section>("avans")
@@ -72,41 +38,11 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     useEffect(() => {
         if (!filterVisible && firstVisible) setFilter(firstVisible)
     }, [filterVisible, firstVisible])
-    const canControlRow = (row: FinanceRow) => access[sectionOfRow(row)].control
-    const { returnRowsOf, returnRowAction } = useReturnRows({ tripId, hideToggle })
-    const startEdit = (row: FinanceRow) => {
-        if (!canControlRow(row)) {
-            toast.error(t("trips.kirim.no_section_permission"))
-            return
-        }
-        if (row.return_id) {
-            returnRowAction(row, "edit")
-            return
-        }
-        if (row.action === ADVANCE_ACTION) {
-            setAdvRow(row)
-            openAdvEdit()
-            return
-        }
-        // Qo'shimcha oylik (buyurtmasiz, to'lov turisiz) — qo'shilgan oynaning o'zida tahrirlanadi
-        if (row.category_code === "salary" && !row.order && !row.payment_type) {
-            setSalaryEditRow(row)
-            openSalaryRequest()
-            return
-        }
-        setData(MANAGERS_EXPENSES, row)
-        setEditRow(row)
-        openRowEdit()
-    }
-
-    const handleDeleteIncome = (row: FinanceRow) => {
-        setData(MANAGERS_INCOMES, row)
-        openDeleteIncomeModal()
-    }
-    const handleDeleteExpense = (row: FinanceRow) => {
-        setData(MANAGERS_EXPENSES, row)
-        openDeleteExpenseModal()
-    }
+    const {
+        advRow, setAdvRow, editRow, salaryEditRow, setSalaryEditRow, addType, addPreset, startAdd, startEdit,
+        canControlRow, returnRowsOf, returnRowAction, openAdvDelete, openSalaryRequest, openReturn,
+        handleDeleteIncome, handleDeleteExpense,
+    } = useTAccountActions({ tripId, hideToggle, access })
 
     useKassaSync()
     const { tripStat, driverStat, isDriver, incomeData, expenseData, allExpenseData } = useTAccountData({ mode, tripId, hideToggle })
@@ -214,61 +150,21 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
                 />
             )}
 
-            <AdvanceChangeModals row={advRow} />
-            <Modal modalKey="t-hisob-add" title={addType === "xarajat" ? (addPreset.category === "fuel" ? t("trips.kirim.fuel_up") : t("page.add_expense")) : t("page.add_income")} size="max-w-md">
-                <AddFromTAccount type={addType} tripId={tripId} presetCategoryCode={addPreset.category} defaultPaymentMethod={addPreset.method} advanceId={addPreset.advance} />
-            </Modal>
-            <SalaryRequestModal tripId={tripId} driverId={moliyaTrip?.driver} editRow={salaryEditRow} onDone={() => setSalaryEditRow(null)} />
-            <Modal
-                modalKey="t-hisob-edit"
-                title={editRow?.action === -1 ? t("trips.kclose.edit_expense") : t("trips.kirim.edit_income")}
-                size="max-w-md"
-            >
-                {editRow && (
-                    <AddFinanceForm
-                        modalKey="t-hisob-edit"
-                        advanceId={editRow.advance ?? undefined}
-                        type={editRow.action === -1 ? "xarajat" : "tushum"}
-                        categoryName={editRow.category_name ?? ""}
-                        isFuel={editRow.category_code === "fuel"}
-                        tripId={tripId}
-                        selectedCategoryId={editRow.category ?? null}
-                        selectedCategoryCode={editRow.category_code ?? null}
-                        action={editRow.action === -1 ? -1 : 1}
-                    />
-                )}
-            </Modal>
-            <Modal modalKey="avans-berish" title={isKassaV2 ? t("trips.kirim.give_advance_request") : t("actions.give_advance")} size="max-w-md">
-                <AvansForm tripId={tripId} />
-            </Modal>
-            <ExtraPayModal target={extraTarget} />
-            <ExtraDeleteModal
+            <TAccountModals
+                tripId={tripId}
+                isKassaV2={isKassaV2}
+                driverId={moliyaTrip?.driver}
+                advRow={advRow}
+                editRow={editRow}
+                salaryEditRow={salaryEditRow}
+                setSalaryEditRow={setSalaryEditRow}
+                addType={addType}
+                addPreset={addPreset}
+                extraTarget={extraTarget}
                 extraDelete={extraDelete}
-                deleting={deletingExtra}
-                onCancel={() => extraDeleteModal.closeModal()}
-                onConfirm={removeExtra}
-            />
-            <DeleteModal
-                path={MANAGERS_INCOMES}
-                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_INCOMES)?.id}
-                modalKey={`${MANAGERS_INCOMES}-thisob-delete`}
-                refetchKeys={[
-                    MANAGERS_CASHFLOW,
-                    MANAGERS_EXPENSE_CATEGORIES,
-                    `${MANAGERS_CASHFLOW_TRIP_STAT}/${tripId}/statistic`,
-                    `${MANAGERS_CASHFLOW_DRIVER_STAT}/${tripId}/statistic`,
-                ]}
-            />
-            <DeleteModal
-                path={MANAGERS_EXPENSES}
-                id={useGlobalStore.getState().getData<{ id?: number | undefined }>(MANAGERS_EXPENSES)?.id}
-                modalKey={`${MANAGERS_EXPENSES}-thisob-delete`}
-                refetchKeys={[
-                    MANAGERS_CASHFLOW,
-                    MANAGERS_EXPENSE_CATEGORIES,
-                    `${MANAGERS_CASHFLOW_TRIP_STAT}/${tripId}/statistic`,
-                    `${MANAGERS_CASHFLOW_DRIVER_STAT}/${tripId}/statistic`,
-                ]}
+                deletingExtra={deletingExtra}
+                onCancelExtraDelete={() => extraDeleteModal.closeModal()}
+                onConfirmExtraDelete={removeExtra}
             />
         </div>
     )
