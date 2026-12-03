@@ -32,6 +32,7 @@ type LedgerResponse = {
     total_pages: number
     page_size: number
     descriptions: string[]
+    opening_balance?: string | number
     results: LedgerItem[]
 }
 
@@ -119,6 +120,10 @@ export default function TransactionLedger() {
     )
 
     const DESCRIPTIONS = data?.descriptions ?? []
+    // G-15: qatorlar yangidan eskiga — davr boshidagi qoldiq qatori ro'yxat oxirida (oxirgi sahifada) ko'rinadi.
+    const currentPage = Number(search?.ledger_page ?? 1) || 1
+    const openingBalance = data?.opening_balance != null ? Number(data.opening_balance) : null
+    const showOpening = openingBalance !== null && currentPage >= (data?.total_pages ?? 1)
 
     return (
         <div className="flex flex-col h-full overflow-hidden">
@@ -207,6 +212,18 @@ export default function TransactionLedger() {
                                 <td className="px-4 py-2.5 text-muted-foreground">{tx.note}</td>
                             </tr>
                         ))}
+                        {showOpening && (
+                            <tr data-testid="ledger-opening-row" className="border-b border-border/50 bg-muted/20">
+                                <td className="px-4 py-2.5 text-muted-foreground whitespace-nowrap">
+                                    {search?.from_date ? formatDate(search.from_date) : ""}
+                                </td>
+                                <td className="px-2 py-2.5 font-medium" colSpan={3}>
+                                    {t("form.period_opening_balance")}
+                                </td>
+                                <td className="px-2 py-2.5 text-right font-medium whitespace-nowrap">{fmt(openingBalance as number)}</td>
+                                <td className="px-4 py-2.5" />
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>
