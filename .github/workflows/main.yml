@@ -29,7 +29,15 @@ jobs:
 
             # Install dependencies
             - name: Install dependencies
-              run: pnpm install --no-frozen-lockfile
+              run: pnpm install --frozen-lockfile
+
+            # Sifat darvozalari (CLEAN-40): lint, yangi tsc xatosi, testlar
+            - name: Lint
+              run: pnpm run lint
+            - name: Typecheck (faqat yangi xatolar)
+              run: pnpm run typecheck:new
+            - name: Unit tests
+              run: pnpm run test
 
             # Ruxsat kodlari backend katalogi bilan mos kelishini tekshirish
             - name: Check permission codes

@@ -7,6 +7,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useOrderCols, TripDailyStatisticType } from "./cols"
 import ExpenseDialog from "./expense-dialog"
+import { sumMoneyBy } from "@/lib/money-math"
 
 const ORDER_TYPE_EMPTY = 2
 const ACTIVITY_REYS = 1
@@ -115,7 +116,7 @@ const VehicleTrips = () => {
         })
         rows.sort((x, y) => x._at - y._at)
 
-        const ordersIncome = trip.orders_trip?.reduce((acc: number, val: any) => acc + (Number(val.income) || 0), 0) || 0
+        const ordersIncome = sumMoneyBy((trip.orders_trip ?? []) as any[], (val: any) => Number(val.income) || 0) || 0
         const residualIncome = Number(trip.other_income) || 0
         const residualFuel = spreadFuel ? 0 : tripFuel
         const reysRows = rows.filter((r) => !r.is_leg)
@@ -149,7 +150,7 @@ const VehicleTrips = () => {
             })
         }
 
-        const sumOf = (key: string) => rows.reduce((acc, r) => acc + (Number(r[key]) || 0), 0)
+        const sumOf = (key: string) => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
         rows.push({
             is_summary: true,
             id: trip.id,

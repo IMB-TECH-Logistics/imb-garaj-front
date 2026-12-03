@@ -25,6 +25,7 @@ import {
     usd,
 } from "./rent-common"
 import { RentEditForm } from "./rent-edit-form"
+import { sumMoneyBy } from "@/lib/money-math"
 
 export { VEHICLE_RENTS }
 
@@ -58,7 +59,7 @@ export const RentCard = ({ row }: { row: Kontragent }) => {
         onError: onApiError(t("messages.error")),
     })
 
-    const totalUsd = rents.reduce((a, r) => a + num(r.monthly_usd), 0)
+    const totalUsd = sumMoneyBy(rents, (r) => num(r.monthly_usd))
     const partLabel = (p: string) => t(`fin_report.part.${p}`)
 
     return (

@@ -6,6 +6,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { nameSchema } from "@/lib/required-schema"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -19,6 +21,7 @@ const AddCargoModal = () => {
     const currentRole = getData<RolesType>( SETTINGS_CARGO_TYPE)
 
     const form = useForm<RolesType>({
+        resolver: zodResolver(nameSchema(t, t("form.cargo_type"))) as never,
         defaultValues: currentRole,
     })
 

@@ -5,6 +5,7 @@ import {
     MANAGERS_TRIPS,
     MONITORING_TRIP_TRACK,
 } from "@/constants/api-endpoints"
+import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useNavigate, useParams } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
@@ -34,8 +35,14 @@ export default function TripTrackPage() {
         { params: { max_points: 2000 }, enabled: !Number.isNaN(tripId) },
     )
 
+    // Reys tafsiloti (haydovchi, probeg) faqat "Meneger - Reyslar" ruxsati bilan ko'rsatiladi va so'raladi (G-81).
+    const canSeeTripDetail = useHasAction([
+        "manager_flights_view",
+        "manager_flights_control",
+    ])
+
     const trip = useGet<TripDetail>(`${MANAGERS_TRIPS}/${tripId}`, {
-        enabled: !Number.isNaN(tripId),
+        enabled: !Number.isNaN(tripId) && canSeeTripDetail,
         options: { retry: false },
     })
 
@@ -83,17 +90,19 @@ export default function TripTrackPage() {
                             #{tripId}
                         </span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                        {trip.data?.driver_name ?? "—"}
-                        {trip.data?.start
-                            ? ` · ${formatDate(trip.data.start)}`
-                            : ""}
-                        {trip.data?.end
-                            ? ` → ${formatDate(trip.data.end)}`
-                            : trip.data?.start
-                            ? ` → ${t("mon.trip_track.ongoing")}`
-                            : ""}
-                    </p>
+                    {canSeeTripDetail && (
+                        <p className="text-xs text-muted-foreground">
+                            {trip.data?.driver_name ?? "—"}
+                            {trip.data?.start
+                                ? ` · ${formatDate(trip.data.start)}`
+                                : ""}
+                            {trip.data?.end
+                                ? ` → ${formatDate(trip.data.end)}`
+                                : trip.data?.start
+                                ? ` → ${t("mon.trip_track.ongoing")}`
+                                : ""}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -135,14 +144,18 @@ export default function TripTrackPage() {
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="flex flex-col gap-2 pt-0">
-                            <Row
-                                label={t("form.driver")}
-                                value={trip.data?.driver_name ?? "—"}
-                            />
-                            <Row
-                                label={t("form.truck")}
-                                value={trip.data?.vehicle_number ?? "—"}
-                            />
+                            {canSeeTripDetail && (
+                                <>
+                                    <Row
+                                        label={t("form.driver")}
+                                        value={trip.data?.driver_name ?? "—"}
+                                    />
+                                    <Row
+                                        label={t("form.truck")}
+                                        value={trip.data?.vehicle_number ?? "—"}
+                                    />
+                                </>
+                            )}
                             <Row
                                 label={t("table.start_time")}
                                 value={formatStamp(polylineData?.first_at)}
@@ -165,13 +178,13 @@ export default function TripTrackPage() {
                                     t,
                                 )}
                             />
-                            {totalMileage != null && (
+                            {canSeeTripDetail && totalMileage != null && (
                                 <Row
                                     label={t("table.mileage_km")}
                                     value={`${totalMileage}`}
                                 />
                             )}
-                            {trip.data?.start_mileage != null && (
+                            {canSeeTripDetail && trip.data?.start_mileage != null && (
                                 <Row
                                     label={t("table.start_mileage")}
                                     value={`${trip.data.start_mileage}`}

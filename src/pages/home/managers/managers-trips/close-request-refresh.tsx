@@ -9,6 +9,7 @@ import { RefreshCw } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import { toast } from "sonner"
+import { subMoney } from "@/lib/money-math"
 
 const REQUESTS = "checkout/kassa-v2/requests"
 const PENDING = 10
@@ -47,7 +48,7 @@ export default function CloseRequestRefresh({ tripId }: { tripId?: number }) {
     const sent = signed(request.kind, Number(request.amount))
     const carried = Number(request.close?.carried ?? 0)
     const sentNet = request.close ? Number(request.close.net) : sent
-    const now = preview ? Number(preview.due) - Number(preview.salary_default) : null
+    const now = preview ? subMoney(preview.due, preview.salary_default) : null
     const changed = now != null && Math.round(now) !== Math.round(sentNet)
     const side = (v: number) => (v >= 0 ? t("trips.kclose.cashier_takes") : t("trips.kclose.cashier_gives"))
 

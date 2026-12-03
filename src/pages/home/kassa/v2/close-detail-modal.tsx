@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import Modal from "@/components/custom/modal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -40,7 +41,7 @@ const DetailRow = ({ label, children, className }: { label: ReactNode; children:
 type ExpenseLine = { id: number; amount: number | string; category_name: string | null; station?: string | null; payment_type?: string | null; route?: string | null; comment: string | null; date: string }
 
 const ExpenseGroup = ({ title, note, rows }: { title: string; note?: string; rows: ExpenseLine[] }) => {
-    const total = rows.reduce((a, e) => a + Math.abs(n(e.amount)), 0)
+    const total = sumMoney(rows.map((e) => Math.abs(n(e.amount))))
     return (
         <div className="flex items-baseline justify-between gap-2 px-3 py-2 border-b bg-muted/50">
             <span className="text-sm font-medium">{title}{note && <span className="ml-1 text-xs font-normal text-muted-foreground">· {note}</span>}</span>
@@ -70,7 +71,7 @@ const TripExpenses = ({ trip, modalKey = DETAIL_MODAL, legacyNote = false }: { t
 
 const ExpenseList = ({ title, rows, tone }: { title: string; rows: ExpenseLine[]; tone: "cash" | "other" }) => {
     const { t } = useTranslation()
-    const total = rows.reduce((a, e) => a + Math.abs(n(e.amount)), 0)
+    const total = sumMoney(rows.map((e) => Math.abs(n(e.amount))))
     return (
         <section className="rounded-xl border overflow-hidden">
             <header className="flex items-center justify-between gap-3 px-4 py-3 bg-muted/40 border-b">

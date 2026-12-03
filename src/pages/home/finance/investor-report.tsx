@@ -13,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useTranslation } from "react-i18next"
+import { sumMoneyBy } from "@/lib/money-math"
 
 export type Investor = { id: number; name: string; vehicle_count: number }
 
@@ -283,7 +284,7 @@ export const MonthlyReport = ({ vehicleId }: { vehicleId?: string | number }) =>
     const rows = useMemo<MonthRow[]>(() => {
         const list = (data ?? []).map((r) => ({ ...r, id: r.month }))
         if (list.length < 2) return list
-        const sum = (k: keyof MonthRow) => list.reduce((acc, r) => acc + toNum(r[k] as any), 0)
+        const sum = (k: keyof MonthRow) => sumMoneyBy(list, (r) => toNum(r[k] as any))
         return [
             ...list,
             {

@@ -19,12 +19,13 @@ import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { subMoney, sumMoneyBy } from "@/lib/money-math"
 
 const SUPPLIER_CREATE = "supplier-create"
 const SUPPLIER_DETAIL = "supplier-detail"
 const SUPPLIER_PAY = "supplier-pay"
 
-const openDebt = (s: Kontragent) => Math.max(num(s.balance) - num(s.pending), 0)
+const openDebt = (s: Kontragent) => Math.max(subMoney(num(s.balance), num(s.pending)), 0)
 
 const PayForm = ({ supplier }: { supplier: Kontragent }) => {
     const { t } = useTranslation()
@@ -127,7 +128,7 @@ const SuppliersSection = () => {
     const { openModal: openDetail } = useModal(SUPPLIER_DETAIL)
     const [selectedId, setSelectedId] = useState<number | null>(null)
     const selected = rows.find((r) => r.id === selectedId) ?? null
-    const totalDebt = rows.reduce((s, r) => s + Math.max(num(r.balance), 0), 0)
+    const totalDebt = sumMoneyBy(rows, (r) => Math.max(num(r.balance), 0))
 
     const cols = useMemo<ColumnDef<Kontragent>[]>(
         () => [

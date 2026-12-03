@@ -23,6 +23,7 @@ import AddTransport from "./create"
 import { useTranslation } from "react-i18next"
 import type { TripRow } from '@/types/trip'
 import { roundTo } from "@/lib/number-format"
+import { subMoney } from "@/lib/money-math"
 
 type StatisticPage = {
     results: OwnerStatistic[]
@@ -124,8 +125,8 @@ const FinanceStatisticMain = () => {
         const totalIncome = toNum(sums?.income)
         const totalExpense = toNum(sums?.expense)
         const totalInvestorExpense = toNum(sums?.investor_expense)
-        const totalVehicleExpense = toNum(sums?.vehicle_expense) - totalInvestorExpense
-        const totalProfit = totalIncome - totalExpense
+        const totalVehicleExpense = subMoney(toNum(sums?.vehicle_expense), totalInvestorExpense)
+        const totalProfit = subMoney(totalIncome, totalExpense)
         const totalUnpriced = toNum(sums?.unpriced_count)
         return {
             totalUnpriced,
@@ -133,7 +134,7 @@ const FinanceStatisticMain = () => {
             totalExpense: round3(totalExpense),
             totalProfit: round3(totalProfit),
             totalVehicleExpense: round3(totalVehicleExpense),
-            totalNet: round3(totalProfit - totalVehicleExpense),
+            totalNet: round3(subMoney(totalProfit, totalVehicleExpense)),
             totalInvestorExpense: round3(totalInvestorExpense),
         }
     }, [statisticsPage?.totals])

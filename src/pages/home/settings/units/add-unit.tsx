@@ -8,6 +8,8 @@ import { handleFormError } from "@/lib/show-form-errors"
 import type { WhUnit } from "@/pages/home/ombor/types"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { nameSchema } from "@/lib/required-schema"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -22,6 +24,7 @@ const AddUnitModal = () => {
     const current = getData<WhUnit>(WAREHOUSE_UNITS)
 
     const form = useForm<FormValues>({
+        resolver: zodResolver(nameSchema(t, t("form.name"))) as never,
         defaultValues: { name: current?.name ?? "" },
     })
 
