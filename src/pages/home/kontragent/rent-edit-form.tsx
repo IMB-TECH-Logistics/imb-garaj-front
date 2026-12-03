@@ -8,6 +8,8 @@ import { usePost } from "@/hooks/usePost"
 import { useQueryClient } from "@tanstack/react-query"
 import { Trash2 } from "lucide-react"
 import { useEffect, useMemo } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { rentEditSchema } from "@/lib/form-schemas/r10b"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -44,6 +46,7 @@ export const RentEditForm = ({
         vat_percent: number | ""
         since: string
     }>({
+        resolver: zodResolver(useMemo(() => rentEditSchema(t), [t])) as any,
         defaultValues: {
             price_usd: "",
             price_rate: "",

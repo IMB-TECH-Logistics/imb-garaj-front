@@ -7,6 +7,8 @@ import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
 import { useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { rentAddSchema } from "@/lib/form-schemas/r10b"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -39,6 +41,7 @@ export const AddRentForm = ({ kontragentId }: { kontragentId: number }) => {
         price_usd: number | ""
         price_rate: number | ""
     }>({
+        resolver: zodResolver(useMemo(() => rentAddSchema(t), [t])) as any,
         defaultValues: {
             vehicle: "",
             part: "head",

@@ -23,6 +23,7 @@ import { ReysImagesSection } from "./reys-images-section"
 import { ReysImagePreviewDialog } from "./reys-image-preview-dialog"
 import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys-fields"
 import { parsePoint, pointText } from "./order-point"
+import { createReysResolver, type CreateReysOpts } from "@/lib/form-schemas/r10b"
 import { useReysImages, useReysLookups } from "./use-create-reys"
 import type { TripOrdersRow } from '@/types/trip'
 
@@ -38,7 +39,17 @@ const AddTripOrders = () => {
     const currentTripOrder = getData<TripOrdersRow>(MANAGERS_ORDERS)
 
     const existingPayment = currentTripOrder?.payments?.[0]
+    // majburiy maydonlar faoliyat turi / naqd / integratsiya buyurtmasiga bog'liq: resolver joriy holatni o'qiydi
+    const optsRef = useRef<CreateReysOpts>({
+        isLogisticsOrder: false,
+        pointsRequired: !currentTripOrder?.id,
+        parsePoint,
+        isNaqdPaymentType: () => false,
+    })
+    const resolver = useMemo(() => createReysResolver(t, () => optsRef.current), [t])
+
     const form = useForm<any>({
+        resolver,
         defaultValues: {
             loading: currentTripOrder?.loading,
             unloading: currentTripOrder?.unloading,
@@ -292,6 +303,13 @@ const AddTripOrders = () => {
     const externalId = String(currentTripOrder?.external_id ?? "").trim()
     const isLogisticsOrder =
         !!currentTripOrder?.id && !!externalId && !externalId.startsWith("garaj:")
+    optsRef.current = {
+        isLogisticsOrder,
+        pointsRequired: !currentTripOrder?.id,
+        parsePoint,
+        isNaqdPaymentType: (paymentTypeId) =>
+            isNaqdPaymentTypeName(allPaymentTypes.find((pt) => pt.id === paymentTypeId)?.name),
+    }
     const logisticsLocked = (
         field: "loading" | "unloading" | "date" | "client" | "cargo_type",
     ) => {

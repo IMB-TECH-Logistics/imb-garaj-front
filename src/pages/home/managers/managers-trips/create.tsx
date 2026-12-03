@@ -14,7 +14,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useParams } from "@tanstack/react-router"
 import { startOfDay } from "date-fns"
 import { X } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { managersTripResolver, type TripCreateOpts } from "@/lib/form-schemas/r10b"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -43,7 +44,11 @@ export default function CreateManagerTrips() {
     const item = getData(MANAGERS_TRIPS)
     const isEdit = !!item?.id
 
+    const optsRef = useRef<TripCreateOpts>({ showStart: false, isEdit, startMileageLabel: "" })
+    const resolver = useMemo(() => managersTripResolver(t, () => optsRef.current), [t])
+
     const form = useForm<any>({
+        resolver,
         defaultValues: {
             ...item,
             vehicle: id,
@@ -98,6 +103,11 @@ export default function CreateManagerTrips() {
 
     const mileageDiffers = !isEdit && startData?.end_mileage != null && Number(startMileage) !== Number(startData.end_mileage)
     const fuelDiffers = !isEdit && startData?.end_fuel != null && Number(startFuel) !== Number(startData.end_fuel)
+    optsRef.current = {
+        showStart: !IS_READY || isEdit,
+        isEdit: !!item?.id,
+        startMileageLabel: `${t("table.start_mileage")}${mileageDiffers ? ` (${startData.end_mileage})` : ""}`,
+    }
 
     function removeImage(name: "start_mileage_image" | "end_mileage_image") {
         setValue(name, null)

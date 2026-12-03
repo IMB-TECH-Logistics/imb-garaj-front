@@ -16,6 +16,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useParams } from "@tanstack/react-router"
 import { useFieldArray, useForm } from "react-hook-form"
+import { useMemo } from "react"
+import { tripOrdersResolver } from "@/lib/form-schemas/r10b"
 import { toast } from "sonner"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Plus, X } from "lucide-react"
@@ -53,6 +55,7 @@ const AddExpenses = () => {
     )
 
     const form = useForm<TripOrdersRow>({
+        resolver: useMemo(() => tripOrdersResolver(t), [t]),
         defaultValues: {
             loading: currentTripOrder?.loading,
             unloading: currentTripOrder?.unloading,

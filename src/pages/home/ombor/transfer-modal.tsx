@@ -13,9 +13,10 @@ import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
 import { formatMoney } from "@/lib/format-money"
+import { transferResolver } from "@/lib/form-schemas/r10b"
 import { useQueryClient } from "@tanstack/react-query"
 import { Package, Plus, Trash2 } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import type { UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -156,7 +157,12 @@ const TransferForm = ({ fromTenant, tenants }: FormProps) => {
     const { closeModal } = useModal(TRANSFER_MODAL_KEY)
     const [serverError, setServerError] = useState("")
 
+    // Qator xabari tanlangan mahsulot birligiga (unit_name) bog'liq: resolver joriy zaxirani o'qiydi
+    const stockRef = useRef<WhOtherStock[]>([])
+    const resolver = useMemo(() => transferResolver(t, () => stockRef.current), [t])
+
     const form = useForm<FormValues>({
+        resolver,
         defaultValues: {
             from_tenant: fromTenant ?? "",
             date: todayISO(),
@@ -181,6 +187,8 @@ const TransferForm = ({ fromTenant, tenants }: FormProps) => {
         () => (source ? (stockData?.results ?? []) : []),
         [stockData, source],
     )
+
+    stockRef.current = stock
 
     useEffect(() => {
         if (fromTenant && !fields.length) append(emptyLine())

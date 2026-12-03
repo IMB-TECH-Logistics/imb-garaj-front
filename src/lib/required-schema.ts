@@ -100,6 +100,8 @@ export const reqMsg = {
     select: (t: TFunction, label?: string) =>
         label ? t("ui.common.select_item", { label }) : t("ui.common.select_value"),
     date: (t: TFunction) => t("ui.common.select_date"),
+    datetime: (t: TFunction, label?: string) =>
+        label ? t("ui.common.select_item", { label }) : t("ui.common.select_datetime"),
     textarea: (t: TFunction, label?: string) =>
         label ? t("validation.required_field", { field: label }) : t("validation.required"),
 }
