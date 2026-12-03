@@ -14,6 +14,8 @@ import { handleFormError } from "@/lib/show-form-errors"
 import type { WhProduct, WhUnit } from "@/pages/home/ombor/types"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { productSchema } from "@/lib/form-schemas/settings-simple"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -49,6 +51,7 @@ const AddProductModal = () => {
         useGet<WhUnit[]>(WAREHOUSE_UNITS)
 
     const form = useForm<FormValues>({
+        resolver: zodResolver(productSchema(t)) as never,
         defaultValues: {
             name: current?.name ?? "",
             unit: current?.unit ?? "",

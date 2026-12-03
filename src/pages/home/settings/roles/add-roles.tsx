@@ -7,6 +7,8 @@ import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { roleSchema } from "@/lib/form-schemas/settings-simple"
 import { FormProvider, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import PermissionField from "../users/permission-field"
@@ -21,6 +23,7 @@ const AddRolesModal = () => {
     const currentRole = getData<RolesType>(SETTINGS_ROLES)
 
     const form = useForm<RolesType>({
+        resolver: zodResolver(roleSchema(t)) as never,
         defaultValues: {
             name: currentRole?.name ?? "",
             actions: currentRole?.actions ?? [],

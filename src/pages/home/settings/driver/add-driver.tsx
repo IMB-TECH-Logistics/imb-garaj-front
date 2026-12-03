@@ -16,6 +16,8 @@ import { useState } from "react"
 import { handleFormError } from "@/lib/show-form-errors"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { driverSchema } from "@/lib/form-schemas/settings-simple"
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormTextarea } from "@/components/form/textarea"
@@ -118,6 +120,7 @@ export const DriverForm = ({
     const [uploading, setUploading] = useState(false)
 
     const form = useForm<DriverFormValues>({
+        resolver: zodResolver(driverSchema(t, !!currentDriver?.id, validateUsername)) as never,
         defaultValues: {
             ...currentDriver,
             driver: {

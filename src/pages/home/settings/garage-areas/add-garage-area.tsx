@@ -8,6 +8,8 @@ import { usePost } from "@/hooks/usePost"
 import { formatCoordinates, parseCoordinates } from "@/lib/coordinates"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { garageAreaSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -31,6 +33,7 @@ const AddGarageArea = () => {
     const current = getData<GarageArea>(SETTINGS_GARAGE_AREAS)
 
     const form = useForm<GarageAreaForm>({
+        resolver: zodResolver(garageAreaSchema(t)) as never,
         defaultValues: {
             name: current?.name ?? "",
             coordinates: formatCoordinates(current?.lat, current?.lng),

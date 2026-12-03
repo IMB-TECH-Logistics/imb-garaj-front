@@ -10,6 +10,8 @@ import { usePost } from "@/hooks/usePost"
 import { handleFormError } from "@/lib/show-form-errors"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { trailerSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -43,6 +45,7 @@ const AddTrailerModal = () => {
     const vehicleOptions = (vehicles?.results ?? []).filter((v) => !v.trailer_number)
 
     const form = useForm<TrailerForm>({
+        resolver: zodResolver(trailerSchema(t)) as never,
         defaultValues: {
             vehicle: current?.id ?? null,
             trailer_number: current?.trailer_number ?? "",

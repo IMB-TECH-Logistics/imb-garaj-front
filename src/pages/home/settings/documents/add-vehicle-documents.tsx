@@ -15,6 +15,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { useEffect, useState } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { vehicleDocumentsSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -38,7 +40,10 @@ const AddVehicleDocumentsModal = () => {
         row,
     )
     const defaults = getDefaults(loadedRow)
-    const form = useForm<FormValues>({ defaultValues: getDefaults(row) })
+    const form = useForm<FormValues>({
+        resolver: zodResolver(vehicleDocumentsSchema(t, isFixed)) as never,
+        defaultValues: getDefaults(row),
+    })
     const { handleSubmit, control, watch, formState } = form
 
     const { data: vehicles } = useGet<

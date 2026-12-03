@@ -6,6 +6,8 @@ import { SETTINGS_PETROL_STATIONS } from "@/constants/api-endpoints"
 import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { topUpSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -25,6 +27,7 @@ const TopUpModal = ({ stationId }: { stationId: number }) => {
     const { closeModal } = useModal("petrol-top-up")
 
     const form = useForm<FormValues>({
+        resolver: zodResolver(topUpSchema(t)) as never,
         defaultValues: {
             amount: "",
             comment: "",

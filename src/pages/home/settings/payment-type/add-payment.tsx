@@ -7,6 +7,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { paymentTypeSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -20,6 +22,7 @@ const AddPaymentTypeModal = () => {
     const currentPayment = getData<RolesType>(SETTINTS_PAYMENT_TYPE)
 
     const form = useForm<RolesType>({
+        resolver: zodResolver(paymentTypeSchema(t)) as never,
         defaultValues: currentPayment,
     })
 

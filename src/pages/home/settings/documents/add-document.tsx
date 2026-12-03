@@ -17,6 +17,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
 import { format } from "date-fns"
 import { Trash2 } from "lucide-react"
+import { documentSchema } from "@/lib/form-schemas/settings-simple"
+import { dynamicResolver } from "@/lib/required-schema"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -54,6 +56,7 @@ const AddDocumentModal = () => {
         !!(current?.vehicle || current?.driver) && !!current?.doc_type
 
     const form = useForm<FormValues>({
+        resolver: dynamicResolver((v) => documentSchema(t, isPrefilled, v?.doc_type === "driver_license")),
         defaultValues:
             current?.doc_type ? current : { doc_type: TAB_DOC_TYPES[tab][0] },
     })
