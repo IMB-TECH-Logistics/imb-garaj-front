@@ -27,7 +27,7 @@ export const useIncomeCols = (opts?: { withCategory?: boolean }) => {
                 header: t("table.category"),
                 accessorKey: "category_name",
                 enableSorting: true,
-                cell: ({ row }: { row: any }) => row.original.category_name || <span className="text-muted-foreground">—</span>,
+                cell: ({ row }: { row: { original: FinanceRow } }) => row.original.category_name || <span className="text-muted-foreground">—</span>,
             }] : []),
             {
                 header: t("form.amount"),
@@ -87,7 +87,7 @@ export const useExpenseCols = (opts?: { isFuel?: boolean; withCategory?: boolean
                 header: t("table.category"),
                 accessorKey: "category_name",
                 enableSorting: true,
-                cell: ({ row }: { row: any }) => row.original.category_name || <span className="text-muted-foreground">—</span>,
+                cell: ({ row }: { row: { original: FinanceRow } }) => row.original.category_name || <span className="text-muted-foreground">—</span>,
             }] : []),
             { header: t("form.comment"), accessorKey: "comment", enableSorting: true },
             {
@@ -104,7 +104,7 @@ export const useExpenseCols = (opts?: { isFuel?: boolean; withCategory?: boolean
                 header: t("form.quantity"),
                 accessorKey: "quantity",
                 enableSorting: true,
-                cell: ({ row }: { row: any }) => {
+                cell: ({ row }: { row: { original: FinanceRow } }) => {
                     const q = row.original.quantity
                     return q ? <span className="font-medium">{q}</span> : <span className="text-muted-foreground">—</span>
                 },

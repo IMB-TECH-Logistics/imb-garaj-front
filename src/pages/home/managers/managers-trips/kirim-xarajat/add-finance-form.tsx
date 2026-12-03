@@ -76,12 +76,12 @@ export function AddFinanceForm({
         ),
     })
     const { handleSubmit, control, reset, watch, setValue } = form
-    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {
+    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string; method?: number }>>(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 1000000 },
     })
     useEffect(() => {
         if (isEdit || !defaultPaymentMethod) return
-        const list = ((paymentTypes as any)?.results ?? paymentTypes ?? []) as { id: number; method?: number }[]
+        const list = (paymentTypes?.results ?? paymentTypes ?? []) as unknown as { id: number; method?: number }[]
         const match = Array.isArray(list) ? list.find((x) => x.method === defaultPaymentMethod) : undefined
         if (match) setValue("payment_type", match.id as any)
     }, [paymentTypes, defaultPaymentMethod, isEdit, setValue])
@@ -113,7 +113,7 @@ export function AddFinanceForm({
         }
     }, [isSalaryExpense, isEdit, selectedOrderId, ordersData, setValue])
 
-    const { data: salaryLookup } = useGet<ListResponse<any>>(
+    const { data: salaryLookup } = useGet<ListResponse<{ current_amount?: { amount?: number | string } }>>(
         DRIVER_SALARIES,
         {
             params: {
@@ -143,8 +143,8 @@ export function AddFinanceForm({
     useEffect(() => {
         if (!isSalaryExpense || isEdit) return
         const targetMethod = deductFromBalance ? 1 : 3
-        const match = (paymentTypes as any)?.results?.find(
-            (p: any) => p.method === targetMethod,
+        const match = paymentTypes?.results?.find(
+            (p) => p.method === targetMethod,
         )
         if (match) setValue("payment_type", match.id as any)
     }, [isSalaryExpense, deductFromBalance, paymentTypes, setValue])
