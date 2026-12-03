@@ -79,7 +79,7 @@ export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { i
                     <div className="flex items-center gap-2 whitespace-nowrap">
                         {formatDateTime(row.original.created)}
                         {row.original.return_id ?
-                            <Badge variant={(row.original.return_status === 20 ? "default" : row.original.return_status === -10 ? "destructive" : "orange") as any} className="w-fit whitespace-nowrap">
+                            <Badge variant={row.original.return_status === 20 ? "default" : row.original.return_status === -10 ? "destructive" : "orange"} className="w-fit whitespace-nowrap">
                                 {row.original.return_status === 20 ? t("trips.row.returned") : row.original.return_status === -10 ? t("trips.row.rejected") : t("trips.row.awaiting_cashier")}
                             </Badge>
                         :   <RowMarks row={row.original} />}

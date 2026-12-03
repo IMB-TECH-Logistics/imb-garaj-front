@@ -74,7 +74,7 @@ export const Filter = ({ value, onChange, options }: { value: string; onChange: 
         label=""
         options={options.map(([id, name]) => ({ id, name }))}
         value={value}
-        setValue={(v: any) => v != null && v !== "" && onChange(String(v))}
+        setValue={(v) => v != null && v !== "" && onChange(String(v))}
         labelKey="name"
         valueKey="id"
         isClearIcon={false}

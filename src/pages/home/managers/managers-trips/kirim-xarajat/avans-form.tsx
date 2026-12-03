@@ -1,3 +1,4 @@
+import type { ListResponse } from "@/types/others"
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -45,7 +46,7 @@ export function AvansForm({ tripId }: { tripId?: number }) {
     const { handleSubmit, control, reset, watch } = form
     const { mutate, isPending } = usePost()
     const queryClient = useQueryClient()
-    const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, {
+    const { data: paymentTypes } = useGet<ListResponse<{ id: number; name: string }>>(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 1000000 },
     })
     const { data: kontragents } = useKontragents(undefined, vst)

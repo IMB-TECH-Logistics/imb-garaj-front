@@ -51,7 +51,7 @@ export const postRequest = <T>(
         })
         .then((res) => res.data)
 
-export const usePost = <P = any, D = any>(
+export const usePost = <P = unknown, D = unknown>(
     options?: Partial<UseMutationOptions<D, ApiError, { url: string; payload: P }>>,
     config?: AxiosRequestConfig,
 ) => {

@@ -14,7 +14,7 @@ export const putRequest = <T>(
     config?: AxiosRequestConfig,
 ) => axiosInstance.put(`/${url}/`, payload, config).then((res) => res.data)
 
-export const usePut = <P = any, D = any>(
+export const usePut = <P = unknown, D = unknown>(
     options?: Partial<UseMutationOptions<D, ApiError, { url: string; payload: P }>>,
     config?: AxiosRequestConfig,
 ) => {

@@ -16,7 +16,7 @@ export const useColumnsManagersOrders = (opts?: ColumnsOpts) => {
     const { t } = useTranslation()
     const canEditPoints = !!opts?.canEditPoints
     const placeCell = (order: ManagerOrders, side: PointSide, name: string | null, located?: boolean | null) => {
-        const r = order as any
+        const r = order
         const editable = canEditPoints && !r.__leg && !r.__idle && order.activity === 1
         if (!editable && located !== false) return <div>{name || "-"}</div>
         return (
@@ -111,7 +111,7 @@ export const useColumnsManagersOrders = (opts?: ColumnsOpts) => {
                 header: t("trips.reys_cols.product_type"),
                 enableSorting: true,
                 cell: ({ row }) => {
-                    const isEmptyRun = !!(row.original as any).__leg || row.original.type === 2
+                    const isEmptyRun = !!row.original.__leg || row.original.type === 2
                     return (
                         <span className="whitespace-nowrap">
                             {isEmptyRun ? t("trips.managers.no_cargo") : row.original.cargo_type_name || "—"}

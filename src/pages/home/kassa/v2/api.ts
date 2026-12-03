@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import { formatTashkent, todayDate } from "@/lib/today-iso"
 import { endOfMonth, format, startOfMonth } from "date-fns"
 import { useHasAction } from "@/constants/useUser"
@@ -159,7 +160,7 @@ export const useOverview = () => useGet<Overview>(KV2_OVERVIEW, { params: usePer
 
 export const useKassaPost = (onDone?: () => void) => {
     const refresh = useRefreshKassa()
-    return usePost({
+    return usePost<unknown, { new_trip?: number | string; status?: string }>({
         onSuccess: () => {
             refresh()
             onDone?.()
@@ -190,8 +191,8 @@ export const useKassaDelete = (onDone?: () => void) => {
     })
 }
 
-export const errorText = (e: any): string => {
-    const d = e?.response?.data
+export const errorText = (e: unknown): string => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | string | undefined
     if (!d) return i18n.t("messages.error")
     if (typeof d === "string") return d.slice(0, 200)
     if (d.detail) return String(d.detail)

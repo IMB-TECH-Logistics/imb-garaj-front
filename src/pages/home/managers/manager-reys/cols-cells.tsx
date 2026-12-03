@@ -29,7 +29,7 @@ export const activityCell = (order: ManagerOrders, t: TFunction) => {
         ACTIVITY_COLORS[activity] ||
         "bg-gray-500/10 text-gray-500 border-gray-200"
     const type = order?.type
-    const isLeg = !!(order as any).__leg
+    const isLeg = !!order.__leg
     if (isLeg || (activity === 1 && type === 2)) {
         return (
             <Badge variant="outline" className={`whitespace-nowrap ${EMPTY_RUN_COLOR}`}>
@@ -146,7 +146,7 @@ export const distanceCell = (order: ManagerOrders, t: TFunction) => {
             <span className="text-muted-foreground">—</span>
         )
     }
-    const own = (order as any).__leg ? null : order.distance_km
+    const own = order.__leg ? null : order.distance_km
     const known = [...legs.map((l) => l.km ?? l.distance_km), own].filter((v): v is number => v != null)
     const km = known.length ? sumMoney(known) : null
     const manual = legs.some((l) => l.distance_km_manual != null)
@@ -162,7 +162,7 @@ export const distanceCell = (order: ManagerOrders, t: TFunction) => {
 }
 
 export const fuelCell = (order: ManagerOrders, t: TFunction) => {
-    const r = order as any
+    const r = order
     if (r.__idle) return <span className="text-muted-foreground">—</span>
     const legs = legsOf(order)
     const parts = [...legs, ...(r.__leg ? [] : [order])]
@@ -192,7 +192,7 @@ export const fuelCell = (order: ManagerOrders, t: TFunction) => {
 
 
 export const gpsCell = (order: ManagerOrders, t: TFunction, opts: ColumnsOpts | undefined) => {
-    const r = order as any
+    const r = order
     const vehicle = opts?.vehicleId ?? r.vehicle
     const start = startOf(order)
     if (r.__leg || r.__idle || r.__garage || !vehicle || !start) {

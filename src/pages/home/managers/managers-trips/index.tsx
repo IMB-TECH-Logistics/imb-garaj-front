@@ -17,7 +17,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useColumnsManagersTrips } from "./cols"
 import CreateManagerTrips from "./create"
-import ExpensesModal from "./create-expenses"
+import ExpensesModal, { type ExpensesManager } from "./create-expenses"
 import FinishedManagerTrips from "./finished"
 import KirimXarajatContent from "./kirim-xarajat-modal"
 import VehicleAlertSettingsContent, { VEHICLE_ALERT_SETTINGS_MODAL } from "./vehicle-alert-settings"
@@ -37,7 +37,7 @@ export default function ManagersTrips() {
     const hasControl = useHasAction("manager_vehicles_control")
     const navigate = useNavigate()
     const { id } = useParams({ strict: false })
-    const { name } = useSearch({ strict: false }) as any
+    const { name } = useSearch({ strict: false }) as Record<string, string | undefined>
     const { data: vehicle, error: vehicleError } = useGet<{ truck_number: string }>(
         `${VEHICLES}/${id}`,
         { enabled: !!id && !name, options: { retry: false } },
@@ -46,12 +46,12 @@ export default function ManagersTrips() {
         name ||
         vehicle?.truck_number ||
         (vehicleError?.response?.status === 404 ? t("trips.managers_trips.vehicle_not_found") : "—")
-    const { driver_id } = useSearch({ strict: false }) as any
-    const { from_date, to_date, moliya_trip_id } = search as any
+    const { driver_id } = useSearch({ strict: false }) as Record<string, string | undefined>
+    const { from_date, to_date, moliya_trip_id } = search as Record<string, string | undefined>
     const moliyaOpen = !!moliya_trip_id
     const setMoliyaOpen = (open: boolean) => {
         if (!open) {
-            navigate({ search: (prev: any) => { const { moliya_trip_id: _omit, ...rest } = prev; return rest } } as never)
+            navigate({ search: (prev: Record<string, unknown>) => { const { moliya_trip_id: _omit, ...rest } = prev; return rest } } as never)
         }
     }
     const { data, isLoading, isError, error } = useGet<ListResponse<ManagerTrips>>(
@@ -64,7 +64,7 @@ export default function ManagersTrips() {
                 ...(to_date ? { to_date } : {}),
                 page_size: search.page_size,
                 page: search.page,
-                ordering: (search as any).ordering,
+                ordering: (search as Record<string, string | undefined>).ordering,
             },
         },
     )
@@ -73,7 +73,7 @@ export default function ManagersTrips() {
         vehicleError?.response?.status === 404 ||
         (isError && [400, 404].includes(error?.response?.status as number))
     const currentItem = getData("expense-id")
-    const { data: expenses } = useGet(MANAGERS_CASHFLOW, {
+    const { data: expenses } = useGet<ListResponse<ExpensesManager>>(MANAGERS_CASHFLOW, {
         params: {
             trip: currentItem?.id,
             page_size: search.page_size,
@@ -110,7 +110,7 @@ export default function ManagersTrips() {
         [data?.results],
     )
 
-    const { create_trip: createTripParam, driver: presetDriver } = search as any
+    const { create_trip: createTripParam, driver: presetDriver } = search as Record<string, string | undefined>
     useEffect(() => {
         if (!createTripParam || isLoading) return
         if (hasControl && !hasOngoingTrip && !isError && !isNotFound) {
@@ -119,7 +119,7 @@ export default function ManagersTrips() {
             createTripModal()
         }
         navigate({
-            search: (prev: any) => {
+            search: (prev: Record<string, unknown>) => {
                 const { create_trip: _c, driver: _d, ...rest } = prev
                 return rest
             },
@@ -133,7 +133,7 @@ export default function ManagersTrips() {
     }
     const handleMoliya = (item: ManagerTrips) => {
         setData(`${MANAGERS_TRIPS}-moliya`, item)
-        navigate({ search: (prev: any) => ({ ...prev, moliya_trip_id: item.id }) } as never)
+        navigate({ search: (prev: Record<string, unknown>) => ({ ...prev, moliya_trip_id: item.id }) } as never)
     }
     const cols = useColumnsManagersTrips({
         onMoliya: handleMoliya,
@@ -206,7 +206,7 @@ export default function ManagersTrips() {
             </Modal>
 
             <Modal modalKey={MANAGERS_EXPENSES} title={t("page.add_expense")}>
-                <ExpensesModal expenses={expenses?.results} />
+                <ExpensesModal expenses={expenses?.results as ExpensesManager[]} />
             </Modal>
             <Modal modalKey={`${MANAGERS_TRIPS}-finished`} title={t("actions.finish")} size={finishTab === "kassa" ? "max-w-4xl" : "max-w-lg"}>
                 <FinishedManagerTrips tab={finishTab} onTabChange={setFinishTab} />

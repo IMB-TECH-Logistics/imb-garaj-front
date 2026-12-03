@@ -77,7 +77,7 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                     expenses: expenses.map((x) => ({ id: x.id, amount: x.amount, category: x.category, comment: x.comment })),
                     ...(closeDate ? { date: closeDate } : {}),
                 }, {
-                    onSuccess: (res: any) => res?.new_trip ? toast.success(t("trips.finish.closed_new_trip", { id: trip.id, new: res.new_trip })) : toast.success(res?.status === "yopildi" ? t("fin.kv2.close_toast_direct") : t("fin.kv2.close_toast_sent")),
+                    onSuccess: (res?: { new_trip?: number | string; status?: string }) => res?.new_trip ? toast.success(t("trips.finish.closed_new_trip", { id: trip.id, new: res.new_trip })) : toast.success(res?.status === "yopildi" ? t("fin.kv2.close_toast_direct") : t("fin.kv2.close_toast_sent")),
                     onError: onErr,
                 })
             }}

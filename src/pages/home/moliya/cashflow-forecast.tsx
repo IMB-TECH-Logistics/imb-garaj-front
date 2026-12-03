@@ -33,13 +33,19 @@ const forecastYear = (index: number) => {
     return year + Math.floor((month - 1 + index + 1) / 12)
 }
 
-function ForecastTooltip({ active, payload, label }: any) {
+type TooltipArgs = {
+    active?: boolean
+    label?: string
+    payload?: { dataKey: string; name: string; value: number; color?: string; stroke?: string; payload?: { year?: number } }[]
+}
+
+function ForecastTooltip({ active, payload, label }: TooltipArgs) {
     const { t } = useTranslation()
     if (!active || !payload?.length) return null
     return (
         <div className="bg-popover/95 backdrop-blur-sm border rounded-lg px-3 py-2 shadow-xl text-xs space-y-1">
             <p className="font-semibold text-foreground">{label} {payload[0]?.payload?.year}</p>
-            {payload.map((entry: any) => (
+            {payload.map((entry) => (
                 <div key={entry.dataKey} className="flex items-center gap-2">
                     <span className="size-2 rounded-full shrink-0" style={{ background: entry.stroke || entry.color }} />
                     <span className="text-muted-foreground">{entry.name}:</span>

@@ -3,15 +3,17 @@ import { useGet } from "@/hooks/useGet"
 import type { ListResponse } from "@/types/others"
 import { FinanceRow } from "./types"
 
+type CashflowStat = { income_uzs?: number | string | null; expense_uzs?: number | string | null; return_fuel_amount_uzs?: number | string | null; return_fuel?: number | string | null }
+
 export function useTAccountData({ mode, tripId, hideToggle }: { mode: "aylanma" | "haydovchi"; tripId?: number; hideToggle?: boolean }) {
     // Trip statistic (aylanma mode)
-    const { data: tripStat } = useGet(
+    const { data: tripStat } = useGet<CashflowStat>(
         `${MANAGERS_CASHFLOW_TRIP_STAT}/${tripId}/statistic`,
         { enabled: mode === "aylanma" && !!tripId },
     )
 
     // Driver statistic (haydovchi mode)
-    const { data: driverStat } = useGet(
+    const { data: driverStat } = useGet<CashflowStat>(
         `${MANAGERS_CASHFLOW_DRIVER_STAT}/${tripId}/statistic`,
         { enabled: mode === "haydovchi" && !!tripId },
     )

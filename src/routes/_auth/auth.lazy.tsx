@@ -47,7 +47,7 @@ function AuthComponent() {
     const query = new URLSearchParams(window.location.search)
     const sessionExpired = query.get(SESSION_EXPIRED_PARAM) === "1"
     const redirectPath = getRedirectPath(query.get(REDIRECT_PARAM))
-    const { mutate, isPending } = usePost({ meta: { skipGlobalError: true } })
+    const { mutate, isPending } = usePost<unknown, { access: string; refresh: string }>({ meta: { skipGlobalError: true } })
     const { t, i18n } = useTranslation()
     const lng = i18n.resolvedLanguage ?? i18n.language
     const langCode = LANGS.some((l) => l.code === lng) ? lng : lng.split("-")[0]

@@ -17,7 +17,7 @@ export function LogisticsImportModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, ImportResult>({})
     const [code, setCode] = useState("")
     const [result, setResult] = useState<ImportResult | null>(null)
     const [error, setError] = useState<string | null>(null)
@@ -48,8 +48,8 @@ export function LogisticsImportModal({ tripId }: { tripId?: string }) {
                         refresh()
                     }
                 },
-                onError: (err: any) => {
-                    const data = err?.response?.data
+                onError: (err: unknown) => {
+                    const data = (err as { response?: { data?: { archived?: boolean; order: number; detail: string } } } | undefined)?.response?.data
                     if (data?.archived) {
                         setArchived({ order: data.order, detail: data.detail })
                         return

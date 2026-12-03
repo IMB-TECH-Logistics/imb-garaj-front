@@ -15,8 +15,10 @@ export const fmt = (value?: string | null) => {
     return isNaN(date.getTime()) ? "—" : format(date, "dd.MM HH:mm")
 }
 
-export const errorText = (error: any, fallback: string) =>
-    error?.response?.data?.detail || error?.response?.data?.code?.[0] || fallback
+export const errorText = (error: unknown, fallback: string) => {
+    const d = (error as { response?: { data?: { detail?: string; code?: string[] } } } | undefined)?.response?.data
+    return d?.detail || d?.code?.[0] || fallback
+}
 
 export function useRefreshTrip() {
     const queryClient = useQueryClient()
@@ -28,6 +30,6 @@ export function useRefreshTrip() {
 
 /** Reys tugagan yukli reysmi — faqat shular almashtiriladi. */
 export const isSwappable = (r: ManagerOrders) => {
-    const row = r as any
+    const row = r
     return !row.__leg && !row.__idle && !row.__garage && r.activity === REYS && r.type === BUSY && r.status === COMPLETED
 }

@@ -1,3 +1,4 @@
+import type { ErrorLike } from "@/lib/api-error"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { useVstFinance } from "@/hooks/use-vst-finance"
@@ -40,8 +41,8 @@ type AdvanceRequest = {
     image?: string | null
 }
 
-const errorText = (e: any) => {
-    const d = e?.response?.data
+const errorText = (e: unknown) => {
+    const d = (e as ErrorLike | undefined)?.response?.data as Record<string, unknown> | undefined
     if (!d) return i18n.t("trips.row.error")
     if (d.detail) return String(d.detail)
     const first = Object.values(d)[0]

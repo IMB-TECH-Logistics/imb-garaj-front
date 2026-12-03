@@ -36,7 +36,7 @@ export function GpsSequenceModal({ tripId }: { tripId?: string }) {
     const { t } = useTranslation()
     const refresh = useRefreshTrip()
     const { closeModal, isOpen } = useModal(GPS_SEQUENCE_MODAL_KEY)
-    const { mutate, isPending } = usePost({})
+    const { mutate, isPending } = usePost<unknown, SequencePlan>({})
     const [plan, setPlan] = useState<SequencePlan | null>(null)
     const [error, setError] = useState<string | null>(null)
 
@@ -55,7 +55,7 @@ export function GpsSequenceModal({ tripId }: { tripId?: string }) {
                         closeModal()
                     }
                 },
-                onError: (e: any) => setError(errorText(e, t("reys_order.gps_error"))),
+                onError: (e: unknown) => setError(errorText(e, t("reys_order.gps_error"))),
             },
         )
     }

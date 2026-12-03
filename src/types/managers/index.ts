@@ -37,6 +37,11 @@ export interface ManagerTrips {
     end_mileage: number
     fuel: number
     end_fuel?: number | null
+    start_fuel?: number | string
+    used_fuel?: number | string | null
+    pending_advance?: number | string | null
+    rejected_advance?: { amount: number | string; reason: string | null } | null
+    cash_close_rejected?: boolean | null
     start: string
     end: string
     fuel_consume: number
@@ -53,6 +58,18 @@ export type TripFuelState = "ok" | "pending" | "no_data" | "unreliable"
 
 
 export type ManagerOrders = {
+    // Virtual (client-built) rows: bo'sh yo'l, kutish, garaj. Serverdan kelmaydi.
+    __leg?: import("@/pages/home/managers/manager-reys/empty-leg-pay-modal").EmptyLeg
+    __legs?: import("@/pages/home/managers/manager-reys/empty-leg-pay-modal").EmptyLeg[]
+    __idle?: unknown
+    __garage?: unknown
+    __merged?: unknown
+    __start?: string
+    __idleLeg?: import("@/pages/home/managers/manager-reys/empty-leg-pay-modal").EmptyLeg
+    extra_pay_amount?: number | string | null
+    extra_pay_comment?: string | null
+    extra_pay_paid_at?: string | null
+    vehicle?: number | string | null
     distance_km?: number | null
     fuel_amount?: number | null
     fuel_state?: TripFuelState | null

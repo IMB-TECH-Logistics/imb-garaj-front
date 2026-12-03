@@ -19,7 +19,7 @@ export function AddDeviceForm({
     const queryClient = useQueryClient()
     const form = useForm<DeviceForm>()
     const { handleSubmit, reset } = form
-    const { mutate, isPending } = usePost()
+    const { mutate, isPending } = usePost<unknown, DeviceOption>()
 
     const onSubmit = (data: DeviceForm) => {
         const imei = data.imei.trim()
