@@ -1,0 +1,68 @@
+import { useGet } from "@/hooks/useGet"
+import { useTranslation } from "react-i18next"
+import { ExtraPayTarget } from "../../manager-reys/extra-pay-modal"
+
+export type ClosePreview = {
+        due: number
+        carry_in?: number
+        carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[]
+        salary_orders?: { amount: number | null; tariff: number | null }[]
+        empty_leg_salary?: { amount: number; legs: { id: number; route: string; start: string | null; amount: number }[] } | null
+        extra_pay_salary?: { amount: number; orders: { order: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null
+        manual_salary?: { amount: number; rows: { id: number; date: string | null; comment: string | null; amount: number }[] } | null
+        paid_extra_salary?: { amount: number; rows: { kind: "order" | "idle"; id: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null
+}
+
+export type ExtraSalaryRow = {
+    key: string
+    route: string
+    date: string | null
+    comment: string | null
+    amount: number
+    paid: boolean
+    target: ExtraPayTarget
+}
+
+export function useClosePreview({ tripId, hideToggle, salarySum }: { tripId?: number; hideToggle?: boolean; salarySum: number }) {
+    const { t } = useTranslation()
+    const { data: closePreview } = useGet<ClosePreview>(
+        `checkout/kassa-v2/trips/${tripId}/close-preview`,
+        { enabled: !!tripId && !!hideToggle, options: { retry: false } },
+    )
+    const extraSalarySum = closePreview ?
+        Number(closePreview.empty_leg_salary?.amount ?? 0) + Number(closePreview.extra_pay_salary?.amount ?? 0) + Number(closePreview.manual_salary?.amount ?? 0)
+    :   0
+    const salaryCardExtra = extraSalarySum - Number(closePreview?.manual_salary?.amount ?? 0) + Number(closePreview?.paid_extra_salary?.amount ?? 0)
+    const extraSalaryRows: ExtraSalaryRow[] = closePreview ?
+        [
+            ...(closePreview.extra_pay_salary?.orders ?? []).map((r) => ({
+                key: `o${r.order}`, route: r.route, date: r.date, comment: r.comment, amount: Number(r.amount), paid: false,
+                target: { kind: "order" as const, id: r.order, title: t("trips.reys_cols.extra_pay_title"), route: r.route, amount: r.amount, comment: r.comment },
+            })),
+            ...(closePreview.empty_leg_salary?.legs ?? []).map((r) => ({
+                key: `l${r.id}`, route: r.route, date: r.start, comment: null as string | null, amount: Number(r.amount), paid: false,
+                target: { kind: "idle" as const, id: r.id, title: t("trips.reys_cols.empty_run_pay"), route: r.route, amount: r.amount, comment: null },
+            })),
+            ...(closePreview.paid_extra_salary?.rows ?? []).map((r) => ({
+                key: `p${r.kind}${r.id}`, route: r.route, date: r.date, comment: r.comment, amount: Number(r.amount), paid: true,
+                target: {
+                    kind: r.kind,
+                    id: r.id,
+                    title: r.kind === "order" ? t("trips.reys_cols.extra_pay_title") : t("trips.reys_cols.empty_run_pay"),
+                    route: r.route,
+                    amount: r.amount,
+                    comment: r.comment,
+                },
+            })),
+        ]
+    :   []
+    const profit = closePreview ?
+        Number(closePreview.due) - extraSalarySum -
+            (closePreview.salary_orders ?
+                closePreview.salary_orders.reduce((a, r) => a + Number(r.amount ?? r.tariff ?? 0), 0)
+            :   salarySum)
+    :   null
+    const carryAvans = Math.max(Number(closePreview?.carry_in ?? 0), 0)
+    const carryFrom = (closePreview?.carry_from ?? []).filter((c) => Number(c.amount) > 0)
+    return { closePreview, extraSalarySum, salaryCardExtra, extraSalaryRows, profit, carryAvans, carryFrom }
+}

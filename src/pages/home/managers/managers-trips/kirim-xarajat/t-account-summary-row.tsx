@@ -1,0 +1,82 @@
+import { Button } from "@/components/ui/button"
+import { formatNumber } from "@/lib/format-money"
+import { cn } from "@/lib/utils"
+import { Plus } from "lucide-react"
+import { useTranslation } from "react-i18next"
+import { SectionAccess, Section } from "./t-account-access"
+import { SummaryCard } from "./summary-card"
+
+export type SummaryRowProps = {
+    mode: "aylanma" | "haydovchi"
+    hideToggle?: boolean
+    access: SectionAccess
+    filter: Section
+    setFilter: (s: Section) => void
+    avansSum: number
+    carryAvans: number
+    incomeUzs: number
+    expenseUzs: number
+    balanceUzs: number
+    cashExpenseSum: number
+    salarySum: number
+    salaryCardExtra: number
+    transferFuelSum: number
+    profit: number | null
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    driverStat: any
+    fuelUnit: string
+    locked: boolean
+    lockedTitle?: string
+    openAvansModal: () => void
+}
+
+export function SummaryRow({
+    mode, hideToggle, access, filter, setFilter, avansSum, carryAvans, incomeUzs, expenseUzs, balanceUzs,
+    cashExpenseSum, salarySum, salaryCardExtra, transferFuelSum, profit, driverStat, fuelUnit, locked, lockedTitle, openAvansModal,
+}: SummaryRowProps) {
+    const { t } = useTranslation()
+    return (
+        <div className="flex items-center justify-between gap-3">
+            <div className={cn("flex items-stretch gap-3 overflow-x-auto no-scrollbar", hideToggle && "flex-1")}>
+                {hideToggle ?
+                    <>
+                        {access.avans.view && <SummaryCard label={t("trips.kclose.advance")} amountUzs={avansSum + carryAvans} variant="advance" active={filter === "avans"} onClick={() => setFilter("avans")} />}
+                        {access.tushum.view && <SummaryCard label={t("trips.kclose.cash_trip_money")} amountUzs={incomeUzs - avansSum} variant="income" active={filter === "tushum"} onClick={() => setFilter("tushum")} />}
+                        {access.xarajat.view && <SummaryCard label={t("trips.kirim.cash_expense")} amountUzs={cashExpenseSum} variant="expense" active={filter === "xarajat"} onClick={() => setFilter("xarajat")} />}
+                        {access.oylik.view && <SummaryCard label={t("trips.kclose.salary")} amountUzs={salarySum + salaryCardExtra} variant="expense" active={filter === "oylik"} onClick={() => setFilter("oylik")} />}
+                        {profit != null && access.balance && <SummaryCard label={t("form.balance")} amountUzs={profit} variant={profit < 0 ? "expense" : "balance"} />}
+                    </>
+                :   <SummaryCard label={t("page.all_income")} amountUzs={incomeUzs} variant="income" />}
+                {hideToggle ? null
+                :   <SummaryCard label={t("page.all_expense")} amountUzs={expenseUzs} variant="expense" />}
+                {hideToggle && <div className="ml-auto" />}
+                {hideToggle ?
+                    access.zapravka.view && <SummaryCard label={t("trips.kirim.fuel_transfer")} amountUzs={transferFuelSum} variant="expense" active={filter === "zapravka"} onClick={() => setFilter("zapravka")} />
+                :   <SummaryCard label={mode === "haydovchi" ? t("form.balance") : t("table.profit")} amountUzs={balanceUzs} variant="balance" />}
+                {mode === "haydovchi" && driverStat && access.fuelTank && (
+                    <>
+                        <SummaryCard
+                            label={t("trips.kirim.fuel_in_tank")}
+                            amountUzs={Number(driverStat.return_fuel_amount_uzs ?? 0)}
+                            variant="balance"
+                            hideAmount
+                            sub={Number(driverStat.return_fuel ?? 0) > 0 ? <>{formatNumber(Number(driverStat.return_fuel))} {fuelUnit}</> : undefined}
+                        />
+                    </>
+                )}
+            </div>
+            {mode === "haydovchi" && !hideToggle && (
+                <Button
+                    disabled={locked}
+                    title={lockedTitle}
+                    onClick={() => openAvansModal()}
+                    variant="outline"
+                    className="gap-1.5 shrink-0"
+                >
+                    <Plus size={16} />
+                    {t("actions.give_advance")}
+                </Button>
+            )}
+        </div>
+    )
+}
