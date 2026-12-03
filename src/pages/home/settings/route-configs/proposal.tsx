@@ -4,7 +4,7 @@ import { FormNumberInput } from "@/components/form/number-input"
 import Modal from "@/components/custom/modal"
 import { Button } from "@/components/ui/button"
 import { useHasAction } from "@/constants/useUser"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoneyText } from "@/lib/format-money"
 import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { format } from "date-fns"
@@ -134,7 +134,7 @@ const EditForm = () => {
         >
             <p className="text-sm text-muted-foreground">
                 {t("form.dm_proposal_edit_hint", {
-                    incoming: formatMoney(Number(target.proposal.price)),
+                    incoming: formatMoneyText(Number(target.proposal.price)),
                 })}
             </p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

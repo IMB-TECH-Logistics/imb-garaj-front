@@ -14,6 +14,7 @@ import { useCallback, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import TransferModal, { TRANSFER_MODAL_KEY } from "./transfer-modal"
 import type { OmborSearchParams, WhOtherStock } from "./types"
+import { withOtherStockIds } from "./utils"
 import type { ListResponse } from '@/types/others'
 
 const OtherStockSection = () => {
@@ -38,6 +39,8 @@ const OtherStockSection = () => {
         WAREHOUSE_OTHER_STOCK,
         { params: { page_size: 10000 } },
     )
+
+    const rows = useMemo(() => withOtherStockIds(data?.results), [data?.results])
 
     const tenants = useMemo(() => {
         const map = new Map<number, string>()
@@ -122,7 +125,7 @@ const OtherStockSection = () => {
                 numeration
                 loading={isLoading}
                 columns={columns}
-                data={data?.results}
+                data={rows}
                 className="min-w-[760px]"
                 paginationProps={{
                     totalPages: data?.total_pages,
