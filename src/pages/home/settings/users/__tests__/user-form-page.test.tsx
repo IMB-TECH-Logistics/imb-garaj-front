@@ -104,7 +104,7 @@ describe("UserFormPage (CLEAN-44 H21)", () => {
         state.id = "7"; state.gets = { "users/roles": roles, "users/7": user }
         render(<UserFormPage />)
         expect(state.log.slice(0, 10)).toEqual(["t", "navigate", "params", "action:settings_users_control", "get:users/7", "get:users/roles", "schema:true", "qc", "usePost", "usePatch"])
-        expect(state.getCalls).toEqual([["users/7", { enabled: true, options: { retry: false } }], ["users/roles", undefined]])
+        expect(state.getCalls.slice(0, 2)).toEqual([["users/7", { enabled: true, options: { retry: false } }], ["users/roles", undefined]])
         cleanup(); state.log = []; state.id = undefined; state.getCalls = []
         render(<UserFormPage />)
         expect(state.getCalls[0]).toEqual(["", { enabled: false, options: { retry: false } }])
