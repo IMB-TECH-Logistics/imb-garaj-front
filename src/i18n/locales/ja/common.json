@@ -825,6 +825,7 @@
     },
     "validation": {
         "required_field": "{{field}}を入力してください",
+        "amount_whole": "整数の金額を入力してください。小数（ドットまたはカンマ）は入力できません",
         "max_amount": "金額は1 000 000 000以下にしてください",
         "end_before_start": "終了日は開始日より前にできません",
         "required": "必須フィールド",
