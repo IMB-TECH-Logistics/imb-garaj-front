@@ -1,0 +1,83 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DriverForm (CLEAN-44 H21) > SUBMIT tahrir: PATCH settings/drivers/9; parol bo'sh bo'lsa ketmaydi, to'ldirilsa ketadi 1`] = `
+{
+  "driver": {
+    "accident_note": "",
+    "can_go_abroad": false,
+    "convicted_note": "",
+    "health_note": "",
+    "license_categories": [],
+    "phone": "901234567",
+    "photo": "",
+    "previous_jobs": [],
+  },
+  "id": 9,
+  "username": "ali",
+}
+`;
+
+exports[`DriverForm (CLEAN-44 H21) > SUBMIT yaratish: POST settings/drivers; photo_file ketmaydi; yangi parol bilan 1`] = `
+{
+  "driver": {
+    "accident_note": "",
+    "can_go_abroad": false,
+    "convicted": true,
+    "convicted_note": "z",
+    "had_accident": false,
+    "health": "excellent",
+    "health_note": "",
+    "license_categories": [],
+    "phone": "90 123 45 67",
+    "previous_jobs": [],
+  },
+  "password": "pw1",
+}
+`;
+
+exports[`DriverForm (CLEAN-44 H21) > snapshot: modal va sahifa rejimi, ctx qiymatlari 1`] = `"<div class="w-full max-w-4xl mx-auto p-1"><form class="grid md:grid-cols-2 gap-4"><i data-sec="personal"></i><i data-sec="phones"></i><i data-sec="docs"></i><i data-sec="jobs"></i><i data-sec="skills"></i><i data-sec="extra"></i><i data-sec="cred"></i><div class="flex items-center justify-end gap-3 md:col-span-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 min-w-36 w-full md:w-max" type="submit">  actions.save</button></div></form></div>"`;
+
+exports[`DriverForm (CLEAN-44 H21) > snapshot: modal va sahifa rejimi, ctx qiymatlari 2`] = `
+{
+  "conv": undefined,
+  "gridCls": "grid md:grid-cols-2 gap-4 items-start",
+  "h": undefined,
+  "had": undefined,
+  "health": [
+    {
+      "id": "excellent",
+      "name": "anketa.health.excellent",
+    },
+    {
+      "id": "satisfactory",
+      "name": "anketa.health.satisfactory",
+    },
+  ],
+  "jobs": [],
+  "marital": [
+    {
+      "id": "single",
+      "name": "anketa.marital.single",
+    },
+    {
+      "id": "married",
+      "name": "anketa.marital.married",
+    },
+    {
+      "id": "divorced",
+      "name": "anketa.marital.divorced",
+    },
+    {
+      "id": "widowed",
+      "name": "anketa.marital.widowed",
+    },
+  ],
+  "page": false,
+  "sectionCls": "md:col-span-2 rounded-lg border bg-muted/20 p-4",
+  "titleCls": "mb-3 text-sm font-semibold text-muted-foreground",
+}
+`;
+
+exports[`DriverForm (CLEAN-44 H21) > snapshot: modal va sahifa rejimi, ctx qiymatlari 3`] = `"<div class="w-full"><form class="grid md:grid-cols-2 gap-6 my-4"><i data-sec="personal"></i><i data-sec="phones"></i><i data-sec="docs"></i><i data-sec="jobs"></i><i data-sec="skills"></i><i data-sec="extra"></i><i data-sec="cred"></i><div class="flex items-center justify-end gap-3 md:col-span-2"><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-red-500/10 text-red-500 hover:bg-red-500/15 h-10 px-4 py-2" type="button">  actions.cancel</button><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2 min-w-28" type="submit">  actions.save</button></div></form></div>"`;
+
+exports[`DriverForm (CLEAN-44 H21) > snapshot: modal va sahifa rejimi, ctx qiymatlari 4`] = `"md:col-span-2 px-4 py-6 border rounded-2xl bg-card shadow-sm"`;
