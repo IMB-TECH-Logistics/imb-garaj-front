@@ -89,8 +89,14 @@ export function CashierView(props: CashierViewProps) {
         ]
         const sel = advances.find((a) => a.id === selectedAdvance)
         const deleteRow = (original: FinanceRow) => {
-            if (!canControlRow(original)) return toast.error(t("trips.kirim.no_section_permission"))
-            if (original.return_id) return returnRowAction(original, "delete")
+            if (!canControlRow(original)) {
+                toast.error(t("trips.kirim.no_section_permission"))
+                return
+            }
+            if (original.return_id) {
+                returnRowAction(original, "delete")
+                return
+            }
             if (original.action === ADVANCE_ACTION) {
                 setAdvRow(original)
                 openAdvDelete()

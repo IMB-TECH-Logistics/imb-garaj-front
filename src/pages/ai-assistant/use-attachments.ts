@@ -30,7 +30,10 @@ export function useAttachments() {
         if (okList.length > room) toast.error("Bitta xabarga 5 tagacha fayl biriktiriladi")
         const arr = okList.slice(0, room)
         const tooBig = arr.find((f) => f.size > 20 * 1024 * 1024)
-        if (tooBig) return toast.error(tooBig.name + " — 20 MB dan katta")
+        if (tooBig) {
+            toast.error(tooBig.name + " — 20 MB dan katta")
+            return
+        }
         // karta DARHOL chiqadi (Ctrl+V, tanlash, sudrab tashlash) — yuklanish fonda, foizi bilan
         const local = arr.map((f, i) => {
             const name = f.name && f.name !== "image.png" ? f.name : `rasm-${new Date().toLocaleTimeString("uz").replace(/:/g, "-")}${i ? "-" + i : ""}.png`

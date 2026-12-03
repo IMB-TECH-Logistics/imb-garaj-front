@@ -48,6 +48,7 @@ export default async function compressImg(file: File, opts?: Options) {
         } catch {
             if (file.size <= 10 * 1024 * 1024) return file
             toast.error(i18n.t("core.errors.image_compress"))
+            return undefined
         }
     }
 }

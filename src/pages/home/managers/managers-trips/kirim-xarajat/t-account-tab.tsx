@@ -75,8 +75,14 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const canControlRow = (row: FinanceRow) => access[sectionOfRow(row)].control
     const { returnRowsOf, returnRowAction } = useReturnRows({ tripId, hideToggle })
     const startEdit = (row: FinanceRow) => {
-        if (!canControlRow(row)) return toast.error(t("trips.kirim.no_section_permission"))
-        if (row.return_id) return returnRowAction(row, "edit")
+        if (!canControlRow(row)) {
+            toast.error(t("trips.kirim.no_section_permission"))
+            return
+        }
+        if (row.return_id) {
+            returnRowAction(row, "edit")
+            return
+        }
         if (row.action === ADVANCE_ACTION) {
             setAdvRow(row)
             openAdvEdit()
