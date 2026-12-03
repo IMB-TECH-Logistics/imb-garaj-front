@@ -28,7 +28,8 @@ function parseDec(v: unknown): Dec | null {
     }
     const m = DEC_RE.exec(text)
     if (!m) return null
-    const [, sign, body, expRaw] = m
+    const [, sign, bodyRaw, expRaw] = m
+    const body = bodyRaw!
     const dot = body.indexOf(".")
     const digits = body.replace(".", "")
     let scale = dot === -1 ? 0 : body.length - dot - 1

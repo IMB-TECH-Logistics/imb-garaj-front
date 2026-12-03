@@ -26,7 +26,7 @@ const lazyLocales: BackendModule = {
 }
 
 const syncDocumentLang = (lng?: string) => {
-    document.documentElement.lang = (lng || "uz").split("-")[0]
+    document.documentElement.lang = (lng || "uz").split("-")[0]!
 }
 
 i18n.on("languageChanged", syncDocumentLang)

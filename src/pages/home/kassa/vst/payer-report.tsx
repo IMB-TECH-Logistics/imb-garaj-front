@@ -51,7 +51,7 @@ const VstPayerReport = ({ switcher }: Props) => {
     const toDate = search.to_date ?? format(today, "yyyy-MM-dd")
     const isPayerOnly = !profile?.is_superuser && !!profile?.actions?.includes("kassa_payer_view") &&
         !profile?.actions?.includes("kassa_payment_requests_view")
-    const payerId = search.rp_payer ?? (isPayerOnly ? profile?.id : payers?.length === 1 ? payers[0].id : undefined)
+    const payerId = search.rp_payer ?? (isPayerOnly ? profile?.id : payers?.length === 1 ? payers[0]!.id : undefined)
 
     const previewParams = { payer: payerId, from_date: fromDate, to_date: toDate }
     const { data: preview, isLoading } = useGet<PayerReportData>(`${KASSA_PAYER_REPORTS}/preview`, {

@@ -21,7 +21,8 @@ export function moneyPayload(value: unknown): string | number {
 function decimalText(raw: string): string | null {
     const m = DEC_RE.exec(raw)
     if (!m) return null
-    const [, sign, body, expRaw] = m
+    const [, sign, bodyRaw, expRaw] = m
+    const body = bodyRaw!
     const exp = expRaw ? Number(expRaw) : 0
     if (Math.abs(exp) > 100) return null
     const dot = body.indexOf(".")

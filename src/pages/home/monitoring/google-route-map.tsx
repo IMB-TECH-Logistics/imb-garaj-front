@@ -62,7 +62,7 @@ export default function GoogleRouteMap({
         let hidden = false
         let timer: ReturnType<typeof setTimeout> | undefined
         const observer = new ResizeObserver(([entry]) => {
-            if (entry.contentRect.width < HIDDEN_WIDTH) {
+            if (entry!.contentRect.width < HIDDEN_WIDTH) {
                 hidden = true
                 clearTimeout(timer)
                 return
@@ -118,7 +118,7 @@ export default function GoogleRouteMap({
             }
         }
         if (markers && markers.length === 1) {
-            map.panTo({ lat: markers[0].lat, lng: markers[0].lng })
+            map.panTo({ lat: markers[0]!.lat, lng: markers[0]!.lng })
             map.setZoom(13)
         } else if (markers && markers.length > 1) {
             const bounds = new google.maps.LatLngBounds()

@@ -10,7 +10,7 @@ describe("nameSchema (FormInput required bilan bir xil matn)", () => {
     const s = nameSchema(t, "Nomi")
     const msg = (v: unknown) => {
         const r = s.safeParse(v)
-        return r.success ? null : r.error.issues[0].message
+        return r.success ? null : r.error.issues[0]!.message
     }
     it("bo'sh va yo'q qiymatda aynan required_field matni", () => {
         expect(msg({ name: "" })).toBe(MSG)

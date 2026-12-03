@@ -25,7 +25,7 @@ export default function RouteView({
     status: number
     onBack: () => void
 }) {
-    const meta = STATUS_META[status]
+    const meta = STATUS_META[status]!
     const search = useSearch({ strict: false }) as Record<string, string>
     const today = new Date()
     const from = search.from_date

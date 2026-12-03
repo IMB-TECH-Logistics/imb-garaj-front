@@ -46,8 +46,8 @@ export function nearestPoint(segment: ColoredSegment, lng: number, lat: number):
             best = i
         }
     })
-    const [pLng, pLat] = segment.points[best]
-    return { lat: pLat, lng: pLng, speed: segment.speeds[best], time: segment.times?.[best] }
+    const [pLng, pLat] = segment.points[best]!
+    return { lat: pLat, lng: pLng, speed: segment.speeds[best]!, time: segment.times?.[best] }
 }
 
 export type LiveMarker = {

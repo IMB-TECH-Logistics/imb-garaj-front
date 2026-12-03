@@ -204,7 +204,7 @@ export default function RouteNormOrdersPage() {
                 skeletonRowCount={8}
                 head={head}
                 rowColor={(row: RouteNormOrder) =>
-                    row.deviation_level ? ROW_COLORS[row.deviation_level] : ""
+                    row.deviation_level ? ROW_COLORS[row.deviation_level]! : ""
                 }
                 paginationProps={{
                     totalPages: data?.total_pages,

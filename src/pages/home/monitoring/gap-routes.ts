@@ -20,8 +20,8 @@ export const gapKey = (g: Gap) => `${g.from.t}:${g.to.t}`
 export function findGaps<T extends GapPoint>(points: T[], gapMs: number): Gap[] {
     const gaps: Gap[] = []
     for (let i = 1; i < points.length && gaps.length < MAX_GAPS; i++) {
-        const a = points[i - 1]
-        const b = points[i]
+        const a = points[i - 1]!
+        const b = points[i]!
         if (b.t - a.t > gapMs && metres(a, b) >= MIN_GAP_M) gaps.push({ from: a, to: b })
     }
     return gaps

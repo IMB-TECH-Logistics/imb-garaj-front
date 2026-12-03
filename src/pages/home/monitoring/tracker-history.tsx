@@ -24,7 +24,7 @@ export function useTrackerHistory(imei: string | null) {
     const [rangeParam, setRangeParam] = useSearchParam("hdays")
     const range = useMemo<DayRange | null>(() => {
         const [from, to] = (rangeParam ?? "").split("_")
-        return DAY_RE.test(from ?? "") && DAY_RE.test(to ?? "") ? { from, to } : null
+        return DAY_RE.test(from ?? "") && DAY_RE.test(to ?? "") ? { from: from!, to: to! } : null
     }, [rangeParam])
     const setRange = useCallback((next: DayRange | null) => setRangeParam(next ? `${next.from}_${next.to}` : null), [setRangeParam])
     const [initialisedFor, setInitialisedFor] = useState<string | null>(() => (range ? imei : null))
@@ -53,7 +53,7 @@ export function useTrackerHistory(imei: string | null) {
         }
         if (imei && days.data?.length && initialisedFor !== imei) {
             const today = dayKey(Date.now())
-            const initial = days.data.some((d) => d.date === today) ? today : days.data[0].date
+            const initial = days.data.some((d) => d.date === today) ? today : days.data[0]!.date
             setRange({ from: initial, to: initial })
             setInitialisedFor(imei)
         }
@@ -128,7 +128,7 @@ export function useTrackerHistory(imei: string | null) {
                 const trip = trips.find((x) => t >= x.start && t < x.end)
                 if (focus.key.startsWith("gap:")) {
                     const [, from, to] = focus.key.split(":").map(Number)
-                    return !trip && t >= from && t <= to
+                    return !trip && t >= from! && t <= to!
                 }
                 return focus.key === "idle" ? !trip : trip?.key === focus.key
             }

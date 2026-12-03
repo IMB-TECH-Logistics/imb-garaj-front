@@ -37,7 +37,7 @@ export function useRouteReplay(points: ReplayPoint[]) {
             last = now
             const i = indexAt(list, next)
             const after = list[i + 1]
-            if (after && after.t - list[i].t > GAP_MS) next = Math.max(next, after.t)
+            if (after && after.t - list[i]!.t > GAP_MS) next = Math.max(next, after.t)
             timeRef.current = next
             setTime(next)
             if (next >= end) {

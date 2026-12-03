@@ -258,7 +258,7 @@ function Summary({
     return (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {keys.map((k) => {
-                const meta = STATUS_META[k]
+                const meta = STATUS_META[k]!
                 const isActive = active === k
                 return (
                     <Card

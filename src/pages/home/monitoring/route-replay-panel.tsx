@@ -29,9 +29,9 @@ export function buildSeries(points: ReplayPoint[], start: number, end: number) {
     const area = runs
         .map((r) =>
             r.length > 1
-                ? `M${r[0].x.toFixed(1)},${CHART_H}` +
+                ? `M${r[0]!.x.toFixed(1)},${CHART_H}` +
                   r.map((p) => `L${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("") +
-                  `L${r[r.length - 1].x.toFixed(1)},${CHART_H}Z`
+                  `L${r[r.length - 1]!.x.toFixed(1)},${CHART_H}Z`
                 : "",
         )
         .join("")
@@ -55,7 +55,7 @@ export function RouteReplayPanel({ replay }: { replay: RouteReplay }) {
         const k = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width))
         return start + k * span
     }
-    const hovered = hover != null ? { t: hover, speed: points[indexAt(points, hover)].speed } : null
+    const hovered = hover != null ? { t: hover, speed: points[indexAt(points, hover)]!.speed } : null
     const progress = active ? toX(time) : null
 
     return (

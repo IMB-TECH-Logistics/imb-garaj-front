@@ -25,7 +25,7 @@ export const filterMenuItems = (
         if (item.items) {
             filteredItem.items = filterMenuItems(item.items, allowedModules)
             if (filteredItem.items.length > 0) {
-                filteredItem.path = filteredItem.items[0].path
+                filteredItem.path = filteredItem.items[0]!.path
             }
         }
 

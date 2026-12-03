@@ -160,8 +160,8 @@ export function PnlMatrix({ onOpen, actions }: { onOpen: (id: number) => void; a
                             <td key={r.id} className="px-3 py-1.5 text-right align-top">
                                 <Amt v={v} strong={strong} />
                                 {l.margin && <div className="text-[11px] text-muted-foreground">marja {marja(v, num(r.income))}</div>}
-                                {showDelta && i > 0 && (r._n ?? 1) === (months[i - 1]._n ?? 1) && (
-                                    <Delta cur={v} prev={l.get(months[i - 1])} expense={l.expense} />
+                                {showDelta && i > 0 && (r._n ?? 1) === (months[i - 1]!._n ?? 1) && (
+                                    <Delta cur={v} prev={l.get(months[i - 1]!)} expense={l.expense} />
                                 )}
                             </td>
                         )

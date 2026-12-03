@@ -206,7 +206,7 @@ export function FormNumberInput<IForm extends FieldValues>({
                             const atEnd = el.selectionStart === el.value.length && el.selectionEnd === el.value.length
                             if (e.key === ",") {
                                 e.preventDefault()
-                                const d = el.value.split(".")[0].replace(/\D/g, "")
+                                const d = el.value.split(".")[0]!.replace(/\D/g, "")
                                 const r = !atEnd || el.value.includes(".") ? null : commaKey(comma.current, d)
                                 if (r?.accept) {
                                     comma.current = r.next

@@ -157,7 +157,7 @@ export default function StatusRibbon({
                 {/* Legend + per-status totals (click to isolate a status) */}
                 <div className="flex flex-wrap gap-1.5">
                     {[...ACTIVE_STATUSES, IDLE].map((k) => {
-                        const meta = STATUS_META[k]
+                        const meta = STATUS_META[k]!
                         const isActive = active === k
                         return (
                             <button

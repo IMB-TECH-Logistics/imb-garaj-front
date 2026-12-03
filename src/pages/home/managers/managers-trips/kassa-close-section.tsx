@@ -79,7 +79,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
             order: o.id,
             route: route(o.loading_name, o.unloading_name),
             date: o.date ?? null,
-            status_label: o.status != null && ORDER_STATUS[o.status] ? t(ORDER_STATUS[o.status]) : null,
+            status_label: o.status != null && ORDER_STATUS[o.status] ? t(ORDER_STATUS[o.status]!) : null,
             tariff: null,
             amount: null,
         }))

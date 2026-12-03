@@ -14,7 +14,7 @@ export function buildDayKm(track: Point[]) {
         const dt = a ? b.t - a.t : 0
         if (!a || dt <= 0 || dt > GAP_MS || a.day !== b.day) return
         const d = metres(a, b)
-        if ((d / dt) * 3600 < 180) out[b.day] += d / 1000
+        if ((d / dt) * 3600 < 180) out[b.day]! += d / 1000
     })
     return out
 }
@@ -46,7 +46,7 @@ type SegmentArgs = {
 
 export function buildSegments({ drawPoints, bySpeed, colors, colorBy, statusSegments, trips, inFocus, focus }: SegmentArgs): ColoredSegment[] {
     const dim = (t: number) => (inFocus(t) ? 1 : 0.22)
-    const idleColor = STATUS_META[IDLE].color
+    const idleColor = STATUS_META[IDLE]!.color
     const covering = <T extends { start: number; end: number }>(list: T[], t: number) =>
         list.find((x) => t >= x.start && t < x.end)
     const keyOf = (p: Point) => {
@@ -62,9 +62,9 @@ export function buildSegments({ drawPoints, bySpeed, colors, colorBy, statusSegm
     }
     const colorOf = (key: string, p: Point) => {
         if (key === "idle") return colorBy === "trip" ? OUTSIDE_TRIP_COLOR : idleColor
-        if (colorBy === "status") return STATUS_META[Number(key.slice(1))].color
+        if (colorBy === "status") return STATUS_META[Number(key.slice(1))]!.color
         if (colorBy === "trip") return trips.find((x) => x.key === key)?.color ?? OUTSIDE_TRIP_COLOR
-        return colors[p.day]
+        return colors[p.day]!
     }
     const out: ColoredSegment[] = []
     let current: Point[] = []
@@ -73,8 +73,8 @@ export function buildSegments({ drawPoints, bySpeed, colors, colorBy, statusSegm
         if (current.length > 1) {
             if (bySpeed) {
                 for (let i = 1; i < current.length; i++) {
-                    const a = current[i - 1]
-                    const b = current[i]
+                    const a = current[i - 1]!
+                    const b = current[i]!
                     out.push({
                         points: [[a.lng, a.lat], [b.lng, b.lat]],
                         color: speedColor(Math.max(a.speed, b.speed)),
@@ -86,8 +86,8 @@ export function buildSegments({ drawPoints, bySpeed, colors, colorBy, statusSegm
             } else {
                 out.push({
                     points: current.map((p) => [p.lng, p.lat] as MapPoint),
-                    color: colorOf(currentKey.split("|")[0], current[current.length - 1]),
-                    opacity: dim(current[current.length - 1].t),
+                    color: colorOf(currentKey.split("|")[0]!, current[current.length - 1]!),
+                    opacity: dim(current[current.length - 1]!.t),
                     speeds: current.map((p) => p.speed),
                     times: current.map((p) => p.t),
                 })
@@ -104,7 +104,7 @@ export function buildSegments({ drawPoints, bySpeed, colors, colorBy, statusSegm
         const previous = drawPoints[i - 1]
         const key = `${bySpeed ? "speed" : keyOf(p)}|${inFocus(p.t) ? 1 : 0}`
         if (previous && key !== currentKey && current.length > 0) {
-            const last = current[current.length - 1]
+            const last = current[current.length - 1]!
             flush()
             current.push(last)
         }
@@ -158,7 +158,7 @@ export function buildStopPois({ stopGroups, showStops, focus, focusDay, inFocus,
               dimmed: g.focused.length === 0,
               label: shortDuration(g.total, tr),
               highlight: longest.has(g),
-              onClick: () => seek((g.focused[0] ?? g.stops[0]).from),
+              onClick: () => seek((g.focused[0] ?? g.stops[0]!).from),
               title: g.stops
                   .map((x) => `${dayParts(dayKey(x.from), tr).name} ${clock(x.from)}–${clock(x.to)}, ${duration(x.to - x.from, tr)}`)
                   .join("\n"),

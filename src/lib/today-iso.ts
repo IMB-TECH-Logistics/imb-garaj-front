@@ -30,7 +30,7 @@ const partsOf = (d: Date) =>
 /** Toshkent kalendar kunini mahalliy Date sifatida qaytaradi (date-fns startOfMonth va h.k. uchun). */
 export function todayDate(now: Date = new Date()) {
     const [y, m, d] = todayIso(now).split("-").map(Number)
-    return new Date(y, m - 1, d)
+    return new Date(y!, m! - 1, d!)
 }
 
 /** Toshkent vaqti bilan "dd/MM/yyyy HH:mm" (brauzer mintaqasidan mustaqil). */
@@ -54,5 +54,5 @@ export function tashkentInputToIso(value: string) {
 /** "yyyy-MM-dd" (yoki ISO boshi) ni mahalliy yarim tunga aylantiradi — `new Date("yyyy-MM-dd")` UTC yarim tun bo'lib, manfiy mintaqada oldingi kunga tushadi. */
 export function parseDay(value: string) {
     const [y, m, d] = value.slice(0, 10).split("-").map(Number)
-    return new Date(y, m - 1, d)
+    return new Date(y!, m! - 1, d!)
 }

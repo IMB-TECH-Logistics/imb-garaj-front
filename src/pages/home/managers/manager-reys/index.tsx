@@ -92,7 +92,7 @@ export default function ManagerReys() {
         },
     })
     const { data: reysCount } = useGet<ListResponse<ManagerOrders>>(`${MANAGERS_ORDERS}`, {
-        params: { trip: tripId, page_size: 1, activity: REYS_KIND_PARAMS.reys.activity },
+        params: { trip: tripId, page_size: 1, activity: REYS_KIND_PARAMS.reys!.activity },
         enabled: !!tripId,
     })
     const canEditOrder = useHasAction("manager_flights_edit_control")

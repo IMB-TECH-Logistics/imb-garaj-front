@@ -183,7 +183,7 @@ export const useLineCheck = (
     const error =
         !lines.length ? t("wh.receipt.err_empty")
         : checks.some((c) => c.product) ? t("wh.tech.err_product")
-        : checks.some((c, i) => c.lot && !!lines[i].product && isSerialized(lines[i].product!)) ? t("texnik.serial.choose_piece")
+        : checks.some((c, i) => c.lot && !!lines[i]!.product && isSerialized(lines[i]!.product!)) ? t("texnik.serial.choose_piece")
         : checks.some((c) => c.lot) ? t("wh.tech.err_lot")
         : ""
     const invalid = !!error || checks.some((c) => c.quantity || c.stock)

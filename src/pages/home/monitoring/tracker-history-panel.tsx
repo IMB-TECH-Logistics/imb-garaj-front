@@ -42,7 +42,7 @@ export function ColorBySelect({ history, part }: { history: TrackerHistory; part
                     )}
                     {[...history.tripStats.map((trip) => {
                         const kindStatus = trip.kind && trip.kind !== "reys" ? ROW_KIND_STATUS[trip.kind as keyof typeof ROW_KIND_STATUS] : null
-                        const label = kindStatus != null ? t(STATUS_META[kindStatus].labelKey) : null
+                        const label = kindStatus != null ? t(STATUS_META[kindStatus]!.labelKey) : null
                         const route = trip.to && trip.to !== trip.from ? `${trip.from} – ${trip.to}` : trip.from ?? ""
                         return {
                             key: trip.key,
@@ -96,9 +96,9 @@ export function ColorBySelect({ history, part }: { history: TrackerHistory; part
                 <div className="flex flex-col gap-1 px-1 pt-3">
                     <div className="h-1.5 rounded-full" style={{ background: SPEED_LEGEND }} />
                     <div className="flex justify-between font-mono text-[10px] text-muted-foreground">
-                        <span>0–{SPEED_STOPS[0][0]}</span>
-                        <span>{SPEED_STOPS[1][0]}</span>
-                        <span>{SPEED_STOPS[2][0]}+ {t("mon.units.kmh")}</span>
+                        <span>0–{SPEED_STOPS[0]![0]}</span>
+                        <span>{SPEED_STOPS[1]![0]}</span>
+                        <span>{SPEED_STOPS[2]![0]}+ {t("mon.units.kmh")}</span>
                     </div>
                 </div>
             )}

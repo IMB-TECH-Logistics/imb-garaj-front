@@ -65,7 +65,7 @@ const encodeScoped = (map: Record<string, string>) => {
     Object.keys(map)
         .sort()
         .forEach((schema) => {
-            sorted[schema] = map[schema]
+            sorted[schema] = map[schema]!
         })
     return "@" + JSON.stringify(sorted)
 }
@@ -73,7 +73,7 @@ const encodeScoped = (map: Record<string, string>) => {
 export const encodeSingle = (group: NameGroup) => {
     const map: Record<string, string> = {}
     Object.entries(group.ids).forEach(([schema, list]) => {
-        if (list.length) map[schema] = list[0]
+        if (list.length) map[schema] = list[0]!
     })
     return encodeScoped(map)
 }

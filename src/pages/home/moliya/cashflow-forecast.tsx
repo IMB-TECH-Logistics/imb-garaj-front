@@ -30,7 +30,7 @@ const fmtFull = (v: number, unit: string) => formatIntUz(v) + " " + unit
 // Server faqat oy nomini beradi (bugundan keyingi 1..N oy) — yilni Toshkent sanasidan hisoblaymiz
 const forecastYear = (index: number) => {
     const [year, month] = todayIso().split("-").map(Number)
-    return year + Math.floor((month - 1 + index + 1) / 12)
+    return year! + Math.floor((month! - 1 + index + 1) / 12)
 }
 
 type TooltipArgs = {

@@ -64,7 +64,7 @@ export function ReplayStatuses({
                     setHoverAt(null)
                 }}
             >
-            <div className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 overflow-hidden rounded-full" style={{ background: STATUS_META[IDLE].color }}>
+            <div className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 overflow-hidden rounded-full" style={{ background: STATUS_META[IDLE]!.color }}>
                 {visible.map((s, i) => (
                     <span
                         key={i}
@@ -72,7 +72,7 @@ export function ReplayStatuses({
                         style={{
                             left: `${pct(s.start)}%`,
                             width: `${Math.max(0.6, pct(s.end) - pct(s.start))}%`,
-                            background: STATUS_META[s.status].color,
+                            background: STATUS_META[s.status]!.color,
                         }}
                     />
                 ))}
@@ -113,12 +113,12 @@ export function ReplayStatuses({
                         focusKey && focusKey !== "idle" && "opacity-50",
                     )}
                 >
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: STATUS_META[IDLE].color }} />
-                    {tr(STATUS_META[IDLE].labelKey)}
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: STATUS_META[IDLE]!.color }} />
+                    {tr(STATUS_META[IDLE]!.labelKey)}
                     <span className="font-mono tabular-nums">{spentLabel(idle)}</span>
                 </button>
                 {ACTIVE_STATUSES.map((status) => {
-                    const meta = STATUS_META[status]
+                    const meta = STATUS_META[status]!
                     const first = visible.find((s) => s.status === status)
                     const on = current?.status === status
                     const key = String(status)

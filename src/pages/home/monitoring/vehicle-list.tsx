@@ -59,7 +59,7 @@ export default function VehicleList({
                                 className="h-5 px-1.5 text-[10px] font-medium"
                             >
                                 {STATUS_LABEL_KEY[vehicle.status] ?
-                                    t(STATUS_LABEL_KEY[vehicle.status])
+                                    t(STATUS_LABEL_KEY[vehicle.status]!)
                                 :   "—"}
                             </Badge>
                         )

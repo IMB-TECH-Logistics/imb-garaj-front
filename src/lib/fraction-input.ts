@@ -80,7 +80,7 @@ export type SepResult =
 export function sepKey(st: FracState, text: string, key: "," | "."): SepResult {
     const hasDec = text.includes(".")
     const [i, f = ""] = text.split(".")
-    const intDigits = i.replace(/\D/g, "")
+    const intDigits = i!.replace(/\D/g, "")
     const rej: SepResult = { action: "reject", st }
     if (st.open) {
         if (key === st.tk) return !hasDec && st.count === 3 ? { action: "set", text, st: { ...st, count: 0 } } : rej
