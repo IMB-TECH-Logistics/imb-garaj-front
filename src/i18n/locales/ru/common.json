@@ -1701,7 +1701,10 @@
             "investor": "Инвестор",
             "tab_vehicles": "Машины",
             "tab_monthly": "По месяцам",
-            "tab_vehicle_expenses": "Расходы на машины"
+            "tab_vehicle_expenses": "Расходы на машины",
+            "kind_truck": "Тягач",
+            "kind_trailer": "Прицеп",
+            "kind_total": "Итого"
         },
         "kv2": {
             "from_who": "От кого: {{name}}",

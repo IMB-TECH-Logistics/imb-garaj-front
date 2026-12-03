@@ -14,7 +14,7 @@ import { useMemo, useState } from "react"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import ParamYearMonth from "@/components/as-params/year-month-range"
 import { useCostCols, OwnerStatistic } from "./cols"
-import { MonthlyReport, VehicleExpenses, useInvestors } from "./investor-report"
+import { MonthlyReport, VehicleExpensesByKind, useInvestors } from "./investor-report"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
@@ -205,7 +205,7 @@ const FinanceStatisticMain = () => {
                         ),
                     },
                     { value: "monthly", label: t("fin.finance_main.tab_monthly"), content: <MonthlyReport /> },
-                    { value: "expenses", label: t("fin.finance_main.tab_vehicle_expenses"), content: <VehicleExpenses /> },
+                    { value: "expenses", label: t("fin.finance_main.tab_vehicle_expenses"), content: <VehicleExpensesByKind /> },
                 ]}
             />
 

@@ -11,6 +11,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useMemo, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import ParamTabs from "@/components/as-params/tabs"
 import { useTranslation } from "react-i18next"
 
 export type Investor = { id: number; name: string; vehicle_count: number }
@@ -87,19 +88,73 @@ export const useInvestors = () => {
     return data ?? []
 }
 
-const useReportParams = (vehicleId?: string | number) => {
+type VehicleKind = "truck" | "trailer"
+
+const useReportParams = (vehicleId?: string | number, kind?: VehicleKind) => {
     const search: any = useSearch({ strict: false })
     return {
         from_date: search?.from_date,
         to_date: search?.to_date,
         owner: vehicleId ? undefined : search?.owner,
         vehicle_id: vehicleId,
+        kind: kind === "trailer" ? kind : undefined,
     }
 }
 
-export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number }) => {
+const useExpenseTotal = (kind: VehicleKind) => {
+    const params = useReportParams(undefined, kind)
+    const { data, isLoading } = useGet<ExpenseResponse>(OWNER_VEHICLE_EXPENSES, {
+        params,
+        enabled: !!params.from_date && !!params.to_date,
+    })
+    return { total: toNum(data?.total), isLoading }
+}
+
+export const VehicleExpensesByKind = () => {
     const { t } = useTranslation()
-    const params = useReportParams(vehicleId)
+    const truck = useExpenseTotal("truck")
+    const trailer = useExpenseTotal("trailer")
+    const loading = truck.isLoading || trailer.isLoading
+
+    const label = (text: string, total: number, isLoading: boolean) => (
+        <span className="flex items-center gap-2">
+            {text}
+            <span className="text-xs tabular-nums text-red-600">
+                {isLoading ? "…" : total ? <>−{formatMoney(total)}</> : "—"}
+            </span>
+        </span>
+    )
+
+    return (
+        <ParamTabs
+            paramName="exp_kind"
+            right={
+                <div className="text-sm text-muted-foreground">
+                    {t("fin.finance_main.kind_total")}:{" "}
+                    <span className="font-semibold">
+                        {loading ? "…" : <Money value={truck.total + trailer.total} tone="expense" />}
+                    </span>
+                </div>
+            }
+            options={[
+                {
+                    value: "truck",
+                    label: label(t("fin.finance_main.kind_truck"), truck.total, truck.isLoading),
+                    content: <VehicleExpenses kind="truck" />,
+                },
+                {
+                    value: "trailer",
+                    label: label(t("fin.finance_main.kind_trailer"), trailer.total, trailer.isLoading),
+                    content: <VehicleExpenses kind="trailer" />,
+                },
+            ]}
+        />
+    )
+}
+
+export const VehicleExpenses = ({ vehicleId, kind }: { vehicleId?: string | number; kind?: VehicleKind }) => {
+    const { t } = useTranslation()
+    const params = useReportParams(vehicleId, kind)
     const { data, isLoading } = useGet<ExpenseResponse>(OWNER_VEHICLE_EXPENSES, {
         params,
         enabled: !!params.from_date && !!params.to_date,

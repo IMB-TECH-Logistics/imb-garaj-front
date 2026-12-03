@@ -1695,7 +1695,10 @@
             "investor": "Investor",
             "tab_vehicles": "Vehicles",
             "tab_monthly": "By month",
-            "tab_vehicle_expenses": "Vehicle expenses"
+            "tab_vehicle_expenses": "Vehicle expenses",
+            "kind_truck": "Tractor",
+            "kind_trailer": "Trailer",
+            "kind_total": "Total"
         },
         "kv2": {
             "from_who": "From: {{name}}",

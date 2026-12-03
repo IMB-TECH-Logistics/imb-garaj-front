@@ -1689,7 +1689,10 @@
             "investor": "投資家",
             "tab_vehicles": "車両",
             "tab_monthly": "月別",
-            "tab_vehicle_expenses": "車両費用"
+            "tab_vehicle_expenses": "車両費用",
+            "kind_truck": "トラクター",
+            "kind_trailer": "トレーラー",
+            "kind_total": "合計"
         },
         "kv2": {
             "from_who": "出金元: {{name}}",

@@ -1692,7 +1692,10 @@
             "investor": "Investor",
             "tab_vehicles": "Mashinalar",
             "tab_monthly": "Oylar bo'yicha",
-            "tab_vehicle_expenses": "Mashina xarajatlari"
+            "tab_vehicle_expenses": "Mashina xarajatlari",
+            "kind_truck": "Tyagach",
+            "kind_trailer": "Tirkama",
+            "kind_total": "Jami"
         },
         "kv2": {
             "from_who": "Kimdan: {{name}}",

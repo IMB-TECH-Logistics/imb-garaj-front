@@ -1672,7 +1672,10 @@
             "investor": "Инвестор",
             "tab_vehicles": "Машиналар",
             "tab_monthly": "Ойлар бўйича",
-            "tab_vehicle_expenses": "Машина харажатлари"
+            "tab_vehicle_expenses": "Машина харажатлари",
+            "kind_truck": "Тягач",
+            "kind_trailer": "Тиркама",
+            "kind_total": "Жами"
         },
         "kv2": {
             "from_who": "Кимдан: {{name}}",
