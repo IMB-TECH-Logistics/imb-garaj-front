@@ -33,7 +33,7 @@ type TripOrder = {
     salary_given: boolean
 }
 
-export default function FinishManagerTrips({ tab: tabProp, onTabChange }: { tab?: "info" | "kassa"; onTabChange?: (t: "info" | "kassa") => void } = {}) {
+export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "kassa"; onTabChange?: (t: "info" | "kassa") => void } = {}) {
     const { t } = useTranslation()
     const { id } = useParams({ strict: false })
     const navigate = useNavigate()
@@ -50,12 +50,6 @@ export default function FinishManagerTrips({ tab: tabProp, onTabChange }: { tab?
     const [closing, setClosing] = useState(false)
     const [closeDate, setCloseDate] = useState("")
     const [unconfirmed, setUnconfirmed] = useState<number | null>(null)
-    const [tabState, setTabState] = useState<"info" | "kassa">("info")
-    const tab = tabProp ?? tabState
-    const setTab = (t: "info" | "kassa") => {
-        setTabState(t)
-        onTabChange?.(t)
-    }
     const fuelKind = String((item as any)?.fuel_type ?? (item as any)?.vehicle_fuel ?? "").toLowerCase()
     const fuelUnit = fuelKind.includes("methane") || fuelKind.includes("metan") ? "m³" : "litr"
 

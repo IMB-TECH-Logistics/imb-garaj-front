@@ -32,7 +32,6 @@ const dayOf = (value?: string | null) => (value ? format(new Date(value), "yyyy-
 
 export function AddFinanceForm({
     type,
-    categoryName,
     isFuel,
     tripId,
     selectedCategoryId,

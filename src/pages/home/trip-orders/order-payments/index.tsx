@@ -14,16 +14,15 @@ import type { ListResponse } from '@/types/others'
 import type { OrderPaymentType } from '@/types/trip'
 const TripDetailPayment = () => {
     const { t } = useTranslation()
-    const { getData, setData, clearKey } = useGlobalStore()
+    const { getData, setData } = useGlobalStore()
     const { openModal: openCreateModal } = useModal("create-order-payment")
     const { openModal: openDeleteModal } = useModal("delete-order-payment")
 
     const currentPayment = getData<OrderPaymentType>(TRIPS_ORDERS_PAYMENT)
     const search = useSearch({ strict: false })
-    const params = useParams({ strict: false })
-const { parentId, childId } = useParams({ strict: false })
+    useParams({ strict: false })
+const { childId } = useParams({ strict: false })
 
-const tripId = Number(parentId)
 const orderId = Number(childId)
 
     const { data, isLoading } = useGet<ListResponse<OrderPaymentType>>(

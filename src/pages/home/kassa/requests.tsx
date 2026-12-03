@@ -6,7 +6,6 @@ import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import TableActions from "@/components/custom/table-actions"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import {
     CHECKOUT_PENDING_COUNTS,

@@ -58,7 +58,7 @@ export default function ExpensesModal({ expenses }: Props) {
     const { mutate: deleteExpense } = useDelete()
 
     const form = useForm<FormValues>({ defaultValues: { expenses: [] } })
-    const { control, reset, getValues, setValue } = form
+    const { control, reset, getValues } = form
     const { fields, append, remove, update } = useFieldArray({
         control,
         name: "expenses",

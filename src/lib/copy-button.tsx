@@ -1,5 +1,5 @@
 import { Check, Copy } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { toast } from "sonner"
 import i18n from "@/i18n/i18n"
 

@@ -3,11 +3,6 @@ import i18n from "@/i18n/i18n"
 import type { EmptyLeg } from "./empty-leg-pay-modal"
 import type { ManagerOrders } from '@/types/managers'
 
-const HOLAT_COLORS: Record<number, string> = {
-    1: "bg-green-500/10 text-green-600 border-transparent",
-    2: "bg-gray-500/10 text-gray-500 border-transparent",
-}
-
 const ACTIVITY_COLORS: Record<number, string> = {
     1: "bg-green-500/10 text-green-600 border-transparent",
     2: "bg-blue-500/10 text-blue-600 border-transparent",

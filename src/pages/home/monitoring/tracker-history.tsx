@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"
 import type { ColoredSegment, MapPoi, MapPoint } from "./route-map"
 import { type ReplayStatus, useRouteReplay } from "./route-replay"
 import { useRouteDraw } from "./route-draw"
-import { ACTIVE_STATUSES, IDLE, STATUS_META, ROW_KIND_STATUS } from "./status/data"
+import { IDLE, STATUS_META, ROW_KIND_STATUS } from "./status/data"
 import { findGaps, gapKey, useGapRoutes } from "./gap-routes"
 import { useSearchParam } from "./use-monitoring-search"
 import type { GpsDay, GpsLiveVehicle, GpsPosition } from "./types"
@@ -131,7 +131,7 @@ function speedColor(speed: number) {
     return `rgb(${SPEED_STOPS[SPEED_STOPS.length - 1][1].join(",")})`
 }
 
-const SPEED_LEGEND = `linear-gradient(to right, ${SPEED_STOPS.map(([s, c], i) => `rgb(${c.join(",")}) ${(i / (SPEED_STOPS.length - 1)) * 100}%`).join(", ")})`
+const SPEED_LEGEND = `linear-gradient(to right, ${SPEED_STOPS.map(([, c], i) => `rgb(${c.join(",")}) ${(i / (SPEED_STOPS.length - 1)) * 100}%`).join(", ")})`
 
 function splitKmByDay(points: Point[], km: number, fallbackDay: string, whole: boolean) {
     const metresByDay: Record<string, number> = {}
@@ -801,8 +801,7 @@ export function TrackerHeader({ tracker, onBack }: { tracker: GpsLiveVehicle; on
 
 export function TrackerHistoryPanel({ history, children }: PanelProps) {
     const { t } = useTranslation()
-    const { days, range, summary } = history
-    const today = dayKey(Date.now())
+    const { days, range } = history
     const rangeDays = range ? days.filter((d) => d.date >= range.from && d.date <= range.to) : []
 
     return (

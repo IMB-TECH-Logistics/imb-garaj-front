@@ -15,13 +15,13 @@ import type { ListResponse } from '@/types/others'
 
 const TripOrderDetailRow = () => {
     const { t } = useTranslation()
-    const { getData, setData, clearKey } = useGlobalStore()
+    const { getData, setData } = useGlobalStore()
     const { openModal: openCreateModal } = useModal("create-order-cashflow")
     const { openModal: openDeleteModal } = useModal("delete-order-cashflow")
 
     const currentCashflow = getData<CashflowRow>(ORDER_CASHFLOWS)
     const search = useSearch({ strict: false })
-    const { parentId, childId } = useParams({ strict: false })
+    const { childId } = useParams({ strict: false })
 
     const orderId = Number(childId)
     const { data, isLoading } = useGet<ListResponse<CashflowRow>>(
@@ -37,11 +37,6 @@ const TripOrderDetailRow = () => {
     )
 
     const columns = useCostCols()
-
-    const handleCreate = () => {
-        clearKey(ORDER_CASHFLOWS)
-        openCreateModal()
-    }
 
     const handleEdit = (item: CashflowRow) => {
         setData(ORDER_CASHFLOWS, item)

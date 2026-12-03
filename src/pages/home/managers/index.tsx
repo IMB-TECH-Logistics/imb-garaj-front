@@ -18,7 +18,7 @@ import type { ManagerOrders, ManagerTrips, ManagerVehicles } from '@/types/manag
 export default function Managers() {
     const { t } = useTranslation()
     const search = useSearch({strict:false})
-    const { setData, getData } = useGlobalStore()
+    const { setData } = useGlobalStore()
     const [locationVehicle, setLocationVehicle] = useState<ManagerVehicles | null>(null)
     const cols = useColumnsManagersVehicles(setLocationVehicle)
     const { data, isLoading } =

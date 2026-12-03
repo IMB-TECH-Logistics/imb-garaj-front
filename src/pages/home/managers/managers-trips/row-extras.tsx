@@ -298,7 +298,7 @@ export const SALARY_REQUEST_MODAL = "salary-request"
 
 export type ExtraSalaryEditRow = { id: number; amount: number | string; comment: string | null; created: string }
 
-export function SalaryRequestModal({ tripId, driverId, editRow, onDone }: { tripId?: number; driverId?: number; editRow?: ExtraSalaryEditRow | null; onDone?: () => void }) {
+export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: number; driverId?: number; editRow?: ExtraSalaryEditRow | null; onDone?: () => void }) {
     const { t } = useTranslation()
     const modal = useModal(SALARY_REQUEST_MODAL)
     const refresh = useRefreshFinance()

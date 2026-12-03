@@ -47,7 +47,6 @@ export function MultiCombobox<T extends Record<string, any>>({
     labelKey = "label",
     valueKey = "value",
     className,
-    isLoading,
     skeletonCount = 3,
     onSearchChange,
     addButtonProps,
@@ -91,11 +90,6 @@ export function MultiCombobox<T extends Record<string, any>>({
                 )
             })
     }, [selectedSet])
-
-    const handleSelectAll = () => {
-        const updatedValues = options?.map((item) => item[valueKey])
-        setValues(updatedValues)
-    }
 
     function onValueChange(v: string) {
         setInputValue(v)
