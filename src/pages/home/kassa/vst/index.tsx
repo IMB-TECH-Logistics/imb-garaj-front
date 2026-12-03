@@ -1,55 +1,27 @@
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import Modal from "@/components/custom/modal"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { KASSA_DRIVER_LEDGER, KASSA_OVERVIEW, KASSA_SUMMARY } from "@/constants/api-endpoints"
 import { useHasAction, useUser } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { formatMoney } from "@/lib/format-money"
-import { cn } from "@/lib/utils"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { ArrowDownCircle, ArrowUpCircle, Send } from "lucide-react"
-import { ReactNode, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { OverviewState } from "../v2/overview-state"
+import { VstActionButtons } from "./action-buttons"
+import { VstDriversList } from "./drivers-list"
 import VstGarageModal from "./garage-modal"
+import { VstLedgerBody } from "./ledger-body"
+import { type LedgerRow } from "./parts"
 import VstPayerReport from "./payer-report"
 import VstPaymentRequests from "./payment-requests"
 import VstRequestModal, { VST_REQUEST_MODAL } from "./request-modal"
-import { formatDateTime, type VstOverview, type VstSummary } from "./types"
+import { VstPayerPaid, VstSummaryBoxes } from "./summary-boxes"
+import { type VstOverview, type VstSummary } from "./types"
 import { type UrlSearch } from "@/lib/router-search"
-
-type LedgerRow = {
-    id: number | null
-    date: string
-    trip_id: number
-    action: number | "settlement"
-    category: string | null
-    comment: string | null
-    amount: string
-    balance: string | null
-}
-
-const Line = ({ label, value, strong, sub, accent }: { label: ReactNode; value: number; strong?: boolean | undefined; sub?: boolean | undefined; accent?: boolean | undefined }) => {
-    const { t } = useTranslation()
-    return (
-        <div className={cn("flex items-center justify-between gap-2", sub ? "pl-3 text-sm text-muted-foreground" : "", accent ? "text-primary" : "")}>
-            <span className={cn(strong && "font-semibold text-foreground", sub && "text-xs")}>{label}</span>
-            <span className={cn("tabular-nums", strong ? "font-semibold" : "", sub ? "text-xs" : "")}>
-                {formatMoney(value)} {t("page.som")}
-            </span>
-        </div>
-    )
-}
-
-const Box = ({ children, className }: { children: ReactNode; className?: string | undefined }) => (
-    <div className={cn("rounded-lg border bg-card p-3 flex flex-col gap-1.5", className)}>{children}</div>
-)
-
-const n = (v?: string | number | null) => Number(v ?? 0)
 
 const VstKassa = () => {
     const { t } = useTranslation()
@@ -96,8 +68,6 @@ const VstKassa = () => {
     )
 
     const drivers = useMemo(() => overview?.drivers.items ?? [], [overview])
-    const inc = summary?.income.by_kind ?? {}
-    const out = summary?.outcome.by_kind ?? {}
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 md:h-full min-h-0">
@@ -107,107 +77,21 @@ const VstKassa = () => {
                         <ParamDateRange from="from_date" to="to_date" addButtonProps={{ className: "w-full justify-start !bg-muted/50" }} />
 
                         {overview && summary ? (
-                        <>
-                        <Box>
-                            <Line strong label={t("vst.total")} value={n(overview?.total)} />
-                            <Line sub label={t("vst.garage")} value={n(overview?.garage.balance)} />
-                            <Line sub label={t("vst.drivers")} value={n(overview?.drivers.total)} />
-                            {overview && n(overview.drivers.total) !== n(overview.drivers.computed_total) && (
-                                <span className="text-xs text-destructive">
-                                    {t("vst.drivers_mismatch")}: {formatMoney(n(overview.drivers.computed_total))}
-                                </span>
-                            )}
-                        </Box>
-
-                        <Box>
-                            <Line strong label={t("vst.start_balance")} value={n(summary?.start_balance)} />
-                        </Box>
-                        <Box>
-                            <Line strong accent label={t("vst.income")} value={n(summary?.income.total)} />
-                            <Line sub label={t("vst.advance_from_payer")} value={n(inc.advance_from_payer)} />
-                            <Line sub label={t("vst.driver_income")} value={n(inc.driver_cash_income)} />
-                            <Line sub label={t("vst.garage_income")} value={n(inc.garage_income)} />
-                            {!!n(inc.advance_other) && <Line sub label={t("vst.advance_other")} value={n(inc.advance_other)} />}
-                            {!!n(inc.other_income) && <Line sub label={t("vst.other")} value={n(inc.other_income)} />}
-                        </Box>
-                        <Box>
-                            <Line strong label={t("vst.outcome")} value={n(summary?.outcome.total)} />
-                            <Line sub label={t("vst.driver_expense")} value={n(out.driver_cash_expense)} />
-                            <Line sub label={t("vst.garage_expense")} value={n(out.garage_expense)} />
-                            {!!n(out.other_expense) && <Line sub label={t("vst.other")} value={n(out.other_expense)} />}
-                        </Box>
-                        <Box>
-                            <Line strong label={t("vst.residue")} value={n(summary?.end_balance)} />
-                            <Line sub label={t("vst.garage")} value={n(summary?.residue.garage)} />
-                            <Line sub label={t("vst.drivers")} value={n(summary?.residue.drivers)} />
-                        </Box>
-                        </>
+                            <VstSummaryBoxes overview={overview} summary={summary} />
                         ) : (
                             <OverviewState bare error={overviewError || summaryError} onRetry={() => { void refetchOverview(); void refetchSummary() }} />
                         )}
-                        {!!summary?.payer_paid?.length && (
-                            <Box>
-                                {summary.payer_paid.map((p) => (
-                                    <div key={p.user_id} className="flex flex-col gap-1">
-                                        <Line strong label={`${p.name} ${t("vst.gave_period")}`} value={n(p.total)} />
-                                        <Line sub label={t("vst.to_driver_short")} value={n(p.to_drivers)} />
-                                        <Line sub label={t("vst.expenses")} value={n(p.expenses)} />
-                                    </div>
-                                ))}
-                            </Box>
-                        )}
-                        {summary?.started_at && (
-                            <p className="text-xs text-muted-foreground">
-                                {t("vst.started_at")}: {formatDateTime(summary.started_at)}
-                            </p>
-                        )}
+                        <VstPayerPaid summary={summary} />
 
-                        <div className="flex flex-wrap gap-2">
-                            {canRequest && (
-                                <Button className="flex-1 min-w-[45%]" onClick={openRequest}>
-                                    <Send size={16} />
-                                    {t("vst.new_request")}
-                                </Button>
-                            )}
-                            {canGarage && (
-                                <Button variant="outline" className="flex-1 min-w-[45%]" onClick={openIncome}>
-                                    <ArrowDownCircle size={16} />
-                                    {t("vst.garage_income")}
-                                </Button>
-                            )}
-                            {canGarage && (
-                                <Button variant="outline" className="flex-1 min-w-[45%]" onClick={openExpense}>
-                                    <ArrowUpCircle size={16} />
-                                    {t("vst.garage_expense")}
-                                </Button>
-                            )}
-                        </div>
+                        <VstActionButtons canRequest={canRequest} canGarage={canGarage} openRequest={openRequest} openIncome={openIncome} openExpense={openExpense} />
 
-                        <div className="border-t pt-3 flex flex-col min-h-0">
-                            <p className="text-sm font-medium text-muted-foreground mb-2">
-                                {t("vst.drivers")} · {drivers.length}
-                            </p>
-                            <div className="space-y-1">
-                                {drivers.map((d, i) => (
-                                    <div
-                                        key={d.driver_id}
-                                        onClick={() => {
-                                            setLedgerDriver({ id: d.driver_id, name: d.full_name })
-                                            openLedger()
-                                        }}
-                                        className="flex items-center justify-between py-1.5 px-2 rounded-md cursor-pointer hover:bg-muted/80"
-                                    >
-                                        <span className="text-sm flex items-center gap-2 min-w-0">
-                                            <span className="text-xs text-muted-foreground w-4 text-right">{i + 1}</span>
-                                            <span className="truncate">{d.full_name}</span>
-                                        </span>
-                                        <span className={cn("text-sm font-medium", n(d.balance) < 0 && "text-destructive")}>
-                                            {formatMoney(n(d.balance))}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
+                        <VstDriversList
+                            drivers={drivers}
+                            onPick={(d) => {
+                                setLedgerDriver({ id: d.driver_id, name: d.full_name })
+                                openLedger()
+                            }}
+                        />
                     </CardContent>
                 </Card>
             :   <Card className="md:h-full">
@@ -236,27 +120,7 @@ const VstKassa = () => {
                 <VstGarageModal modalKey="vst-garage-expense" kind="expense" />
             </Modal>
             <Modal modalKey="vst-driver-ledger" title={ledgerDriver?.name ?? ""} size="max-w-2xl">
-                <div className="flex flex-col gap-2 max-h-[70vh] overflow-auto">
-                    <div className="flex justify-between text-sm font-semibold">
-                        <span>{t("vst.in_hand")}</span>
-                        <span>{formatMoney(n(ledger?.balance))} {t("page.som")}</span>
-                    </div>
-                    <div className="divide-y text-sm">
-                        {(ledger?.rows ?? []).map((r, i) => (
-                            <div key={`${r.id}-${i}`} className="grid grid-cols-[120px_1fr_110px_110px] gap-2 py-1">
-                                <span className="text-muted-foreground">{formatDateTime(r.date)}</span>
-                                <span className="truncate">
-                                    {r.action === 2 ? t("vst.advance") : r.action === "settlement" ? t("vst.settlement") : r.category || "—"}
-                                    {r.comment ? ` — ${r.comment}` : ""}
-                                </span>
-                                <span className={cn("text-right", n(r.amount) < 0 ? "text-destructive" : "text-green-600")}>
-                                    {formatMoney(n(r.amount))}
-                                </span>
-                                <span className="text-right text-muted-foreground">{r.balance != null ? formatMoney(n(r.balance)) : ""}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                <VstLedgerBody ledger={ledger} />
             </Modal>
         </div>
     )
