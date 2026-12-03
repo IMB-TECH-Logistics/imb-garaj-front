@@ -1,0 +1,196 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`KassaTable render > barcha qator turlari, oddiy 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:3,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="1|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span><span class="text-xs text-muted-foreground">fin.kv2.edited</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Boshqa · Soliq</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">5 000 </span></span></div></td><td data-actions="true"><span data-ra="2|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap tabular-nums">01A123BC</span><span class="text-xs text-muted-foreground whitespace-nowrap">Vali</span></div></td><td><div class="flex flex-col"><span>Avans</span><span class="text-xs text-muted-foreground whitespace-nowrap">fin.kv2.from_who:{"name":"Bosh kassa"}</span></div></td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="3|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>fin.kv2.close_turnover</td><td><button type="button" title="page.details" class="flex flex-col items-start text-left rounded-md -mx-1.5 px-1.5 py-0.5 hover:bg-muted/80 cursor-pointer line-through opacity-60"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">120 000 </span></span><span class="text-xs text-muted-foreground whitespace-nowrap underline decoration-dotted underline-offset-2">fin.kv2.gives</span></button></td><td data-actions="true"><span data-ra="4|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>fin.kv2.close_turnover</td><td><button type="button" title="page.details" class="flex flex-col items-start text-left rounded-md -mx-1.5 px-1.5 py-0.5 hover:bg-muted/80 cursor-pointer"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">70 000 </span></span><span class="text-xs text-muted-foreground whitespace-nowrap underline decoration-dotted underline-offset-2">fin.kv2.takes</span></button></td><td data-actions="true"><span data-ra="5|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Xizmat · Tushum</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="6|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr></tbody></table></div>"`;
+
+exports[`KassaTable render > bo'sh 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody></tbody></table></div>"`;
+
+exports[`KassaTable render > guruh: nishon, jami, filtrsiz; mashina bo'yicha combobox 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b><div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 gap-1.5 cursor-pointer">Garaj<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></div></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="table.vehicle" data-value="null"><button data-opt="table.vehicle:7">01A</button><button data-opt="table.vehicle:8">02B</button><button data-clear="table.vehicle">x</button></div><span class="text-sm whitespace-nowrap">fin.kv2.col_total: <b class="tabular-nums"><span class="undefined text-nowrap">123 456 </span> page.som</b></span><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="1|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span><span class="text-xs text-muted-foreground">fin.kv2.edited</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Boshqa · Soliq</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">5 000 </span></span></div></td><td data-actions="true"><span data-ra="2|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap tabular-nums">01A123BC</span><span class="text-xs text-muted-foreground whitespace-nowrap">Vali</span></div></td><td><div class="flex flex-col"><span>Avans</span><span class="text-xs text-muted-foreground whitespace-nowrap">fin.kv2.from_who:{"name":"Bosh kassa"}</span></div></td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="3|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col line-through opacity-60"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="4|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="5|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Xizmat · Tushum</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="6|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr></tbody></table></div>"`;
+
+exports[`KassaTable render > kutilayotgan so'rovlar va «Yana» tugmasi 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b><div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-orange-500/10 text-orange-700 dark:text-orange-400 hover:bg-orange-500/15">fin.kv2.pending_n:{"count":7}</div><button class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input !bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3 gap-2">  fin.kv2.requests_more:{"defaultValue":"Yana {{count}} ta so'rov","count":37} (37)</button></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">02/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 2</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap tabular-nums">01A123BC</span><span class="text-xs text-muted-foreground whitespace-nowrap">Vali</span></div></td><td><div class="flex flex-col"><span>Avans</span><span class="text-xs text-muted-foreground whitespace-nowrap">fin.kv2.from_who:{"name":"fin.kv2.from_kassa"}</span></div></td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">300 000 </span></span></div></td><td data-actions="true"><span data-ra="-21|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">02/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 2</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">10B</span></div></td><td>fin.kv2.close_turnover</td><td><button type="button" title="page.details" class="flex flex-col items-start text-left rounded-md -mx-1.5 px-1.5 py-0.5 hover:bg-muted/80 cursor-pointer"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">120 000 </span></span><span class="text-xs text-muted-foreground whitespace-nowrap underline decoration-dotted underline-offset-2">fin.kv2.gives</span></button></td><td data-actions="true"><span data-ra="-22|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">02/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 2</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap tabular-nums">01A123BC</span><span class="text-xs text-muted-foreground whitespace-nowrap">Vali</span></div></td><td>Avans</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">300 000 </span></span></div></td><td data-actions="true"><span data-ra="-23|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="1|false|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr></tbody></table></div>"`;
+
+exports[`KassaTable render > vst: qoldiq ustuni + real tugmasi; kassir 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><label class="flex items-center gap-2 text-sm whitespace-nowrap cursor-pointer" title="fin.kv2.real_hint"><button data-switch="true"></button>fin.kv2.real_toggle</label><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th><th>fin.kv2.opening_ledger_balance</th></tr></thead><tbody><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td><span class="tabular-nums font-semibold whitespace-nowrap"><span class="undefined text-nowrap">1 000 000 </span></span></td><td data-actions="true"><span data-ra="1|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span><span class="text-xs text-muted-foreground">fin.kv2.edited</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Boshqa · Soliq</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">5 000 </span></span></div></td><td><span class="tabular-nums font-semibold whitespace-nowrap"><span class="undefined text-nowrap">1 000 000 </span></span></td><td data-actions="true"><span data-ra="2|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap tabular-nums">01A123BC</span><span class="text-xs text-muted-foreground whitespace-nowrap">Vali</span></div></td><td><div class="flex flex-col"><span>Avans</span><span class="text-xs text-muted-foreground whitespace-nowrap">fin.kv2.from_who:{"name":"Bosh kassa"}</span></div></td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">250 000 </span></span></div></td><td><span class="text-muted-foreground">—</span></td><td data-actions="true"><span data-ra="3|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>fin.kv2.close_turnover</td><td><button type="button" title="page.details" class="flex flex-col items-start text-left rounded-md -mx-1.5 px-1.5 py-0.5 hover:bg-muted/80 cursor-pointer line-through opacity-60"><span class="font-semibold tabular-nums whitespace-nowrap text-destructive">-<span class="undefined text-nowrap">120 000 </span></span><span class="text-xs text-muted-foreground whitespace-nowrap underline decoration-dotted underline-offset-2">fin.kv2.gives</span></button></td><td><span class="tabular-nums font-semibold whitespace-nowrap text-destructive"><span class="undefined text-nowrap">-5 000 </span></span></td><td data-actions="true"><span data-ra="4|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>fin.kv2.close_turnover</td><td><button type="button" title="page.details" class="flex flex-col items-start text-left rounded-md -mx-1.5 px-1.5 py-0.5 hover:bg-muted/80 cursor-pointer"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">70 000 </span></span><span class="text-xs text-muted-foreground whitespace-nowrap underline decoration-dotted underline-offset-2">fin.kv2.takes</span></button></td><td><span class="tabular-nums font-semibold whitespace-nowrap"><span class="undefined text-nowrap">99 </span></span></td><td data-actions="true"><span data-ra="5|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Xizmat · Tushum</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td><span class="tabular-nums font-semibold whitespace-nowrap"><span class="undefined text-nowrap">1 000 000 </span></span></td><td data-actions="true"><span data-ra="6|true|false"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr></tbody></table></div>"`;
+
+exports[`KassaTable render > yuborilmoqda 1`] = `"<div data-loading="false" data-pg="{&quot;totalPages&quot;:1,&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody><tr><td><div class="flex flex-col"><span class="whitespace-nowrap text-muted-foreground">01/12/2026 14:00</span></div></td><td><span class="text-muted-foreground">Kassir 1</span></td><td><div class="flex flex-col"><span class="whitespace-nowrap">Ali</span></div></td><td>Kirim</td><td><div class="flex flex-col"><span class="font-semibold tabular-nums whitespace-nowrap text-green-600">+<span class="undefined text-nowrap">250 000 </span></span></div></td><td data-actions="true"><span data-ra="1|false|true"><button data-act="true">act</button><button data-od="true">od</button></span></td></tr></tbody></table></div>"`;
+
+exports[`KassaTable render > yuklanmoqda 1`] = `"<div data-loading="true" data-pg="{&quot;paramName&quot;:&quot;page&quot;,&quot;pageSizeParamName&quot;:&quot;page_size&quot;}" data-cls="md:h-full flex flex-col|flex-1 min-h-0 overflow-auto|true"><div data-head="true"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div class="flex items-center gap-2 flex-wrap"><b>SW</b></div><div class="flex items-center gap-2 flex-wrap ml-auto"><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.kind_filter_all</button><button data-opt=":kirim">fin.kv2.cash_in</button><button data-opt=":chiqim">fin.kv2.cash_out</button><button data-opt=":yopish">fin.kv2.close_turnover</button><button data-opt=":avans">form.advance</button><button data-opt=":garaj">vst.to_expense</button><button data-opt=":bekor">kassa.status_rollback</button><button data-clear="">x</button></div><div data-combo="" data-value="all"><button data-opt=":all">fin.kv2.filter_in_out</button><button data-opt=":in">fin.kv2.filter_only_in</button><button data-opt=":out">fin.kv2.filter_only_out</button><button data-clear="">x</button></div><button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 gap-3 bg-primary/10 text-primary hover:bg-primary/15 h-10 px-4 py-2">  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Excel</button><i data-excel="true"></i><div data-detail="true">null</div><u>ACT</u></div></div></div><table><thead><tr><th>form.date</th><th>table.user_col</th><th>fin.kv2.col_who</th><th>fin.kv2.col_why</th><th>fin.kv2.col_total</th></tr></thead><tbody></tbody></table></div>"`;
+
+exports[`KassaTable so'rovlar va xulq > Excel tugmasi, real tugmasi, nishon, mashina filtri 1`] = `
+[
+  [
+    "kv2-excel",
+  ],
+  1,
+  {
+    "a": 1,
+    "real": undefined,
+  },
+  "["checkout/kassa-v2/transactions",{"params":{"real":1,"group":"out_garaj","vehicle":7}}]",
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > SUBMIT: act -> POST url, tana {}, toast 1`] = `
+[
+  [
+    "Xato yuz berdi",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > filtrlar: tur/yo'nalish -> parametrlar va erkin so'rovlar turlari 1`] = `
+[
+  "["checkout/kassa-v2/transactions",{"params":{"dir":"out","kind":"avans"}}]",
+  "{"kinds":["avans","qoshimcha","avans_tuzatish","avans_bekor"],"pages":1}",
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi render) 1`] = `
+[
+  "roles",
+  "period",
+  "navigate",
+  "get:vehicles-list",
+  "search",
+  "get:checkout/kassa-v2/transactions",
+  "vst",
+  "loose",
+  "loose",
+  "post",
+  "modal:kv2-excel",
+  "modal:kv2-detail",
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi render) 2`] = `
+[
+  [
+    "vehicles-list",
+    {
+      "enabled": false,
+      "params": {
+        "page_size": 10000,
+      },
+    },
+  ],
+  [
+    "checkout/kassa-v2/transactions",
+    {
+      "params": {
+        "category": undefined,
+        "dir": undefined,
+        "group": "in_kontragent",
+        "kind": undefined,
+        "kontragent": "5",
+        "page": undefined,
+        "page_size": undefined,
+        "vehicle": undefined,
+      },
+    },
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi render) 3`] = `
+[
+  undefined,
+  {
+    "kinds": [],
+    "pages": 1,
+  },
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > qator va jami tugmasi: tafsilot modali 1`] = `
+[
+  [
+    "kv2-detail",
+    "kv2-detail",
+    "kv2-detail",
+    "kv2-detail",
+  ],
+  "{"id":4,"amount":"120000","dir":"out","kind":"yopish","kind_label":"fin.kv2.close_turnover","expense_type":null,"party":"Ali","driver":null,"trip":null,"comment":null,"executor_name":"Kassir 1","created":"2026-12-01T09:00:00Z","balance":"-5000","edited_at":null,"reversed":{"at":"2026-12-02","reason":"x","by":"u"},"reversal_of":null,"close":{"id":9,"request":5,"net":"-120000","total":"0"}}",
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 1`] = `
+[
+  undefined,
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
+    "["checkout/kassa-v2/transactions",{"params":{}}]",
+  ],
+  [
+    undefined,
+    "{"pages":1}",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 2`] = `
+[
+  "all",
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
+    "["checkout/kassa-v2/transactions",{"params":{}}]",
+  ],
+  [
+    undefined,
+    "{"kinds":[],"pages":1}",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 3`] = `
+[
+  "out_garaj",
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":true}]",
+    "["checkout/kassa-v2/transactions",{"params":{"group":"out_garaj"}}]",
+  ],
+  [
+    undefined,
+    "{"kinds":[],"pages":1}",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 4`] = `
+[
+  "in_kontragent:5",
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
+    "["checkout/kassa-v2/transactions",{"params":{"group":"in_kontragent","kontragent":"5"}}]",
+  ],
+  [
+    undefined,
+    "{"kinds":[],"pages":1}",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 5`] = `
+[
+  "out:Soliq",
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
+    "["checkout/kassa-v2/transactions",{"params":{"group":"out","category":"Soliq"}}]",
+  ],
+  [
+    undefined,
+    "{"kinds":[],"pages":1}",
+  ],
+]
+`;
+
+exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 6`] = `
+[
+  "out_garaj:3",
+  [
+    "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
+    "["checkout/kassa-v2/transactions",{"params":{"group":"out_garaj","category":"3"}}]",
+  ],
+  [
+    undefined,
+    "{"kinds":[],"pages":1}",
+  ],
+]
+`;
