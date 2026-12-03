@@ -15,13 +15,13 @@ type F = { amount: string }
 let submitted: unknown[] = []
 let latest: () => unknown = () => undefined
 
-function Harness(p: Partial<NumericFormatProps> & { label?: string; required?: boolean; hideError?: boolean; initial?: string }) {
-    const { initial, label, required, hideError, ...rest } = p
+function Harness(p: Partial<NumericFormatProps> & { label?: string; required?: boolean; hideError?: boolean; initial?: string; wrapperClassName?: string }) {
+    const { initial, label, required, hideError, wrapperClassName, ...rest } = p
     const form = useForm<F>({ defaultValues: { amount: initial ?? "" } })
     latest = () => form.getValues("amount")
     return (
         <form onSubmit={form.handleSubmit((v) => { submitted.push(v) })}>
-            <FormNumberInput control={form.control} name="amount" label={label} required={required} hideError={hideError} {...rest} />
+            <FormNumberInput<F> {...rest} control={form.control} name="amount" label={label} required={required} hideError={hideError} wrapperClassName={wrapperClassName} />
             <output data-testid="v">{String(form.watch("amount"))}</output>
         </form>
     )
