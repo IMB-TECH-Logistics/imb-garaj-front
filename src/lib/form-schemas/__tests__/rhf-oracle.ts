@@ -25,7 +25,14 @@ async function submit(
             data = d
         },
         (e) => {
-            for (const [k, v] of Object.entries(e)) errors[k] = String((v as { message?: string }).message ?? "")
+            const walk = (o: Record<string, unknown>, prefix: string) => {
+                for (const [k, v] of Object.entries(o)) {
+                    const x = v as { message?: unknown; type?: unknown }
+                    if (x && typeof x === "object" && "message" in x && "type" in x) errors[prefix + k] = String(x.message ?? "")
+                    else if (x && typeof x === "object") walk(x as Record<string, unknown>, prefix + k + ".")
+                }
+            }
+            walk(e as Record<string, unknown>, "")
         },
     )()
     return { errors, data }
@@ -47,4 +54,9 @@ export function runZod(schema: ZodTypeAny, values: FieldValues, names: string[])
         names,
         {},
     )
+}
+
+/** Tayyor resolver funksiyasi bilan. */
+export function runZodResolver(resolver: unknown, values: FieldValues, names: string[]) {
+    return submit(() => useForm({ defaultValues: values, resolver: resolver as never }), names, {})
 }

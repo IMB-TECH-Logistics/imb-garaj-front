@@ -21,6 +21,8 @@ import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
+import { petrolExpenseSchema } from "@/lib/form-schemas/settings-simple"
+import { dynamicResolver } from "@/lib/required-schema"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -82,6 +84,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const last = getData<{ vehicle: number | ""; other_vehicle: number | ""; isOther: boolean }>(LAST_KEY(stationId))
 
     const form = useForm<FormValues>({
+        resolver: dynamicResolver(() => petrolExpenseSchema(t, unitLabel)),
         defaultValues: {
             vehicle: last?.vehicle ?? "",
             other_vehicle: last?.other_vehicle ?? "",

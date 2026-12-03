@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod"
 import type { TFunction } from "i18next"
 import { z } from "zod"
 
@@ -73,4 +74,10 @@ export function requiredDate(t: TFunction) {
 /** Sxemada yo'q maydonlar (id va h.k.) payloadda saqlanadi. */
 export function formSchema<S extends z.ZodRawShape>(shape: S) {
     return z.object(shape).passthrough()
+}
+
+/** Sxema qiymatlarga bog'liq bo'lsa (shartli maydonlar): har yuborishda qayta quriladi. */
+export function dynamicResolver(build: (values: any) => z.ZodTypeAny): any {
+    return (values: any, ctx: any, options: any) =>
+        (zodResolver(build(values)) as any)(values, ctx, options)
 }

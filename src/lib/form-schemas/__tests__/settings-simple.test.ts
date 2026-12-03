@@ -15,10 +15,16 @@ import {
     tariffSchema,
     topUpSchema,
     trailerSchema,
+    userSchema,
+    petrolExpenseSchema,
+    driverSchema,
+    documentSchema,
+    vehicleDocumentsSchema,
     vehicleSettingsSchema,
     vehicleTypeSchema,
 } from "../settings-simple"
-import { runNative, runZod } from "./rhf-oracle"
+import { dynamicResolver } from "../../required-schema"
+import { runNative, runZod, runZodResolver } from "./rhf-oracle"
 
 const t = ((k: string, o?: Record<string, unknown>) =>
     o ? `${k}|${JSON.stringify(o)}` : k) as unknown as TFunction
@@ -43,7 +49,15 @@ async function compare(
 ) {
     const names = Object.keys(rules)
     const cases: FieldValues[] = [good, { ...good, extra_id: 7 }]
-    for (const n of names) for (const v of matrix[n] ?? EMPTY_LIKE) cases.push({ ...good, [n]: v })
+    const setPath = (o: FieldValues, path: string, v: unknown): FieldValues => {
+        const c = structuredClone(o)
+        const keys = path.split(".")
+        let cur = c
+        for (const k of keys.slice(0, -1)) cur = cur[k] ??= {}
+        cur[keys[keys.length - 1]] = v
+        return c
+    }
+    for (const n of names) for (const v of matrix[n] ?? EMPTY_LIKE) cases.push(setPath(good, n, v))
     cases.push(Object.fromEntries(names.map((n) => [n, ""])))
     for (const c of cases) {
         const a = await runNative(rules, c)
@@ -174,6 +188,128 @@ describe("oddiy formalar: eski RHF qoidalari == zodResolver", () => {
             },
         )
     })
+
+    const validateUsername = (v: unknown) =>
+        !String(v ?? "").toLowerCase().startsWith("global.") || "validation.reserved_username"
+    for (const isEdit of [false, true]) {
+        it(`users (isEdit=${isEdit})`, () =>
+            compare(
+                {
+                    first_name: inputReq("form.first_name"),
+                    last_name: inputReq("form.last_name"),
+                    username: { ...inputReq("auth.username"), validate: validateUsername },
+                    ...(isEdit ? {} : { password: inputReq("auth.password") }),
+                    role: selectReq("form.user_role"),
+                },
+                userSchema(t, isEdit, validateUsername),
+                { first_name: "A", last_name: "B", username: "ali1", password: "x", role: 2, actions: [], inherits_role: true },
+                { username: ["", undefined, null, " ", "ali", "global.x", "GLOBAL.x", "globalx"] },
+            ))
+    }
+
+    for (const isEdit of [false, true]) {
+        it(`driver (isEdit=${isEdit})`, () =>
+            compare(
+                {
+                    first_name: inputReq("form.first_name"),
+                    last_name: inputReq("form.last_name"),
+                    "driver.relative_contact_1": { maxLength: { value: 255, message: t("settings.driver.max_255") } },
+                    "driver.relative_contact_2": { maxLength: { value: 255, message: t("settings.driver.max_255") } },
+                    "driver.phone": inputReq("form.phone"),
+                    "driver.passport_serial": {
+                        ...inputReq("form.passport"),
+                        maxLength: { value: 9, message: t("settings.driver.passport_len") },
+                    },
+                    "driver.pinfl": {
+                        ...inputReq("form.jshshir"),
+                        maxLength: { value: 14, message: t("settings.driver.digits_14") },
+                        minLength: { value: 14, message: t("settings.driver.digits_14") },
+                    },
+                    "driver.driver_license": inputReq("form.license_number"),
+                    "driver.driver_license_date": dateReq,
+                    "driver.experience": {
+                        min: { value: 0, message: t("anketa.years_range") },
+                        max: { value: 60, message: t("anketa.years_range") },
+                    },
+                    username: { ...inputReq("auth.username"), validate: validateUsername },
+                    ...(isEdit ? {} : { password: inputReq("auth.password") }),
+                },
+                driverSchema(t, isEdit, validateUsername),
+                {
+                    first_name: "A",
+                    last_name: "B",
+                    username: "ali",
+                    password: "x",
+                    driver: {
+                        relative_contact_1: "",
+                        relative_contact_2: "",
+                        phone: "901234567",
+                        passport_serial: "AB1234567",
+                        pinfl: "12345678901234",
+                        driver_license: "AA1",
+                        driver_license_date: "2030-01-01",
+                        experience: "5",
+                        middle_name: "M",
+                        license_categories: ["B"],
+                    },
+                },
+                {
+                    first_name: ["", undefined, null, " "],
+                    "driver.relative_contact_1": ["", undefined, "a".repeat(255), "a".repeat(256)],
+                    "driver.passport_serial": ["", undefined, "AB1234567", "AB12345678", "A".repeat(10)],
+                    "driver.pinfl": ["", undefined, null, "123", "12345678901234", "123456789012345", 12345678901234],
+                    "driver.experience": ["", undefined, null, "0", 0, "60", "61", -1, "-1", "abc", 5],
+                    "driver.phone": ["", undefined, null, "901234567", "+998 90 123 45 67"],
+                    "driver.driver_license_date": ["", undefined, null, "2030-01-01"],
+                    username: ["", undefined, "global.x", "ok"],
+                },
+            ))
+    }
+
+    it("petrol add-expense (miqdor yorlig'i birlik bilan)", () =>
+        compare(
+            {
+                vehicle: selectReq("form.truck"),
+                quantity: inputReq("form.quantity (settings.petrol.unit_m3)"),
+                amount: inputReq("form.amount"),
+            },
+            petrolExpenseSchema(t, "settings.petrol.unit_m3"),
+            { vehicle: 1, other_vehicle: "", quantity: "10", amount: "5", comment: "", trip: "", order: "", receipt: null, paid_at: null },
+        ))
+
+    for (const isPrefilled of [false, true]) {
+        for (const isDriverDoc of [false, true]) {
+            it(`documents (prefilled=${isPrefilled}, driver=${isDriverDoc})`, () =>
+                compare(
+                    isPrefilled ? {} : {
+                        doc_type: selectReq("documents_page.doc_type"),
+                        ...(isDriverDoc ?
+                            { driver: selectReq("documents_page.driver") }
+                        :   { vehicle: selectReq("documents_page.vehicle") }),
+                    },
+                    documentSchema(t, isPrefilled, isDriverDoc),
+                    { doc_type: isDriverDoc ? "driver_license" : "x", driver: 1, vehicle: 2, expires: "2026-01-01" },
+                ))
+        }
+    }
+    it("documents: dynamicResolver doc_type ga qarab tanlaydi", async () => {
+        const r = (d: string) =>
+            runZodResolver(
+                dynamicResolver((v) => documentSchema(t, false, v?.doc_type === "driver_license")),
+                { doc_type: d, driver: "", vehicle: "" },
+                ["doc_type", "driver", "vehicle"],
+            )
+        expect(Object.keys((await r("driver_license")).errors)).toEqual(["driver"])
+        expect(Object.keys((await r("insurance")).errors)).toEqual(["vehicle"])
+    })
+    for (const isFixed of [false, true]) {
+        it(`vehicle-documents (fixed=${isFixed})`, () =>
+            compare(
+                isFixed ? {} : { vehicle: selectReq("documents_page.truck_number") },
+                vehicleDocumentsSchema(t, isFixed),
+                { vehicle: 4, truck_passport: "x" },
+            ))
+    }
 
     it("oracle ishlaydi: eski qoida bo'sh qiymatda xato beradi, to'g'rida payload qaytaradi", async () => {
         const bad = await runNative({ name: inputReq("form.name") }, { name: "" })

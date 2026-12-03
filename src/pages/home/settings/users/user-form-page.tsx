@@ -12,6 +12,8 @@ import Forbidden from "@/components/custom/forbidden"
 import { ArrowLeft } from "lucide-react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useRef } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { userSchema } from "@/lib/form-schemas/settings-simple"
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner"
 import { Switch } from "@/components/ui/switch"
@@ -34,6 +36,7 @@ const UserFormPage = () => {
     const { data: userRole } = useGet(SETTINGS_ROLES)
 
     const form = useForm<UserType>({
+        resolver: zodResolver(userSchema(t, !!id, validateUsername)) as never,
         values: id && userData ? { ...userData, password: "" } : undefined,
         defaultValues: {
             first_name: "",

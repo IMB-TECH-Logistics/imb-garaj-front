@@ -109,3 +109,78 @@ export const vehicleSettingsSchema = (t: TFunction) =>
             return true
         }),
     })
+
+/** settings/users/user-form-page.tsx — parol faqat yangi foydalanuvchida majburiy */
+export const userSchema = (
+    t: TFunction,
+    isEdit: boolean,
+    validateUsername: (v: unknown) => true | string,
+) =>
+    formSchema({
+        first_name: requiredField(t, t("form.first_name")),
+        last_name: requiredField(t, t("form.last_name")),
+        username: requiredField(t, t("auth.username"), validateUsername),
+        ...(isEdit ? {} : { password: requiredField(t, t("auth.password")) }),
+        role: requiredSelect(t, t("form.user_role")),
+    })
+
+/** settings/documents/add-document.tsx — nishon bo'limi tayyor (isPrefilled) bo'lsa ko'rinmaydi */
+export const documentSchema = (t: TFunction, isPrefilled: boolean, isDriverDoc: boolean) =>
+    formSchema(
+        isPrefilled ? {} : (
+            {
+                doc_type: requiredSelect(t, t("documents_page.doc_type")),
+                ...(isDriverDoc ?
+                    { driver: requiredSelect(t, t("documents_page.driver")) }
+                :   { vehicle: requiredSelect(t, t("documents_page.vehicle")) }),
+            }
+        ),
+    )
+
+/** settings/documents/add-vehicle-documents.tsx — mashina tanlash faqat !isFixed da */
+export const vehicleDocumentsSchema = (t: TFunction, isFixed: boolean) =>
+    formSchema(isFixed ? {} : { vehicle: requiredSelect(t, t("documents_page.truck_number")) })
+
+const isEmptyForRule = (v: unknown) => v === "" || v === undefined || v === null
+const maxLen = (n: number, message: string) => (v: unknown) =>
+    isEmptyForRule(v) || !(typeof v === "string" || Array.isArray(v)) || v.length <= n || message
+
+/** settings/driver/add-driver.tsx (DriverForm) — parol faqat yangi haydovchida majburiy */
+export const driverSchema = (
+    t: TFunction,
+    isEdit: boolean,
+    validateUsername: (v: unknown) => true | string,
+) =>
+    formSchema({
+        first_name: requiredField(t, t("form.first_name")),
+        last_name: requiredField(t, t("form.last_name")),
+        driver: formSchema({
+            relative_contact_1: optionalValidated(maxLen(255, t("settings.driver.max_255"))),
+            relative_contact_2: optionalValidated(maxLen(255, t("settings.driver.max_255"))),
+            phone: requiredField(t, t("form.phone")),
+            passport_serial: requiredField(t, t("form.passport"), maxLen(9, t("settings.driver.passport_len"))),
+            pinfl: requiredField(t, t("form.jshshir"), (v) => {
+                if (typeof v === "string" || Array.isArray(v)) {
+                    if (v.length > 14 || v.length < 14) return t("settings.driver.digits_14")
+                }
+                return true
+            }),
+            driver_license: requiredField(t, t("form.license_number")),
+            driver_license_date: requiredDate(t),
+            experience: optionalValidated((v) => {
+                if (isEmptyForRule(v)) return true
+                const n = Number(v)
+                return !(n < 0 || n > 60) || t("anketa.years_range")
+            }),
+        }),
+        username: requiredField(t, t("auth.username"), validateUsername),
+        ...(isEdit ? {} : { password: requiredField(t, t("auth.password")) }),
+    })
+
+/** settings/petrol-stations/add-expense-modal.tsx — miqdor yorlig'i yoqilg'i birligiga bog'liq (render paytida) */
+export const petrolExpenseSchema = (t: TFunction, unitLabel: string) =>
+    formSchema({
+        vehicle: requiredSelect(t, t("form.truck")),
+        quantity: requiredField(t, `${t("form.quantity")} (${unitLabel})`),
+        amount: requiredField(t, t("form.amount")),
+    })
