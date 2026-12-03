@@ -1,4 +1,5 @@
 import { ParamCombobox } from "@/components/as-params/combobox"
+import ParamYearMonth from "@/components/as-params/year-month-range"
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { Badge } from "@/components/ui/badge"
@@ -36,13 +37,14 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import type { ColumnDef } from "@tanstack/react-table"
 import { Plus } from "lucide-react"
 import { useMemo, useState } from "react"
+import { endOfMonth, format, startOfMonth } from "date-fns"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import ItemDetailSheet from "../ombor/items/detail-sheet"
 import { fmtDate, toNumber } from "../ombor/utils"
 import AddExpenseModal from "./add-expense"
 import { expenseNote, lifespanHint, type VehicleExpenseRow } from "./cols"
-import { ExpenseBreakdown } from "./expense-breakdown"
+import { ExpenseBreakdown, expenseParts } from "./expense-breakdown"
 import ExpenseDetailSheet from "./detail-sheet"
 import { TexnikTabs } from "./spend-tab"
 
@@ -164,15 +166,18 @@ const VehicleExpenses = ({
 }) => {
     const { t } = useTranslation()
     const search = useSearch({ strict: false }) as Record<string, unknown>
+    const hasRange = !!search.from_date || !!search.to_date
+    const now = new Date()
     const { data, isLoading } = useGet<ListResponse<VehicleExpenseRow>>(TECHNICAL_INSPECT, {
         params: {
             vehicle: vehicleId,
-            from_date: search.from_date || undefined,
-            to_date: search.to_date || undefined,
+            from_date: hasRange ? search.from_date || undefined : format(startOfMonth(now), "yyyy-MM-dd"),
+            to_date: hasRange ? search.to_date || undefined : format(endOfMonth(now), "yyyy-MM-dd"),
             page_size: 500,
         },
     })
     const rows = data?.results ?? []
+    const total = rows.reduce((sum, r) => sum + expenseParts(r).total, 0)
 
     if (isLoading) {
         return <p className="py-6 text-center text-sm text-muted-foreground">…</p>
@@ -213,6 +218,15 @@ const VehicleExpenses = ({
                         </TableCell>
                     </TableRow>
                 ))}
+                <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={3} className="font-semibold">
+                        {t("texnik.breakdown.total")}
+                    </TableCell>
+                    <TableCell className="text-right font-semibold text-red-600 tabular-nums whitespace-nowrap">
+                        {formatMoney(total)}
+                    </TableCell>
+                    <TableCell />
+                </TableRow>
             </TableBody>
         </Table>
     )
@@ -247,12 +261,15 @@ const VehicleItemsSheet = ({
                 </SheetHeader>
                 <div className="mt-4 mb-3 flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold">{t("texnik.tab_expenses")}</h3>
-                    {row && onAddExpense && (
-                        <Button size="sm" onClick={() => onAddExpense(row.id)}>
-                            <Plus size={16} />
-                            {t("actions.add")}
-                        </Button>
-                    )}
+                    <div className="flex items-center gap-2 flex-wrap justify-end">
+                        <ParamYearMonth />
+                        {row && onAddExpense && (
+                            <Button size="sm" onClick={() => onAddExpense(row.id)}>
+                                <Plus size={16} />
+                                {t("actions.add")}
+                            </Button>
+                        )}
+                    </div>
                 </div>
                 {row && <VehicleExpenses vehicleId={row.id} onOpen={onOpenExpense} />}
                 <h3 className="mt-6 text-sm font-semibold">{t("texnik.vehicles.installed")}</h3>
