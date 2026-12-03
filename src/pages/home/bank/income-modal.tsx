@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormDatePicker } from "@/components/form/date-picker"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -99,7 +100,7 @@ const BankIncomeModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: 
 
     const onSubmit = (values: FormValues) => {
         const body = {
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             date: values.date ? format(new Date(values.date), "yyyy-MM-dd") : null,
             income_type: values.income_type,
             kontragent: values.income_type === "bank_kontragent" ? values.kontragent : null,

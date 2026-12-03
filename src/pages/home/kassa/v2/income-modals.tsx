@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { tashkentInputToIso } from "@/lib/today-iso"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
@@ -76,7 +77,7 @@ export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx |
                     v.kind === "office" ? { vehicles: [], category: v.category }
                     : v.kind === "vehicle" ? { vehicles: v.vehicles, category: null }
                     : { vehicles: v.vehicles ?? [], category: v.category ?? null }
-                const body = { amount: Number(v.amount), source: v.source || null, comment: v.comment || null, date: tashkentInputToIso(v.date), ...(out ? target : {}) }
+                const body = { amount: moneyPayload(v.amount), source: v.source || null, comment: v.comment || null, date: tashkentInputToIso(v.date), ...(out ? target : {}) }
                 const url = out ? KV2_EXPENSE : KV2_INCOME
                 const done = out ? t("fin.kv2.cash_out_done") : t("fin.kv2.cash_in_done")
                 if (editing) patch.mutate(`${url}/${editing.id}`, body, { onSuccess: () => toast.success(t("fin.kv2.income_updated")), onError: onErr })
@@ -166,7 +167,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
                 const kontragentId = v.income_type === "investor" && v.source && v.source !== OTHER ? Number(v.source) : null
                 const kontragent = kontragents.find((k) => k.id === kontragentId)
                 const body = {
-                    amount: Number(v.amount),
+                    amount: moneyPayload(v.amount),
                     income_type: v.income_type,
                     kontragent: kontragentId,
                     source: kontragent?.name ?? (v.income_type === "vst" ? "VST" : null),

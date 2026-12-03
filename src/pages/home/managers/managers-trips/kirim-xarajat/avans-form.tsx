@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import type { ListResponse } from "@/types/others"
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
@@ -62,7 +63,7 @@ export function AvansForm({ tripId }: { tripId?: number }) {
     const onSubmit = (data: AvansFormValues) => {
         mutate(MANAGERS_CASHFLOW, {
             trip: tripId ?? null,
-            amount: Number(data.amount),
+            amount: moneyPayload(data.amount),
             payment_type: fromKontragent ? null : data.payment_type || null,
             kontragent: fromKontragent ? Number(data.source) : undefined,
             comment: data.comment || null,

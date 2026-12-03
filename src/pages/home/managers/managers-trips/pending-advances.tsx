@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import type { ErrorLike } from "@/lib/api-error"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
@@ -144,7 +145,7 @@ export default function PendingAdvances({ tripId }: { tripId?: number }) {
                     className="flex flex-col gap-3"
                     onSubmit={form.handleSubmit((v) => {
                         if (!selected) return
-                        const body = { amount: Number(v.amount), comment: v.comment || null, ...(vst && v.source ? { source: v.source } : {}) }
+                        const body = { amount: moneyPayload(v.amount), comment: v.comment || null, ...(vst && v.source ? { source: v.source } : {}) }
                         mutate(`${REQUESTS}/${selected.id}/resend`, body, {
                             onSuccess: () => {
                                 toast.success(selected.status === REJECTED ? t("trips.pending.resent") : t("trips.pending.changed"))

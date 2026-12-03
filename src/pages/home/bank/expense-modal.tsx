@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormDatePicker } from "@/components/form/date-picker"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -133,7 +134,7 @@ const BankExpenseModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?:
     const onSubmit = (v: FormValues) => {
         const body = {
             expense_type: v.expense_type,
-            amount: Number(v.amount),
+            amount: moneyPayload(v.amount),
             date: v.date ? format(new Date(v.date), "yyyy-MM-dd") : null,
             petrol_station: v.expense_type === "bank_zapravka" ? v.petrol_station : null,
             kontragent: v.expense_type === "bank_kontr_out" ? v.kontragent : null,

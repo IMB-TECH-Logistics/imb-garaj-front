@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -80,7 +81,7 @@ export default function ExpenseEditForm() {
         if (!editItem?.id) return
 
         const payload = {
-            amount: Number(data.amount),
+            amount: moneyPayload(data.amount),
             category: data.category || null,
             payment_type: data.payment_type || null,
             comment: data.comment || null,

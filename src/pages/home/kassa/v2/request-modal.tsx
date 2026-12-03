@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
@@ -89,7 +90,7 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
                 const trip = (trips ?? []).find((t) => t.id === Number(v.trip))
                 const body = {
                     kind: v.kind,
-                    amount: Number(v.amount),
+                    amount: moneyPayload(v.amount),
                     comment: v.comment || null,
                     ...(garage
                         ? {

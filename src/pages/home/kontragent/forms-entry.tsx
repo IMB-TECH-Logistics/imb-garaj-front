@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -43,7 +44,7 @@ export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
             onSubmit={form.handleSubmit((v) =>
                 mutate(`/kontragent/entries/${row.id}/`, {
                     date: v.date,
-                    amount: Number(v.amount),
+                    amount: moneyPayload(v.amount),
                     comment: v.comment.trim(),
                     ...(row.is_manual ? { kind: v.kind } : {}),
                 }),

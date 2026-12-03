@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { mulMoney, subMoney, sumMoney } from "@/lib/money-math"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
@@ -78,7 +79,7 @@ const SaleForm = () => {
         mutate(KONTRAGENT_SALES, {
             kontragent: Number(v.contragent),
             date: v.date,
-            lines: v.lines.map((l) => ({ product: Number(l.product), quantity: Number(l.quantity), price: Number(l.price) })),
+            lines: v.lines.map((l) => ({ product: Number(l.product), quantity: Number(l.quantity), price: moneyPayload(l.price) })),
             paid_now: paid,
             comment: v.comment.trim(),
         })

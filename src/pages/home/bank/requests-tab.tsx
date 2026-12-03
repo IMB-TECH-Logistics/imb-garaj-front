@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
@@ -76,7 +77,7 @@ const ApproveForm = ({ req }: { req: BankRequest }) => {
                 key: req.key,
                 approve: true,
                 ...(req.amount_editable ?
-                    { amount: Number(v.amount), date: v.date ? format(new Date(v.date), "yyyy-MM-dd") : null }
+                    { amount: moneyPayload(v.amount), date: v.date ? format(new Date(v.date), "yyyy-MM-dd") : null }
                 :   {}),
             },
             { onError: (e: unknown) => handleFormError(e, form) },

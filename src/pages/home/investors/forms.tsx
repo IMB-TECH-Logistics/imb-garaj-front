@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -57,7 +58,7 @@ export const AddInvestmentForm = ({ investorId }: { investorId: number }) => {
                 mutate(kontragentUrl(investorId, "investments"), {
                     date: v.date,
                     kind: v.kind,
-                    amount_usd: Number(v.amount_usd),
+                    amount_usd: moneyPayload(v.amount_usd),
                     rate: v.kind === "cash" ? Number(v.rate) : null,
                     vehicle: v.kind === "vehicle" ? Number(v.vehicle) : null,
                     comment: v.comment.trim(),

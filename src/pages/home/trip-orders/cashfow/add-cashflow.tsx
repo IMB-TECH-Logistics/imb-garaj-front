@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -91,7 +92,7 @@ const AddCashflow = () => {
         const payload = {
             order:childId,
             action: data.action,
-            amount: Number(data.amount),
+            amount: moneyPayload(data.amount),
             category: data.category,
             comment: data.comment,
             payment_type: data.payment_type,

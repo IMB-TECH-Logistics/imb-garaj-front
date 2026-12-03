@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import type { usePatch } from "@/hooks/usePatch"
 import Modal from "@/components/custom/modal"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -29,7 +30,7 @@ export const ExpenseEditModal = ({ form, selected, patch, saving, refresh, edit,
                     className="flex flex-col gap-3"
                     onSubmit={form.handleSubmit((v) => {
                         if (!selected) return
-                        patch(`${MANAGERS_EXPENSES}/${selected.id}`, { amount: Number(v.amount), category: v.category ? Number(v.category) : null, comment: v.comment || null }, {
+                        patch(`${MANAGERS_EXPENSES}/${selected.id}`, { amount: moneyPayload(v.amount), category: v.category ? Number(v.category) : null, comment: v.comment || null }, {
                             onSuccess: () => { toast.success(t("trips.kclose.expense_changed")); refresh(); edit.closeModal() },
                             onError: (e: unknown) => toast.error(errorText(e)),
                         })
