@@ -3978,7 +3978,8 @@
             "cash_fuel_hint": "Reys yoqilg'isidan perechisleniye ayrilgani (naqd zapravkalar)",
             "bank_service": "Oylik bank xizmati",
             "salary_fee": "Oylik uchun bank komissiyasi ({{rate}}%)",
-            "dividend_fee": "Dividend uchun bank komissiyasi ({{rate}}%)"
+            "dividend_fee": "Dividend uchun bank komissiyasi ({{rate}}%)",
+            "amount_too_big": "Summa juda katta: butun qismi 6 xonagacha bo'lsin (masalan 150 000)"
         },
         "tab_reports": "Oylik hisobotlar"
     },

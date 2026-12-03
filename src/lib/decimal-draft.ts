@@ -36,9 +36,9 @@ export function parseDecimalDraft(
 
 /** i18n kaliti + o'zgaruvchilar (validation.amount_fraction {{scale}} bor). */
 export function decimalDraftError(d: Extract<DecimalDraft, { ok: false }>, scale: number): { key: string; vars: { scale: number } } {
-    return d.reason === "ambiguous" || d.reason === "scale"
-        ? { key: "validation.amount_fraction", vars: { scale } }
-        : { key: "fin_report.tf.amount_invalid", vars: { scale } }
+    if (d.reason === "ambiguous" || d.reason === "scale") return { key: "validation.amount_fraction", vars: { scale } }
+    if (d.reason === "too_big") return { key: "fin_report.tf.amount_too_big", vars: { scale } }
+    return { key: "fin_report.tf.amount_invalid", vars: { scale } }
 }
 
 /** USD boshqaruv haqi: kasr 2 xona, butun qism 6 xonagacha; bo'sh matn = 0 (oldingi xulq). */
