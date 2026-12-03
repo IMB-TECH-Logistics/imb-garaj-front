@@ -6,6 +6,7 @@
     "scripts": {
         "typecheck": "tsc --noEmit",
         "api:generate": "node scripts/api-generate.mjs",
+        "typecheck:new": "node scripts/typecheck-new.mjs",
         "dev": "vite --port=3005",
         "build": "vite build",
         "serve": "vite preview",
