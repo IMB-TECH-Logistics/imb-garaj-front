@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next"
 import type { FieldValues } from "react-hook-form"
 import { dynamicResolver, formSchema, reqMsg, requiredValue } from "../required-schema"
-import { kassaAmount } from "./h2"
+import { amountGt0, kassaAmount } from "./h2"
 
 /**
  * H3 (CLEAN-43 qoldiqi): shartli/ichma-ich maydonli formalar. Har sxema eski RHF qoidalari
@@ -13,8 +13,6 @@ import { kassaAmount } from "./h2"
  * setError (cross-field, trim) tekshiruvlari komponentda joyida qoladi — ular resolver'dan keyin ishlaydi.
  */
 
-const gt0 = (t: TFunction) => (v: unknown) => Number(v) > 0 || t("kassa.amount_gt_zero")
-const amountGt0 = (t: TFunction, label: string) => requiredValue(reqMsg.number(t, label), gt0(t))
 const sel = (t: TFunction, label?: string) => requiredValue(reqMsg.select(t, label))
 
 type Shape = Record<string, ReturnType<typeof requiredValue>>
