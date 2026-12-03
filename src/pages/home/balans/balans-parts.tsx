@@ -9,6 +9,7 @@ import { Fragment, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { subMoney } from "@/lib/money-math"
+import { decimalDraftError, parseDecimalDraft, sanitizeDecimalDraft } from "@/lib/decimal-draft"
 
 export const URL = "kontragent/balance-sheet"
 
@@ -79,15 +80,23 @@ export const ManualCell = ({
         onError: onApiError(t("messages.error")),
     })
     if (!canEdit) return <M v={initial} />
+    const parsed = value.trim() === "" ? ({ ok: true, value: "0", num: 0 } as const) : parseDecimalDraft(value, 2, { negative: true })
     const save = () => {
-        if (num(value) === initial) return
+        // "1,500" / "1500,5" jimgina boshqa summa bo'lmasin (GARAJ H28): noaniq/noto'g'ri bo'lsa saqlanmaydi
+        if (!parsed.ok) {
+            const e = decimalDraftError(parsed, 2)
+            toast.error(t(e.key, e.vars))
+            return
+        }
+        if (parsed.num === initial) return
+        const v = parsed.num === 0 ? 0 : parsed.value
         mutate(URL, {
             date,
             values: {
                 [row.key]: {
-                    bank: field === "bank" ? value || 0 : row.bank || 0,
-                    naqd: field === "naqd" ? value || 0 : row.naqd || 0,
-                    other: field === "other" ? value || 0 : 0,
+                    bank: field === "bank" ? v : row.bank || 0,
+                    naqd: field === "naqd" ? v : row.naqd || 0,
+                    other: field === "other" ? v : 0,
                     note: row.note,
                 },
             },
@@ -97,11 +106,12 @@ export const ManualCell = ({
         <Input
             fullWidth
             wrapperClassName="h-8"
-            className="h-8 w-full min-w-0 px-2 text-right text-sm tabular-nums"
+            className={cn("h-8 w-full min-w-0 px-2 text-right text-sm tabular-nums", !parsed.ok && "border-destructive")}
+            aria-invalid={!parsed.ok}
             inputMode="decimal"
             value={value}
             placeholder="0"
-            onChange={(e) => setValue(e.target.value.replace(/[^\d.-]/g, ""))}
+            onChange={(e) => setValue(sanitizeDecimalDraft(e.target.value, { negative: true }))}
             onBlur={save}
             onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
         />

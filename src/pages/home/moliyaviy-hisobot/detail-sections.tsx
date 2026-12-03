@@ -1,3 +1,6 @@
+import { decimalDraftError, feeUsdDirty, feeUsdValue, parseDecimalDraft, sanitizeDecimalDraft } from "@/lib/decimal-draft"
+import { cn } from "@/lib/utils"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { num } from "@/pages/home/kontragent/api"
@@ -5,7 +8,7 @@ import { Dispatch, SetStateAction } from "react"
 import { useTranslation } from "react-i18next"
 import { MonthlyReport, reportUrl } from "./api"
 import { Money } from "./index"
-import { Items, Line, ManualTaxKey, TaxLine, USD_RE, usd } from "./detail-lines"
+import { Items, Line, ManualTaxKey, TaxLine, usd } from "./detail-lines"
 import { SaveFn, ByLine } from "./detail-section-types"
 
 export { RentSection, LeasingSection } from "./detail-sections-rent"
@@ -103,41 +106,29 @@ export const ManagementSection = ({
                                                     $
                                                     <Input
                                                         wrapperClassName="h-7 w-20 sm:w-20"
-                                                        className="h-7 w-20 text-right text-xs"
+                                                        className={cn(
+                                                            "h-7 w-20 text-right text-xs",
+                                                            feeUsd.trim() !== "" && !parseDecimalDraft(feeUsd, 2, { maxInt: 6 }).ok && "border-destructive",
+                                                        )}
                                                         type="text"
                                                         inputMode="decimal"
                                                         value={feeUsd}
-                                                        onChange={(e) => {
-                                                            const v =
-                                                                e.target.value.replace(
-                                                                    ",",
-                                                                    ".",
-                                                                )
-                                                            if (USD_RE.test(v))
-                                                                setFeeUsd(v)
-                                                        }}
+                                                        onChange={(e) => setFeeUsd(sanitizeDecimalDraft(e.target.value))}
                                                     />
-                                                    {num(feeUsd) !==
-                                                        num(
-                                                            r.management_fee_usd,
-                                                        ) && (
+                                                    {feeUsdDirty(feeUsd, r.management_fee_usd) && (
                                                         <Button
                                                             size="sm"
                                                             className="h-7 px-2 text-xs"
                                                             loading={saving}
-                                                            onClick={() =>
-                                                                save(
-                                                                    reportUrl(
-                                                                        id,
-                                                                    ),
-                                                                    {
-                                                                        management_fee_usd:
-                                                                            num(
-                                                                                feeUsd,
-                                                                            ),
-                                                                    },
-                                                                )
-                                                            }
+                                                            onClick={() => {
+                                                                const fee = feeUsdValue(feeUsd)
+                                                                if (!fee.ok) {
+                                                                    const e = decimalDraftError(fee, 2)
+                                                                    toast.error(t(e.key, e.vars))
+                                                                    return
+                                                                }
+                                                                save(reportUrl(id), { management_fee_usd: fee.num })
+                                                            }}
                                                         >
                                                             {t("actions.save")}
                                                         </Button>
