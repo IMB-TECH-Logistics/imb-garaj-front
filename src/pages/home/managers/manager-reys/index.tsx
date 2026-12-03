@@ -4,10 +4,6 @@ import { InlineBreadcrumb } from "@/components/header/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import {
-    Dialog,
-    DialogContent,
-} from "@/components/ui/dialog"
-import {
     MANAGERS_ORDERS,
     MANAGERS_TRIPS,
     MANAGERS_VEHICLES,
@@ -17,7 +13,7 @@ import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { useParams, useSearch } from "@tanstack/react-router"
-import { ArrowRightLeft, Check, ChevronLeft, ChevronRight, Download, Plus, Route } from "lucide-react"
+import { ArrowRightLeft, Check, Download, Plus, Route } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useColumnsManagersOrders } from "./cols"
@@ -42,6 +38,8 @@ import {
 } from "./reys-order-tools"
 import type { ListResponse } from '@/types/others'
 import type { ManagerOrders, ManagerTrips, ManagerVehicles } from '@/types/managers'
+import { buildReysRows, isVirtualRow, type GarageVisit } from "./reys-rows"
+import { ReysPreviewDialog } from "./reys-preview-dialog"
 
 export default function ManagerReys() {
     const { t } = useTranslation()
@@ -157,117 +155,10 @@ export default function ManagerReys() {
     const backLegs = useMemo(() => allLegs?.filter((l) => l.kind === "to_garage") ?? [], [allLegs])
     const { data: fuel } = useGet<TripFuel>(`${MANAGERS_TRIPS}/${tripId}/fuel`, { enabled: !!tripId })
     const { data: garageVisits } = useGet<GarageVisit[]>(`${MANAGERS_TRIPS}/${tripId}/garage-visits`, { enabled: !!tripId })
-    const rows = useMemo(() => {
-        const list = data?.results ?? []
-        if ((search as any).cargo_type || (search as any).client) return list
-        const desc0 = !String((search as any).ordering ?? "") || String((search as any).ordering).startsWith("-")
-        const garage = (rows: ManagerOrders[], desc: boolean) =>
-            withGarageRows(rows, garageVisits, backLegs, desc, {
-                inGarage: t("trips.managers.in_garage"),
-                waiting: t("trips.managers.in_garage_waiting"),
-                noCargo: t("trips.managers.no_cargo"),
-                emptyRun: t("trips.managers.empty_run"),
-            })
-        if (!legs?.length) {
-            if (!kind) return garage(list, desc0)
-            return kind === "empty" ? withGarageRows(list, [], backLegs, desc0, { inGarage: "", waiting: "", noCargo: t("trips.managers.no_cargo"), emptyRun: t("trips.managers.empty_run") }) : list
-        }
-        const legKey = (leg: EmptyLeg) => leg.before_order ?? 500_000_000 + (leg.id ?? 0)
-        const legRowOf = (leg: EmptyLeg) => ({
-            id: -legKey(leg),
-            __leg: leg,
-            date: leg.start,
-            activity: 0,
-            activity_display: leg.before_order == null ? t("trips.empty_leg.before_trip") : t("trips.managers.empty_run"),
-            loading_name: leg.from_place || t("trips.empty_leg.turnover_start"),
-            unloading_name: leg.to_place,
-            cargo_type_name: t("trips.managers.no_cargo"),
-            loading_time: leg.start,
-            completed_time: leg.end,
-            incomes: [],
-            images: [],
-        } as unknown as ManagerOrders)
-        const idleRowOf = (leg: EmptyLeg) => ({
-            id: -legKey(leg) - 1_000_000_000,
-            __idle: true,
-            __idleLeg: leg,
-            date: leg.idle_start,
-            activity: 4,
-            activity_display: t("status.idle_stop"),
-            loading_name: leg.from_place,
-            unloading_name: leg.from_place,
-            loading_time: leg.idle_start,
-            completed_time: leg.start,
-            incomes: [],
-            images: [],
-        } as unknown as ManagerOrders)
-        const byOrder = new Map(legs.filter((l) => l.before_order != null).map((l) => [l.before_order, l]))
-        const beforeTripLegs = legs.filter((l) => l.before_order == null)
-        const isEmptyRun = (r: ManagerOrders) => r.activity === 1 && r.type === 2
-        const emptyRunIds = new Set(list.filter(isEmptyRun).map((r) => r.id))
-        const byAfter = new Map(
-            legs
-                .filter((l) => l.after_order != null && !l.idle_start && emptyRunIds.has(l.after_order))
-                .map((l) => [l.after_order, l]),
-        )
-        const ordering = String((search as any).ordering ?? "")
-        const desc = !ordering || ordering.startsWith("-")
-        const merge = (r: ManagerOrders) => {
-            if (!isEmptyRun(r)) return r
-            const before = byOrder.get(r.id)
-            const after = byAfter.get(r.id)
-            if (!before && !after) return r
-            return {
-                ...r,
-                __legs: [before, after].filter(Boolean),
-                __merged: true,
-                __start: before?.start,
-                loading_name: before?.from_place || r.loading_name,
-                unloading_name: after?.to_place || r.unloading_name,
-                completed_time: after?.end ?? r.completed_time,
-            } as unknown as ManagerOrders
-        }
-        if (kind) {
-            const extra =
-                kind === "empty"
-                    ? legs
-                          .filter((l) => l.minutes > 0 && (l.before_order == null || !emptyRunIds.has(l.before_order)) && !(l.after_order != null && emptyRunIds.has(l.after_order)))
-                          .map(legRowOf)
-                    : kind === "idle"
-                      ? legs.filter((l) => l.idle_start).map(idleRowOf)
-                      : []
-            if (kind !== "empty" && kind !== "idle") return list
-            const startAt = (r: ManagerOrders) => {
-                const row = r as any
-                return new Date(row.__start ?? r.loading_time ?? r.pending_time ?? r.date ?? 0).getTime()
-            }
-            const sorted = [...list.map(merge), ...extra].sort((a, b) => (desc ? startAt(b) - startAt(a) : startAt(a) - startAt(b)))
-            return kind === "empty"
-                ? withGarageRows(sorted, [], backLegs, desc, { inGarage: "", waiting: "", noCargo: t("trips.managers.no_cargo"), emptyRun: t("trips.managers.empty_run") })
-                : sorted
-        }
-        const out: ManagerOrders[] = []
-        if (!desc) out.push(...beforeTripLegs.map(legRowOf))
-        for (const r of list) {
-            const leg = byOrder.get(r.id)
-            const emptyRun = isEmptyRun(r)
-            const mergedIntoPrev = !!leg && leg.after_order != null && byAfter.get(leg.after_order) === leg
-            const legRow = leg && leg.minutes > 0 && !emptyRun && !mergedIntoPrev && legRowOf(leg)
-            const idleRow = leg?.idle_start && idleRowOf(leg)
-            const row = merge(r)
-            if (!desc) {
-                if (idleRow) out.push(idleRow)
-                if (legRow) out.push(legRow)
-            }
-            out.push(row)
-            if (desc) {
-                if (legRow) out.push(legRow)
-                if (idleRow) out.push(idleRow)
-            }
-        }
-        if (desc) out.push(...beforeTripLegs.map(legRowOf))
-        return garage(out, desc)
-    }, [data, legs, backLegs, garageVisits, search, kind, t])
+    const rows = useMemo(
+        () => buildReysRows({ data, legs, backLegs, garageVisits, search, kind, t }),
+        [data, legs, backLegs, garageVisits, search, kind, t],
+    )
     const neighbours = useMemo(() => {
         const list = rows.filter(isSwappable)
         const map = new Map<number, { up?: ManagerOrders; down?: ManagerOrders }>()
@@ -421,119 +312,7 @@ export default function ManagerReys() {
                 id={currentSelected?.id}
             />
 
-            <Dialog
-                open={previewIndex !== null}
-                onOpenChange={() => setPreviewIndex(null)}
-            >
-                <DialogContent className="max-w-3xl p-2">
-                    {previewIndex !== null && previewImages[previewIndex] && (
-                        <div className="relative flex items-center justify-center">
-                            {previewImages.length > 1 && (
-                                <button
-                                    type="button"
-                                    aria-label={t("trips.common.previous")}
-                                    onClick={() =>
-                                        setPreviewIndex(
-                                            (previewIndex - 1 + previewImages.length) %
-                                                previewImages.length,
-                                        )
-                                    }
-                                    className="absolute left-2 z-10 bg-background/80 backdrop-blur-sm rounded-full p-2 hover:bg-accent transition-colors"
-                                >
-                                    <ChevronLeft size={20} />
-                                </button>
-                            )}
-                            <img
-                                src={previewImages[previewIndex].image.replace("http://", "https://")}
-                                alt={t("trips.common.preview")}
-                                className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
-                            />
-                            {previewImages.length > 1 && (
-                                <button
-                                    type="button"
-                                    aria-label={t("trips.common.next")}
-                                    onClick={() =>
-                                        setPreviewIndex(
-                                            (previewIndex + 1) % previewImages.length,
-                                        )
-                                    }
-                                    className="absolute right-2 z-10 bg-background/80 backdrop-blur-sm rounded-full p-2 hover:bg-accent transition-colors"
-                                >
-                                    <ChevronRight size={20} />
-                                </button>
-                            )}
-                            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-sm text-sm px-3 py-1 rounded-full">
-                                {previewIndex + 1} / {previewImages.length}
-                            </span>
-                        </div>
-                    )}
-                </DialogContent>
-            </Dialog>
+            <ReysPreviewDialog previewImages={previewImages} previewIndex={previewIndex} setPreviewIndex={setPreviewIndex} />
         </>
     )
-}
-
-const isVirtualRow = (r: ManagerOrders) => {
-    const row = r as any
-    return !!row.__idle || !!row.__garage || (!!row.__leg && !row.__merged)
-}
-
-type GarageVisit = { id: string; area_name: string | null; entered_at: string; left_at: string | null; minutes: number; waiting: boolean }
-
-type GarageLabels = { inGarage: string; waiting: string; noCargo: string; emptyRun: string }
-
-const rowStart = (r: ManagerOrders) => {
-    const row = r as any
-    return new Date(row.__start ?? r.loading_time ?? r.pending_time ?? r.date ?? 0).getTime()
-}
-
-const withGarageRows = (
-    rows: ManagerOrders[],
-    visits: GarageVisit[] | undefined,
-    backLegs: EmptyLeg[],
-    desc: boolean,
-    labels: GarageLabels,
-) => {
-    const extra = [
-        ...backLegs.map(
-            (leg) =>
-                ({
-                    id: -(600_000_000 + (leg.id ?? 0)),
-                    __leg: leg,
-                    date: leg.start,
-                    activity: 0,
-                    activity_display: labels.emptyRun,
-                    loading_name: leg.from_place,
-                    unloading_name: leg.to_place,
-                    cargo_type_name: labels.noCargo,
-                    loading_time: leg.start,
-                    completed_time: leg.end,
-                    incomes: [],
-                    images: [],
-                }) as unknown as ManagerOrders,
-        ),
-        ...(visits ?? []).map(
-            (visit, i) =>
-                ({
-                    id: -2_000_000_000 - i,
-                    __garage: true,
-                    date: visit.entered_at,
-                    activity: 2,
-                    activity_display: visit.waiting ? labels.waiting : labels.inGarage,
-                    loading_name: visit.area_name,
-                    loading_time: visit.entered_at,
-                    completed_time: visit.left_at ?? undefined,
-                    incomes: [],
-                    images: [],
-                }) as unknown as ManagerOrders,
-        ),
-    ]
-    if (!extra.length) return rows
-    const out = [...rows]
-    for (const row of extra) {
-        const at = rowStart(row)
-        const index = out.findIndex((r) => (desc ? rowStart(r) < at : rowStart(r) > at))
-        out.splice(index === -1 ? out.length : index, 0, row)
-    }
-    return out
 }
