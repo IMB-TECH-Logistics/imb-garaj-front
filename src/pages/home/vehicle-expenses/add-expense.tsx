@@ -11,6 +11,8 @@ import { todayIso } from "@/lib/today-iso"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -37,7 +39,17 @@ export default function AddVehicleExpenseModal({ editing, vehicles, categories }
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(VEHICLE_EXPENSE_MODAL)
-    const form = useForm<F>({ defaultValues: empty() })
+    const form = useForm<F>({
+        defaultValues: empty(),
+        resolver: zodResolver(
+            rhfObject({
+                vehicle: rhfField(reqMsg.select(t, t("form.truck_number"))),
+                category: rhfField(reqMsg.select(t, t("form.expense_type"))),
+                amount: rhfField(reqMsg.number(t, t("table.amount"))),
+                date: rhfField(reqMsg.date(t)),
+            }),
+        ),
+    })
 
     useEffect(() => {
         if (!isOpen) return

@@ -15,6 +15,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useParams, useSearch } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ExpenseCategory } from '@/types/trip'
@@ -55,6 +57,15 @@ const AddCashflow = () => {
             comment: currentCashflow?.comment,
             payment_type: currentCashflow?.payment_type,
         },
+        resolver: zodResolver(
+            rhfObject({
+                action: rhfField(reqMsg.select(t, t("form.action_type"))),
+                category: rhfField(reqMsg.select(t, t("form.expense_type"))),
+                payment_type: rhfField(reqMsg.select(t, t("form.payment_type"))),
+                amount: rhfField(reqMsg.number(t, t("table.amount"))),
+                comment: rhfField(reqMsg.input(t, t("form.comment"))),
+            }),
+        ),
     })
 
     const { handleSubmit, control, reset } = form

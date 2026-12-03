@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -22,14 +24,30 @@ const KASSA_SOURCE = "kassa"
 export function AvansForm({ tripId }: { tripId?: number }) {
     const { t } = useTranslation()
     const { closeModal } = useModal("avans-berish")
-    const form = useForm({ defaultValues: { source: KASSA_SOURCE, amount: "", payment_type: "", comment: "", date: "" } })
+    const vst = useVstFinance()
+    const form = useForm({
+        defaultValues: { source: KASSA_SOURCE, amount: "", payment_type: "", comment: "", date: "" },
+        resolver: (values, ctx, opts) => {
+            const kontragentSource = vst && !!values.source && values.source !== KASSA_SOURCE
+            return zodResolver(
+                rhfObject({
+                    ...(vst ? { source: rhfField(reqMsg.select(t, t("trips.kirim.from_label"))) } : {}),
+                    amount: rhfField(reqMsg.number(t, t("form.amount")), (v) =>
+                        // backend v1 (ExpenseCashFlowSerializer) matni; v2 so'rov yo'li 0 ni jim tashlab 202 qaytaradi
+                        Number(String(v ?? "").replace(/\s/g, "")) > 0 ? isWithinMoneyLimit(v) || t("validation.max_amount") : t("kassa.amount_gt_zero"),
+                    ),
+                    ...(!kontragentSource ? { payment_type: rhfField(reqMsg.select(t, t("form.payment_type"))) } : {}),
+                    date: rhfField(reqMsg.date(t)),
+                }),
+            )(values, ctx, opts)
+        },
+    })
     const { handleSubmit, control, reset, watch, setValue } = form
     const { mutate, isPending } = usePost()
     const queryClient = useQueryClient()
     const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, {
         params: { page_size: 1000000 },
     })
-    const vst = useVstFinance()
     const { data: kontragents } = useKontragents(undefined, vst)
     const sourceOptions = [
         { id: KASSA_SOURCE, name: t("trips.kirim.from_kassa") },
@@ -92,11 +110,6 @@ export function AvansForm({ tripId }: { tripId?: number }) {
                         placeholder={t("trips.common.example_value", { value: "5 000 000" })}
                         thousandSeparator=" "
                         decimalScale={2}
-                        registerOptions={{
-                            // backend v1 (ExpenseCashFlowSerializer) matni; v2 so'rov yo'li 0 ni jim tashlab 202 qaytaradi
-                            validate: (v) =>
-                                Number(String(v ?? "").replace(/\s/g, "")) > 0 ? isWithinMoneyLimit(v) || t("validation.max_amount") : t("kassa.amount_gt_zero"),
-                        }}
                     />
                 </div>
             </div>

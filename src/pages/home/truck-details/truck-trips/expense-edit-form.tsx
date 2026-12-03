@@ -15,6 +15,8 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ExpenseCategory } from '@/types/trip'
@@ -46,6 +48,12 @@ export default function ExpenseEditForm() {
             payment_type: editItem?.payment_type ?? "",
             comment: editItem?.comment ?? "",
         },
+        resolver: zodResolver(
+            rhfObject({
+                amount: rhfField(reqMsg.number(t, t("form.amount"))),
+                category: rhfField(reqMsg.select(t, t("table.category"))),
+            }),
+        ),
     })
     const { handleSubmit, control, reset } = form
 
