@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { kassaAmountOnlyResolver } from "@/lib/form-schemas/h2"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
@@ -27,7 +28,7 @@ const VstGarageModal = ({ modalKey, kind }: Props) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(modalKey)
-    const form = useForm<FormValues>({ defaultValues: { amount: "", comment: "" } })
+    const form = useForm<FormValues>({ resolver: kassaAmountOnlyResolver(t), defaultValues: { amount: "", comment: "" } })
     const { control, handleSubmit, reset } = form
 
     useEffect(() => {

@@ -1,4 +1,5 @@
 import FormTextarea from "@/components/form/textarea"
+import { kassaRejectResolver } from "@/lib/form-schemas/h2"
 import { Button } from "@/components/ui/button"
 import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
@@ -25,7 +26,7 @@ const DecisionRejectModal = ({ modalKey, url, rejectStatus, refetchKeys }: Props
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(modalKey)
 
-    const form = useForm<FormValues>({ defaultValues: { rejected_comment: "" } })
+    const form = useForm<FormValues>({ resolver: kassaRejectResolver(t), defaultValues: { rejected_comment: "" } })
     const { handleSubmit, reset } = form
 
     useEffect(() => {

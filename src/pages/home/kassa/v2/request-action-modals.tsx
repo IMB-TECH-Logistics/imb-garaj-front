@@ -1,4 +1,5 @@
 import FormTextarea from "@/components/form/textarea"
+import { reasonResolver } from "@/lib/form-schemas/h2"
 import { Button } from "@/components/ui/button"
 import { useModal } from "@/hooks/useModal"
 import { useEffect } from "react"
@@ -40,7 +41,7 @@ export const ReverseModal = ({ row }: { row: KassaTx | null }) => {
     const { t } = useTranslation()
     const { closeModal, isOpen } = useModal(M.reverse)
     const post = useKassaPost(closeModal)
-    const form = useForm<{ comment: string }>({ defaultValues: { comment: "" } })
+    const form = useForm<{ comment: string }>({ resolver: reasonResolver(t, "comment", t("fin.kv2.reason")), defaultValues: { comment: "" } })
     useEffect(() => { if (!isOpen) form.reset({ comment: "" }) }, [isOpen, form])
     if (!row) return null
     return (
@@ -110,7 +111,7 @@ export const RejectModal = ({ request }: { request: KassaRequest | null }) => {
     const { t } = useTranslation()
     const { closeModal, isOpen } = useModal(M.reject)
     const post = useKassaPost(closeModal)
-    const form = useForm<{ comment: string }>({ defaultValues: { comment: "" } })
+    const form = useForm<{ comment: string }>({ resolver: reasonResolver(t, "comment", t("fin.kv2.reason")), defaultValues: { comment: "" } })
     useEffect(() => { if (!isOpen) form.reset({ comment: "" }) }, [isOpen, form])
     return (
         <form

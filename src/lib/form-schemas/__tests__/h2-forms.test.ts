@@ -1,9 +1,16 @@
 import type { TFunction } from "i18next"
 import type { FieldValues, RegisterOptions } from "react-hook-form"
 import { describe, expect, it } from "vitest"
+import { isWithinMoneyLimit } from "../../money-limit"
 import { reqMsg } from "../../required-schema"
 import {
     addDeviceResolver,
+    authResolver,
+    kassaAdjustResolver,
+    kassaAmountOnlyResolver,
+    kassaRejectResolver,
+    kassaRequestResolver,
+    kassaTransferResolver,
     advanceEditResolver,
     advanceReturnResolver,
     itemActionResolver,
@@ -73,4 +80,25 @@ describe("H2 formalar: RHF qoidasi == zodResolver", () => {
         compare({ date }, { date: "2026-01-01", km_driven: "", odometer: "", comment: "" }, itemActionResolver(t)))
     it("tushum-row", () =>
         compare({ comment: { required: reqMsg.input(t, undefined, t("form.comment")) } }, { amount: 5, payment_type: 1, comment: "c" }, tushumRowResolver(t)))
+
+    // kassa: summa > 0 va limit
+    const kAmt = (v: unknown) => (Number(v) > 0 ? isWithinMoneyLimit(v) || t("validation.max_amount") : t("kassa.amount_gt_zero"))
+    const kassaAmt: RegisterOptions<FieldValues> = { ...num(t("form.amount")), validate: kAmt }
+    it("kassa transfer", () =>
+        compare({ direction: sel(t("kassa.direction")), amount: kassaAmt }, { direction: "cash_to_card", amount: 5, comment: "" }, kassaTransferResolver(t)))
+    it("kassa request", () =>
+        compare({ type: sel(t("kassa.request")), checkout_kind: sel(t("kassa.checkout_kind")), amount: kassaAmt }, { type: "1", checkout_kind: "cash", amount: 5, comment: "" }, kassaRequestResolver(t)))
+    it("kassa adjust", () =>
+        compare({ checkout_kind: sel(t("kassa.checkout_kind")), amount: kassaAmt }, { checkout_kind: "cash", amount: 5, comment: "" }, kassaAdjustResolver(t)))
+    it("kassa vst garage", () => compare({ amount: kassaAmt }, { amount: 5, comment: "" }, kassaAmountOnlyResolver(t)))
+    it("kassa decision-reject", () =>
+        compare({ rejected_comment: { required: t("kassa.reject_comment_required") } }, { rejected_comment: "x" }, kassaRejectResolver(t)))
+    it("kassa v2 reverse/reject izoh", () =>
+        compare({ comment: area(t("fin.kv2.reason")) }, { comment: "x" }, reasonResolver(t, "comment", t("fin.kv2.reason"))))
+    it("auth", () =>
+        compare(
+            { username: { required: reqMsg.input(t, t("auth.username")) }, password: { required: reqMsg.input(t, t("auth.password")) } },
+            { username: "u", password: "p" },
+            authResolver(t),
+        ))
 })

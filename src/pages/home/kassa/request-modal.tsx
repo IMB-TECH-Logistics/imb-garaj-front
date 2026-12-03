@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { kassaRequestResolver } from "@/lib/form-schemas/h2"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -48,6 +49,7 @@ const CheckoutRequestModal = ({ modalKey }: Props) => {
     )
 
     const form = useForm<FormValues>({
+        resolver: kassaRequestResolver(t),
         defaultValues: { type: "1", checkout_kind: "cash", amount: "", comment: "" },
     })
     const { control, handleSubmit, reset } = form

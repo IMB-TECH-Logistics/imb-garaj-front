@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next"
+import { isWithinMoneyLimit } from "../money-limit"
 import { dynamicResolver, formSchema, reqMsg, requiredValue } from "../required-schema"
 
 /**
@@ -69,4 +70,57 @@ export const itemActionResolver = (t: TFunction) =>
 export const tushumRowResolver = (t: TFunction) =>
     dynamicResolver(() =>
         formSchema({ comment: requiredValue(reqMsg.input(t, undefined, t("form.comment"))) }),
+    )
+
+/** Kassa summasi (required + > 0 + limit): kassa/transfer, request, adjust, vst/garage */
+export const kassaAmount = (t: TFunction, label: string) =>
+    requiredValue(reqMsg.number(t, label), (v) =>
+        Number(v) > 0 ? isWithinMoneyLimit(v) || t("validation.max_amount") : t("kassa.amount_gt_zero"),
+    )
+
+/** kassa/transfer-modal.tsx */
+export const kassaTransferResolver = (t: TFunction) =>
+    dynamicResolver(() =>
+        formSchema({
+            direction: requiredValue(reqMsg.select(t, t("kassa.direction"))),
+            amount: kassaAmount(t, t("form.amount")),
+        }),
+    )
+
+/** kassa/request-modal.tsx */
+export const kassaRequestResolver = (t: TFunction) =>
+    dynamicResolver(() =>
+        formSchema({
+            type: requiredValue(reqMsg.select(t, t("kassa.request"))),
+            checkout_kind: requiredValue(reqMsg.select(t, t("kassa.checkout_kind"))),
+            amount: kassaAmount(t, t("form.amount")),
+        }),
+    )
+
+/** kassa/adjust-modal.tsx */
+export const kassaAdjustResolver = (t: TFunction) =>
+    dynamicResolver(() =>
+        formSchema({
+            checkout_kind: requiredValue(reqMsg.select(t, t("kassa.checkout_kind"))),
+            amount: kassaAmount(t, t("form.amount")),
+        }),
+    )
+
+/** kassa/vst/garage-modal.tsx */
+export const kassaAmountOnlyResolver = (t: TFunction) =>
+    dynamicResolver(() => formSchema({ amount: kassaAmount(t, t("form.amount")) }))
+
+/** kassa/decision-reject-modal.tsx (registerOptions.required matni label o'rniga) */
+export const kassaRejectResolver = (t: TFunction) =>
+    dynamicResolver(() =>
+        formSchema({ rejected_comment: requiredValue(t("kassa.reject_comment_required")) }),
+    )
+
+/** routes/_auth/auth.lazy.tsx */
+export const authResolver = (t: TFunction) =>
+    dynamicResolver(() =>
+        formSchema({
+            username: requiredValue(reqMsg.input(t, t("auth.username"))),
+            password: requiredValue(reqMsg.input(t, t("auth.password"))),
+        }),
     )
