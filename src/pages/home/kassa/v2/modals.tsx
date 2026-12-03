@@ -20,6 +20,7 @@ import PayDateField, { usePayDate } from "@/pages/home/managers/managers-trips/p
 import CloseDateField from "@/pages/home/managers/managers-trips/close-date-field"
 import SplitPreview from "@/pages/home/managers/managers-trips/split-preview"
 import { toast } from "sonner"
+import { parseWholeAmount } from "@/lib/amount-input"
 import { useTranslation } from "react-i18next"
 import {
     ClosePreview,
@@ -439,7 +440,16 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                                 {e.category == null && <option value="">—</option>}
                                 {catOptions(e.category, src?.category_name).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                             </select>
-                            <input className={cn(inputCls, "text-right tabular-nums")} value={money(e.amount)} onChange={(ev) => setExp(e.id, { amount: Number(ev.target.value.replace(/\D/g, "")) })} />
+                            <input className={cn(inputCls, "text-right tabular-nums")} value={money(e.amount)} onChange={(ev) => {
+                                const r = parseWholeAmount(ev.target.value, { trailingSepIsFraction: true })
+                                if (!r.ok && r.reason === "empty") return setExp(e.id, { amount: 0 })
+                                if (!r.ok) {
+                                    // kasr jimgina 10 barobar bo'lmasin (GARAJ F12): rad etiladi, xabar chiqadi
+                                    toast.error(t(r.reason === "fraction" ? "validation.amount_whole" : "fin_report.tf.amount_invalid"), { id: "exp-amount" })
+                                    return
+                                }
+                                setExp(e.id, { amount: r.value })
+                            }} />
                             <input className={cn(inputCls, "col-span-2 text-xs h-8")} placeholder={t("form.comment")} value={e.comment ?? ""} onChange={(ev) => setExp(e.id, { comment: ev.target.value || null })} />
                             <span className="col-span-2 text-xs text-muted-foreground -mt-1">{fmtDate(e.date)}</span>
                         </div>

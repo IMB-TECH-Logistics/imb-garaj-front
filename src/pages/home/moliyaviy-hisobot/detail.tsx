@@ -49,6 +49,7 @@ import { Money } from "./index"
 import { RateEditor } from "./rate-editor"
 import { TaxReport, TaxToggle } from "./tax-card"
 import { formatIntRu, groupDigits } from "@/lib/number-format"
+import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 
 const USD_RE = /^\d{0,6}(\.\d{0,2})?$/
 
@@ -193,7 +194,13 @@ const TaxLine = ({
         setEditing(true)
     }
     const submit = () => {
-        onSave(Number(draft || 0))
+        // Kasr jimgina 10 barobar bo'lib saqlanmasin (GARAJ F12 / YANGI-2)
+        const r = draft.trim() === "" ? ({ ok: true, value: 0 } as const) : parseWholeAmount(draft)
+        if (!r.ok) {
+            toast.error(t(r.reason === "fraction" ? "validation.amount_whole" : "fin_report.tf.amount_invalid"))
+            return
+        }
+        onSave(r.value)
         setEditing(false)
     }
     return (
@@ -215,19 +222,12 @@ const TaxLine = ({
                     <Input
                         autoFocus
                         wrapperClassName="h-7 w-36 sm:w-36"
-                        className="h-7 w-36 text-right text-xs"
+                        className={cn("h-7 w-36 text-right text-xs", draft.trim() !== "" && !parseWholeAmount(draft).ok && "border-destructive")}
                         type="text"
-                        inputMode="numeric"
+                        inputMode="decimal"
                         placeholder="0"
-                        value={groupDigits(draft)}
-                        onChange={(e) =>
-                            setDraft(
-                                e.target.value
-                                    .replace(/\D/g, "")
-                                    .replace(/^0+(?=\d)/, "")
-                                    .slice(0, 15),
-                            )
-                        }
+                        value={displayAmountDraft(draft, groupDigits)}
+                        onChange={(e) => setDraft(sanitizeAmountDraft(e.target.value))}
                         onKeyDown={(e) => {
                             if (e.key === "Enter") submit()
                             if (e.key === "Escape") setEditing(false)

@@ -18,6 +18,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import { ReactNode, useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { parseWholeAmount } from "@/lib/amount-input"
 import { useTranslation } from "react-i18next"
 import i18n from "@/i18n/i18n"
 import PendingAdvances from "./pending-advances"
@@ -431,8 +432,14 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
                             className="h-10 rounded-md border bg-background px-3 text-sm font-normal tabular-nums"
                             value={settle === "" ? "" : money(Number(settle))}
                             onChange={(e) => {
-                                const raw = e.target.value.replace(/\D/g, "")
-                                setSettle(raw === "" ? "" : Math.min(Number(raw), Math.abs(Math.round(net))))
+                                const r = parseWholeAmount(e.target.value, { trailingSepIsFraction: true })
+                                if (!r.ok && r.reason === "empty") return setSettle("")
+                                if (!r.ok) {
+                                    // kasr/noto'g'ri kiritish jimgina 10 barobar bo'lmasin: rad etiladi, xabar chiqadi
+                                    toast.error(t(r.reason === "fraction" ? "validation.amount_whole" : "fin_report.tf.amount_invalid"), { id: "settle-amount" })
+                                    return
+                                }
+                                setSettle(Math.min(r.value, Math.abs(Math.round(net))))
                             }}
                         />
                     </label>
