@@ -1,32 +1,24 @@
-import { moneyPayload } from "@/lib/money-payload"
 import { Button } from "@/components/ui/button"
 import {
     MANAGERS_TRIPS,
     MANAGERS_ORDERS,
     PETROL_STATIONS_OTHER_VEHICLES,
-    SETTINGS_PETROL_STATIONS,
     VEHICLES,
 } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { useDelete } from "@/hooks/useDelete"
-import { usePatch } from "@/hooks/usePatch"
-import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
-import { useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 import { petrolExpenseSchema } from "@/lib/form-schemas/settings-simple"
 import { dynamicResolver } from "@/lib/required-schema"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { formatDate } from "@/lib/format-date"
 import type { ListResponse } from '@/types/others'
 import { ExpenseAmountSection, ExpenseCommentSection, ExpenseVehicleSection } from "./add-expense-sections"
+import { useOtherVehicleMutations } from "./use-other-vehicle-mutations"
+import { emptyExpenseValues, useSaveExpense } from "./use-save-expense"
 import { LAST_KEY, type FormValues, type OtherVehicleOption, type OrderOption, type TripOption, type VehicleOption } from "./add-expense-types"
-import type { AxiosError } from "axios"
-
-type VehicleApiError = AxiosError<{ detail?: string | undefined; number?: string[] | undefined; fuel?: string[] | undefined }>
 
 const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const { t } = useTranslation()
@@ -34,7 +26,6 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
         fuel === "methane" ?
             t("settings.petrol.unit_m3")
         :   t("settings.petrol.unit_liter")
-    const queryClient = useQueryClient()
     const { closeModal } = useModal("petrol-expense")
     const { getData, setData } = useGlobalStore()
 
@@ -42,19 +33,9 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
 
     const form = useForm<FormValues>({
         resolver: dynamicResolver(() => petrolExpenseSchema(t, unitLabel)),
-        defaultValues: {
-            vehicle: last?.vehicle ?? "",
-            other_vehicle: last?.other_vehicle ?? "",
-            amount: "",
-            quantity: "",
-            comment: "",
-            trip: "",
-            order: "",
-            receipt: null,
-            paid_at: null,
-        },
+        defaultValues: emptyExpenseValues(last?.vehicle ?? "", last?.other_vehicle ?? ""),
     })
-    const { control, handleSubmit, watch, reset, setValue } = form
+    const { control, handleSubmit, watch, setValue } = form
     const vehicleId = watch("vehicle")
     const tripId = watch("trip")
 
@@ -124,105 +105,14 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
         setValue("order", "")
     }, [tripId, setValue])
 
-    const closeVehiclePanel = (row: { id: number }) => {
-        setIsAdding(false)
-        setEditingId(null)
-        setNewNumber("")
-        setNewComment("")
-        setNewFuel("methane")
-        setAddError("")
-        refetchOtherVehicles().then(() => setValue("other_vehicle", row.id))
-    }
+    const { deleteOtherVehicle, isDeleting, updateOtherVehicle, isUpdating, createOtherVehicle, isCreating } =
+        useOtherVehicleMutations({
+            t, setIsAdding, setEditingId, setNewNumber, setNewComment, setNewFuel, setAddError,
+            refetchOtherVehicles,
+            setOtherVehicle: (v) => setValue("other_vehicle", v),
+        })
 
-    const { mutate: deleteOtherVehicle, isPending: isDeleting } = useDelete({
-        onSuccess: () => {
-            toast.success(t("toast.truck_deleted"))
-            setIsAdding(false)
-            setEditingId(null)
-            setAddError("")
-            refetchOtherVehicles().then(() => setValue("other_vehicle", ""))
-        },
-        onError: (error: VehicleApiError) => {
-            setAddError(
-                error?.response?.data?.detail || t("messages.error"),
-            )
-        },
-    })
-
-    const { mutate: updateOtherVehicle, isPending: isUpdating } = usePatch({
-        onSuccess: (row: { id: number }) => {
-            toast.success(t("toast.truck_updated"))
-            closeVehiclePanel(row)
-        },
-        onError: (error: VehicleApiError) => {
-            const data = error?.response?.data
-            setAddError(data?.number?.[0] || data?.fuel?.[0] || t("messages.error"))
-        },
-    })
-
-    const { mutate: createOtherVehicle, isPending: isCreating } = usePost({
-        onSuccess: (row: { id: number }) => {
-            toast.success(t("toast.truck_added"))
-            closeVehiclePanel(row)
-        },
-        onError: (error: VehicleApiError) => {
-            setAddError(error?.response?.data?.number?.[0] || t("messages.error"))
-        },
-    })
-
-    const { mutate, isPending } = usePost({
-        onSuccess: () => {
-            toast.success(t("toast.expense_added"))
-            const current = form.getValues()
-            setData(LAST_KEY(stationId), {
-                vehicle: current.vehicle,
-                other_vehicle: current.other_vehicle,
-                isOther,
-            })
-            reset({
-                vehicle: current.vehicle,
-                other_vehicle: current.other_vehicle,
-                amount: "",
-                quantity: "",
-                comment: "",
-                trip: "",
-                order: "",
-                receipt: null,
-                paid_at: null,
-            })
-            queryClient.refetchQueries({
-                predicate: (q) =>
-                    String(q.queryKey[0]).includes("petrol-stations"),
-            })
-            closeModal()
-        },
-    })
-
-    const onSubmit = (values: FormValues) => {
-        const fields: Record<string, string | number | null | File | undefined> = {
-            ...(isOther
-                ? { other_vehicle: values.other_vehicle }
-                : { vehicle: values.vehicle }),
-            amount: moneyPayload(values.amount),
-            quantity: Number(values.quantity),
-            comment: values.comment || null,
-            trip: isOther ? null : values.trip || null,
-            order: isOther ? null : values.order || null,
-            paid_at: values.paid_at ? new Date(values.paid_at).toISOString() : null,
-        }
-
-        if (values.receipt instanceof File) {
-            const formData = new FormData()
-            Object.entries(fields).forEach(([key, value]) => {
-                if (value === null || value === undefined) return
-                formData.append(key, String(value))
-            })
-            formData.append("receipt", values.receipt)
-            mutate(`${SETTINGS_PETROL_STATIONS}/${stationId}/expense`, formData)
-        } else {
-            mutate(`${SETTINGS_PETROL_STATIONS}/${stationId}/expense`, fields)
-        }
-    }
+    const { onSubmit, isPending } = useSaveExpense({ t, stationId, isOther, form, setData, closeModal })
     const panelProps = {
         control,
         otherVehicles,
