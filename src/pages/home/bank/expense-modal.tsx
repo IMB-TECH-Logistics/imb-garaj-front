@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { bankExpenseResolver } from "@/lib/form-schemas/h3"
 import { FormDatePicker } from "@/components/form/date-picker"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -81,7 +82,7 @@ const BankExpenseModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?:
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(BANK_EXPENSE_MODAL)
-    const form = useForm<FormValues>({ defaultValues: emptyValues() })
+    const form = useForm<FormValues>({ defaultValues: emptyValues(), resolver: bankExpenseResolver(t) })
     const { control, handleSubmit, reset, watch } = form
     const type = watch("expense_type")
     const allTypes = useExpenseTypeOptions()

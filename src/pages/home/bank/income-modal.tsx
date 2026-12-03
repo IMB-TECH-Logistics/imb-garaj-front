@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { bankIncomeResolver } from "@/lib/form-schemas/h3"
 import { FormDatePicker } from "@/components/form/date-picker"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -68,7 +69,7 @@ const BankIncomeModal = ({ refetchKeys, edit }: { refetchKeys: string[]; edit?: 
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal, isOpen } = useModal(BANK_INCOME_MODAL)
-    const form = useForm<FormValues>({ defaultValues: emptyValues() })
+    const form = useForm<FormValues>({ defaultValues: emptyValues(), resolver: bankIncomeResolver(t) })
     const { control, handleSubmit, reset, watch } = form
     const incomeType = watch("income_type")
     const typeOptions = useIncomeTypeOptions()

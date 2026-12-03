@@ -1,4 +1,5 @@
 import { moneyPayload } from "@/lib/money-payload"
+import { kassaV2LegacyIncomeResolver, kassaV2VstIncomeResolver } from "@/lib/form-schemas/h3"
 import { tashkentInputToIso } from "@/lib/today-iso"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
@@ -33,7 +34,7 @@ export const LegacyIncomeModal = ({ editing, out = false }: { editing: KassaTx |
     type Kind = "office" | "vehicle" | ""
     type F = { amount: number | ""; source: string; comment: string; date: string; vehicles: number[]; category: number | null; kind: Kind }
     const blank: F = { amount: "", source: "", comment: "", date: toLocalInput(new Date().toISOString()), vehicles: [], category: null, kind: "vehicle" }
-    const form = useForm<F>({ defaultValues: blank })
+    const form = useForm<F>({ defaultValues: blank, resolver: kassaV2LegacyIncomeResolver(t, { out, editing: !!editing }) })
     const kind = form.watch("kind")
     const kindOptions = [
         { id: "office", name: t("fin.kv2.expense_kind_office") },
@@ -117,7 +118,7 @@ export const VstIncomeModal = ({ editing }: { editing: KassaTx | null }) => {
     type F = { amount: number | ""; income_type: IncomeType | ""; source: string; comment: string; date: string }
     const OTHER = "__other__"
     const empty: F = { amount: "", income_type: "", source: "", comment: "", date: toLocalInput(new Date().toISOString()) }
-    const form = useForm<F>({ defaultValues: empty })
+    const form = useForm<F>({ defaultValues: empty, resolver: kassaV2VstIncomeResolver(t, OTHER) })
     const post = useKassaPost(closeModal)
     const patch = useKassaPatch(closeModal)
     const refresh = useRefreshFinance()
