@@ -36,7 +36,7 @@ export const ExpenseEditModal = ({ form, selected, patch, saving, refresh, edit,
                         })
                     })}
                 >
-                    <FormNumberInput required control={form.control} name="amount" label={t("form.amount_total")} thousandSeparator=" " allowNegative={false} registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("kassa.amount_gt_zero") }} />
+                    <FormNumberInput decimalScale={2} required control={form.control} name="amount" label={t("form.amount_total")} thousandSeparator=" " allowNegative={false} registerOptions={{ validate: (v: unknown) => Number(v) > 0 || t("kassa.amount_gt_zero") }} />
                     <label className="flex flex-col gap-1.5 text-sm font-medium">
                         {t("form.applies_to")}
                         <select {...form.register("category")} className="h-10 rounded-md border bg-background px-3 text-sm font-normal">
@@ -75,7 +75,7 @@ export const SalaryEditModal = ({ salaryForm, salaryRow, setSalaries, salaryModa
                             tariff: salaryRow?.tariff != null ? `${money(Number(salaryRow.tariff))} ${t("trips.units.som")}` : t("trips.kclose.not_set"),
                         })}
                     </p>
-                    <FormNumberInput control={salaryForm.control} name="amount" label={t("trips.kclose.salary")} thousandSeparator=" " allowNegative={false} />
+                    <FormNumberInput decimalScale={2} control={salaryForm.control} name="amount" label={t("trips.kclose.salary")} thousandSeparator=" " allowNegative={false} />
                     <div className="flex justify-end">
                         <Button type="submit" className="min-w-32">{t("actions.save")}</Button>
                     </div>

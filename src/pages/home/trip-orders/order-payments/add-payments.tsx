@@ -113,6 +113,7 @@ const AddPayment = () => {
             <div className="flex gap-3 col-span-2">
                 <div className="flex-1 min-w-0">
                     <FormNumberInput
+                        decimalScale={2}
                         required
                         name="amount"
                         label={t("table.amount")}

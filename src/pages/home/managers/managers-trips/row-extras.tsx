@@ -99,6 +99,7 @@ export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: numbe
                 })}
             >
                 <FormNumberInput
+                    decimalScale={2}
                     required
                     control={form.control}
                     name="amount"
@@ -190,6 +191,7 @@ export function AdvanceReturnModal({ advanceId, left }: { advanceId: number | nu
                     </Button>
                 </div>
                 <FormNumberInput
+                    decimalScale={2}
                     required
                     control={form.control}
                     name="amount"

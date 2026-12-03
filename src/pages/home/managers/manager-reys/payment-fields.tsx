@@ -50,6 +50,7 @@ export const NaqdAmountField = ({
 
     return (
         <FormNumberInput
+            decimalScale={2}
             required
             label={t("form.amount")}
             name="amount"

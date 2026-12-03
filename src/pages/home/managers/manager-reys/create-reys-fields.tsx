@@ -150,6 +150,7 @@ export function ReysCityFields({ control, loadsData, activityValue }: {
             />
             {activityValue === "4" && (
                 <FormNumberInput
+                    decimalScale={2}
                     control={control}
                     name="salary_amount"
                     label={t("trips.create_reys.idle_fee")}

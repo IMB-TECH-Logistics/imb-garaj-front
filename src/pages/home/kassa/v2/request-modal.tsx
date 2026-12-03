@@ -142,7 +142,7 @@ export const RequestModal = ({ editing }: { editing: KassaRequest | null }) => {
                     </label>
                 </>
             )}
-            <FormNumberInput required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
+            <FormNumberInput decimalScale={2} required control={form.control} name="amount" label={t("form.amount")} placeholder={`${t("form.example")}: 1 000 000`} thousandSeparator=" " allowNegative={false} registerOptions={amountRules} />
             <FormTextarea label={t("form.comment")} name="comment" methods={form} />
             <Save label={!editing ? t("fin.kv2.send") : editing.status === STATUS.PENDING ? t("actions.save") : t("fin.kv2.resend")} loading={post.isPending} />
         </form>

@@ -58,6 +58,7 @@ const PrastoyForm = ({ amount }: { amount: string | null }) => {
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
             <FormNumberInput
+                decimalScale={2}
                 required
                 thousandSeparator=" "
                 name="amount"

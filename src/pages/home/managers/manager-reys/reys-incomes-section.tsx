@@ -47,6 +47,7 @@ export function ReysIncomesSection({ control, incomeFields, allPaymentTypes, sel
                         />
 
                         <FormNumberInput
+                            decimalScale={2}
                             required
                             control={control}
                             name={`incomes.${index}.amount`}
