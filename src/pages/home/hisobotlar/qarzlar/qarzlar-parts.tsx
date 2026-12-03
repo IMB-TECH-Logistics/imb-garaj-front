@@ -11,7 +11,7 @@ export const Amt = ({ v, className }: { v: Money | null | undefined; className?:
     if (v === null || v === undefined || n === 0) return <span className="text-muted-foreground">—</span>
     return (
         <span className={cn("tabular-nums whitespace-nowrap", n < 0 && "text-destructive", className)}>
-            {n < 0 ? "−" : ""}
+            {n < 0 ? "-" : ""}
             {amountText(Math.abs(n))}
         </span>
     )
@@ -34,7 +34,7 @@ export const Kpi = ({ title, value, tone, hint }: { title: string; value: number
                     tone === "green" && "text-emerald-600",
                 )}
             >
-                {value < 0 ? "−" : ""}
+                {value < 0 ? "-" : ""}
                 {amountText(Math.abs(value))} <span className="text-xs font-normal text-muted-foreground">so'm</span>
             </div>
             {hint && <div className="mt-0.5 text-xs text-muted-foreground">{hint}</div>}
@@ -115,7 +115,7 @@ const Check = ({ label, balance, report }: { label: string; balance: Money; repo
                     {!ok && (
                         <span className="font-medium text-amber-700">
                             {" "}
-                            — farq {diff < 0 ? "−" : "+"}
+                            — farq {diff < 0 ? "-" : "+"}
                             {amountText(Math.abs(diff))} so'm
                         </span>
                     )}

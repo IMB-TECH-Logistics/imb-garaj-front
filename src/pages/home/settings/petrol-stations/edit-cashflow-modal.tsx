@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
@@ -79,7 +80,7 @@ const EditCashFlowModal = () => {
     const onSubmit = (values: FormValues) => {
         if (!current?.id) return
         mutate(`${SETTINGS_PETROL_STATIONS}/cash-flows/${current.id}`, {
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             ...(values.quantity !== "" && { quantity: Number(values.quantity) }),
             comment: values.comment || null,
         })

@@ -11,7 +11,7 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "./select2"
+} from "./select-primitives"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 

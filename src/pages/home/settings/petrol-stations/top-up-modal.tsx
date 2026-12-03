@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormDatePicker } from "@/components/form/date-picker"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -55,7 +56,7 @@ const TopUpModal = ({ stationId }: { stationId: number }) => {
 
     const onSubmit = (values: FormValues) => {
         mutate(`${SETTINGS_PETROL_STATIONS}/${stationId}/top-up`, {
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             comment: values.comment || null,
             paid_at: values.paid_at ? new Date(values.paid_at).toISOString() : null,
             ...(bankEnabled ? { payment_method: method } : {}),

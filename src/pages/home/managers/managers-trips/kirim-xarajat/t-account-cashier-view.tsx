@@ -73,7 +73,7 @@ export function CashierView(props: CashierViewProps) {
         const leftOf = (a: FinanceRow) =>
             a.advance_left != null ? Number(a.advance_left) : Number(a.amount) - spentOf(a) - returnedOf(a)
         const advanceCols: ColumnDef<FinanceRow>[] = [
-            { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap text-red-500">− {formatAmount(row.original)}</span> },
+            { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap text-red-500">- {formatAmount(row.original)}</span> },
             { header: t("trips.kclose.what_for"), id: "kind", cell: ({ row }) => (row.original.comment?.toLowerCase().includes("qo'shimcha") ? t("trips.kirim.extra_money") : t("trips.kclose.advance")) },
             { header: t("form.comment"), accessorKey: "comment", cell: ({ row }) => <span className="text-muted-foreground">{row.original.comment || "—"}</span> },
             {

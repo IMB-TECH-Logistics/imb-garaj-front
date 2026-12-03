@@ -44,7 +44,7 @@ export const useTripSummary = (opts?: { period?: boolean; open?: boolean; includ
 export const n = (v: string | number | null | undefined) => Number(v ?? 0)
 
 export const money = (v: number | string | null | undefined) => {
-    return formatGrouped(n(v), { minus: "−" })
+    return formatGrouped(n(v))
 }
 
 export const fmtDate = (iso: string | null | undefined) => {

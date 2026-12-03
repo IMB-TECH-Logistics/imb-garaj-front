@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { ButtonProps, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, Ellipsis } from "lucide-react"
 
-const Pagination2 = ({ className, ...props }: React.ComponentProps<"nav">) => (
+const Pagination = ({ className, ...props }: React.ComponentProps<"nav">) => (
     <nav
         role="navigation"
         aria-label="pagination"
@@ -12,7 +12,7 @@ const Pagination2 = ({ className, ...props }: React.ComponentProps<"nav">) => (
         {...props}
     />
 )
-Pagination2.displayName = "Pagination"
+Pagination.displayName = "Pagination"
 
 const PaginationContent = React.forwardRef<
     HTMLUListElement,
@@ -107,7 +107,7 @@ const PaginationEllipsis = ({
 PaginationEllipsis.displayName = "PaginationEllipsis"
 
 export {
-    Pagination2,
+    Pagination,
     PaginationContent,
     PaginationLink,
     PaginationItem,

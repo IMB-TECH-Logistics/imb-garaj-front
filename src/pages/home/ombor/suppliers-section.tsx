@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import Modal from "@/components/custom/modal"
 import PaymentMethodToggle, { type PaymentMethod, useBankEnabled } from "@/components/custom/payment-method"
 import { useQueryClient } from "@tanstack/react-query"
@@ -58,7 +59,7 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
     })
 
     const submit = (v: { amount: number | ""; comment: string }) => {
-        const body = { amount: Number(v.amount), comment: v.comment.trim() }
+        const body = { amount: moneyPayload(v.amount), comment: v.comment.trim() }
         if (byBank) mutate(kontragentUrl(supplier.id, "cash"), { ...body, dir: "out", via: "bank" })
         else mutate(kontragentUrl(supplier.id, "pay-request"), body)
     }

@@ -1,12 +1,12 @@
 import { ReactNode } from "react"
 import {
-    Select as Select2,
+    Select as SelectRoot,
     SelectContent,
     SelectGroup,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "./select2"
+} from "./select-primitives"
 import { ClassNameValue } from "tailwind-merge"
 import { cn } from "@/lib/utils"
 
@@ -26,7 +26,7 @@ export default function Select<T extends object>({
     ariaLabel,
 }: thisProps<T>) {
     return (
-        <Select2
+        <SelectRoot
             disabled={disabled}
             value={value?.toString()}
             onValueChange={setValue}
@@ -68,7 +68,7 @@ export default function Select<T extends object>({
                     ))}
                 </SelectGroup>
             </SelectContent>
-        </Select2>
+        </SelectRoot>
     )
 }
 

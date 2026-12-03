@@ -41,7 +41,7 @@ export function useTAccountCols({ isKassaV2, tripId, closePreview, locked }: { i
                     const out = row.original.action === -1
                     return (
                         <span className={cn("font-medium whitespace-nowrap", out ? "text-red-500" : "text-green-600")}>
-                            {out ? "− " : "+ "}{formatAmount(row.original)}
+                            {out ? "- " : "+ "}{formatAmount(row.original)}
                         </span>
                     )
                 },

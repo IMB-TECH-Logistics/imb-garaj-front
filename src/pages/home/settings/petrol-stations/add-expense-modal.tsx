@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { Button } from "@/components/ui/button"
 import {
     MANAGERS_TRIPS,
@@ -202,7 +203,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
             ...(isOther
                 ? { other_vehicle: values.other_vehicle }
                 : { vehicle: values.vehicle }),
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             quantity: Number(values.quantity),
             comment: values.comment || null,
             trip: isOther ? null : values.trip || null,

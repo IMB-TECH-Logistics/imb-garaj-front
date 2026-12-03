@@ -33,7 +33,7 @@ export const Money = ({
             num(value) < 0 && "text-destructive",
         )}
     >
-        {num(value) < 0 ? "−" : ""}
+        {num(value) < 0 ? "-" : ""}
         {amountText(Math.abs(num(value)))}
     </span>
 )

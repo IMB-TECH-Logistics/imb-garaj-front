@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -107,7 +108,7 @@ const CheckoutAdjustModal = ({
 
     const onSubmit = (values: FormValues) => {
         const payload = {
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             comment: values.comment || null,
             checkout_kind: values.checkout_kind,
         }

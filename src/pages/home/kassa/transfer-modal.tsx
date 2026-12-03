@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import FormTextarea from "@/components/form/textarea"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -66,7 +67,7 @@ const CheckoutTransferModal = ({ modalKey }: Props) => {
     const onSubmit = (values: FormValues) => {
         const payload = {
             direction: values.direction,
-            amount: Number(values.amount),
+            amount: moneyPayload(values.amount),
             comment: values.comment || null,
         }
         create(CHECKOUT_TRANSFER, payload, {

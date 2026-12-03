@@ -121,10 +121,10 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                 <div>
                     <Row label={t("fin.kv2.given_from_cash")} value={`+${money(preview.given)}`} />
                     <Row label={t("fin.kv2.earned_from_trips")} value={`+${money(preview.earned)}`} />
-                    <Row label={t("fin.kv2.expenses_cash")} value={`−${money(spent)}`} />
+                    <Row label={t("fin.kv2.expenses_cash")} value={`-${money(spent)}`} />
                 </div>
                 <Row label={t("fin.kv2.left_with_driver")} value={`${money(due)} ${t("page.som")}`} />
-                <Row label={t("fin.kv2.salary_by_trips")} value={`−${money(salary)}`} />
+                <Row label={t("fin.kv2.salary_by_trips")} value={`-${money(salary)}`} />
                 <Row
                     className={cn("font-semibold", returns ? "text-green-600" : "text-destructive")}
                     label={returns ? t("fin.kv2.takes_cap") : t("fin.kv2.gives_cap")}

@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormSelect } from "@/components/form/select"
@@ -105,7 +106,7 @@ const VstRequestModal = () => {
                 driver: isDriver ? Number(v.driver) || null : null,
                 category: isDriver ? null : Number(v.category) || null,
                 vehicle: isDriver ? null : Number(v.vehicle) || null,
-                amount: Number(v.amount),
+                amount: moneyPayload(v.amount),
                 payer_type: Number(v.payer_type),
                 payer: v.payer_type === "2" ? Number(v.payer) || null : null,
                 comment: v.comment || null,

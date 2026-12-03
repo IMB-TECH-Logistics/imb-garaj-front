@@ -44,7 +44,7 @@ const ROW_STYLE: Record<RowType, string> = {
     petrol: "bg-emerald-500/10 text-emerald-700 border-emerald-500/30",
 }
 
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${som(Math.abs(v))}`
+const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "-" : ""}${som(Math.abs(v))}`
 
 const ContragentsPage = () => {
     const { t } = useTranslation()

@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import Modal from "@/components/custom/modal"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -83,7 +84,7 @@ export function SalaryRequestModal({ tripId, editRow, onDone }: { tripId?: numbe
             <form
                 className="flex flex-col gap-3"
                 onSubmit={form.handleSubmit((v) => {
-                    const body = { amount: Number(v.amount), comment: v.comment || null, ...(v.date ? { date: v.date } : {}) }
+                    const body = { amount: moneyPayload(v.amount), comment: v.comment || null, ...(v.date ? { date: v.date } : {}) }
                     if (editRow) {
                         patch(`checkout/kassa-v2/trips/${tripId}/extra-salary/${editRow.id}`, body, {
                             onSuccess: () => done(t("messages.success_edit")),
@@ -170,7 +171,7 @@ export function AdvanceReturnModal({ advanceId, left }: { advanceId: number | nu
                 className="flex flex-col gap-3"
                 onSubmit={form.handleSubmit((v) => {
                     if (!advanceId) return
-                    mutate(REQUESTS, { kind: "avans_qaytarish", cash_flow: advanceId, amount: Number(v.amount), comment: v.comment || null }, {
+                    mutate(REQUESTS, { kind: "avans_qaytarish", cash_flow: advanceId, amount: moneyPayload(v.amount), comment: v.comment || null }, {
                         onSuccess: () => {
                             toast.success(t("trips.row.return_sent"))
                             refresh()

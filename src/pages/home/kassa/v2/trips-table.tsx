@@ -144,7 +144,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                     const tr = row.original
                     return (
                         <div className="flex flex-col">
-                            <Part v={tr.given} sign="−" />
+                            <Part v={tr.given} sign="-" />
                             {tr.avans_request && (
                                 <span className={cn("text-xs whitespace-nowrap", tr.avans_request.status === STATUS.REJECTED ? "text-destructive" : "text-orange-500")}>
                                     {tr.avans_request.status === STATUS.REJECTED ? t("fin.kv2.advance_rejected_lbl") : t("fin.kv2.advance_requested_lbl")}: {money(tr.avans_request.amount)} · {advanceFrom(tr.avans_request, t("fin.kv2.from_kassa"))}

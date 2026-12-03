@@ -166,7 +166,7 @@ export const useStationCashFlowColumns = () => {
                                         : "text-rose-600"
                                 }`}
                             >
-                                {isIncome ? "+" : "−"}
+                                {isIncome ? "+" : "-"}
                                 {formatMoney(inUzs)}
                             </span>
                         </div>

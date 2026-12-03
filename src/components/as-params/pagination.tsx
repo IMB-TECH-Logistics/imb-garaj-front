@@ -5,12 +5,12 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "../ui/button"
 import {
-    Pagination2,
+    Pagination,
     PaginationContent,
     PaginationEllipsis,
     PaginationItem,
     PaginationLink,
-} from "../ui/pagination2"
+} from "../ui/pagination-primitives"
 import Select from "../ui/select"
 import type { PaginationProps } from '@/types/others'
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
@@ -92,7 +92,7 @@ const ParamPagination: React.FC<PaginationProps> = ({
 
     return (
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 max-w-full min-w-0">
-            <Pagination2 className="w-auto m-0 min-w-0">
+            <Pagination className="w-auto m-0 min-w-0">
                 <PaginationContent className="flex flex-wrap items-center justify-center">
                     <PaginationItem>
                         <Button
@@ -147,7 +147,7 @@ const ParamPagination: React.FC<PaginationProps> = ({
                         />
                     </PaginationItem>
                 </PaginationContent>
-            </Pagination2>
+            </Pagination>
             {changePageSize && (
                 <Select
                     disabled={disabled}

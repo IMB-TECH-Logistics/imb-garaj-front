@@ -55,7 +55,7 @@ export const M = ({ v, strong, className }: { v: Money; strong?: boolean; classN
     const n = num(v)
     return (
         <span className={cn("tabular-nums whitespace-nowrap", strong && "font-semibold", n < 0 && "text-destructive", className)}>
-            {n < 0 ? "−" : ""}
+            {n < 0 ? "-" : ""}
             {amountText(Math.abs(n))}
         </span>
     )
@@ -107,7 +107,7 @@ export const Waterfall = ({ bridge }: { bridge: BridgeRow[] }) => {
                                 cursor={{ fill: "hsl(var(--muted))", opacity: 0.5 }}
                                 contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 8, color: "hsl(var(--popover-foreground))", fontSize: 12 }}
                                 labelStyle={{ color: "hsl(var(--popover-foreground))", fontWeight: 600, marginBottom: 4 }}
-                                formatter={(_v, _n, p) => [`${p.payload.delta < 0 ? "−" : ""}${amountText(Math.abs(p.payload.delta))} so'm`, "Summa"]}
+                                formatter={(_v, _n, p) => [`${p.payload.delta < 0 ? "-" : ""}${amountText(Math.abs(p.payload.delta))} so'm`, "Summa"]}
                             />
                             <Bar dataKey="base" stackId="a" fill="transparent" isAnimationActive={false} />
                             <Bar dataKey="value" stackId="a" isAnimationActive={false}>

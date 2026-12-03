@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import Modal from "@/components/custom/modal"
@@ -126,7 +127,7 @@ const EditForm = () => {
             onSubmit={form.handleSubmit((v) =>
                 approve(
                     target.proposal.id,
-                    { price: Number(v.price), ...(v.valid_from ? { valid_from: v.valid_from } : {}) },
+                    { price: moneyPayload(v.price), ...(v.valid_from ? { valid_from: v.valid_from } : {}) },
                     closeModal,
                 ),
             )}

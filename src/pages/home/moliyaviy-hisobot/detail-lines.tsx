@@ -9,13 +9,13 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { OverheadItem } from "./api"
 import { Money } from "./index"
-import { formatMoneyIntRu, groupDigits, roundMoney } from "@/lib/number-format"
+import { formatUsdInt, groupDigits, roundMoney } from "@/lib/number-format"
 import { displayAmountDraft, parseWholeAmount, sanitizeAmountDraft } from "@/lib/amount-input"
 
 export const USD_RE = /^\d{0,6}(\.\d{0,2})?$/
 
 export const usd = (v: string | number) =>
-    `$${formatMoneyIntRu(num(v))}`
+    formatUsdInt(num(v))
 
 export const Line = ({
     label,

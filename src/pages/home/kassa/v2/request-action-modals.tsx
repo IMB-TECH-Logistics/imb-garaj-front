@@ -55,7 +55,7 @@ export const ReverseModal = ({ row }: { row: KassaTx | null }) => {
             })}
         >
             <p className="text-sm">
-                <b>{row.dir === "in" ? "+" : "−"}{money(row.amount)} {t("page.som")}</b> · {row.kind_label} · {row.party || "—"}
+                <b>{row.dir === "in" ? "+" : "-"}{money(row.amount)} {t("page.som")}</b> · {row.kind_label} · {row.party || "—"}
             </p>
             <p className="text-sm text-muted-foreground">
                 {t(`fin.kv2.reverse_note_${row.dir}${row.driver ? "_driver" : ""}`)}

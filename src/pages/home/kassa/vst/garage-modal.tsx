@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
@@ -47,7 +48,7 @@ const VstGarageModal = ({ modalKey, kind }: Props) => {
     const onSubmit = (v: FormValues) => {
         mutate(
             kind === "income" ? CHECKOUT_TOP_UP : CHECKOUT_EXPENSE,
-            { amount: Number(v.amount), comment: v.comment || null, checkout_kind: "garage" },
+            { amount: moneyPayload(v.amount), comment: v.comment || null, checkout_kind: "garage" },
             { onError: (e: unknown) => handleFormError(e, form) },
         )
     }

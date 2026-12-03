@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -115,7 +116,7 @@ export const TushumRow = ({
                 order: orderId,
                 action: INCOME_ACTION,
                 category: inheritedCategory,
-                amount: Number(v.amount),
+                amount: moneyPayload(v.amount),
                 payment_type: v.payment_type,
                 currency: 1,
                 comment: v?.comment,
@@ -124,7 +125,7 @@ export const TushumRow = ({
             // Faqat o'zgargan maydonlar yuboriladi (summa o'zgarmasa amount/currency ketmaydi)
             const payload: Record<string, unknown> = {}
             if (Number(v.amount) !== Number(initialAmount(initial))) {
-                payload.amount = Number(v.amount)
+                payload.amount = moneyPayload(v.amount)
                 payload.currency = 1
             }
             if (v.payment_type !== initial!.payment_type) {

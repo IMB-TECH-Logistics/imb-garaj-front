@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { useState } from "react"
 import PaymentMethodToggle, { type PaymentMethod, useBankEnabled } from "@/components/custom/payment-method"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -56,7 +57,7 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
         <form
             className="flex flex-col gap-3"
             onSubmit={form.handleSubmit((v) => {
-                const base = { dir, amount: Number(v.amount), date: v.date, comment: v.comment.trim() }
+                const base = { dir, amount: moneyPayload(v.amount), date: v.date, comment: v.comment.trim() }
                 if (isCash) mutate(kontragentUrl(contragentId, "cash"), { ...base, ...(bankEnabled ? { via } : {}) })
                 else mutate(kontragentUrl(contragentId, "ledger"), { ...base, kind })
             })}
@@ -162,7 +163,7 @@ export const CashForm = ({
             onSubmit={form.handleSubmit((v) =>
                 mutate(kontragentUrl(contragentId, "cash"), {
                     dir,
-                    amount: Number(v.amount),
+                    amount: moneyPayload(v.amount),
                     date: v.date,
                     comment: v.comment.trim(),
                     ...(bankEnabled ? { via } : {}),

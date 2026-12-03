@@ -207,7 +207,7 @@ export default function TransactionLedger() {
                                         TYPE_TEXT[tx.type],
                                     )}
                                 >
-                                    {tx.type === "kirim" ? "+" : "−"}{fmt(tx.amount)}
+                                    {tx.type === "kirim" ? "+" : "-"}{fmt(tx.amount)}
                                 </td>
                                 <td className="px-2 py-2.5 text-right font-medium whitespace-nowrap">{fmt(tx.balance)}</td>
                                 <td className="px-4 py-2.5 text-muted-foreground">{tx.note}</td>

@@ -43,7 +43,7 @@ const M = ({ v, strong }: { v: Money; strong?: boolean }) => {
     const val = num(v)
     return (
         <span className={cn("tabular-nums whitespace-nowrap", strong && "font-semibold", val < 0 && "text-destructive")}>
-            {val < 0 ? "−" : ""}
+            {val < 0 ? "-" : ""}
             {amountText(Math.abs(val))}
         </span>
     )
@@ -75,7 +75,7 @@ const Tot = ({ label, a, className }: { label: string; a: Amt; className?: strin
     </tr>
 )
 
-const signed = (v: Money) => `${num(v) < 0 ? "−" : ""}${amountText(Math.abs(num(v)))}`
+const signed = (v: Money) => `${num(v) < 0 ? "-" : ""}${amountText(Math.abs(num(v)))}`
 
 export default function PulOqimiPage() {
     const [date, setDate] = useState(thisMonth)

@@ -90,7 +90,7 @@ export const useBankColumns = () => {
                             row.original.kind === "kirim" ? "text-emerald-600" : "text-rose-600",
                         )}
                     >
-                        {row.original.kind === "kirim" ? "+" : "−"}
+                        {row.original.kind === "kirim" ? "+" : "-"}
                         {formatMoney(Number(row.original.amount))}
                     </span>
                 ),

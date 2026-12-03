@@ -1,3 +1,4 @@
+import { moneyPayload } from "@/lib/money-payload"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -81,7 +82,7 @@ export default function AddVehicleExpenseModal({ editing, vehicles, categories }
                 const body = {
                     vehicle: v.vehicle,
                     category: v.category,
-                    amount: Number(v.amount),
+                    amount: moneyPayload(v.amount),
                     date: `${v.date}T12:00:00`,
                     comment: v.comment.trim() || "-",
                 }
