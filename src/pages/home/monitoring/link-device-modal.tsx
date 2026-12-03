@@ -1,13 +1,7 @@
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
-import FormInput from "@/components/form/input"
 import { Button } from "@/components/ui/button"
-import {
-    MONITORING_GPS_DEVICES,
-    MONITORING_GPS_LINK,
-    MONITORING_GPS_LIVE,
-    VEHICLES,
-} from "@/constants/api-endpoints"
+import { MONITORING_GPS_DEVICES, MONITORING_GPS_LINK, MONITORING_GPS_LIVE, VEHICLES } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
@@ -19,36 +13,11 @@ import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import { LINK_MODAL, ADD_DEVICE_MODAL, PAGE_SIZE, VehicleOption, DeviceOption, LinkForm, LinkPreset } from "./link-device-shared"
+import { AddDeviceForm } from "./add-device-form"
+
 import type { ListResponse } from '@/types/others'
 
-const LINK_MODAL = "gps-link"
-const ADD_DEVICE_MODAL = "gps-add-device"
-const PAGE_SIZE = 50
-
-type VehicleOption = {
-    id: number
-    truck_number: string
-    gps_imei: string
-}
-
-type DeviceOption = {
-    imei: string
-    name: string
-    vehicle: number | null
-    vehicle_number: string | null
-}
-
-type LinkForm = {
-    vehicle: number | null
-    imei: string | null
-}
-
-type LinkPreset = { id: number; truck_number: string } | null
-
-type DeviceForm = {
-    imei: string
-    name: string
-}
 
 export function LinkDeviceModal() {
     const { t } = useTranslation()
@@ -255,58 +224,5 @@ function LinkDeviceForm() {
                 <AddDeviceForm onCreated={onDeviceCreated} />
             </Modal>
         </>
-    )
-}
-
-function AddDeviceForm({
-    onCreated,
-}: {
-    onCreated: (device: DeviceOption) => void
-}) {
-    const { t } = useTranslation()
-    const { closeModal } = useModal(ADD_DEVICE_MODAL)
-    const queryClient = useQueryClient()
-    const form = useForm<DeviceForm>()
-    const { handleSubmit, reset } = form
-    const { mutate, isPending } = usePost()
-
-    const onSubmit = (data: DeviceForm) => {
-        const imei = data.imei.trim()
-        mutate(
-            MONITORING_GPS_DEVICES,
-            { imei, name: data.name?.trim() || imei },
-            {
-                onSuccess: (device: DeviceOption) => {
-                    toast.success(t("toast.device_added"))
-                    queryClient.invalidateQueries({
-                        queryKey: [MONITORING_GPS_DEVICES],
-                    })
-                    onCreated(device)
-                    reset()
-                    closeModal()
-                },
-            },
-        )
-    }
-
-    return (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
-            <FormInput
-                required
-                methods={form}
-                name="imei"
-                label="IMEI"
-                placeholder={t("mon.link.imei_placeholder")}
-            />
-            <FormInput
-                methods={form}
-                name="name"
-                label={t("form.name")}
-                placeholder={t("mon.link.name_placeholder")}
-            />
-            <Button type="submit" className="w-full" disabled={isPending}>
-                {t("actions.save")}
-            </Button>
-        </form>
     )
 }

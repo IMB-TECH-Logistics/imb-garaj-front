@@ -20,16 +20,13 @@ import { useHasAction } from "@/constants/useUser"
 import { useTenantColumns } from "@/components/custom/tenant-column"
 import { cn } from "@/lib/utils"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import CursorPagination from "../as-params/cursor-pagination"
-import LimitOffsetPagination from "../as-params/limit-offset-pagination"
-import ParamPagination from "../as-params/pagination"
 import EmptyBox from "../custom/empty-box"
-import TableActions from "../custom/table-actions"
 import type { DataTableProps } from "./datatable-types"
 import { DataTableSkeleton } from "./datatable-skeleton"
 import { DataTableHeader } from "./datatable-header"
+import { DataTableRowActions, DataTableSelectedCount, DataTablePagination } from "./datatable-parts"
 import { DataTableBody } from "./datatable-body"
-import { ACTIONS_COLUMN_ID, isRowSelectionEqual } from "./datatable-utils"
+import { ACTIONS_COLUMN_ID, isRowSelectionEqual, makeUrlSortingHandler } from "./datatable-utils"
 
 export function DataTable<TData>({
     data,
@@ -118,37 +115,23 @@ export function DataTable<TData>({
                     id: ACTIONS_COLUMN_ID,
                     enableSorting: false,
                     size: 120,
-                    cell: ({ row }) => isRowLocked?.(row.original) ? null : (
-                        <div className="flex items-center justify-end gap-2 pr-2">
-                            {rowAction?.(row.original)}
-                            <TableActions
-                                menuMode={actionMenuMode}
-                                disabled={actionsDisabled}
-                                disabledTitle={actionsDisabledTitle}
-                                editDisabledTitle={rowEditDisabledTitle?.(row.original)}
-                                onDelete={
-                                    onDelete ? () => onDelete?.(row) : undefined
-                                }
-                                onEdit={
-                                    onEdit ? () => onEdit?.(row) : undefined
-                                }
-                                onUndo={
-                                    onUndo ? () => onUndo?.(row) : undefined
-                                }
-                                onView={
-                                    onView ? () => onView?.(row) : undefined
-                                }
-                                onRedo={
-                                    onRedo ? () => onRedo?.(row) : undefined
-                                }
-                                onFinished={
-                                    onFinished ?
-                                        () => onFinished?.(row)
-                                    :   undefined
-                                }
+                    cell: ({ row }) =>
+                        isRowLocked?.(row.original) ? null : (
+                            <DataTableRowActions
+                                row={row}
+                                rowAction={rowAction}
+                                actionMenuMode={actionMenuMode}
+                                actionsDisabled={actionsDisabled}
+                                actionsDisabledTitle={actionsDisabledTitle}
+                                rowEditDisabledTitle={rowEditDisabledTitle}
+                                onDelete={onDelete}
+                                onEdit={onEdit}
+                                onUndo={onUndo}
+                                onView={onView}
+                                onRedo={onRedo}
+                                onFinished={onFinished}
                             />
-                        </div>
-                    ),
+                        ),
                 },
             ]
         } else return baseColumns
@@ -182,23 +165,7 @@ export function DataTable<TData>({
         columns: orderedColumns,
         enableRowSelection: isRowLocked ? (row) => !isRowLocked(row.original) : true,
         onSortingChange:
-            manualSorting ?
-                (updater) => {
-                    const next =
-                        typeof updater === "function" ?
-                            updater(urlSorting)
-                        :   updater
-                    const s = next[0]
-                    navigate({
-                        search: (prev: any) => ({
-                            ...prev,
-                            ordering:
-                                s ? `${s.desc ? "-" : ""}${s.id}` : undefined,
-                            [paramName]: undefined,
-                        }),
-                    } as any)
-                }
-            :   setSorting,
+            manualSorting ? makeUrlSortingHandler(urlSorting, navigate, paramName) : setSorting,
         manualSorting,
         onColumnFiltersChange: setColumnFilters,
         getCoreRowModel: getCoreRowModel(),
@@ -256,22 +223,7 @@ export function DataTable<TData>({
             className={cn("w-full   p-4 bg-card rounded-md ", wrapperClassName)}
         >
             {!!head && <div>{head}</div>}
-            {selecteds_count && (
-                <div className="flex flex-col gap-2 sm:flex-row items-end sm:items-center sm:justify-between pb-2">
-                    <p
-                        className={cn(
-                            "flex-1 text-sm text-muted-foreground",
-                            !deleteSelecteds && "text-end",
-                        )}
-                    >
-                        {table.getFilteredRowModel().rows?.length} {"dan"}{" "}
-                        {table.getFilteredSelectedRowModel().rows?.length}{" "}
-                        {"ta"}
-                        {"qator tanlandi"}.
-                    </p>
-                    <div></div>
-                </div>
-            )}
+            {selecteds_count && <DataTableSelectedCount table={table} deleteSelecteds={deleteSelecteds} />}
 
             <div
                 className={cn(
@@ -328,30 +280,14 @@ export function DataTable<TData>({
                 :   null}
             </div>
             {!viewAll && data?.length ?
-                <div className="pt-4 mx-auto w-full relative flex justify-center">
-                    {totalPages ?
-                        <ParamPagination
-                            disabled={disabled || loading}
-                            {...paginationProps}
-                        />
-                    : cursorPagination ?
-                        <CursorPagination
-                            {...cursorPagination}
-                            disabled={disabled || loading}
-                        />
-                    : limitOffsetPagination ?
-                        <LimitOffsetPagination
-                            {...limitOffsetPagination}
-                            disabled={disabled || loading}
-                        />
-                    :   <ParamPagination
-                            disabled={disabled || loading}
-                            {...paginationProps}
-                            totalPages={table.getPageCount() || 1}
-                            PageSize={table.getState().pagination.pageSize}
-                        />
-                    }
-                </div>
+                <DataTablePagination
+                    table={table}
+                    disabled={disabled}
+                    loading={loading}
+                    paginationProps={paginationProps}
+                    cursorPagination={cursorPagination}
+                    limitOffsetPagination={limitOffsetPagination}
+                />
             :   ""}
         </div>
     )

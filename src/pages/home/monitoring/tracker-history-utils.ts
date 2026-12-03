@@ -3,6 +3,7 @@ import { type ReplayStatus } from "./route-replay"
 import { STATUS_META, ROW_KIND_STATUS } from "./status/data"
 import type { GpsPosition } from "./types"
 
+export { SPEED_STOPS, speedColor, SPEED_LEGEND } from "./tracker-speed"
 export const TZ = "Asia/Tashkent"
 export const TZ_OFFSET_MS = 5 * 3600 * 1000
 export const GAP_MS = 15 * 60 * 1000
@@ -94,27 +95,6 @@ export function metres(a: Point, b: Point) {
     return 2 * 6371000 * Math.asin(Math.sqrt(h))
 }
 
-export const SPEED_STOPS: [number, [number, number, number]][] = [
-    [55, [16, 185, 129]],
-    [70, [250, 204, 21]],
-    [85, [239, 68, 68]],
-]
-
-export function speedColor(speed: number) {
-    const [first] = SPEED_STOPS
-    if (speed <= first[0]) return `rgb(${first[1].join(",")})`
-    for (let i = 1; i < SPEED_STOPS.length; i++) {
-        const [toSpeed, to] = SPEED_STOPS[i]
-        if (speed <= toSpeed) {
-            const [fromSpeed, from] = SPEED_STOPS[i - 1]
-            const k = (speed - fromSpeed) / (toSpeed - fromSpeed)
-            return `rgb(${from.map((c, j) => Math.round(c + (to[j] - c) * k)).join(",")})`
-        }
-    }
-    return `rgb(${SPEED_STOPS[SPEED_STOPS.length - 1][1].join(",")})`
-}
-
-export const SPEED_LEGEND = `linear-gradient(to right, ${SPEED_STOPS.map(([, c], i) => `rgb(${c.join(",")}) ${(i / (SPEED_STOPS.length - 1)) * 100}%`).join(", ")})`
 
 export function splitKmByDay(points: Point[], km: number, fallbackDay: string, whole: boolean) {
     const metresByDay: Record<string, number> = {}

@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils"
 import { FormDatePicker } from "@/components/form/date-picker"
-import FileUpload from "@/components/form/file-upload"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,6 +11,7 @@ import { usePost } from "@/hooks/usePost"
 import { useUser } from "@/constants/useUser"
 import KassaCloseSection, { KassaCloseState } from "./kassa-close-section"
 import CloseDateField from "./close-date-field"
+import { FinishEndImage, SalaryStatusBanner, UnconfirmedWarning, errorTextOf, unconfirmedCount } from "./finished-parts"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { useGlobalStore } from "@/store/global-store"
@@ -19,7 +19,6 @@ import { IS_READY } from "@/store/ready-mode"
 import { useQueryClient } from "@tanstack/react-query"
 import { useNavigate, useParams } from "@tanstack/react-router"
 import { startOfDay } from "date-fns"
-import { AlertTriangle, X } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { finishedResolver, type FinishedOpts } from "@/lib/form-schemas/r10b"
 import { useForm } from "react-hook-form"
@@ -125,19 +124,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const { mutateAsync: patchTripAsync } = usePatch({ meta: { skipGlobalError: true } }, { headers })
     const { mutateAsync: postCloseAsync } = usePost({ meta: { skipGlobalError: true } })
 
-    const errorText = (e: any) => {
-        const d = e?.response?.data
-        if (!d) return t("trips.row.error")
-        if (d.detail) return String(d.detail)
-        const first = Object.values(d)[0]
-        return Array.isArray(first) ? String(first[0]) : typeof first === "string" ? first : t("trips.row.error")
-    }
-
-    const unconfirmedCount = (e: any) => {
-        const v = e?.response?.data?.unconfirmed_orders
-        const n = Number(Array.isArray(v) ? v[0] : v)
-        return n > 0 ? n : null
-    }
+    const errorText = (e: any) => errorTextOf(e, t("trips.row.error"))
 
     const handleCloseError = (e: any) => {
         const n = unconfirmedCount(e)
@@ -250,34 +237,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
                     />
                 </div>
 
-                {endImage ? (
-                    <div className="relative w-24 h-24">
-                        <img
-                            src={
-                                endImage instanceof File
-                                    ? URL.createObjectURL(endImage)
-                                    : endImage
-                            }
-                            alt=""
-                            className="w-24 h-24 object-cover rounded-md"
-                        />
-                        <button aria-label={t("actions.close")}
-                            type="button"
-                            onClick={() => removeImage("end_mileage_image")}
-                            className="absolute top-0 right-0 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center"
-                        >
-                            <X width={12} />
-                        </button>
-                    </div>
-                ) : endMileage ? (
-                    <FileUpload
-                        control={control}
-                        name="end_mileage_image"
-                        multiple={false}
-                        isPaste={true}
-                        hideClearable={true}
-                    />
-                ) : null}
+                <FinishEndImage endImage={endImage} endMileage={endMileage} control={control} onRemove={() => removeImage("end_mileage_image")} />
 
         </>
     )
@@ -285,43 +245,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     return (
         <div className="max-h-[80vh] overflow-y-auto pr-2 pl-2 no-scrollbar-x">
             {!isKassaV2 && !ordersLoading && totalOrders > 0 && (
-                <div
-                    className={`mb-4 rounded-md border p-3 flex flex-col gap-2 ${
-                        canFinish
-                            ? "border-emerald-200 bg-emerald-50 dark:bg-emerald-950/20"
-                            : "border-amber-200 bg-amber-50 dark:bg-amber-950/20"
-                    }`}
-                >
-                    <div className="flex items-start gap-2">
-                        <AlertTriangle
-                            size={16}
-                            className={
-                                canFinish ? "text-emerald-600" : "text-amber-600"
-                            }
-                        />
-                        <div className="flex-1 text-sm">
-                            <div className="font-medium">
-                                {t("trips.finish.salary_status", { paid: paidOrders, total: totalOrders })}
-                            </div>
-                            {!canFinish && (
-                                <div className="text-[12px] text-muted-foreground mt-0.5">
-                                    {t("trips.finish.unpaid_hint", { count: unpaidOrders.length })}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                    {!canFinish && (
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="self-end"
-                            onClick={goToSalaryPage}
-                        >
-                            {t("trips.finish.go_to_salary")}
-                        </Button>
-                    )}
-                </div>
+                <SalaryStatusBanner canFinish={canFinish} paidOrders={paidOrders} totalOrders={totalOrders} unpaidCount={unpaidOrders.length} goToSalaryPage={goToSalaryPage} />
             )}
             <form onSubmit={handleSubmit((v) => onSubmit(v))} className="space-y-3">
                 {isKassaV2 ? (
@@ -331,19 +255,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
                 )}
 
                 {unconfirmed ? (
-                    <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 flex items-center justify-between gap-3 text-sm">
-                        <span>
-                            {t("trips.finish.unconfirmed_warning", { count: unconfirmed })}
-                        </span>
-                        <Button
-                            type="button"
-                            variant="destructive"
-                            loading={closing}
-                            onClick={handleSubmit((v) => onSubmit(v, true))}
-                        >
-                            {t("trips.finish.close_anyway")}
-                        </Button>
-                    </div>
+                    <UnconfirmedWarning count={unconfirmed} closing={closing} onForce={handleSubmit((v) => onSubmit(v, true))} />
                 ) : null}
 
                 <div className="flex justify-end">
