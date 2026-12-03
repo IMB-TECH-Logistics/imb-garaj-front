@@ -9,6 +9,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { petrolStationSchema } from "@/lib/form-schemas/settings-simple"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { type FuelType, type PetrolStationRow } from "./cols"
@@ -45,6 +47,7 @@ const AddPetrolStationModal = ({
     ]
 
     const form = useForm<FormValues>({
+        resolver: zodResolver(petrolStationSchema(t, bankStation)) as never,
         defaultValues: {
             name: current?.name ?? "",
             legal_name: current?.legal_name ?? "",

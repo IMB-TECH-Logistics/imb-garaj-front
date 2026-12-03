@@ -7,6 +7,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { cashFlowSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { type StationCashFlowRow } from "./cashflow-cols"
@@ -42,6 +44,7 @@ const EditCashFlowModal = () => {
     const current = getData<StationCashFlowRow>(STORE_KEY)
 
     const form = useForm<FormValues>({
+        resolver: zodResolver(cashFlowSchema(t)) as never,
         defaultValues: {
             amount: current?.amount ?? "",
             quantity: current?.liters ?? "",

@@ -8,6 +8,8 @@ import { formatMoney } from "@/lib/format-money"
 import { useQueryClient } from "@tanstack/react-query"
 import { Pencil } from "lucide-react"
 import { useRef } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { tariffSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -26,6 +28,7 @@ const PrastoyForm = ({ amount }: { amount: string | null }) => {
     const queryClient = useQueryClient()
     const { closeModal } = useModal("edit-prastoy")
     const { control, handleSubmit } = useForm<FormValues>({
+        resolver: zodResolver(tariffSchema(t, t("page.vt_prastoy_daily"))) as never,
         defaultValues: { amount, valid_from: localTodayIso() },
     })
     const { mutateAsync, isPending } = usePost()

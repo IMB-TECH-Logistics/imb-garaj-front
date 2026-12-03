@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import { DataTable } from "@/components/ui/datatable"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -91,10 +92,7 @@ const KassaContent = () => {
 
     const driversTotal = useMemo(
         () =>
-            drivers.reduce(
-                (sum, d) => sum + Number(d.balance || 0),
-                0,
-            ),
+            sumMoney(drivers.map((d) => d.balance || 0)),
         [drivers],
     )
 

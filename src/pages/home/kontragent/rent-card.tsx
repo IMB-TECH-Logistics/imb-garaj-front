@@ -27,6 +27,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { Kontragent, kontragentUrl, num, onApiError } from "./api"
 import { formatIntRu } from "@/lib/number-format"
+import { sumMoneyBy } from "@/lib/money-math"
 
 export const VEHICLE_RENTS = "kontragent/vehicle-rents"
 const RENT_ADD = "vehicle-rent-add"
@@ -534,7 +535,7 @@ export const RentCard = ({ row }: { row: Kontragent }) => {
         onError: onApiError(t("messages.error")),
     })
 
-    const totalUsd = rents.reduce((a, r) => a + num(r.monthly_usd), 0)
+    const totalUsd = sumMoneyBy(rents, (r) => num(r.monthly_usd))
     const partLabel = (p: string) => t(`fin_report.part.${p}`)
 
     return (

@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 import { fmtDate, toNumber } from "../ombor/utils"
 import type { VehicleExpenseRow } from "./cols"
 import type { ListResponse } from '@/types/others'
+import { addMoney, sumMoneyBy } from "@/lib/money-math"
 
 type SpendRow = {
     id: string
@@ -107,10 +108,10 @@ const SpendTab = () => {
 
     const totals = useMemo(
         () =>
-            rows.reduce(
-                (acc, r) => ({ products: acc.products + (r.product ?? 0), service: acc.service + (r.service ?? 0) }),
-                { products: 0, service: 0 },
-            ),
+            ({
+                products: sumMoneyBy(rows, (r) => r.product ?? 0),
+                service: sumMoneyBy(rows, (r) => r.service ?? 0),
+            }),
         [rows],
     )
 
@@ -219,7 +220,7 @@ const SpendTab = () => {
                         {[
                             { label: t("wh.spend.products_sum"), value: totals.products },
                             { label: t("wh.spend.service_sum"), value: totals.service },
-                            { label: t("page.total"), value: totals.products + totals.service },
+                            { label: t("page.total"), value: addMoney(totals.products, totals.service) },
                         ].map((c) => (
                             <div key={c.label} className="rounded-lg border bg-muted/30 px-4 py-3">
                                 <div className="text-sm text-muted-foreground">{c.label}</div>

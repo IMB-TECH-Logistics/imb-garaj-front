@@ -8,6 +8,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { customerSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -34,6 +36,7 @@ const AddCustomerModal = () => {
 
     const currentForwarder = getData<CustomersType>(SETTINGS_CUSTOMERS)
     const form = useForm<CustomerForm>({
+        resolver: zodResolver(customerSchema(t)) as never,
         defaultValues: {
             name: currentForwarder?.name ?? "",
             code: currentForwarder?.code ?? "",

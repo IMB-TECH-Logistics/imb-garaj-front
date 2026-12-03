@@ -1,3 +1,4 @@
+import { zodResolver } from "@hookform/resolvers/zod"
 import type { TFunction } from "i18next"
 import { z } from "zod"
 
@@ -14,10 +15,71 @@ export function nameSchema(t: TFunction, label: string) {
     return z.object({ name: requiredText(t, label) }).passthrough()
 }
 
-/** FormCombobox(required) bilan bir xil: ui.common.select_item. "" / null / undefined = xato. */
-export function requiredSelect(t: TFunction, label: string) {
-    const message = t("ui.common.select_item", { label })
-    return z.any().refine((v) => v !== "" && v !== null && v !== undefined, message)
+/**
+ * RHF `required` semantikasi: undefined, null, "" va bo'sh massiv — bo'sh;
+ * bo'sh joy, 0 va false — to'ldirilgan hisoblanadi.
+ */
+/**
+ * `validate` — RHF `registerOptions.validate` kabi: required o'tgandan keyingina
+ * ishlaydi; true o'tadi, string xato matni, false (matnsiz) xato.
+ */
+export function requiredValue(message: string, validate?: (v: any) => true | string | boolean) {
+    return z.any().superRefine((v, ctx) => {
+        const empty =
+            v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0)
+        if (empty) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message })
+            return
+        }
+        if (validate) {
+            const r = validate(v)
+            if (r !== true) {
+                ctx.addIssue({ code: z.ZodIssueCode.custom, message: typeof r === "string" ? r : "" })
+            }
+        }
+    })
+}
+
+/** required bo'lmagan maydon uchun validate (bo'sh qiymatda ham RHF validate ishlaydi). */
+export function optionalValidated(validate: (v: any) => true | string | boolean) {
+    return z.any().superRefine((v, ctx) => {
+        const r = validate(v)
+        if (r !== true) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: typeof r === "string" ? r : "" })
+        }
+    })
+}
+
+/** FormInput / FormNumberInput required matni. */
+export function requiredField(
+    t: TFunction,
+    label: string,
+    validate?: (v: any) => true | string | boolean,
+) {
+    return requiredValue(t("validation.required_field", { field: label }), validate)
+}
+
+/** FormCombobox required matni. */
+export function requiredSelect(t: TFunction, label?: string) {
+    return requiredValue(
+        label ? t("ui.common.select_item", { label }) : t("ui.common.select_value"),
+    )
+}
+
+/** FormDatePicker required matni. */
+export function requiredDate(t: TFunction) {
+    return requiredValue(t("ui.common.select_date"))
+}
+
+/** Sxemada yo'q maydonlar (id va h.k.) payloadda saqlanadi. */
+export function formSchema<S extends z.ZodRawShape>(shape: S) {
+    return z.object(shape).passthrough()
+}
+
+/** Sxema qiymatlarga bog'liq bo'lsa (shartli maydonlar): har yuborishda qayta quriladi. */
+export function dynamicResolver(build: (values: any) => z.ZodTypeAny): any {
+    return (values: any, ctx: any, options: any) =>
+        (zodResolver(build(values)) as any)(values, ctx, options)
 }
 
 /** FormTextarea(required) + trim tekshiruvi (resolve-alert kabi): bo'sh joyli matn ham xato. */
@@ -27,24 +89,6 @@ export function requiredTrimmedText(t: TFunction, label: string) {
         .string({ required_error: message, invalid_type_error: message })
         .min(1, message)
         .refine((v) => !!v.trim(), message)
-}
-
-/**
- * RHF built-in qoidasining aynan nusxasi: avval `required` (""/null/undefined = xato),
- * keyin `validate` (true/undefined = o'tdi, string = xato matni, false = bo'sh matnli xato).
- * Summa parserlari (Number(v) ...) validate ichida eskicha qoladi.
- */
-export type FieldValidate = (v: unknown) => string | boolean | undefined
-export function rhfField(required: string | false, validate?: FieldValidate) {
-    return z.any().superRefine((v, ctx) => {
-        if (required && (v === "" || v === null || v === undefined)) {
-            ctx.addIssue({ code: z.ZodIssueCode.custom, message: required })
-            return
-        }
-        const r = validate?.(v)
-        if (r === undefined || r === true) return
-        ctx.addIssue({ code: z.ZodIssueCode.custom, message: r === false ? "" : r })
-    })
 }
 
 /** Majburiylik matnlari: komponentlardagi bilan bir xil. */
@@ -59,5 +103,3 @@ export const reqMsg = {
     textarea: (t: TFunction, label?: string) =>
         label ? t("validation.required_field", { field: label }) : t("validation.required"),
 }
-
-export const rhfObject = <T extends z.ZodRawShape>(shape: T) => z.object(shape).passthrough()

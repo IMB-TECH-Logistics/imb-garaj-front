@@ -10,7 +10,7 @@ import { kontragentUrl, onApiError, som, useRefreshFinance } from "@/pages/home/
 import { format } from "date-fns"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 
@@ -28,12 +28,12 @@ export const AddInvestmentForm = ({ investorId }: { investorId: number }) => {
         resolver: (values, ctx, opts) => {
             const gt = (v: unknown) => Number(v) > 0 || t("investors.errors.gt_zero")
             return zodResolver(
-                rhfObject({
-                    date: rhfField(reqMsg.date(t)),
-                    kind: rhfField(reqMsg.select(t, t("investors.fields.kind"))),
-                    ...(values.kind === "vehicle" ? { vehicle: rhfField(reqMsg.select(t, t("investors.fields.vehicle"))) } : {}),
-                    amount_usd: rhfField(reqMsg.number(t, t("investors.fields.amount_usd")), gt),
-                    ...(values.kind === "cash" ? { rate: rhfField(reqMsg.number(t, t("investors.fields.rate")), gt) } : {}),
+                formSchema({
+                    date: requiredValue(reqMsg.date(t)),
+                    kind: requiredValue(reqMsg.select(t, t("investors.fields.kind"))),
+                    ...(values.kind === "vehicle" ? { vehicle: requiredValue(reqMsg.select(t, t("investors.fields.vehicle"))) } : {}),
+                    amount_usd: requiredValue(reqMsg.number(t, t("investors.fields.amount_usd")), gt),
+                    ...(values.kind === "cash" ? { rate: requiredValue(reqMsg.number(t, t("investors.fields.rate")), gt) } : {}),
                 }),
             )(values, ctx, opts)
         },

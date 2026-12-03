@@ -17,6 +17,7 @@ import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { AddInvestmentForm, INVESTMENT_CREATE } from "./forms"
 import { StatCard, pct, useInvestorRows } from "./index"
+import { subMoney } from "@/lib/money-math"
 
 const LOAN_IN = "investor-loan-in"
 const LOAN_OUT = "investor-loan-out"
@@ -142,7 +143,7 @@ const InvestorDetail = ({ id }: { id: number }) => {
                 <CashForm contragentId={id} dir="in" modalKey={LOAN_IN} />
             </Modal>
             <Modal title={t("investors.actions.repay_title")} modalKey={LOAN_OUT}>
-                <CashForm key={`${row.loanLeft}-${row.pending}`} contragentId={id} dir="out" max={Math.max(row.loanLeft - num(row.pending), 0)} modalKey={LOAN_OUT} />
+                <CashForm key={`${row.loanLeft}-${row.pending}`} contragentId={id} dir="out" max={Math.max(subMoney(row.loanLeft, num(row.pending)), 0)} modalKey={LOAN_OUT} />
             </Modal>
         </div>
     )

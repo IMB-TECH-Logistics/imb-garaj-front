@@ -5,6 +5,8 @@ import { useModal } from "@/hooks/useModal"
 import { usePost } from "@/hooks/usePost"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRef } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { tariffSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -22,6 +24,7 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
     const queryClient = useQueryClient()
     const { closeModal } = useModal("bulk-salary")
     const { handleSubmit, control, reset } = useForm<FormValues>({
+        resolver: zodResolver(tariffSchema(t, t("form.give_salary"))) as never,
         defaultValues: { amount: null, valid_from: localTodayIso() },
     })
     // Ommaviy javob {items: [{amount: [...]}, ...]} — har qator uchun bir xil xabar bitta toastga qisqartiriladi

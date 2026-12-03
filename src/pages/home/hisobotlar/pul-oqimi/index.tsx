@@ -7,6 +7,7 @@ import { amountText, num } from "@/pages/home/kontragent/api"
 import { addMonths, format, startOfMonth } from "date-fns"
 import { AlertTriangle, ArrowDownCircle, ArrowUpCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Wallet } from "lucide-react"
 import { Fragment, useState } from "react"
+import { sumMoneyBy } from "@/lib/money-math"
 
 /* ---------- API turlari ---------- */
 
@@ -30,9 +31,9 @@ type Report = {
 /* ---------- Hisob-kitob ---------- */
 
 const sumLines = (lines: Line[]): Amt => ({
-    bank: lines.reduce((a, l) => a + num(l.bank), 0),
-    naqd: lines.reduce((a, l) => a + num(l.naqd), 0),
-    total: lines.reduce((a, l) => a + num(l.total), 0),
+    bank: sumMoneyBy(lines, (l) => num(l.bank)),
+    naqd: sumMoneyBy(lines, (l) => num(l.naqd)),
+    total: sumMoneyBy(lines, (l) => num(l.total)),
 })
 
 /* ---------- UI ---------- */

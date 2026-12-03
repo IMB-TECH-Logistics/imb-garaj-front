@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/format-date"
 import { useEffect, useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { format } from "date-fns"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
@@ -84,11 +84,11 @@ export function AddFinanceForm({
             date: dayOf(editItem?.created),
         },
         resolver: zodResolver(
-            rhfObject({
-                ...(isFuel ? { quantity: rhfField(reqMsg.number(t, t("trips.kirim.quantity_liters"))) } : {}),
-                amount: rhfField(reqMsg.number(t, t("form.amount")), (v) => isWithinMoneyLimit(v) || t("validation.max_amount")),
-                ...(showOrderSelect && orderRequired ? { order: rhfField(reqMsg.select(t, t("trips.kirim.order"))) } : {}),
-                comment: rhfField(reqMsg.textarea(t, t("form.comment"))),
+            formSchema({
+                ...(isFuel ? { quantity: requiredValue(reqMsg.number(t, t("trips.kirim.quantity_liters"))) } : {}),
+                amount: requiredValue(reqMsg.number(t, t("form.amount")), (v) => isWithinMoneyLimit(v) || t("validation.max_amount")),
+                ...(showOrderSelect && orderRequired ? { order: requiredValue(reqMsg.select(t, t("trips.kirim.order"))) } : {}),
+                comment: requiredValue(reqMsg.textarea(t, t("form.comment"))),
             }),
         ),
     })

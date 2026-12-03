@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -30,14 +30,14 @@ export function AvansForm({ tripId }: { tripId?: number }) {
         resolver: (values, ctx, opts) => {
             const kontragentSource = vst && !!values.source && values.source !== KASSA_SOURCE
             return zodResolver(
-                rhfObject({
-                    ...(vst ? { source: rhfField(reqMsg.select(t, t("trips.kirim.from_label"))) } : {}),
-                    amount: rhfField(reqMsg.number(t, t("form.amount")), (v) =>
+                formSchema({
+                    ...(vst ? { source: requiredValue(reqMsg.select(t, t("trips.kirim.from_label"))) } : {}),
+                    amount: requiredValue(reqMsg.number(t, t("form.amount")), (v) =>
                         // backend v1 (ExpenseCashFlowSerializer) matni; v2 so'rov yo'li 0 ni jim tashlab 202 qaytaradi
                         Number(String(v ?? "").replace(/\s/g, "")) > 0 ? isWithinMoneyLimit(v) || t("validation.max_amount") : t("kassa.amount_gt_zero"),
                     ),
-                    ...(!kontragentSource ? { payment_type: rhfField(reqMsg.select(t, t("form.payment_type"))) } : {}),
-                    date: rhfField(reqMsg.date(t)),
+                    ...(!kontragentSource ? { payment_type: requiredValue(reqMsg.select(t, t("form.payment_type"))) } : {}),
+                    date: requiredValue(reqMsg.date(t)),
                 }),
             )(values, ctx, opts)
         },

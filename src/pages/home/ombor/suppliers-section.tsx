@@ -18,15 +18,16 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
+import { subMoney, sumMoneyBy } from "@/lib/money-math"
 
 const SUPPLIER_CREATE = "supplier-create"
 const SUPPLIER_DETAIL = "supplier-detail"
 const SUPPLIER_PAY = "supplier-pay"
 
-const openDebt = (s: Kontragent) => Math.max(num(s.balance) - num(s.pending), 0)
+const openDebt = (s: Kontragent) => Math.max(subMoney(num(s.balance), num(s.pending)), 0)
 
 const PayForm = ({ supplier }: { supplier: Kontragent }) => {
     const { t } = useTranslation()
@@ -40,8 +41,8 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
     const form = useForm<{ amount: number | ""; comment: string }>({
         defaultValues: { amount: max, comment: "" },
         resolver: zodResolver(
-            rhfObject({
-                amount: rhfField(reqMsg.number(t, t("suppliers.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            formSchema({
+                amount: requiredValue(reqMsg.number(t, t("suppliers.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
             }),
         ),
     })
@@ -135,7 +136,7 @@ const SuppliersSection = () => {
     const { openModal: openDetail } = useModal(SUPPLIER_DETAIL)
     const [selectedId, setSelectedId] = useState<number | null>(null)
     const selected = rows.find((r) => r.id === selectedId) ?? null
-    const totalDebt = rows.reduce((s, r) => s + Math.max(num(r.balance), 0), 0)
+    const totalDebt = sumMoneyBy(rows, (r) => Math.max(num(r.balance), 0))
 
     const cols = useMemo<ColumnDef<Kontragent>[]>(
         () => [

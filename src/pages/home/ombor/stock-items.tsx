@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import { DataTable } from "@/components/ui/datatable"
 import { formatMoney } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
@@ -63,7 +64,7 @@ const StockItems = ({ data, count, loading, head, pagination, onOpen }: Props) =
         [t],
     )
 
-    const total = (data ?? []).reduce((s, r) => s + Number(r.unit_price ?? 0), 0)
+    const total = sumMoney((data ?? []).map((r) => r.unit_price ?? 0))
 
     return (
         <DataTable

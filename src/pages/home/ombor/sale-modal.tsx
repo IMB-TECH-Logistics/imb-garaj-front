@@ -1,3 +1,4 @@
+import { mulMoney, subMoney, sumMoney } from "@/lib/money-math"
 import Modal from "@/components/custom/modal"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
@@ -15,7 +16,7 @@ import { Plus, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { WhProduct } from "./types"
@@ -51,19 +52,19 @@ const SaleForm = () => {
     const form = useForm<F>({
         defaultValues: { contragent: "", date: format(new Date(), "yyyy-MM-dd"), lines: [{ product: "", quantity: 1, price: "" }], paid_now: "", comment: "" },
         resolver: zodResolver(
-            rhfObject({
-                contragent: rhfField(reqMsg.select(t, t("wh.sale.contragent"))),
-                date: rhfField(reqMsg.date(t)),
+            formSchema({
+                contragent: requiredValue(reqMsg.select(t, t("wh.sale.contragent"))),
+                date: requiredValue(reqMsg.date(t)),
             }),
         ),
     })
     const { control } = form
     const { fields, append, remove } = useFieldArray({ control, name: "lines" })
     const lines = useWatch({ control, name: "lines" }) ?? []
-    const total = lines.reduce((s, l) => s + (Number(l?.quantity) || 0) * (Number(l?.price) || 0), 0)
+    const total = sumMoney(lines.map((l) => mulMoney(Number(l?.quantity) || 0, Number(l?.price) || 0)))
     const paidRaw = useWatch({ control, name: "paid_now" })
     const paid = Math.min(Number(paidRaw) || 0, total)
-    const debt = Math.max(total - paid, 0)
+    const debt = Math.max(subMoney(total, paid), 0)
 
     const productOf = (id: number | "") => products.find((p) => p.id === Number(id))
 

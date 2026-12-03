@@ -16,7 +16,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ExpenseCategory } from '@/types/trip'
@@ -49,9 +49,9 @@ export default function ExpenseEditForm() {
             comment: editItem?.comment ?? "",
         },
         resolver: zodResolver(
-            rhfObject({
-                amount: rhfField(reqMsg.number(t, t("form.amount"))),
-                category: rhfField(reqMsg.select(t, t("table.category"))),
+            formSchema({
+                amount: requiredValue(reqMsg.number(t, t("form.amount"))),
+                category: requiredValue(reqMsg.select(t, t("table.category"))),
             }),
         ),
     })

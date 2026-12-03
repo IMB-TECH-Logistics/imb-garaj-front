@@ -1,3 +1,4 @@
+import { subMoney, sumMoney } from "@/lib/money-math"
 import { Card, CardContent } from "@/components/ui/card"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
@@ -53,8 +54,8 @@ const Box = ({ children, className }: { children: ReactNode; className?: string 
 
 const incomeRows = (sm: Overview["summary"] | undefined, transport: string, other: string) => {
     const byK = sm?.income_by_kontragent ?? []
-    const linked = byK.reduce((a, r) => a + n(r.amount), 0)
-    const rest = n(sm?.income.total) - n(sm?.income.trip_cash) - linked
+    const linked = sumMoney(byK.map((r) => n(r.amount)))
+    const rest = subMoney(subMoney(n(sm?.income.total), n(sm?.income.trip_cash)), linked)
     return [
         ...byK.map((r) => ({ g: `in_kontragent:${r.id}`, name: r.name, cash: n(r.amount) as number | null })),
         { g: "in_trips", name: transport, cash: n(sm?.income.trip_cash) as number | null },

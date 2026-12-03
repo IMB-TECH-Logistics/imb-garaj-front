@@ -7,6 +7,8 @@ import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { expenseTypeSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -68,6 +70,7 @@ const AddExpensesModal = () => {
     const currentRole = getData<VehicleRoleType>(SETTINGS_EXPENSES)
 
     const form = useForm<VehicleRoleType>({
+        resolver: zodResolver(expenseTypeSchema(t)) as never,
         defaultValues: { ...currentRole, report_line: currentRole?.report_line || "none" } as VehicleRoleType,
     })
     const typeValue = Number(String(form.watch("type") ?? "").replaceAll('"', ""))

@@ -25,7 +25,7 @@ import { Wallet } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { reqMsg, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type {
@@ -69,9 +69,9 @@ const PaymentForm = ({ debtor }: { debtor: WhDebtor }) => {
             comment: "",
         },
         resolver: zodResolver(
-            rhfObject({
-                amount: rhfField(reqMsg.number(t, t("form.amount"))),
-                date: rhfField(reqMsg.date(t)),
+            formSchema({
+                amount: requiredValue(reqMsg.number(t, t("form.amount"))),
+                date: requiredValue(reqMsg.date(t)),
             }),
         ),
     })

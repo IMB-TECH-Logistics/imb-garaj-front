@@ -1,3 +1,4 @@
+import { sumMoney } from "@/lib/money-math"
 import { useMemo } from "react"
 import { useSearch } from "@tanstack/react-router"
 import { useGet } from "@/hooks/useGet"
@@ -56,7 +57,7 @@ function EntryList({
     isError: boolean
 }) {
     const { t } = useTranslation()
-    const total = entries.reduce((s, e) => s + e.amount, 0)
+    const total = sumMoney(entries.map((e) => e.amount))
     const isIncome = variant === "income"
     return (
         <div className="h-full flex flex-col">

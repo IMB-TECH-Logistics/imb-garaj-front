@@ -17,7 +17,7 @@ import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
-import { reqMsg, requiredSelect, requiredText, rhfField, rhfObject } from "@/lib/required-schema"
+import { reqMsg, requiredSelect, requiredText, requiredValue, formSchema } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { CONTRAGENT_TYPES, ContragentType, EntryDir, EntryKind, KONTRAGENT, Kontragent, LedgerRow, kontragentUrl, num, onApiError, som, useRefreshFinance } from "./api"
@@ -129,9 +129,9 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
     const form = useForm<{ date: string; amount: number | ""; comment: string }>({
         defaultValues: { date: today(), amount: "", comment: "" },
         resolver: zodResolver(
-            rhfObject({
-                date: rhfField(reqMsg.date(t)),
-                amount: rhfField(reqMsg.number(t, t("contragent.fields.amount")), (v) =>
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) =>
                     Number(v) <= 0 ? t("investors.errors.gt_zero")
                     : limit !== undefined && Number(v) > limit ? `${t("investors.list.loan_left")}: ${som(limit)}`
                     : true,
@@ -237,9 +237,9 @@ export const CashForm = ({
     const form = useForm<{ date: string; amount: number | ""; comment: string }>({
         defaultValues: { date: today(), amount: dir === "out" && max ? max : "", comment: "" },
         resolver: zodResolver(
-            rhfObject({
-                date: rhfField(reqMsg.date(t)),
-                amount: rhfField(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
             }),
         ),
     })
@@ -304,10 +304,10 @@ export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
     const form = useForm<{ date: string; kind: EntryKind; amount: number | ""; comment: string }>({
         defaultValues: { date: row.date.slice(0, 10), kind: row.kind, amount: num(row.amount), comment: row.comment ?? "" },
         resolver: zodResolver(
-            rhfObject({
-                date: rhfField(reqMsg.date(t)),
-                ...(row.is_manual ? { kind: rhfField(reqMsg.select(t, t("contragent.fields.kind"))) } : {}),
-                amount: rhfField(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
+            formSchema({
+                date: requiredValue(reqMsg.date(t)),
+                ...(row.is_manual ? { kind: requiredValue(reqMsg.select(t, t("contragent.fields.kind"))) } : {}),
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
             }),
         ),
     })
