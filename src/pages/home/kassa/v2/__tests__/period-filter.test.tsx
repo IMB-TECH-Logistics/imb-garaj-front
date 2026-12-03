@@ -19,7 +19,7 @@ describe("KassaPeriodFilter page saqlanishi", () => {
         state.search = { page: 2 }
         render(<KassaPeriodFilter />)
         expect(state.navigate).toHaveBeenCalledTimes(1)
-        const arg = state.navigate.mock.calls[0][0]
+        const arg = state.navigate.mock.calls[0]![0]
         expect(arg.replace).toBe(true)
         expect(arg.search.page).toBe(2)
         expect(arg.search.from_date).toBeTruthy()
@@ -29,7 +29,7 @@ describe("KassaPeriodFilter page saqlanishi", () => {
         render(<KassaPeriodFilter />)
         expect(state.navigate).not.toHaveBeenCalled()
         state.onChange!("2026-10-01", "2026-10-31")
-        const arg = state.navigate.mock.calls[0][0]
+        const arg = state.navigate.mock.calls[0]![0]
         expect(arg.search.page).toBeUndefined()
         expect(arg.search.from_date).toBe("2026-10-01")
     })
