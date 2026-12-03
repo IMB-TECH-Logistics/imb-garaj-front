@@ -1,13 +1,6 @@
 import { useTranslation } from "react-i18next"
 import { Button, ButtonProps } from "@/components/ui/button"
-import {
-    Command,
-    CommandEmpty,
-    CommandGroup,
-    CommandInput,
-    CommandItem,
-    CommandList,
-} from "@/components/ui/command"
+import { Command, CommandInput } from "@/components/ui/command"
 import {
     Popover,
     PopoverContent,
@@ -15,11 +8,11 @@ import {
 } from "@/components/ui/popover"
 import { DEBOUNCETIME } from "@/constants/default"
 import { cn } from "@/lib/utils"
-import { encodeSingle, groupOptionsByName } from "@/lib/tenant-options"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { CheckIcon, ChevronDown, X } from "lucide-react"
+import { ChevronDown, X } from "lucide-react"
 import { ReactNode, useEffect, useState } from "react"
-import { Skeleton } from "../ui/skeleton"
+import { prepareComboboxOptions } from "./combobox-options"
+import { ParamComboboxList } from "./combobox-list"
 import type { SearchParams } from '@/types/root'
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
@@ -119,40 +112,7 @@ export function ParamCombobox<T extends object>({
         setOpen(false)
     }
 
-    const rawOptions: T[] = Array.isArray(options)
-        ? options
-        : Array.isArray((options as { results?: unknown } | undefined)?.results)
-          ? (options as { results: T[] }).results
-          : Array.isArray((options as { data?: unknown } | undefined)?.data)
-            ? (options as { data: T[] }).data
-            : []
-
-    const nameGroups = groupOptionsByName(rawOptions, labelKey, valueKey)
-    const safeOptions: T[] =
-        nameGroups ?
-            nameGroups.map(
-                (g) =>
-                    ({
-                        ...g.first,
-                        [valueKey]: encodeSingle(g),
-                        [labelKey]: g.label,
-                    }) as T,
-            )
-        :   rawOptions
-
-    const selectedOption = safeOptions.find(
-        (d) => d[valueKey] == currentValue,
-    )
-
-    const sortedOptions = [...safeOptions].sort((a, b) => {
-        const isASelected = a[valueKey] == currentValue
-        const isBSelected = b[valueKey] == currentValue
-        return (
-            isASelected === isBSelected ? 0
-            : isASelected ? -1
-            : 1
-        )
-    })
+    const { selectedOption, sortedOptions } = prepareComboboxOptions(options, labelKey, valueKey, currentValue)
 
     return (
         <Popover modal open={open} onOpenChange={setOpen}>
@@ -197,52 +157,17 @@ export function ParamCombobox<T extends object>({
                             </>
                         )}
                     </div>
-                    <CommandList>
-                        <CommandEmpty>{t("ui.common.no_options")}</CommandEmpty>
-                        <CommandGroup>
-                            {sortedOptions.map((d, i) => {
-                                const optionValue = d[valueKey]
-
-                                return (
-                                    <CommandItem
-                                        key={i}
-                                        onSelect={() => handleSelect(d)}
-                                        className="text-nowrap"
-                                    >
-                                        {renderOption ?
-                                            renderOption(d)
-                                        :   (d[labelKey] as ReactNode)}
-                                        <CheckIcon
-                                            className={cn(
-                                                "ml-auto h-4 w-4",
-                                                (
-                                                    String(currentValue) ===
-                                                        String(optionValue)
-                                                ) ?
-                                                    "opacity-100"
-                                                :   "opacity-0",
-                                            )}
-                                        />
-                                    </CommandItem>
-                                )
-                            })}
-
-                            {isLoading ?
-                                <div className="space-y-1">
-                                    {Array.from({ length: skeletonCount }).map(
-                                        (_, index) => (
-                                            <CommandItem
-                                                key={index}
-                                                className="p-0"
-                                            >
-                                                <Skeleton className="w-full h-7" />
-                                            </CommandItem>
-                                        ),
-                                    )}
-                                </div>
-                            :   null}
-                        </CommandGroup>
-                    </CommandList>
+                    <ParamComboboxList
+                        t={t}
+                        items={sortedOptions}
+                        labelKey={labelKey}
+                        valueKey={valueKey}
+                        currentValue={currentValue}
+                        isLoading={isLoading}
+                        skeletonCount={skeletonCount}
+                        renderOption={renderOption}
+                        onSelect={handleSelect}
+                    />
                 </Command>
             </PopoverContent>
         </Popover>

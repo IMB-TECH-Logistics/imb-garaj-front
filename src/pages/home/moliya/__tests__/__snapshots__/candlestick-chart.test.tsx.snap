@@ -1,0 +1,236 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CandlestickChart (CLEAN-44 H21) > ResizeObserver va tema (MutationObserver) applyOptions 1`] = `
+[
+  [
+    "applyOptions",
+    {
+      "height": 0,
+      "width": 0,
+    },
+  ],
+  [
+    "applyOptions",
+    {
+      "grid": {
+        "horzLines": {
+          "color": "#gr",
+        },
+        "vertLines": {
+          "color": "#gr",
+        },
+      },
+      "layout": {
+        "background": {
+          "color": "#bg",
+          "type": "solid",
+        },
+        "textColor": "#tx",
+      },
+      "rightPriceScale": {
+        "borderColor": "#bd",
+      },
+      "timeScale": {
+        "borderColor": "#bd",
+      },
+    },
+  ],
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > apiBalance o'zgarsa chart qayta quriladi (remove -> createChart) 1`] = `
+[
+  "remove",
+  "createChart",
+  "addSeries",
+  "addSeries",
+  "candle.setData",
+  "fitContent",
+  "subscribeCrosshairMove",
+  "subscribeClick",
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > chart chaqiruvlari ketma-ketligi (yaratish, seriyalar, ma'lumot, highlight, tema, interaksiya) 1`] = `
+[
+  [
+    "createChart",
+    {
+      "opts": {
+        "bg": "#bg",
+        "border": "#bd",
+        "grid": "#gr",
+        "text": "#tx",
+      },
+    },
+  ],
+  [
+    "addSeries",
+    "CS",
+    {
+      "c": 1,
+    },
+  ],
+  [
+    "addSeries",
+    "AS",
+    {
+      "h": 1,
+    },
+  ],
+  [
+    "candle.setData",
+    [
+      {
+        "close": 110,
+        "high": 120,
+        "low": 90,
+        "open": 100,
+        "time": "2026-11-01",
+      },
+      {
+        "close": 99,
+        "high": 130,
+        "low": 100,
+        "open": 110,
+        "time": "2026-11-02",
+      },
+      {
+        "close": 130,
+        "high": 140,
+        "low": 95,
+        "open": 99,
+        "time": "2026-11-03",
+      },
+    ],
+  ],
+  [
+    "fitContent",
+  ],
+  [
+    "subscribeCrosshairMove",
+  ],
+  [
+    "subscribeClick",
+  ],
+  [
+    "applyOptions",
+    {
+      "handleScale": {
+        "axisPressedMouseMove": {
+          "price": true,
+          "time": true,
+        },
+        "mouseWheel": true,
+        "pinch": true,
+      },
+      "handleScroll": {
+        "horzTouchDrag": true,
+        "mouseWheel": true,
+        "pressedMouseMove": true,
+        "vertTouchDrag": true,
+      },
+    },
+  ],
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > crosshair va click handlerlari 1`] = `"[{"open":110,"high":130,"low":100,"close":99,"time":"2026-11-02","change":-11,"changePercent":-10},{"time":"2026-11-03","open":99,"high":140,"low":95,"close":130},false,99,-11,-10]"`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > crosshair va click handlerlari 2`] = `"[null,{"time":"2026-11-03","open":99,"high":140,"low":95,"close":130},true,130,31,31.313131313131315]"`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > crosshair va click handlerlari 3`] = `"[null,{"time":"2026-11-03","open":99,"high":140,"low":95,"close":130},true,130,31,31.313131313131315]"`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > crosshair va click handlerlari 4`] = `
+[
+  [
+    "area.setData",
+    [
+      {
+        "time": "2026-11-02",
+        "value": 99,
+      },
+    ],
+  ],
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > crosshair va click handlerlari 5`] = `
+[
+  [
+    "area.setData",
+    [
+      {
+        "time": "2026-11-02",
+        "value": 99,
+      },
+    ],
+  ],
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > ma'lumot bo'sh: faqat setData([]) va interaksiya, highlight chaqirilmaydi 1`] = `
+[
+  [
+    "createChart",
+    {
+      "opts": {
+        "bg": "#bg",
+        "border": "#bd",
+        "grid": "#gr",
+        "text": "#tx",
+      },
+    },
+  ],
+  [
+    "addSeries",
+    "CS",
+    {
+      "c": 1,
+    },
+  ],
+  [
+    "addSeries",
+    "AS",
+    {
+      "h": 1,
+    },
+  ],
+  [
+    "candle.setData",
+    [],
+  ],
+  [
+    "fitContent",
+  ],
+  [
+    "subscribeCrosshairMove",
+  ],
+  [
+    "subscribeClick",
+  ],
+  [
+    "applyOptions",
+    {
+      "handleScale": {
+        "axisPressedMouseMove": {
+          "price": true,
+          "time": true,
+        },
+        "mouseWheel": true,
+        "pinch": true,
+      },
+      "handleScroll": {
+        "horzTouchDrag": true,
+        "mouseWheel": true,
+        "pressedMouseMove": true,
+        "vertTouchDrag": true,
+      },
+    },
+  ],
+]
+`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > snapshot: ma'lumot bilan va ma'lumotsiz 1`] = `"<div class="tv-layout"><div style="padding: 10px 48px 0px 14px; font-size: 12px; font-weight: 600; color: var(--tv-text-strong); font-family: var(--sans);">form.balance</div><i data-ov="[null,{&quot;time&quot;:&quot;2026-11-03&quot;,&quot;open&quot;:99,&quot;high&quot;:140,&quot;low&quot;:95,&quot;close&quot;:130},true,130,31,31.313131313131315]"></i><div class="tv-main"><div class="tv-chart-wrap"><div class="tv-chart-area"></div></div></div></div>"`;
+
+exports[`CandlestickChart (CLEAN-44 H21) > snapshot: ma'lumot bilan va ma'lumotsiz 2`] = `"<div class="tv-layout"><div style="padding: 10px 48px 0px 14px; font-size: 12px; font-weight: 600; color: var(--tv-text-strong); font-family: var(--sans);">form.balance</div><i data-ov="[null,null,true,0,0,0]"></i><div class="tv-main"><div class="tv-chart-wrap"><div class="tv-chart-area"></div></div></div></div>"`;

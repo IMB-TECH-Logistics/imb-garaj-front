@@ -1,14 +1,11 @@
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { useQueryClient } from "@tanstack/react-query"
-import { Pencil, Plus, Trash2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
@@ -20,10 +17,11 @@ import {
     RENT_PRICE,
     VEHICLE_RENTS,
     VehicleRent,
-    dayLabel,
     refreshKontragent,
     usd,
 } from "./rent-common"
+import { RentCardHeader } from "./rent-card-header"
+import { RentCardRow } from "./rent-card-row"
 import { RentEditForm } from "./rent-edit-form"
 import { sumMoneyBy } from "@/lib/money-math"
 
@@ -65,49 +63,15 @@ export const RentCard = ({ row }: { row: Kontragent }) => {
     return (
         <Card>
             <CardContent className="p-4 flex flex-col gap-4">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div className="flex flex-col">
-                        <h2 className="text-base font-semibold">
-                            {t("fin_report.rent_card.title")}
-                        </h2>
-                        <span className="text-xs text-muted-foreground">
-                            {t("fin_report.rent_card.hint")}
-                        </span>
-                    </div>
-                    <div className="flex items-end gap-2">
-                        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-                            {t("fin_report.rent_card.dividend_share")}
-                            <Input
-                                className="w-24 text-right"
-                                type="number"
-                                min={0}
-                                max={100}
-                                value={share}
-                                disabled={!canEdit}
-                                onChange={(e) => setShare(e.target.value)}
-                            />
-                        </label>
-                        {canEdit && num(share) !== num(row.dividend_share) && (
-                            <Button
-                                size="sm"
-                                loading={savingShare}
-                                onClick={() =>
-                                    saveShare(kontragentUrl(row.id), {
-                                        dividend_share: num(share),
-                                    })
-                                }
-                            >
-                                {t("actions.save")}
-                            </Button>
-                        )}
-                        {canEdit && (
-                            <Button variant="outline" onClick={openAdd}>
-                                <Plus className="w-4 h-4" />
-                                {t("fin_report.rent_card.add")}
-                            </Button>
-                        )}
-                    </div>
-                </div>
+                <RentCardHeader
+                    canEdit={canEdit}
+                    share={share}
+                    savedShare={row.dividend_share}
+                    saving={savingShare}
+                    onShare={setShare}
+                    onSave={() => saveShare(kontragentUrl(row.id), { dividend_share: num(share) })}
+                    onAdd={openAdd}
+                />
 
                 <div className="rounded-md border divide-y">
                     {rents.length === 0 && (
@@ -116,78 +80,19 @@ export const RentCard = ({ row }: { row: Kontragent }) => {
                         </p>
                     )}
                     {rents.map((r) => (
-                        <div
+                        <RentCardRow
                             key={r.id}
-                            className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
-                        >
-                            <span>
-                                <span className="font-medium">{r.plate}</span>
-                                <span className="text-muted-foreground">
-                                    {" "}
-                                    · {partLabel(r.part)}
-                                </span>
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <span className="tabular-nums">
-                                    {usd(r.monthly_usd)}
-                                    {num(r.vat_percent) ?
-                                        ` + ${num(r.vat_percent)}% ${t("fin_report.vat")}`
-                                    :   ""}{" "}
-                                    / {t("fin_report.rent_card.month")}
-                                    {r.since && (
-                                        <span className="text-muted-foreground">
-                                            {" "}
-                                            ·{" "}
-                                            {t(
-                                                "fin_report.rent_card.since_label",
-                                                {
-                                                    date: dayLabel(r.since),
-                                                },
-                                            )}
-                                        </span>
-                                    )}
-                                    {num(r.price_usd) > 0 && (
-                                        <span className="text-muted-foreground">
-                                            {" "}
-                                            ·{" "}
-                                            {t(
-                                                "fin_report.rent_card.price_label",
-                                                { price: usd(r.price_usd) },
-                                            )}
-                                        </span>
-                                    )}
-                                </span>
-                                {canEdit && (
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="h-7 w-7"
-                                        aria-label={t("actions.edit")}
-                                        title={t("actions.edit")}
-                                        onClick={() => {
-                                            setPriceRent(r)
-                                            openPrice()
-                                        }}
-                                    >
-                                        <Pencil className="w-3.5 h-3.5" />
-                                    </Button>
-                                )}
-                                {canEdit && (
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="h-7 w-7 text-destructive"
-                                        aria-label={t("actions.delete")}
-                                        onClick={() => {
-                                            setToDelete(r)
-                                            openDelete()
-                                        }}
-                                    >
-                                        <Trash2 className="w-3.5 h-3.5" />
-                                    </Button>
-                                )}
-                            </span>
-                        </div>
+                            rent={r}
+                            canEdit={canEdit}
+                            onEdit={(rent) => {
+                                setPriceRent(rent)
+                                openPrice()
+                            }}
+                            onDelete={(rent) => {
+                                setToDelete(rent)
+                                openDelete()
+                            }}
+                        />
                     ))}
                     {rents.length > 0 && (
                         <div className="flex items-center justify-between gap-3 px-3 py-2 text-sm font-semibold bg-muted/30">

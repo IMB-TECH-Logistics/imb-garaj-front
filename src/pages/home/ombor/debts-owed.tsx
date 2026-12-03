@@ -1,7 +1,6 @@
 import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import { WAREHOUSE_DEBT_PAYMENTS, WAREHOUSE_DEBTS } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
@@ -10,13 +9,12 @@ import { useModal } from "@/hooks/useModal"
 import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { useQueryClient } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
-import { ColumnDef } from "@tanstack/react-table"
-import { Wallet } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import type { OmborSearchParams, WhDebtPayment, WhDebtor } from "./types"
-import { fmtDate, toNumber } from "./utils"
+import { fmtDate } from "./utils"
 import type { ListResponse } from '@/types/others'
+import { money, useDebtCols, usePaymentCols } from "./debts-owed-cols"
 import { PAYMENT_MODAL_KEY, PAYMENT_DELETE_KEY, invalidateWarehouse, PaymentForm } from "./debts-payment-form"
 
 export const Summary = ({
@@ -50,10 +48,7 @@ export const Summary = ({
     )
 }
 
-export const money = (value: string | null | undefined, som: string) =>
-    <span className="whitespace-nowrap">
-        {formatMoney(value ?? 0)} {som}
-    </span>
+export { money }
 
 export const OwedPart = () => {
     const { t } = useTranslation()
@@ -82,103 +77,8 @@ export const OwedPart = () => {
 
     const som = t("page.som")
 
-    const debtCols = useMemo<ColumnDef<WhDebtor>[]>(() => {
-        const base: ColumnDef<WhDebtor>[] = [
-            {
-                id: "name",
-                header: t("wh.debt.debtor"),
-                cell: ({ row }) => (
-                    <span className="font-medium whitespace-nowrap">
-                        {row.original.name}
-                    </span>
-                ),
-            },
-            {
-                id: "taken",
-                header: t("wh.debt.taken"),
-                cell: ({ row }) => money(row.original.taken, som),
-            },
-            {
-                id: "paid",
-                header: t("wh.debt.paid"),
-                cell: ({ row }) => money(row.original.paid, som),
-            },
-            {
-                id: "balance",
-                header: t("wh.debt.balance"),
-                cell: ({ row }) => (
-                    <span className="font-semibold">
-                        {money(row.original.balance, som)}
-                    </span>
-                ),
-            },
-            {
-                id: "last",
-                header: t("wh.debt.last_payment"),
-                cell: ({ row }) => (
-                    <span className="whitespace-nowrap">
-                        {fmtDate(row.original.last_payment_date)}
-                    </span>
-                ),
-            },
-        ]
-        if (!hasControl) return base
-        return [
-            ...base,
-            {
-                id: "accept",
-                header: "",
-                cell: ({ row }) => (
-                    <Button
-                        size="sm"
-                        variant="outline"
-                        icon={<Wallet size={16} />}
-                        disabled={!(toNumber(row.original.balance) > 0)}
-                        onClick={() => {
-                            setDebtor(row.original)
-                            openPayment()
-                        }}
-                    >
-                        {t("wh.debt.accept_payment")}
-                    </Button>
-                ),
-            },
-        ]
-    }, [t, hasControl, som, openPayment])
-
-    const paymentCols = useMemo<ColumnDef<WhDebtPayment>[]>(
-        () => [
-            {
-                id: "debtor",
-                header: t("wh.debt.debtor"),
-                cell: ({ row }) => (
-                    <span className="font-medium whitespace-nowrap">
-                        {row.original.tenant_name ?? row.original.tenant}
-                    </span>
-                ),
-            },
-            {
-                id: "date",
-                header: t("form.date"),
-                cell: ({ row }) => (
-                    <span className="whitespace-nowrap">
-                        {fmtDate(row.original.date)}
-                    </span>
-                ),
-            },
-            {
-                id: "amount",
-                header: t("form.amount"),
-                cell: ({ row }) => money(row.original.amount, som),
-            },
-            {
-                id: "comment",
-                header: t("form.comment"),
-                cell: ({ row }) => <span>{row.original.comment || "—"}</span>,
-            },
-        ],
-        [t, som],
-    )
+    const debtCols = useDebtCols(t, hasControl, som, openPayment, setDebtor)
+    const paymentCols = usePaymentCols(t, som)
 
     return (
         <div className="flex flex-col gap-6">
