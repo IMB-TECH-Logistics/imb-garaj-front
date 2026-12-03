@@ -58,6 +58,27 @@ const FinanceStatisticMain = () => {
         },
     )
 
+    const { data: trailerData } = useGet<OwnerStatistic[]>(
+        OWNER_MAIN_STATISTIC,
+        {
+            params: {
+                search: search?.search,
+                from_date: search?.from_date,
+                to_date: search?.to_date,
+                owner: search?.owner,
+                kind: "trailer",
+            },
+            enabled: isValidRange && rangeReady,
+        },
+    )
+
+    const trailerRows = useMemo(
+        () => (trailerData || []).filter((r) => (Number(r.vehicle_expense) || 0) - (Number(r.investor_expense) || 0) !== 0),
+        [trailerData],
+    )
+    const trailerIds = useMemo(() => new Set(trailerRows.map((r) => r.id)), [trailerRows])
+    const allRows = useMemo(() => [...(statisticsData || []), ...trailerRows], [statisticsData, trailerRows])
+
     const handleCreate = () => {
         clearKey(VEHICLES)
         openCreateModal()
@@ -75,6 +96,10 @@ const FinanceStatisticMain = () => {
     const handleRowClick = (item: any) => {
         const id = item?.id
         if (!id) return
+        if (trailerIds.has(id)) {
+            navigate({ search: { ...search, inv_tab: "expenses", exp_kind: "trailer" } as any })
+            return
+        }
 
         navigate({
             to: "/truck-detail/$id",
@@ -91,7 +116,7 @@ const FinanceStatisticMain = () => {
     }
 
     const totals = useMemo(() => {
-        const data = statisticsData || []
+        const data = allRows
         const round3 = (v: number) => Math.round(v * 1000) / 1000
         const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
         const totalIncome = data.reduce((sum, item) => sum + toNum(item.income), 0)
@@ -107,10 +132,13 @@ const FinanceStatisticMain = () => {
             totalVehicleExpense: round3(totalVehicleExpense),
             totalNet: round3(totalProfit - totalVehicleExpense),
             totalInvestorExpense: round3(totalInvestorExpense),
+            trailerVehicleExpense: round3(
+                trailerRows.reduce((sum, item) => sum + toNum(item.vehicle_expense) - toNum(item.investor_expense), 0),
+            ),
         }
-    }, [statisticsData])
+    }, [allRows, trailerRows])
 
-    const rowTotals = useMemo(() => computeTotals(statisticsData || []), [statisticsData])
+    const rowTotals = useMemo(() => computeTotals(allRows), [allRows])
     const [totalCol, setTotalCol] = useState<TotalKey | null>(null)
     const openTotal = (key: TotalKey) => {
         setTotalCol(key)
@@ -124,7 +152,18 @@ const FinanceStatisticMain = () => {
         { title: t("fin.cols.trip_income"), value: totals.totalIncome, icon: ArrowUpCircle, tone: "green", signed: true },
         { title: t("fin.finance_main.trip_expense"), value: totals.totalExpense, icon: ArrowDownCircle, tone: "yellow", expense: true },
         { title: t("fin.cols.trip_profit"), value: totals.totalProfit, icon: totals.totalProfit >= 0 ? TrendingUp : TrendingDown, tone: totals.totalProfit >= 0 ? "green" : "red", signed: true },
-        { title: t("fin.cols.vehicle_expense"), value: totals.totalVehicleExpense, icon: Wrench, tone: "yellow", expense: true },
+        {
+            title: t("fin.cols.vehicle_expense"),
+            value: totals.totalVehicleExpense,
+            icon: Wrench,
+            tone: "yellow",
+            expense: true,
+            ...(totals.trailerVehicleExpense
+                ? {
+                      hint: `${t("fin.finance_main.kind_truck")}: ${formatMoney(totals.totalVehicleExpense - totals.trailerVehicleExpense)} · ${t("fin.finance_main.kind_trailer")}: ${formatMoney(totals.trailerVehicleExpense)}`,
+                  }
+                : {}),
+        },
         { title: t("fin.cols.net_profit"), value: totals.totalNet, icon: totals.totalNet >= 0 ? TrendingUp : TrendingDown, tone: totals.totalNet >= 0 ? "green" : "red", signed: true },
         ...(totals.totalInvestorExpense
             ? [{ title: t("fin.cols.investor_expense"), hint: t("fin.cols.investor_expense_hint"), value: totals.totalInvestorExpense, icon: Wrench, tone: "orange", expense: true } as const]
@@ -196,11 +235,11 @@ const FinanceStatisticMain = () => {
                             <DataTable
                                 columns={columns}
                                 loading={isLoading}
-                                data={statisticsData || []}
+                                data={allRows}
                                 numeration
                                 viewAll
                                 onRowClick={handleRowClick}
-                                footer={statisticsData?.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
+                                footer={allRows.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
                             />
                         ),
                     },
@@ -228,7 +267,7 @@ const FinanceStatisticMain = () => {
                 {totalCol && (
                     <TotalDetail
                         col={totalCol}
-                        rows={statisticsData || []}
+                        rows={allRows}
                         totals={rowTotals}
                         onTruck={(r) => {
                             closeTotalsModal()
