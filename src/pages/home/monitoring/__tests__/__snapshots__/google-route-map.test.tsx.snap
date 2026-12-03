@@ -1,0 +1,458 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`GoogleRouteMap > bbox fit effect and cleanup order, bbox change, unmount 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "map.setOptions:[{"maxZoom":14}]",
+  "map.fitBounds:[{"west":69,"south":41,"east":70,"north":42},80]",
+  "listenerOnce:idle",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "map.setOptions:[{"maxZoom":null}]",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "listener.remove",
+  "map.setOptions:[{"maxZoom":null}]",
+  "map.setOptions:[{"maxZoom":14}]",
+  "map.fitBounds:[{"west":1,"south":2,"east":3,"north":4},80]",
+  "listenerOnce:idle",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "ro.disconnect",
+  "listener.remove",
+  "map.setOptions:[{"maxZoom":null}]",
+  "gmap:unmount",
+]
+`;
+
+exports[`GoogleRouteMap > loading and load error > error 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="grid h-full place-items-center text-sm text-muted-foreground">mon.map_load_failed</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > loading and load error > loading 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+</div>"
+`;
+
+exports[`GoogleRouteMap > map mode switch persists and reads saved mode > dark 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:[{&quot;elementType&quot;:&quot;geometry&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#1d2a38&quot;}]},{&quot;elementType&quot;:&quot;labels.text.stroke&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#1d2a38&quot;}]},{&quot;elementType&quot;:&quot;labels.text.fill&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#8a9bb0&quot;}]},{&quot;featureType&quot;:&quot;administrative&quot;,&quot;elementType&quot;:&quot;geometry.stroke&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#3d4f63&quot;}]},{&quot;featureType&quot;:&quot;administrative.locality&quot;,&quot;elementType&quot;:&quot;labels.text.fill&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#c3cede&quot;}]},{&quot;featureType&quot;:&quot;poi&quot;,&quot;stylers&quot;:[{&quot;visibility&quot;:&quot;off&quot;}]},{&quot;featureType&quot;:&quot;transit&quot;,&quot;stylers&quot;:[{&quot;visibility&quot;:&quot;off&quot;}]},{&quot;featureType&quot;:&quot;landscape.natural&quot;,&quot;elementType&quot;:&quot;geometry&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#1f2d3c&quot;}]},{&quot;featureType&quot;:&quot;road&quot;,&quot;elementType&quot;:&quot;geometry&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#2c3c4f&quot;}]},{&quot;featureType&quot;:&quot;road&quot;,&quot;elementType&quot;:&quot;geometry.stroke&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#1a2533&quot;}]},{&quot;featureType&quot;:&quot;road&quot;,&quot;elementType&quot;:&quot;labels.text.fill&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#9aa9bb&quot;}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;elementType&quot;:&quot;geometry&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#3b4f66&quot;}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;elementType&quot;:&quot;geometry.stroke&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#1a2533&quot;}]},{&quot;featureType&quot;:&quot;road.highway&quot;,&quot;elementType&quot;:&quot;labels.text.fill&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#c3cede&quot;}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;elementType&quot;:&quot;geometry&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#0f1924&quot;}]},{&quot;featureType&quot;:&quot;water&quot;,&quot;elementType&quot;:&quot;labels.text.fill&quot;,&quot;stylers&quot;:[{&quot;color&quot;:&quot;#4b6078&quot;}]}]}">
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > map mode switch persists and reads saved mode > saved hybrid 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="hybrid" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > markers fit: single pan, multi fit, signature stable 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "bounds.extend:{"lat":41.3,"lng":69.2}",
+  "bounds.extend:{"lat":41.5,"lng":69.6}",
+  "map.fitBounds:[{},96]",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "map.panTo:[{"lat":41.31,"lng":69.21}]",
+  "map.setZoom:[13]",
+  "ro.disconnect",
+  "gmap:unmount",
+]
+`;
+
+exports[`GoogleRouteMap > resize observer hides then refits after settle > clearTimeout calls 1`] = `5`;
+
+exports[`GoogleRouteMap > resize observer hides then refits after settle > log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "map.setOptions:[{"maxZoom":14}]",
+  "map.fitBounds:[{"west":69,"south":41,"east":70,"north":42},80]",
+  "listenerOnce:idle",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "listener.remove",
+  "map.setOptions:[{"maxZoom":null}]",
+  "map.setOptions:[{"maxZoom":14}]",
+  "map.fitBounds:[{"west":69,"south":41,"east":70,"north":42},80]",
+  "listenerOnce:idle",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "ro.disconnect",
+  "listener.remove",
+  "map.setOptions:[{"maxZoom":null}]",
+  "gmap:unmount",
+]
+`;
+
+exports[`GoogleRouteMap > variant bbox (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "map.setOptions:[{"maxZoom":14}]",
+  "map.fitBounds:[{"west":69,"south":41,"east":70,"north":42},80]",
+  "listenerOnce:idle",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant bbox (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant clustered (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "bounds.extend:{"lat":41.3,"lng":69.2}",
+  "bounds.extend:{"lat":41.3001,"lng":69.2001}",
+  "bounds.extend:{"lat":41.9,"lng":69.9}",
+  "map.fitBounds:[{},96]",
+]
+`;
+
+exports[`GoogleRouteMap > variant clustered (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<div data-overlay="{&quot;lat&quot;:41.30005,&quot;lng&quot;:69.20005},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" title="mon.markers.vehicles_count" class="grid place-items-center rounded-full p-[3px] shadow-md shadow-slate-900/30 transition will-change-transform hover:scale-110" style="width: 24px; height: 24px;">
+<span class="grid h-full w-full place-items-center rounded-full bg-white text-[11px] font-bold tabular-nums text-slate-900 dark:bg-slate-900 dark:text-white">2</span>
+</button>
+</div>
+<div data-overlay="{&quot;lat&quot;:41.9,&quot;lng&quot;:69.9},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-10 w-10 rounded-full bg-emerald-500/30 animate-ping">
+</span>
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-7 w-7 rounded-full bg-emerald-500/40 animate-pulse">
+</span>
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-emerald-500 bg-white/95 dark:bg-slate-900/95">
+<span class="h-2 w-2 rounded-full bg-emerald-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-emerald-500">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-white">M3</div>
+</button>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant empty (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant empty (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant markers (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "bounds.extend:{"lat":41.3,"lng":69.2}",
+  "bounds.extend:{"lat":41.5,"lng":69.6}",
+  "map.fitBounds:[{},96]",
+]
+`;
+
+exports[`GoogleRouteMap > variant markers (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<div data-overlay="{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-10 w-10 rounded-full bg-emerald-500/30 animate-ping">
+</span>
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-7 w-7 rounded-full bg-emerald-500/40 animate-pulse">
+</span>
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-emerald-500 bg-white/95 dark:bg-slate-900/95 ring-4 ring-primary/40">
+<span class="h-2 w-2 rounded-full bg-emerald-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-emerald-500">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-white">M1</div>
+</button>
+</div>
+<div data-overlay="{&quot;lat&quot;:41.5,&quot;lng&quot;:69.6},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-slate-400/60 bg-slate-200/85 dark:border-slate-600 dark:bg-slate-800/85">
+<span class="h-2 w-2 rounded-full bg-slate-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-slate-400">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-slate-200/85 text-slate-700 dark:bg-slate-800/85 dark:text-slate-300">M2</div>
+</button>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant points (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant points (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950 extra" style="height: 300px;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.35,&quot;lng&quot;:69.25},{&quot;lat&quot;:41.4,&quot;lng&quot;:69.3}]" data-opts="{&quot;strokeColor&quot;:&quot;#123456&quot;,&quot;strokeWeight&quot;:4}">
+</i>
+<div data-overlay="{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+<div data-overlay="{&quot;lat&quot;:41.4,&quot;lng&quot;:69.3},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-rose-500 ring-rose-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-rose-600">actions.finish</div>
+</div>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant poisAreas (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant poisAreas (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<i data-polygon="[{&quot;lat&quot;:41.1,&quot;lng&quot;:69.1},{&quot;lat&quot;:41.1,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.2,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.1,&quot;lng&quot;:69.1}]" data-opts="{&quot;strokeColor&quot;:&quot;#dc2626&quot;,&quot;strokeOpacity&quot;:1,&quot;strokeWeight&quot;:2.5,&quot;fillColor&quot;:&quot;#dc2626&quot;,&quot;fillOpacity&quot;:0.22,&quot;clickable&quot;:false}">
+</i>
+<div data-overlay="{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},floatPane,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" title="T" class="flex cursor-pointer flex-col items-center transition hover:scale-110">
+<span class="grid place-items-center rounded-md border-2 border-white font-mono font-bold shadow-md h-6 w-6 bg-amber-500 text-[11px] text-amber-950">P</span>
+<span class="mt-0.5 whitespace-nowrap rounded px-1 py-px font-mono shadow-md bg-slate-950/90 text-[10px] font-semibold text-white">L</span>
+</button>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant segments (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant segments (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:69.3}]" data-opts="{&quot;strokeColor&quot;:&quot;#f00&quot;,&quot;strokeOpacity&quot;:1,&quot;strokeWeight&quot;:4}">
+</i>
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:70.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:70.3}]" data-opts="{&quot;strokeColor&quot;:&quot;#f00&quot;,&quot;strokeOpacity&quot;:1,&quot;strokeWeight&quot;:4}">
+</i>
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:69.3},{&quot;lat&quot;:41.3,&quot;lng&quot;:70.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:70.3}]" data-opts="{&quot;strokeOpacity&quot;:0,&quot;clickable&quot;:false,&quot;zIndex&quot;:5}">
+</i>
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:69.3}]" data-opts="{&quot;strokeOpacity&quot;:0,&quot;strokeWeight&quot;:16,&quot;zIndex&quot;:10}">
+</i>
+<i data-polyline="[{&quot;lat&quot;:41.3,&quot;lng&quot;:70.2},{&quot;lat&quot;:41.4,&quot;lng&quot;:70.3}]" data-opts="{&quot;strokeOpacity&quot;:0,&quot;strokeWeight&quot;:16,&quot;zIndex&quot;:10}">
+</i>
+<div data-overlay="{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+<div data-overlay="{&quot;lat&quot;:41.5,&quot;lng&quot;:69.4},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-rose-500 ring-rose-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-rose-600">actions.finish</div>
+</div>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > variant singlePoint (loaded, map set) > effect log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;
+
+exports[`GoogleRouteMap > variant singlePoint (loaded, map set) 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<div data-overlay="{&quot;lat&quot;:41.3,&quot;lng&quot;:69.2},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<div class="group relative flex items-center justify-center">
+<div class="h-3 w-3 rounded-full ring-4 bg-emerald-500 ring-emerald-500/30">
+</div>
+<div class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 bg-emerald-600">actions.start</div>
+</div>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > zoom, idle bounds, unmount handlers and cluster zoom > after zoom 1`] = `
+"<div class="relative overflow-hidden bg-slate-100 dark:bg-slate-950" style="height: 100%;">
+<div class="absolute bottom-7 left-2 z-[500] flex items-center gap-0.5 rounded-lg border bg-background/95 p-0.5 shadow-md backdrop-blur">
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition bg-primary text-primary-foreground shadow-sm">mon.map_mode.roadmap</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.dark</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.hybrid</button>
+<button type="button" class="h-7 rounded-md px-2.5 text-xs font-medium transition text-muted-foreground hover:bg-accent hover:text-foreground">mon.map_mode.terrain</button>
+</div>
+<div data-testid="gmap" data-center="{&quot;lat&quot;:41.31115,&quot;lng&quot;:69.27969}" data-zoom="11" data-type="roadmap" data-options="{&quot;clickableIcons&quot;:false,&quot;fullscreenControl&quot;:false,&quot;mapTypeControl&quot;:false,&quot;streetViewControl&quot;:false,&quot;styles&quot;:null}">
+<div data-overlay="{&quot;lat&quot;:41.30005,&quot;lng&quot;:69.20005},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" title="mon.markers.vehicles_count" class="grid place-items-center rounded-full p-[3px] shadow-md shadow-slate-900/30 transition will-change-transform hover:scale-110" style="width: 24px; height: 24px;">
+<span class="grid h-full w-full place-items-center rounded-full bg-white text-[11px] font-bold tabular-nums text-slate-900 dark:bg-slate-900 dark:text-white">2</span>
+</button>
+</div>
+<div data-overlay="{&quot;lat&quot;:41.9,&quot;lng&quot;:69.9},overlayMouseTarget,{&quot;x&quot;:-5,&quot;y&quot;:-10}">
+<button type="button" class="group relative flex flex-col items-center transition will-change-transform hover:-translate-y-0.5 hover:scale-[1.04]">
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-10 w-10 rounded-full bg-emerald-500/30 animate-ping">
+</span>
+<span class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[140%] h-7 w-7 rounded-full bg-emerald-500/40 animate-pulse">
+</span>
+<div class="relative z-10 flex h-9 w-9 -mt-1 items-center justify-center rounded-full border-2 shadow-lg shadow-slate-900/30 backdrop-blur border-emerald-500 bg-white/95 dark:bg-slate-900/95">
+<span class="h-2 w-2 rounded-full bg-emerald-500">
+</span>
+</div>
+<span class="z-0 -mt-0.5 h-2 w-0.5 bg-emerald-500">
+</span>
+<div class="mt-0.5 max-w-[180px] truncate rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-white">M3</div>
+</button>
+</div>
+</div>
+</div>"
+`;
+
+exports[`GoogleRouteMap > zoom, idle bounds, unmount handlers and cluster zoom > bounds 1`] = `
+[
+  [
+    {
+      "east": 2,
+      "north": 4,
+      "south": 3,
+      "west": 1,
+    },
+  ],
+]
+`;
+
+exports[`GoogleRouteMap > zoom, idle bounds, unmount handlers and cluster zoom > log 1`] = `
+[
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "gmap:mount",
+  "ro.observe",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "bounds.extend:{"lat":41.3,"lng":69.2}",
+  "bounds.extend:{"lat":41.3001,"lng":69.2001}",
+  "bounds.extend:{"lat":41.9,"lng":69.9}",
+  "map.fitBounds:[{},96]",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+  "loader:{"id":"google-map-script","language":"uz","region":"UZ"}",
+]
+`;

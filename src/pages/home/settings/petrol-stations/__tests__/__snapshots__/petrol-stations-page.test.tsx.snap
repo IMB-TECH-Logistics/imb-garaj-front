@@ -1,0 +1,427 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PetrolStationsPage handlers > edit/delete/rowClick 1`] = `
+[
+  [
+    [
+      "petrol-stations",
+      {
+        "id": 1,
+      },
+    ],
+    [
+      "petrol-stations",
+      {
+        "id": 2,
+      },
+    ],
+  ],
+  1,
+  1,
+  [
+    [
+      "settings.petrol.cash_no_delete",
+    ],
+  ],
+  [
+    [
+      {
+        "params": {
+          "id": "9",
+        },
+        "to": "/petrol-stations/$id",
+      },
+    ],
+  ],
+]
+`;
+
+exports[`PetrolStationsPage handlers > hisobot: yuklash 1`] = `
+[
+  [
+    "petrol-stations/fuel-report/",
+    {
+      "params": {
+        "month": "2020-01",
+      },
+      "responseType": "blob",
+    },
+  ],
+]
+`;
+
+exports[`PetrolStationsPage handlers > hisobot: yuklash 2`] = `"{"open":false,"onOpenChange":"[fn]","year":2020,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}"`;
+
+exports[`PetrolStationsPage render > bank yoqilgan 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="bank"><span class="flex items-center gap-2">settings.petrol.tab_bank<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":true,"fuel":"methane"}</div><div data-c="table">{"loading":false,"manualSorting":true,"columns":[{"fuel":"methane"}],"data":[{"id":1}],"onDelete":"[fn]","onEdit":"[fn]","onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","storeKey":"petrol-stations","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":true}</div></div>"`;
+
+exports[`PetrolStationsPage render > bank yoqilgan 2`] = `
+[
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": undefined,
+        "is_bank": true,
+        "is_cash": false,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations/stats",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": undefined,
+        "is_bank": true,
+        "is_cash": false,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "methane",
+        "is_bank": false,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "diesel",
+        "is_bank": false,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "is_cash": true,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "enabled": true,
+      "params": {
+        "is_bank": true,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "vehicle-fuel-key",
+    {
+      "params": {
+        "from_date": undefined,
+        "page_size": 1,
+        "to_date": undefined,
+      },
+    },
+  ],
+]
+`;
+
+exports[`PetrolStationsPage render > bank yoqilmagan -> metan 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":false,"fuel":"methane"}</div><div data-c="table">{"loading":false,"manualSorting":true,"columns":[{"fuel":"methane"}],"data":[{"id":1}],"onDelete":"[fn]","onEdit":"[fn]","onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","storeKey":"petrol-stations","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":false}</div></div>"`;
+
+exports[`PetrolStationsPage render > dizel + filtrlar 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":false,"fuel":"diesel"}</div><div data-c="table">{"loading":false,"manualSorting":true,"columns":[{"fuel":"diesel"}],"data":[{"id":1}],"onDelete":"[fn]","onEdit":"[fn]","onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","storeKey":"petrol-stations","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"diesel","isBank":false}</div></div>"`;
+
+exports[`PetrolStationsPage render > dizel + filtrlar 2`] = `
+[
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "from_date": "a",
+        "fuel_type": "diesel",
+        "is_bank": undefined,
+        "is_cash": false,
+        "ordering": "-id",
+        "page": 2,
+        "page_size": 20,
+        "search": "x",
+        "to_date": "b",
+      },
+    },
+  ],
+  [
+    "petrol-stations/stats",
+    {
+      "params": {
+        "from_date": "a",
+        "fuel_type": "diesel",
+        "is_bank": undefined,
+        "is_cash": false,
+        "search": "x",
+        "to_date": "b",
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "methane",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": "x",
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "diesel",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": "x",
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "is_cash": true,
+        "page_size": 1,
+        "search": "x",
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "enabled": false,
+      "params": {
+        "is_bank": true,
+        "is_cash": false,
+        "page_size": 1,
+        "search": "x",
+      },
+    },
+  ],
+  [
+    "vehicle-fuel-key",
+    {
+      "params": {
+        "from_date": "a",
+        "page_size": 1,
+        "to_date": "b",
+      },
+    },
+  ],
+]
+`;
+
+exports[`PetrolStationsPage render > mashinalar tabi 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div class="mt-4"><div data-c="vehicle-fuel"></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":false}</div></div>"`;
+
+exports[`PetrolStationsPage render > metan (default) 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":false,"fuel":"methane"}</div><div data-c="table">{"loading":false,"manualSorting":true,"columns":[{"fuel":"methane"}],"data":[{"id":1}],"onDelete":"[fn]","onEdit":"[fn]","onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","storeKey":"petrol-stations","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":false}</div></div>"`;
+
+exports[`PetrolStationsPage render > metan (default) 2`] = `
+[
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": "methane",
+        "is_bank": undefined,
+        "is_cash": false,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations/stats",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": "methane",
+        "is_bank": undefined,
+        "is_cash": false,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "methane",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "diesel",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "is_cash": true,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "enabled": false,
+      "params": {
+        "is_bank": true,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "vehicle-fuel-key",
+    {
+      "params": {
+        "from_date": undefined,
+        "page_size": 1,
+        "to_date": undefined,
+      },
+    },
+  ],
+]
+`;
+
+exports[`PetrolStationsPage render > naqd, huquqsiz, yuklanmoqda 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":true,"fuel":"methane"}</div><div data-c="table">{"loading":true,"manualSorting":true,"columns":[{"fuel":"methane"}],"data":[{"id":1}],"onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.add_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":false}</div></div>"`;
+
+exports[`PetrolStationsPage render > naqd, huquqsiz, yuklanmoqda 2`] = `
+[
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": undefined,
+        "is_bank": undefined,
+        "is_cash": true,
+        "ordering": undefined,
+        "page": undefined,
+        "page_size": undefined,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations/stats",
+    {
+      "params": {
+        "from_date": undefined,
+        "fuel_type": undefined,
+        "is_bank": undefined,
+        "is_cash": true,
+        "search": undefined,
+        "to_date": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "methane",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "fuel_type": "diesel",
+        "is_bank": undefined,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "params": {
+        "is_cash": true,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "petrol-stations",
+    {
+      "enabled": false,
+      "params": {
+        "is_bank": true,
+        "is_cash": false,
+        "page_size": 1,
+        "search": undefined,
+      },
+    },
+  ],
+  [
+    "vehicle-fuel-key",
+    {
+      "params": {
+        "from_date": undefined,
+        "page_size": 1,
+        "to_date": undefined,
+      },
+    },
+  ],
+]
+`;
+
+exports[`PetrolStationsPage render > tahrirlash elementi bilan 1`] = `"<div data-c="tabs">fuel<div data-c="range">{"from":"from_date","to":"to_date"}</div><i data-v="methane"><span class="flex items-center gap-2">settings.petrol.tab_methane<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="diesel"><span class="flex items-center gap-2">settings.petrol.tab_diesel<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="cash"><span class="flex items-center gap-2">settings.petrol.tab_cash<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">15 </span></div></span></i><i data-v="vehicles"><span class="flex items-center gap-2">settings.petrol.tab_vehicles<div class="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-primary/10 text-primary hover:bg-primary/15 text-xs"><span class="undefined text-nowrap">16 </span></div></span></i></div><div data-c="stats">{"stats":{"s":1},"isMixed":false,"fuel":"methane"}</div><div data-c="table">{"loading":false,"manualSorting":true,"columns":[{"fuel":"methane"}],"data":[{"id":1}],"onDelete":"[fn]","onEdit":"[fn]","onRowClick":"[fn]","numeration":true,"paginationProps":{"totalPages":2,"paramName":"page","pageSizeParamName":"page_size"}}<div data-c="header">{"fileName":"nav.petrol","url":"excel","storeKey":"petrol-stations","pageKey":"page","count":15}<div data-c="report">{"open":false,"onOpenChange":"[fn]","year":2026,"setYear":"[fn]","isDownloading":false,"months":[["settings.common.month_short_1","settings.common.month_short_2","settings.common.month_short_3","settings.common.month_short_4"],["settings.common.month_short_5","settings.common.month_short_6","settings.common.month_short_7","settings.common.month_short_8"],["settings.common.month_short_9","settings.common.month_short_10","settings.common.month_short_11","settings.common.month_short_12"]],"onSelect":"[fn]"}</div></div></div><div data-c="delete">{"path":"petrol-stations","id":7,"refetchKeys":["petrol-stations","petrol-stations/stats"]}</div><div data-c="modal">{"title":"settings.petrol.edit_title","modalKey":"create","size":"max-w-2xl"}<div data-c="add">{"defaultFuel":"methane","isBank":false}</div></div>"`;

@@ -1,12 +1,13 @@
 import { cn } from "@/lib/utils"
-import { GoogleMap, OverlayView, useJsApiLoader } from "@react-google-maps/api"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { GoogleMap, useJsApiLoader } from "@react-google-maps/api"
+import { useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { MapModeSwitch, RouteOverlays } from "./google-route-overlays"
-import { ClusterMarker, DriverMarker, EndpointDot, PoiMarker, SpeedTooltip } from "./map-markers"
-import { type MarkerCluster, SPREAD_ZOOM, clusterMarkers, separatesAt } from "./marker-clusters"
+import { useFitMap, useRefitOnShow } from "./google-route-map-hooks"
+import { MapPins } from "./google-route-map-pins"
+import { clusterMarkers } from "./marker-clusters"
 import { type RouteHover, type RouteMapProps } from "./route-map"
-import { MAX_FIT_ZOOM, HIDDEN_WIDTH, REFIT_SETTLE_MS, API_KEY, DEFAULT_CENTER, CONTAINER_STYLE, MapMode, MAP_MODE_KEY, DARK_STYLE, readMapMode, MAP_OPTIONS, toLatLng, aboveTheLine, Pin, MovingPin } from "./google-route-map-parts"
+import { API_KEY, DEFAULT_CENTER, CONTAINER_STYLE, MapMode, MAP_MODE_KEY, DARK_STYLE, readMapMode, MAP_OPTIONS, toLatLng } from "./google-route-map-parts"
 
 export default function GoogleRouteMap({
     points,
@@ -31,7 +32,6 @@ export default function GoogleRouteMap({
     const [map, setMap] = useState<google.maps.Map | null>(null)
     const [hover, setHover] = useState<RouteHover | null>(null)
     const containerRef = useRef<HTMLDivElement>(null)
-    const [refitTick, setRefitTick] = useState(0)
     const [fitting, setFitting] = useState(false)
     const [zoom, setZoom] = useState(11)
     const [mapMode, setMapMode] = useState<MapMode>(readMapMode)
@@ -46,40 +46,7 @@ export default function GoogleRouteMap({
 
     const clustered = useMemo(() => clusterMarkers(markers ?? [], zoom), [markers, zoom])
 
-    const zoomToCluster = (cluster: MarkerCluster) => {
-        if (!map) return
-        const bounds = new google.maps.LatLngBounds()
-        cluster.members.forEach((m) => bounds.extend({ lat: m.lat, lng: m.lng }))
-        map.fitBounds(bounds, 96)
-        google.maps.event.addListenerOnce(map, "idle", () => {
-            if ((map.getZoom() ?? 0) > SPREAD_ZOOM) map.setZoom(SPREAD_ZOOM)
-        })
-    }
-
-    useEffect(() => {
-        const node = containerRef.current
-        if (!node) return
-        let hidden = false
-        let timer: ReturnType<typeof setTimeout> | undefined
-        const observer = new ResizeObserver(([entry]) => {
-            if (entry!.contentRect.width < HIDDEN_WIDTH) {
-                hidden = true
-                clearTimeout(timer)
-                return
-            }
-            if (!hidden) return
-            clearTimeout(timer)
-            timer = setTimeout(() => {
-                hidden = false
-                setRefitTick((tick) => tick + 1)
-            }, REFIT_SETTLE_MS)
-        })
-        observer.observe(node)
-        return () => {
-            clearTimeout(timer)
-            observer.disconnect()
-        }
-    }, [])
+    const refitTick = useRefitOnShow(containerRef)
 
     const validSegments = (segments ?? []).filter((s) => s.points.length >= 2)
     const arrowPath = !arrows
@@ -98,36 +65,7 @@ export default function GoogleRouteMap({
         return null
     }, [bbox, markers])
 
-    useEffect(() => {
-        if (!map || !fitSignature) return
-        if (bbox && bbox.length === 4) {
-            setFitting(true)
-            map.setOptions({ maxZoom: MAX_FIT_ZOOM })
-            map.fitBounds(
-                { west: bbox[0], south: bbox[1], east: bbox[2], north: bbox[3] },
-                80,
-            )
-            const settle = google.maps.event.addListenerOnce(map, "idle", () => {
-                map.setOptions({ maxZoom: null })
-                setFitting(false)
-            })
-            return () => {
-                settle.remove()
-                map.setOptions({ maxZoom: null })
-                setFitting(false)
-            }
-        }
-        if (markers && markers.length === 1) {
-            map.panTo({ lat: markers[0]!.lat, lng: markers[0]!.lng })
-            map.setZoom(13)
-        } else if (markers && markers.length > 1) {
-            const bounds = new google.maps.LatLngBounds()
-            markers.forEach((m) => bounds.extend({ lat: m.lat, lng: m.lng }))
-            map.fitBounds(bounds, 96)
-        }
-        return undefined
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [map, fitSignature, refitTick])
+    useFitMap({ map, bbox, markers, fitSignature, refitTick, setFitting })
 
     return (
         <div
@@ -175,70 +113,7 @@ export default function GoogleRouteMap({
                         setHover={setHover}
                     />
 
-                    {hover && (
-                        <Pin
-                            lat={hover.lat}
-                            lng={hover.lng}
-                            pane={OverlayView.FLOAT_PANE}
-                            offset={aboveTheLine}
-                        >
-                            <SpeedTooltip speed={hover.speed} time={hover.time} />
-                        </Pin>
-                    )}
-
-                    {startPoint && (
-                        <Pin
-                            lat={startPoint[1]}
-                            lng={startPoint[0]}
-                        >
-                            <EndpointDot variant="start" label={t("actions.start")} />
-                        </Pin>
-                    )}
-                    {endPoint && (
-                        <Pin
-                            lat={endPoint[1]}
-                            lng={endPoint[0]}
-                        >
-                            <EndpointDot variant="end" label={t("actions.finish")} />
-                        </Pin>
-                    )}
-
-                    {clustered.clusters.map((c) => (
-                        <Pin
-                            key={`cluster-${c.id}`}
-                            lat={c.lat}
-                            lng={c.lng}
-                        >
-                            <ClusterMarker
-                                cluster={c}
-                                spread={separatesAt(c.members, SPREAD_ZOOM)}
-                                onZoom={() => zoomToCluster(c)}
-                            />
-                        </Pin>
-                    ))}
-
-                    {clustered.singles.map((m) =>
-                        m.id === "replay" ? (
-                            <MovingPin key={m.id} map={map} lat={m.lat} lng={m.lng}>
-                                <DriverMarker marker={m} />
-                            </MovingPin>
-                        ) : (
-                            <Pin key={m.id} lat={m.lat} lng={m.lng}>
-                                <DriverMarker marker={m} />
-                            </Pin>
-                        ),
-                    )}
-
-                    {pois?.map((p) => (
-                        <Pin
-                            key={p.id}
-                            lat={p.lat}
-                            lng={p.lng}
-                            pane={OverlayView.FLOAT_PANE}
-                        >
-                            <PoiMarker poi={p} />
-                        </Pin>
-                    ))}
+                    <MapPins map={map} hover={hover} startPoint={startPoint} endPoint={endPoint} clustered={clustered} pois={pois} />
                 </GoogleMap>
             )}
         </div>
