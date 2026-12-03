@@ -1,22 +1,18 @@
-import { FormCheckbox } from "@/components/form/checkbox"
-import { FormCombobox } from "@/components/form/combobox"
-import { FormDatePicker } from "@/components/form/date-picker"
 import { Button } from "@/components/ui/button"
-import { COMMON_DIRECTIONS, MANAGERS_ORDERS, MANAGERS_RUNS, SETTINGS_SELECTABLE_CLIENT, VEHICLES, SETTINGS_SELECTABLE_REGION, SETTINGS_SELECTABLE_CARGO_TYPE } from "@/constants/api-endpoints"
-import { useGet } from "@/hooks/useGet"
+import { MANAGERS_ORDERS, MANAGERS_RUNS } from "@/constants/api-endpoints"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
-import { useEffect, useMemo, useRef } from "react"
+import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { ReysOrder } from "./cols"
 import TushumList from "./tushum-list"
 import { useTranslation } from "react-i18next"
-import { Direction, Vehicle, Client, ReysFormValues, ORDER_STATUS_OPTIONS, ORDER_TYPE_OPTIONS, withCurrent } from "./edit-reys-parts"
-
-import type { ListResponse } from '@/types/others'
+import { ReysFormValues, ORDER_STATUS_OPTIONS, ORDER_TYPE_OPTIONS } from "./edit-reys-parts"
+import { useEditReysLookups } from "./edit-reys-lookups"
+import { ClientDateSection, PlacesSection, CargoSection } from "./edit-reys-sections"
 
 const EditReysModal = () => {
     const { t } = useTranslation()
@@ -60,75 +56,8 @@ const EditReysModal = () => {
         const value = current?.[field]
         return isLogisticsOrder && value != null && (value as unknown) !== ""
     }
-
-    useGet<ListResponse<Direction>>(
-        COMMON_DIRECTIONS,
-        { params: { page_size: 10000 } },
-    )
-
-    const { data: clientsData } = useGet<Client[]>(SETTINGS_SELECTABLE_CLIENT, {
-        params: { model_name: "client" },
-    })
-
-    const { data: vehiclesData } = useGet<ListResponse<Vehicle>>(VEHICLES, {
-        params: { page_size: 10000 },
-    })
-
-    const { data: regionsData } = useGet<{ id: number; name: string }[]>(
-        SETTINGS_SELECTABLE_REGION,
-    )
-
-    const { data: cargoTypesReference } = useGet<{ id: number; name: string }[]>(
-        SETTINGS_SELECTABLE_CARGO_TYPE,
-        { params: { model_name: "cargo-type" } },
-    )
-
-    const loadsData = useMemo(
-        () => withCurrent(regionsData ?? [], current?.loading, current?.loading_name, t("fin.edit_reys.deleted_suffix")),
-        [regionsData, current?.loading, current?.loading_name, t],
-    )
-
-    const unloadsData = useMemo(
-        () => withCurrent(regionsData ?? [], current?.unloading, current?.unloading_name, t("fin.edit_reys.deleted_suffix")),
-        [regionsData, current?.unloading, current?.unloading_name, t],
-    )
-
-    const cargoTypesData = useMemo(
-        () =>
-            withCurrent(
-                cargoTypesReference ?? [],
-                current?.cargo_type,
-                current?.cargo_type_name,
-                t("fin.edit_reys.deleted_suffix"),
-            ),
-        [cargoTypesReference, current?.cargo_type, current?.cargo_type_name, t],
-    )
-
-    const vehicleOptions = useMemo(
-        () =>
-            (vehiclesData?.results ?? []).map((v) => ({
-                id: v.id,
-                label:
-                    v.truck_type_name ?
-                        `${v.truck_number} — ${v.truck_type_name}`
-                    :   v.truck_number,
-            })),
-        [vehiclesData],
-    )
-
-    const vehiclePrefilledRef = useRef(false)
-    useEffect(() => {
-        if (vehiclePrefilledRef.current) return
-        const list = vehiclesData?.results
-        if (!list?.length) return
-        if (current?.truck_number) {
-            const match = list.find(
-                (v) => v.truck_number === current.truck_number,
-            )
-            if (match) setValue("vehicle", match.id)
-        }
-        vehiclePrefilledRef.current = true
-    }, [vehiclesData, current?.truck_number, setValue])
+    const { clientsData, loadsData, unloadsData, cargoTypesData, vehicleOptions } =
+        useEditReysLookups(current, setValue, t)
 
     const onSuccess = () => {
         toast.success(t("messages.success_edit"))
@@ -164,118 +93,11 @@ const EditReysModal = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.company_name")}
-                        name="client"
-                        control={control}
-                        addButtonProps={{ disabled: logisticsLocked("client") }}
-                        options={clientsData ?? []}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("form.company_name")}
-                    />
+            <ClientDateSection control={control} t={t} clientsData={clientsData} logisticsLocked={logisticsLocked} isLogisticsOrder={isLogisticsOrder} />
 
-                    <FormDatePicker
-                        fullWidth
-                        label={t("form.date")}
-                        control={control}
-                        name="date"
-                        placeholder={t("form.select_date")}
-                        className="w-full"
-                        disabled={isLogisticsOrder}
-                    />
-                </div>
-            </section>
+            <PlacesSection control={control} t={t} loadsData={loadsData} unloadsData={unloadsData} logisticsLocked={logisticsLocked} />
 
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.loading_location")}
-                        name="loading"
-                        control={control}
-                        addButtonProps={{ disabled: logisticsLocked("loading") }}
-                        options={loadsData}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("form.loading_location")}
-                    />
-
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.unloading_location")}
-                        name="unloading"
-                        control={control}
-                        addButtonProps={{ disabled: logisticsLocked("unloading") }}
-                        options={unloadsData}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("form.unloading_location")}
-                    />
-                </div>
-            </section>
-
-            <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.cargo_type")}
-                        name="cargo_type"
-                        control={control}
-                        addButtonProps={{ disabled: logisticsLocked("cargo_type") }}
-                        options={cargoTypesData}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("form.cargo_type")}
-                    />
-
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.trip_type")}
-                        name="type"
-                        control={control}
-                        addButtonProps={{ disabled: isLogisticsOrder }}
-                        options={typeOptions}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("form.trip_type")}
-                    />
-
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("form.truck")}
-                        name="vehicle"
-                        control={control}
-                        options={vehicleOptions}
-                        valueKey="id"
-                        labelKey="label"
-                        placeholder={t("form.truck")}
-                    />
-
-                    <FormCombobox
-                        isClearIcon={false}
-                        label={t("table.status")}
-                        name="status"
-                        control={control}
-                        addButtonProps={{ disabled: isLogisticsOrder }}
-                        options={statusOptions}
-                        valueKey="id"
-                        labelKey="name"
-                        placeholder={t("table.status")}
-                    />
-
-                    <div className="md:col-span-2">
-                        <FormCheckbox
-                            control={control}
-                            name="out_of_contract"
-                            label={t("form.out_of_contract")}
-                        />
-                    </div>
-                </div>
-            </section>
+            <CargoSection control={control} t={t} cargoTypesData={cargoTypesData} typeOptions={typeOptions} vehicleOptions={vehicleOptions} statusOptions={statusOptions} logisticsLocked={logisticsLocked} isLogisticsOrder={isLogisticsOrder} />
 
             {current?.id ?
                 <TushumList orderId={current.id} />
