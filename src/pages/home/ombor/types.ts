@@ -126,6 +126,7 @@ export type WhWithdrawalFilters = {
 }
 
 export type WhOtherStock = {
+    id?: string | undefined
     tenant: number
     tenant_name: string
     product: number
