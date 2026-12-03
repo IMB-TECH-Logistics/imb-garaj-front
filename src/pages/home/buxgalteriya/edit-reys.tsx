@@ -24,7 +24,6 @@ import TushumList from "./tushum-list"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 
-type Option = { id: number; name: string }
 
 type Direction = {
     id: number
@@ -127,7 +126,7 @@ const EditReysModal = () => {
         return isLogisticsOrder && value != null && (value as unknown) !== ""
     }
 
-    const { data: directionsResponse } = useGet<ListResponse<Direction>>(
+    useGet<ListResponse<Direction>>(
         COMMON_DIRECTIONS,
         { params: { page_size: 10000 } },
     )
@@ -139,20 +138,6 @@ const EditReysModal = () => {
     const { data: vehiclesData } = useGet<ListResponse<Vehicle>>(VEHICLES, {
         params: { page_size: 10000 },
     })
-
-    const directions = useMemo(
-        () => directionsResponse?.results ?? [],
-        [directionsResponse],
-    )
-
-    const directionOptions = useMemo(
-        () =>
-            directions.map((d) => ({
-                id: d.id,
-                name: `${d.load_name} → ${d.unload_name} (${d.cargo_type_name})`,
-            })),
-        [directions],
-    )
 
     const { data: regionsData } = useGet<{ id: number; name: string }[]>(
         SETTINGS_SELECTABLE_REGION,

@@ -50,7 +50,7 @@ const Drivers = () => {
     const { getData, setData, clearKey } = useGlobalStore()
     const item = getData<DriversType>(SETTINGS_DRIVERS)
 
-    const { openModal: openDeleteModal } = useModal("delete")
+    useModal("delete")
     const { openModal: openCreateModal } = useModal(`create`)
     const baseColumns = useColumnsDriverTable()
     const columns = dismissedView
@@ -81,11 +81,6 @@ const Drivers = () => {
         })
     const setView = (v: "active" | "dismissed") =>
         navigate({ search: ((prev: any) => ({ ...prev, dstatus: v === "dismissed" ? "dismissed" : undefined, page: undefined })) as any })
-
-    const handleDelete = (row: { original: DriversType }) => {
-        setData(SETTINGS_DRIVERS, row.original)
-        openDeleteModal()
-    }
 
     const handleEdit = (item: DriversType) => {
         setData(SETTINGS_DRIVERS, item)

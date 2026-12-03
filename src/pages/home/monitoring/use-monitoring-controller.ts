@@ -50,7 +50,6 @@ export const useMonitoringController = () => {
         liveDrivers,
         polylineData,
         trackerImei,
-        setTrackerImei,
         panelOpen,
         setPanelOpen,
         history,
@@ -87,85 +86,10 @@ export const useMonitoringController = () => {
             }))
     }, [cargoItems, historical, trackerImei, ordersByVehicle, t])
 
-    const liveMarkers: LiveMarker[] = useMemo(() => {
-        if (historical) return []
-        if (dimension === "driver") {
-            return liveDrivers
-                .filter((d) => d.lat != null && d.lng != null)
-                .map((d) => ({
-                    id: d.user,
-                    lat: d.lat as number,
-                    lng: d.lng as number,
-                    label: d.vehicle_number || d.driver_name || `#${d.user}`,
-                    sub: d.vehicle_number
-                        ? d.driver_name ?? undefined
-                        : undefined,
-                    stale: d.seconds_since > 5 * 60,
-                    selected: false,
-                    onClick: () => selectDriver(d),
-                }))
-        }
-        if (dimension === "order") {
-            return (orders.data ?? [])
-                .filter((o) => o.lat != null && o.lng != null)
-                .map((o) => ({
-                    id: o.id,
-                    lat: o.lat as number,
-                    lng: o.lng as number,
-                    label: t("mon.order_n", { id: o.id }),
-                    sub: o.driver_name ?? o.vehicle_number ?? undefined,
-                    stale:
-                        o.seconds_since == null || o.seconds_since > 5 * 60,
-                    onClick: () => selectOrder(o),
-                }))
-        }
-        if (dimension === "trip") {
-            return (trips.data ?? [])
-                .filter((trip) => trip.lat != null && trip.lng != null)
-                .map((trip) => ({
-                    id: trip.id,
-                    lat: trip.lat as number,
-                    lng: trip.lng as number,
-                    label: t("mon.trip_n", { id: trip.id }),
-                    sub: trip.driver_name ?? trip.vehicle_number ?? undefined,
-                    stale:
-                        trip.seconds_since == null || trip.seconds_since > 5 * 60,
-                    onClick: () => selectTrip(trip),
-                }))
-        }
-        return (vehicles.data ?? [])
-            .filter((v) => v.lat != null && v.lng != null)
-            .map((v) => ({
-                id: v.id,
-                lat: v.lat as number,
-                lng: v.lng as number,
-                label: v.truck_number,
-                sub: v.driver_name ?? undefined,
-                stale: v.seconds_since == null || v.seconds_since > 5 * 60,
-                onClick: () => selectVehicle(v),
-            }))
-    }, [
-        historical,
-        dimension,
-        liveDrivers,
-        orders.data,
-        trips.data,
-        vehicles.data,
-        t,
-    ])
-
     // Hozircha xaritada faqat gps-backend trekerlari ko'rsatiladi.
     // Haydovchi/buyurtma/reys markerlarini qaytarish uchun liveMarkers'ni qo'shing:
     // () => [...liveMarkers, ...gpsMarkers], [liveMarkers, gpsMarkers]
 
-    function selectDriver(d: LiveDriver) {
-        setFilters({
-            ...EMPTY_FILTERS,
-            driver: d.user,
-            fromDate: todayIso(),
-            toDate: "",
-        })
-    }
     function selectOrder(o: OrderTracking) {
         setFilters({
             ...EMPTY_FILTERS,
@@ -190,25 +114,6 @@ export const useMonitoringController = () => {
             toDate: "",
         })
     }
-
-    const activeList = (() => {
-        switch (dimension) {
-            case "driver":
-                return drivers
-            case "order":
-                return orders
-            case "trip":
-                return trips
-            case "vehicle":
-                return vehicles
-        }
-    })()
-
-    const refreshing = historical
-        ? polyline.isFetching
-        : activeList.isFetching
-    const handleRefresh = () =>
-        historical ? polyline.refetch() : activeList.refetch()
 
     const panelTitle = historical
         ? t("page.turnover_detail")
@@ -317,11 +222,6 @@ export const useMonitoringController = () => {
         selectTracker(null)
         if (selectedId != null) setFilters(EMPTY_FILTERS)
     }
-    const freshCount =
-        dimension === "driver"
-            ? gpsItems.filter((g) => g.status === "online").length
-            : null
-
     const ribbonDate = filters.fromDate
         ? parseLocalDate(filters.fromDate)
         : null

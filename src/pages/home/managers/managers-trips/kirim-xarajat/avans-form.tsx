@@ -42,7 +42,7 @@ export function AvansForm({ tripId }: { tripId?: number }) {
             )(values, ctx, opts)
         },
     })
-    const { handleSubmit, control, reset, watch, setValue } = form
+    const { handleSubmit, control, reset, watch } = form
     const { mutate, isPending } = usePost()
     const queryClient = useQueryClient()
     const { data: paymentTypes } = useGet(SETTINTS_PAYMENT_TYPE, {

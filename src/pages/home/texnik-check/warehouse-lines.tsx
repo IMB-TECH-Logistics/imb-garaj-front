@@ -6,7 +6,6 @@ import Select from "@/components/ui/select"
 import { TECH_BASE, WAREHOUSE_PRODUCTS } from "@/constants/api-endpoints"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
-import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
 import { useQueryClient } from "@tanstack/react-query"
 import { Plus, Trash2 } from "lucide-react"
@@ -14,12 +13,12 @@ import { Fragment, useMemo } from "react"
 import type { UseFormReturn } from "react-hook-form"
 import { useFieldArray, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { fmtDate, isPast, toNumber } from "../ombor/utils"
+import { fmtDate, isPast } from "../ombor/utils"
 import type { VehicleExpenseRow } from "./cols"
 import type { Passport } from "../texnik-baza/types"
 import { positionsOf } from "../texnik-baza/utils"
 import { usePositionLabel } from "../texnik-baza/tire-schema"
-import type { ExpenseForm, LineValues, SerialLot, SerialProduct } from "./types"
+import type { ExpenseForm, SerialLot, SerialProduct } from "./types"
 import type { LineCheckResult } from "./use-line-check"
 import type { ListResponse } from '@/types/others'
 
@@ -49,7 +48,7 @@ type Props = {
 
 const WarehouseLines = ({ form, current, check }: Props) => {
     const { t } = useTranslation()
-    const queryClient = useQueryClient()
+    useQueryClient()
     const { control } = form
     const { fields, append, remove, update } = useFieldArray({
         control,

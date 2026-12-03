@@ -42,7 +42,7 @@ export { RequestsTable } from "./requests-table"
 export { TripsTable } from "./trips-table"
 export { LedgerTable, DriverExpensesTable } from "./ledger-tables"
 
-export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onReject, onPay, onEditRequest, group, groupLabel, onClearGroup }: {
+export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onReject, onPay, group, groupLabel, onClearGroup }: {
     group?: string | null
     groupLabel?: string
     onClearGroup?: () => void

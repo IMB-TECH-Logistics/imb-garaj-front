@@ -11,7 +11,6 @@ import { ArrowLeft, CirclePlus } from "lucide-react"
 import AddTripOrders from "./create"
 import { DataTable } from "@/components/ui/datatable"
 import { useTripOrdersCols } from "./new-cols"
-import AddExpenses from "./create/expense"
 import AddCashflow from "./cashfow/add-cashflow"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
@@ -29,7 +28,7 @@ const TripOrderMain = () => {
     const { openModal: AddExpenseModal } = useModal("add-expenses")
 
     const { openModal: openDeleteModal } = useModal("delete")
-    const navigate = useNavigate()
+    useNavigate()
 
     const parentId = params.parentId
     const currentTripsOrder = getData<TripsOrders>(MANAGERS_ORDERS)
