@@ -1,3 +1,4 @@
+import type { DriversType } from "@/types/settings"
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { Button } from "@/components/ui/button"
@@ -24,12 +25,12 @@ const AddTrip = () => {
     const { getData, clearKey } = useGlobalStore()
     const { closeModal } = useModal("create")
     const { data: vehicleData } = useGet<ListResponse<Truck>>(VEHICLES)
-    const { data: driversData } = useGet<ListResponse<any>>(SETTINGS_DRIVERS)
+    const { data: driversData } = useGet<ListResponse<DriversType>>(SETTINGS_DRIVERS)
 
     const currentShift = getData<TripFormData & { id?: number }>(MANAGERS_TRIPS)
 
     const form = useForm<TripFormData>({
-        resolver: zodResolver(useMemo(() => tripSchema(t), [t])) as any,
+        resolver: zodResolver(useMemo(() => tripSchema(t), [t])) as never,
         defaultValues: {
             driver: currentShift?.driver,
             vehicle: currentShift?.vehicle,

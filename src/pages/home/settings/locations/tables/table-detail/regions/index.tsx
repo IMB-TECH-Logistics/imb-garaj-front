@@ -24,6 +24,7 @@ import { RegionRowTable } from "./region-row"
 import { useColumnsRegionsTable } from "./regions-cols"
 import type { ListResponse } from '@/types/others'
 import type { RegionsType } from '@/types/settings'
+import type { UrlSearch } from "@/lib/router-search"
 const REGION_PAGE_KEY = "region_page"
 const REGION_PAGE_SIZE_KEY = "region_page_size"
 
@@ -42,7 +43,7 @@ const RegionsTable = ({ country_id }: { country_id: number }) => {
                 search: search.region_search,
                 page: search[REGION_PAGE_KEY],
                 page_size: search[REGION_PAGE_SIZE_KEY],
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

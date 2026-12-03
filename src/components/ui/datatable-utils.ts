@@ -38,7 +38,7 @@ export function makeUrlSortingHandler(
             :   updater
         const s = next[0]
         navigate({
-            search: (prev: any) => ({
+            search: (prev: Record<string, unknown>) => ({
                 ...prev,
                 ordering:
                     s ? `${s.desc ? "-" : ""}${s.id}` : undefined,

@@ -1,13 +1,16 @@
 import { toast } from "sonner"
 import { apiSource as source } from "./api"
 import { errText } from "./ai-utils"
-import type { ActionProposal, Conversation } from "./types"
+import type { ActionProposal, Conversation, FeatureRequest, MessagePart } from "./types"
+
+/** Part as patched by callers: they read proposal/feature without narrowing on `type`. */
+type LoosePart = MessagePart & { proposal?: ActionProposal; feature?: FeatureRequest }
 
 export function useMessageActions(
     active: Conversation | null,
     patchConv: (id: string, fn: (c: Conversation) => Conversation) => void,
 ) {
-    const setPartState = (msgId: string, partIndex: number, patch: (p: any) => any) => {
+    const setPartState = (msgId: string, partIndex: number, patch: (p: LoosePart) => MessagePart) => {
         if (!active) return
         patchConv(active.id, (c) => ({
             ...c,
@@ -25,14 +28,14 @@ export function useMessageActions(
     ) => {
         try {
             const res = await source.proposal(prop.id, action)
-            setPartState(msgId, i, (p) => ({ ...p, proposal: { ...p.proposal, ...res } }))
+            setPartState(msgId, i, (p) => ({ ...p, proposal: { ...p.proposal, ...res } }) as MessagePart)
             if (res.status === "approved" && action === "approve") toast.success("Saqlandi — sizning nomingizdan")
             if (res.status === "undone") toast("O'zgarish qaytarildi")
             if (res.status === "stale") toast.error("Ma'lumot boshqa birov tomonidan o'zgargan — qaytadan so'rang")
             if (res.status === "failed") toast.error(res.error || "Bajarilmadi — ruxsat yo'q yoki xato")
-        } catch (e: any) {
+        } catch (e) {
             // 409 — taklif hozir boshqa so'rov bilan bajarilmoqda yoki allaqachon bajarilgan
-            if (e?.response?.status === 409) {
+            if ((e as { response?: { status?: number } } | null)?.response?.status === 409) {
                 toast.error("Taklif hozir bajarilmoqda yoki allaqachon bajarilgan")
             } else {
                 toast.error(errText(e))
@@ -43,7 +46,7 @@ export function useMessageActions(
     const onFeature = async (msgId: string, i: number, id: string) => {
         try {
             const res = await source.sendFeature(id)
-            setPartState(msgId, i, (p) => ({ ...p, feature: { ...p.feature, ...res } }))
+            setPartState(msgId, i, (p) => ({ ...p, feature: { ...p.feature, ...res } }) as MessagePart)
             toast.success("Taklif IMB TECH guruhiga yuborildi")
         } catch (e) {
             toast.error(errText(e))

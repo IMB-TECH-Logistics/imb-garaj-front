@@ -13,6 +13,7 @@ import AddExpensesModal from "./add-expenses"
 import { useColumnsExpensesTable } from "./expenses-cols"
 import type { ListResponse } from '@/types/others'
 import type { VehicleRoleType } from '@/types/vehicle'
+import type { UrlSearch } from "@/lib/router-search"
 
 const ExpensesTypePage = () => {
     const { t } = useTranslation()
@@ -25,7 +26,7 @@ const ExpensesTypePage = () => {
                 search: search.expense_type,
                 page: search.page ,
                 page_size: search.page_size,
-                ordering: (search as any).ordering
+                ordering: (search as UrlSearch).ordering
             },
         },
     )

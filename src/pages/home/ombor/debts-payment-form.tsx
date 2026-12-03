@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { WhDebtor } from "./types"
 import { collectErrors, toNumber, todayISO } from "./utils"
+import type { ApiError } from "@/lib/api-error"
 
 export const PAYMENT_MODAL_KEY = "wh-debt-payment"
 export const PAYMENT_DELETE_KEY = "wh-debt-payment-delete"
@@ -62,7 +63,7 @@ export const PaymentForm = ({ debtor }: { debtor: WhDebtor }) => {
             closeModal()
             invalidateWarehouse(queryClient)
         },
-        onError: (error: any) => {
+        onError: (error: ApiError) => {
             const messages = collectErrors(error?.response?.data)
             setServerError(messages.join(" · ") || t("messages.error"))
         },

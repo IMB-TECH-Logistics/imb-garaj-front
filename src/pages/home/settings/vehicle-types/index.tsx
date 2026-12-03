@@ -13,6 +13,7 @@ import AddVehicleModal from "./add-vehicle"
 import { useColumnsVehicleTable } from "./vehicle-cols"
 import type { ListResponse } from '@/types/others'
 import type { VehicleRoleType } from '@/types/vehicle'
+import type { UrlSearch } from "@/lib/router-search"
 
 const VehicleTypePage = () => {
     const { t } = useTranslation()
@@ -25,7 +26,7 @@ const VehicleTypePage = () => {
                 search: search.vehicle_search,
                 page: search.page,
                 page_size: search.page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

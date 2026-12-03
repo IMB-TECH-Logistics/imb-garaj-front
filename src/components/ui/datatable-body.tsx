@@ -17,10 +17,12 @@ interface DataTableBodyProps<TData> {
     onRightClick?: (val: TData) => void
     rowColor?: (data: TData) => string
     onRowClick?: (data: TData) => void
-    search: any
+    search: Record<string, unknown>
     paramName: string
     totalPages?: number
 }
+
+const tenantOf = (original: unknown) => (original as { tenant_schema?: string } | null | undefined)?.tenant_schema
 
 export function DataTableBody<TData>({
     table,
@@ -44,8 +46,8 @@ export function DataTableBody<TData>({
                             {table.getRowModel().rows?.length > 0 ?
                                 table.getRowModel().rows?.map((row, index) => (
                                     <TableRow
-                                        key={(row.original as any)?.tenant_schema ? `${(row.original as any).tenant_schema}:${row.id}` : row.id}
-                                        data-tenant={(row.original as any)?.tenant_schema}
+                                        key={tenantOf(row.original) ? `${tenantOf(row.original)}:${row.id}` : row.id}
+                                        data-tenant={tenantOf(row.original)}
                                         data-state={
                                             row.getIsSelected() && "selected"
                                         }
@@ -79,7 +81,7 @@ export function DataTableBody<TData>({
                                                 style={stickyFirstColumn ? { left: numLeft } : undefined}
                                             >
                                                 {(Math.min(
-                                                    search[paramName] || 1,
+                                                    (search[paramName] as number | undefined) || 1,
                                                     totalPages ?? 1
                                                 ) - 1) *
                                                     table.getState().pagination

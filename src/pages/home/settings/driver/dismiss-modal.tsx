@@ -17,8 +17,8 @@ const today = () => {
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
-const errorText = (e: any, fallback: string) => {
-    const d = e?.response?.data
+const errorText = (e: unknown, fallback: string) => {
+    const d = (e as { response?: { data?: unknown } } | null)?.response?.data as Record<string, unknown> | string | unknown[] | undefined
     if (!d) return fallback
     if (typeof d === "string") return d
     if (Array.isArray(d)) return String(d[0])

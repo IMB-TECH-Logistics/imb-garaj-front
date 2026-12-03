@@ -18,6 +18,10 @@ import { DriverRow, useCols } from "./list-cols"
 
 import type { DriversType } from '@/types/settings'
 import { looseSearch } from "@/lib/router-search"
+import type { UrlSearch } from "@/lib/router-search"
+
+/** Column defs expose `accessorKey` only on some variants. */
+type ColKey = { accessorKey?: string }
 
 
 
@@ -35,7 +39,7 @@ export default function HaydovchilarList() {
     // GARAJ-07-SEC-17: oylik ruxsati yo'q rolga maydon javobda kelmaydi — 0 emas, ustun yashirin
     const showSalary = !rows.length || rows.some((r) => r.salary_due_uzs !== undefined)
     const cols = useMemo(
-        () => (showSalary ? allCols : allCols.filter((c: any) => c.accessorKey !== "salary_due_uzs")),
+        () => (showSalary ? allCols : allCols.filter((c) => (c as ColKey).accessorKey !== "salary_due_uzs")),
         [allCols, showSalary],
     )
 
@@ -52,7 +56,7 @@ export default function HaydovchilarList() {
             search: { name: row.full_name, edit: "1" } as never,
         })
 
-    if ((search as any).form === "create" && hasControl) {
+    if ((search as UrlSearch).form === "create" && hasControl) {
         return (
             <DriverFormPage
                 onBack={() =>

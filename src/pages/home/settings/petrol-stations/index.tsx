@@ -22,12 +22,13 @@ import { PetrolReportPopover } from "./report-popover"
 import { type PetrolStats, PetrolStatsGrid } from "./petrol-stats"
 import { type FuelType, type PetrolStationRow, usePetrolStationColumns } from "./cols"
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 
 const PetrolStationsPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_petrol_stations_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     const { data: me } = useUser()
     const bankEnabled = !!me?.bank_enabled

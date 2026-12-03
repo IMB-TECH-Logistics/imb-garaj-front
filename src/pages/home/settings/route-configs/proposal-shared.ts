@@ -29,8 +29,8 @@ export const STORE_KEY = "direction-proposal"
 export const HISTORY_MODAL = "direction-proposal-history"
 export const HISTORY_KEY = "direction-proposal-history"
 
-export const errText = (e: any, fallback: string) => {
-    const d = e?.response?.data
+export const errText = (e: unknown, fallback: string) => {
+    const d = (e as { response?: { data?: unknown } } | null)?.response?.data as Record<string, unknown> | string | unknown[] | undefined
     if (typeof d === "string") return d
     if (Array.isArray(d)) return String(d[0])
     if (d && typeof d === "object") {

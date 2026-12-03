@@ -9,3 +9,6 @@ export const looseSearch = (value: unknown): never => value as never
 
 /** Search params as they come off the URL in shared components. */
 export type UrlSearch = Record<string, string | undefined>
+
+/** URL search params whose values may already be parsed to number/boolean by the router. */
+export type ParsedUrlSearch = Record<string, string | number | boolean | undefined>

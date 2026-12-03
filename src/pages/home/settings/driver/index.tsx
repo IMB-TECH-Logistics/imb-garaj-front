@@ -26,13 +26,14 @@ import { useColumnsDriverTable } from "./driver-cols"
 import type { DriversType } from '@/types/settings'
 import type { ListResponse } from '@/types/others'
 import { looseSearch } from "@/lib/router-search"
+import type { UrlSearch } from "@/lib/router-search"
 
 const Drivers = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_drivers_control")
     const navigate = useNavigate()
     const search = useSearch({ strict: false })
-    const dismissedView = (search as any).dstatus === "dismissed"
+    const dismissedView = (search as UrlSearch).dstatus === "dismissed"
 
     const { data, isLoading } = useGet<ListResponse<DriversType>>(
         SETTINGS_DRIVERS,
@@ -43,7 +44,7 @@ const Drivers = () => {
                 search: search.driver_search,
                 page: search.page,
                 page_size: search.page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )
@@ -60,12 +61,12 @@ const Drivers = () => {
               {
                   id: "dismissed_at",
                   header: t("dismiss.date"),
-                  cell: ({ row }: any) => (row.original.dismissed_at ? format(new Date(row.original.dismissed_at), "dd.MM.yyyy") : "—"),
+                  cell: ({ row }: { row: { original: DriversType } }) => (row.original.dismissed_at ? format(new Date(row.original.dismissed_at), "dd.MM.yyyy") : "—"),
               },
               {
                   id: "dismiss_comment",
                   header: t("dismiss.comment"),
-                  cell: ({ row }: any) => row.original.dismiss_comment || <span className="text-muted-foreground">—</span>,
+                  cell: ({ row }: { row: { original: DriversType } }) => row.original.dismiss_comment || <span className="text-muted-foreground">—</span>,
               },
           ]
         : baseColumns

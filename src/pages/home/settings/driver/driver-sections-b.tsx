@@ -24,7 +24,7 @@ export const DriverJobsSection = ({
                             type="button"
                             size="sm"
                             variant="outline"
-                            onClick={() => jobs.append({ company: "", position: "", period: "", leave_reason: "" } as any)}
+                            onClick={() => jobs.append({ company: "", position: "", period: "", leave_reason: "" } as never)}
                         >
                             <Plus className="w-4 h-4" />
                             {t("actions.add")}
@@ -36,10 +36,10 @@ export const DriverJobsSection = ({
                     <div className="flex flex-col gap-4">
                         {jobs.fields.map((f, i) => (
                             <div key={f.id} className="grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_1fr_auto] gap-3 items-end border-b last:border-b-0 pb-4 last:pb-0">
-                                <FormInput name={`driver.previous_jobs.${i}.company` as any} label={t("anketa.job_company")} methods={form} maxLength={255} />
-                                <FormInput name={`driver.previous_jobs.${i}.position` as any} label={t("anketa.job_position")} methods={form} maxLength={255} />
-                                <FormInput name={`driver.previous_jobs.${i}.period` as any} label={t("anketa.job_period")} methods={form} maxLength={255} placeholder="2018 – 2022" />
-                                <FormInput name={`driver.previous_jobs.${i}.leave_reason` as any} label={t("anketa.job_reason")} methods={form} maxLength={255} />
+                                <FormInput name={`driver.previous_jobs.${i}.company` as never} label={t("anketa.job_company")} methods={form} maxLength={255} />
+                                <FormInput name={`driver.previous_jobs.${i}.position` as never} label={t("anketa.job_position")} methods={form} maxLength={255} />
+                                <FormInput name={`driver.previous_jobs.${i}.period` as never} label={t("anketa.job_period")} methods={form} maxLength={255} placeholder="2018 – 2022" />
+                                <FormInput name={`driver.previous_jobs.${i}.leave_reason` as never} label={t("anketa.job_reason")} methods={form} maxLength={255} />
                                 <Button aria-label={t("actions.delete")} type="button" size="icon" variant="ghost" className="text-destructive" onClick={() => jobs.remove(i)}>
                                     <Trash2 className="w-4 h-4" />
                                 </Button>

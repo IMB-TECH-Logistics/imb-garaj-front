@@ -18,6 +18,9 @@ import { DriverHeaderCard } from "./detail-header"
 import { DriverInfoTab } from "./detail-info"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
+/** Column defs expose `accessorKey` only on some variants. */
+type ColKey = { accessorKey?: string }
+
 export default function HaydovchiDetail() {
     const { t } = useTranslation()
     const navigate = useNavigate()
@@ -41,7 +44,7 @@ export default function HaydovchiDetail() {
     // reys yo'q bo'lsa ham oylik ustunlari ko'rsatilmaydi (bo'sh jadvalda "—" qolmasin)
     const showTripSalary = !!trips?.length && trips.some((r) => r.driver_earnings !== undefined)
     const aylanmaCols = useMemo(
-        () => (showTripSalary ? allAylanmaCols : allAylanmaCols.filter((c: any) => c.accessorKey !== "driver_earnings" && c.id !== "salary_status")),
+        () => (showTripSalary ? allAylanmaCols : allAylanmaCols.filter((c) => (c as ColKey).accessorKey !== "driver_earnings" && c.id !== "salary_status")),
         [allAylanmaCols, showTripSalary],
     )
 

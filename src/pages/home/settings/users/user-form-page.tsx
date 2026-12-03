@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next"
 import { validateUsername } from "@/lib/reserved-username"
 import type { RolesType } from '@/types/settings/roles'
 import type { UserType } from '@/types/settings'
+import type { ApiError } from "@/lib/api-error"
 
 const UserFormPage = () => {
     const { t } = useTranslation()
@@ -99,7 +100,7 @@ const UserFormPage = () => {
         )
     }
 
-    if (id && (userError as any)?.response?.status === 404) {
+    if (id && (userError as ApiError | null)?.response?.status === 404) {
         return (
             <div className="flex flex-col items-center justify-center gap-4 py-20 text-muted-foreground">
                 <p className="text-lg font-medium">{t("page.not_found")}</p>

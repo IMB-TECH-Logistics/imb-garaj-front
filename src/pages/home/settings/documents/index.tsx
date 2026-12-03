@@ -33,6 +33,7 @@ import {
     VehicleDocumentType,
 } from "./types"
 import type { ListResponse } from '@/types/others'
+import type { ParsedUrlSearch } from "@/lib/router-search"
 
 const CountBadge = ({ count }: { count: number }) =>
     count > 0 && (
@@ -44,7 +45,7 @@ const CountBadge = ({ count }: { count: number }) =>
 const DocumentsPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_documents_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as ParsedUrlSearch
     const navigate = useNavigate()
     const tab: DocTab = search.tab === "vehicles" ? "vehicles" : "drivers"
     const onlyAlerts = search.doc_alert === "1" || search.doc_alert === 1

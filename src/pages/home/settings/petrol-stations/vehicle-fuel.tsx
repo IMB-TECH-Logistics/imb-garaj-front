@@ -13,6 +13,7 @@ import TableHeader from "../table-header"
 import { formatQuantity } from "./cashflow-cols"
 import type { FuelType } from "./cols"
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 export const VEHICLE_FUEL = `${SETTINGS_PETROL_STATIONS}/vehicle-fuel`
 
@@ -45,7 +46,7 @@ export const FuelBadge = ({ fuel }: { fuel: FuelType | null }) => {
 
 const VehicleFuelTable = () => {
     const { t } = useTranslation()
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
 
     const { data, isLoading } = useGet<ListResponse<VehicleFuelRow>>(VEHICLE_FUEL, {

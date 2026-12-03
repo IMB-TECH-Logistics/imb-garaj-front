@@ -19,6 +19,7 @@ import { roundMoney } from "@/lib/number-format"
 import { formatQuantity } from "./cashflow-cols"
 import type { FuelType } from "./cols"
 import { FuelBadge, unitOf, VEHICLE_FUEL } from "./vehicle-fuel"
+import type { UrlSearch } from "@/lib/router-search"
 
 type VehicleFuelDetail = {
     vehicle_plate: string
@@ -48,7 +49,7 @@ const VehicleFuelDetailPage = () => {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const { plate } = useParams({ strict: false }) as { plate: string }
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
 
     const { data, isLoading } = useGet<VehicleFuelDetail>(`${VEHICLE_FUEL}/detail`, {
         params: { plate, from_date: search.from_date, to_date: search.to_date },

@@ -12,6 +12,7 @@ import { useCostCols } from "./cols"
 import { useTranslation } from "react-i18next"
 import type { CashflowRow } from '@/types/trip'
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 const TripOrderDetailRow = () => {
     const { t } = useTranslation()
@@ -31,7 +32,7 @@ const TripOrderDetailRow = () => {
                 order: orderId,
                 page: 1,
                 page_size: 10000,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

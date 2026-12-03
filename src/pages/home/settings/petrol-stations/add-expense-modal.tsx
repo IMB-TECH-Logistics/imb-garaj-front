@@ -23,6 +23,9 @@ import { formatDate } from "@/lib/format-date"
 import type { ListResponse } from '@/types/others'
 import { ExpenseAmountSection, ExpenseCommentSection, ExpenseVehicleSection } from "./add-expense-sections"
 import { LAST_KEY, type FormValues, type OtherVehicleOption, type OrderOption, type TripOption, type VehicleOption } from "./add-expense-types"
+import type { AxiosError } from "axios"
+
+type VehicleApiError = AxiosError<{ detail?: string; number?: string[]; fuel?: string[] }>
 
 const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     const { t } = useTranslation()
@@ -120,7 +123,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
         setValue("order", "")
     }, [tripId, setValue])
 
-    const closeVehiclePanel = (row: any) => {
+    const closeVehiclePanel = (row: { id: number }) => {
         setIsAdding(false)
         setEditingId(null)
         setNewNumber("")
@@ -138,7 +141,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
             setAddError("")
             refetchOtherVehicles().then(() => setValue("other_vehicle", ""))
         },
-        onError: (error: any) => {
+        onError: (error: VehicleApiError) => {
             setAddError(
                 error?.response?.data?.detail || t("messages.error"),
             )
@@ -146,22 +149,22 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     })
 
     const { mutate: updateOtherVehicle, isPending: isUpdating } = usePatch({
-        onSuccess: (row: any) => {
+        onSuccess: (row: { id: number }) => {
             toast.success(t("toast.truck_updated"))
             closeVehiclePanel(row)
         },
-        onError: (error: any) => {
+        onError: (error: VehicleApiError) => {
             const data = error?.response?.data
             setAddError(data?.number?.[0] || data?.fuel?.[0] || t("messages.error"))
         },
     })
 
     const { mutate: createOtherVehicle, isPending: isCreating } = usePost({
-        onSuccess: (row: any) => {
+        onSuccess: (row: { id: number }) => {
             toast.success(t("toast.truck_added"))
             closeVehiclePanel(row)
         },
-        onError: (error: any) => {
+        onError: (error: VehicleApiError) => {
             setAddError(error?.response?.data?.number?.[0] || t("messages.error"))
         },
     })
@@ -195,7 +198,7 @@ const AddExpenseModal = ({ stationId }: { stationId: number }) => {
     })
 
     const onSubmit = (values: FormValues) => {
-        const fields: Record<string, any> = {
+        const fields: Record<string, string | number | null | File | undefined> = {
             ...(isOther
                 ? { other_vehicle: values.other_vehicle }
                 : { vehicle: values.vehicle }),

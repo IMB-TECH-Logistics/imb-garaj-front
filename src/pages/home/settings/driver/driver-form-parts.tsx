@@ -2,15 +2,15 @@ import { Button } from "@/components/ui/button"
 import { Controller } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import type { DriversType } from '@/types/settings'
-import type { UseFormReturn, UseFieldArrayReturn } from "react-hook-form"
+import type { Control, Path, UseFormReturn, UseFieldArrayReturn } from "react-hook-form"
 
 export const YesNo = ({
     control,
     name,
     label,
 }: {
-    control: any
-    name: string
+    control: Control<DriverFormValues>
+    name: Path<DriverFormValues>
     label: string
 }) => {
     const { t } = useTranslation()
@@ -42,7 +42,7 @@ export const YesNo = ({
 
 const LICENSE_CATEGORIES = ["A", "B", "C", "D", "E", "CE", "DE"]
 
-export const CategoryPicker = ({ control, label }: { control: any; label: string }) => (
+export const CategoryPicker = ({ control, label }: { control: Control<DriverFormValues>; label: string }) => (
     <Controller
         control={control}
         name="driver.license_categories"
@@ -88,7 +88,7 @@ export type DriverSectionCtx = {
     adultBefore: Date
     maritalOptions: { id: string; name: string }[]
     healthOptions: { id: string; name: string }[]
-    jobs: UseFieldArrayReturn<any, any, "id">
+    jobs: UseFieldArrayReturn<DriverFormValues, never, "id">
     hadAccident: unknown
     health: unknown
     convicted: unknown

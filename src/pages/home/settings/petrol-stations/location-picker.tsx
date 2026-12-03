@@ -99,7 +99,7 @@ export default function LocationPicker({
                     longitude: initial.lng,
                     zoom: value ? 14 : 11,
                 }}
-                mapStyle={OSM_STYLE as any}
+                mapStyle={OSM_STYLE as never}
                 onClick={handleClick}
                 style={{ width: "100%", height: "100%" }}
             >

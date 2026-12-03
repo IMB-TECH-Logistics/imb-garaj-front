@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils"
 import TruckTripCashflowRow from "../truck-trip-cashflows"
 import type { ListResponse } from '@/types/others'
 import type { TripOrdersRow } from '@/types/trip'
+import { errorStatus, type ApiError } from "@/lib/api-error"
 
 const TruckTripOrderMain = () => {
     const { t } = useTranslation()
@@ -39,12 +40,12 @@ const TruckTripOrderMain = () => {
                 page_size:search.page_size
             },
             options: {
-                retry: (count, err: any) =>
-                    count < 3 && err?.response?.status !== 404,
+                retry: (count, err: unknown) =>
+                    count < 3 && errorStatus(err) !== 404,
             },
         },
     )
-    const isNotFound = (error as any)?.response?.status === 404
+    const isNotFound = (error as ApiError | null)?.response?.status === 404
 
     const toggleExpand = (orderId: number) => {
         const isOpen = expandedOrderId === orderId

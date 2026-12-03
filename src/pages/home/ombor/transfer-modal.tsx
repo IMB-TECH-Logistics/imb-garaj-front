@@ -20,6 +20,7 @@ import { centsToNumber, collectErrors, lineAmountCents, toNumber, todayISO } fro
 import { FormValues, TenantOption, emptyLine, TransferLineCard } from "./transfer-line-card"
 
 import type { ListResponse } from '@/types/others'
+import type { ApiError } from "@/lib/api-error"
 
 export const TRANSFER_MODAL_KEY = "wh-transfer"
 
@@ -129,7 +130,7 @@ const TransferForm = ({ fromTenant, tenants }: FormProps) => {
                     String(query.queryKey[0]).startsWith("warehouse/"),
             })
         },
-        onError: (error: any) => {
+        onError: (error: ApiError) => {
             const messages = collectErrors(error?.response?.data)
             setServerError(messages.join(" · ") || t("messages.error"))
         },

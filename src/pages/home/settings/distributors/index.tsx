@@ -14,11 +14,12 @@ import DistributorLocationModal, { DISTRIBUTOR_LOCATION_KEY } from "./distributo
 import { useColumnsDistributorsTable } from "./distributors-cols"
 import type { DistributorType } from '@/types/settings'
 import type { ListResponse } from '@/types/others'
+import type { ParsedUrlSearch } from "@/lib/router-search"
 
 const Distributors = () => {
     const { t } = useTranslation()
     const navigate = useNavigate()
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as ParsedUrlSearch
     const onlyMissing = search.distributor_missing === "true" || search.distributor_missing === true
     const canControl = useHasAction("settings_distributors_control")
     const { setData } = useGlobalStore()

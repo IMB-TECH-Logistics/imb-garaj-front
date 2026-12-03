@@ -287,7 +287,7 @@ export function localizeMapLabels(map: MapLibreMap) {
     const layers = map.getStyle().layers ?? []
     for (const layer of layers) {
         if (layer.type !== "symbol") continue
-        const hasText = (layer.layout as any)?.["text-field"]
+        const hasText = (layer.layout as { "text-field"?: unknown } | undefined)?.["text-field"]
         if (!hasText) continue
         map.setLayoutProperty(
             layer.id,

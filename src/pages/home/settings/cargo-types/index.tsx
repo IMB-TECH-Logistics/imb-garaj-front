@@ -19,11 +19,12 @@ import AddCargoModal from "./add-cargo"
 import { useColumnsCargoTable } from "./cargo-cols"
 import type { ListResponse } from '@/types/others'
 import type { RolesType } from '@/types/settings/roles'
+import type { UrlSearch } from "@/lib/router-search"
 
 const CargoPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_cargo_types_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     const queryClient = useQueryClient()
     const [showDeleted, setShowDeleted] = useState(false)

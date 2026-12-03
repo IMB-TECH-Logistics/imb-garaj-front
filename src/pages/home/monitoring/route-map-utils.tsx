@@ -1,10 +1,11 @@
 import "maplibre-gl/dist/maplibre-gl.css"
+import type { ExpressionSpecification, Map as MapLibreMap } from "maplibre-gl"
 
 export const MAP_STYLE_URL =
     import.meta.env.VITE_MAP_STYLE_URL ||
     "https://tiles.openfreemap.org/styles/positron"
 
-export const LOCALIZED_TEXT_FIELD: any = [
+export const LOCALIZED_TEXT_FIELD: ExpressionSpecification = [
     "coalesce",
     ["get", "name:latin"],
     ["get", "name:en"],
@@ -102,7 +103,7 @@ export type MapBounds = { north: number; south: number; east: number; west: numb
 export const ARROW_IMAGE = "route-arrow"
 export const MAPLIBRE_TILE = 512
 
-export function addArrowImage(map: any) {
+export function addArrowImage(map: MapLibreMap) {
     if (map.hasImage(ARROW_IMAGE)) return
     const size = 24
     const canvas = document.createElement("canvas")

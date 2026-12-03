@@ -20,6 +20,7 @@ import { ImportDirectionsButton } from "./import-directions"
 import { type DirectionPrice, type DirectionRow, useDirectionColumns } from "./cols"
 import { type PendingProposal, ProposalEditModal, ProposalHistoryModal } from "./proposal"
 import type { ListResponse } from '@/types/others'
+import type { UrlSearch } from "@/lib/router-search"
 
 const DEFAULT_ORDERING = "-price_amount"
 
@@ -59,7 +60,7 @@ type SelectItem = { id: number | string; name: string }
 const RouteConfigsPage = () => {
     const { t } = useTranslation()
     const hasControl = useHasAction("settings_directions_control")
-    const search = useSearch({ strict: false }) as Record<string, any>
+    const search = useSearch({ strict: false }) as UrlSearch
     const { getData, setData } = useGlobalStore()
     const item = getData<Direction>(COMMON_DIRECTIONS)
 

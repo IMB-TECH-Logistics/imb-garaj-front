@@ -13,6 +13,7 @@ import AddRolesModal from "./add-roles"
 import { useColumnsRolesTable } from "./roles-cols"
 import type { ListResponse } from '@/types/others'
 import type { RolesType } from '@/types/settings/roles'
+import type { UrlSearch } from "@/lib/router-search"
 
 const RolesPage = () => {
     const { t } = useTranslation()
@@ -25,7 +26,7 @@ const RolesPage = () => {
                 search: search.roles_search,
                 page: search.page,
                 page_size: search.page_size,
-                ordering: (search as any).ordering,
+                ordering: (search as UrlSearch).ordering,
             },
         },
     )

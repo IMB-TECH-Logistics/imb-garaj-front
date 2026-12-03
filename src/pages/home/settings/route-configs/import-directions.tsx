@@ -77,8 +77,9 @@ const ImportDirectionsForm = ({ templateParams }: Props) => {
                     }),
                 )
             }
-        } catch (error: any) {
-            const detail = error?.response?.data?.detail ?? error?.response?.data
+        } catch (error) {
+            const resp = (error as { response?: { data?: { detail?: unknown } } } | null)?.response
+            const detail = resp?.data?.detail ?? resp?.data
             toast.error(typeof detail === "string" ? detail : t("settings.route_configs.import.read_error"))
         }
     }

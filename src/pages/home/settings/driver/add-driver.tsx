@@ -53,10 +53,10 @@ export const DriverForm = ({
     })
 
     const { handleSubmit, reset } = form
-    const jobs = useFieldArray({ control: form.control, name: "driver.previous_jobs" as any })
-    const hadAccident = useWatch({ control: form.control, name: "driver.had_accident" as any })
-    const health = useWatch({ control: form.control, name: "driver.health" as any })
-    const convicted = useWatch({ control: form.control, name: "driver.convicted" as any })
+    const jobs = useFieldArray({ control: form.control, name: "driver.previous_jobs" as never })
+    const hadAccident = useWatch({ control: form.control, name: "driver.had_accident" as never })
+    const health = useWatch({ control: form.control, name: "driver.health" as never })
+    const convicted = useWatch({ control: form.control, name: "driver.convicted" as never })
     const adultBefore = new Date()
     adultBefore.setFullYear(adultBefore.getFullYear() - 18)
     const maritalOptions = [

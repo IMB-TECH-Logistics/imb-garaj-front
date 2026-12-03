@@ -13,6 +13,7 @@ import RouteMap from "./route-map"
 import type { RoutePolyline } from "./types"
 import type { TFunction } from "i18next"
 import { useTranslation } from "react-i18next"
+import type { ApiError } from "@/lib/api-error"
 
 type TripDetail = {
     id: number
@@ -58,7 +59,7 @@ export default function TripTrackPage() {
 
     const { t } = useTranslation()
 
-    if (Number.isNaN(tripId) || (trip.error as any)?.response?.status === 404) {
+    if (Number.isNaN(tripId) || (trip.error as ApiError | null)?.response?.status === 404) {
         return (
             <div className="flex flex-col items-center justify-center gap-4 py-20 text-muted-foreground">
                 <p className="text-lg font-medium">{t("page.not_found")}</p>

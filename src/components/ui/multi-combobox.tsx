@@ -21,7 +21,8 @@ import { ClassNameValue } from "tailwind-merge"
 type ComboboxProps<T extends Record<string, any>> = {
     options: T[] | undefined
     values: (string | number | null)[]
-    setValues: (val: any) => void
+    // method syntax: bivariant, callers pass setState of different element types
+    setValues(val: unknown[] | undefined): void
     onAdd?: () => void
     label: string
     isLoading?: boolean

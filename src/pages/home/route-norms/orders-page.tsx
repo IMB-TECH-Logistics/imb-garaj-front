@@ -105,7 +105,7 @@ export default function RouteNormOrdersPage() {
 
     const changeTab = (value: string) =>
         navigate({
-            search: (prev: any) => ({
+            search: (prev: UrlSearch) => ({
                 ...prev,
                 [TAB_KEY]: value,
                 [PAGE_KEY]: undefined,
