@@ -8,7 +8,7 @@ import { DataTable } from "@/components/ui/datatable"
 import { useHasAction } from "@/constants/useUser"
 import { useModal } from "@/hooks/useModal"
 import { useGet } from "@/hooks/useGet"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, FileUp, Landmark, Minus, Plus } from "lucide-react"
@@ -138,7 +138,7 @@ const BankPage = () => {
                     value={formatMoney(balance)}
                     hint={
                         hasPeriod ?
-                            `${t("bank_page.opening")}: ${formatMoney(Number(overview?.opening_balance ?? 0))} · ${t("bank_page.closing")}: ${formatMoney(Number(overview?.closing_balance ?? 0))}`
+                            `${t("bank_page.opening")}: ${formatMoneyText(Number(overview?.opening_balance ?? 0))} · ${t("bank_page.closing")}: ${formatMoneyText(Number(overview?.closing_balance ?? 0))}`
                         :   undefined
                     }
                     valueClass={cn(balance < 0 && "text-rose-600", balance > 0 && "text-emerald-600")}

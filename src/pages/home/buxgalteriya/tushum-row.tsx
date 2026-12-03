@@ -9,7 +9,7 @@ import { useConfirm } from "@/hooks/useConfirm"
 import { useDelete } from "@/hooks/useDelete"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoneyText } from "@/lib/format-money"
 import { useQueryClient } from "@tanstack/react-query"
 import { Trash2, X } from "lucide-react"
 import { useForm } from "react-hook-form"
@@ -196,7 +196,7 @@ export const TushumRow = ({
                     onClick={async () => {
                         const ok = await confirm({
                             title: t("messages.confirm_delete"),
-                            description: formatMoney(Number(initial!.amount)),
+                            description: formatMoneyText(Number(initial!.amount)),
                         })
                         if (ok) remove(`${ORDER_CASHFLOWS}/${initial!.id}`)
                     }}
