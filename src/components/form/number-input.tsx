@@ -10,6 +10,7 @@ import { NumericFormat, NumericFormatProps } from "react-number-format"
 import { useEffect, useRef, useState, ClipboardEvent, KeyboardEvent } from "react"
 import { parseWholeAmount } from "@/lib/amount-input"
 import { COMMA_FRESH, CommaState, commaIncomplete, commaKey, digitKey, hasFraction } from "@/lib/whole-input"
+import { FRAC_FRESH, FracState, fracDigit, fracIncomplete, overScale, parseFractionAmount, relaxedScale, sepKey } from "@/lib/fraction-input"
 import { useTranslation } from "react-i18next"
 import FieldLabel from "./form-label"
 import FieldError from "./form-error"
@@ -72,6 +73,38 @@ export function FormNumberInput<IForm extends FieldValues>({
         },
     })
 
+    // decimalScale>0 (kasrli summa, GARAJ G2): "1,500,000" minglik, "1500,5" o'nlik, "1,500" noaniq -> xato (F12 qoidasi).
+    const scale = typeof props.decimalScale === "number" ? props.decimalScale : 0
+    const frac = !whole && scale > 0 && decimalSeparator === undefined && thousandSeparator === " "
+    const [fracError, setFracError] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const fracSt = useRef<FracState>(FRAC_FRESH)
+    const fracErr = useRef(false)
+    fracErr.current = fracError
+    const valueRef = useRef<unknown>(field.value)
+    valueRef.current = field.value
+    const fracBad = () => fracErr.current || fracIncomplete(fracSt.current) || overScale(valueRef.current, scale)
+    useEffect(() => {
+        const form = inputEl.current?.closest("form")
+        if (!frac || !form) return
+        const block = (e: Event) => {
+            if (!fracBad()) return
+            e.preventDefault()
+            e.stopPropagation()
+            setFracError(true)
+        }
+        form.addEventListener("submit", block, true)
+        return () => form.removeEventListener("submit", block, true)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [frac, scale])
+    const setNative = (el: HTMLInputElement, text: string) => {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set
+        setter?.call(el, text)
+        el.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+
+    const showFrac = frac && (fracError || (!focused && overScale(field.value, scale)))
+
     return (
         <fieldset className={cn("flex flex-col w-full", wrapperClassName)}>
             {label && (
@@ -91,7 +124,7 @@ export function FormNumberInput<IForm extends FieldValues>({
                         className,
                         !!fieldState.error &&
                             "border-red-600 focus:border-border !ring-red-600",
-                        wholeError && "border-red-600 focus:border-border !ring-red-600",
+                        (wholeError || showFrac) && "border-red-600 focus:border-border !ring-red-600",
                     )}
                     thousandSeparator={thousandSeparator}
                     decimalSeparator={decimalSeparator}
@@ -102,6 +135,56 @@ export function FormNumberInput<IForm extends FieldValues>({
                     }}
                     {...props}
                     {...field}
+                    {...(frac ? {
+                        decimalScale: relaxedScale(scale),
+                        onFocus: (e: React.FocusEvent<HTMLInputElement>) => {
+                            setFocused(true)
+                            props.onFocus?.(e)
+                        },
+                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                            setFracError(false)
+                            props.onChange?.(e)
+                        },
+                        onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => {
+                            props.onKeyDown?.(e)
+                            const el = e.currentTarget
+                            if (e.ctrlKey || e.metaKey || e.altKey) return
+                            const atEnd = el.selectionStart === el.value.length && el.selectionEnd === el.value.length
+                            if (e.key === "," || e.key === ".") {
+                                if (!atEnd) return
+                                e.preventDefault()
+                                const r = sepKey(fracSt.current, el.value.replace(/[\s\u00a0\u202f']/g, ""), e.key)
+                                fracSt.current = r.st
+                                if (r.action === "reject") { setFracError(true); return }
+                                setFracError(false)
+                                setNative(el, r.text)
+                            } else if (/^\d$/.test(e.key)) {
+                                if (atEnd) {
+                                    const r = fracDigit(fracSt.current)
+                                    fracSt.current = r.st
+                                } else fracSt.current = FRAC_FRESH
+                            } else if (e.key === "Backspace" || e.key === "Delete") {
+                                fracSt.current = FRAC_FRESH
+                            }
+                        },
+                        onPaste: (e: ClipboardEvent<HTMLInputElement>) => {
+                            props.onPaste?.(e)
+                            const text = e.clipboardData.getData("text")
+                            if (/^\d*$/.test(text)) return
+                            e.preventDefault()
+                            fracSt.current = FRAC_FRESH
+                            const r = parseFractionAmount(text, scale)
+                            if (!r.ok) { setFracError(true); return }
+                            const el = e.currentTarget
+                            setNative(el, el.value.slice(0, el.selectionStart ?? 0) + r.value + el.value.slice(el.selectionEnd ?? 0))
+                        },
+                        onBlur: (e: React.FocusEvent<HTMLInputElement>) => {
+                            setFocused(false)
+                            if (fracIncomplete(fracSt.current)) setFracError(true)
+                            field.onBlur()
+                            props.onBlur?.(e)
+                        },
+                    } : {})}
                     {...(whole ? {
                         decimalScale: undefined,
                         isAllowed: (v: { value: string; floatValue: number | undefined; formattedValue: string }) => {
@@ -169,6 +252,7 @@ export function FormNumberInput<IForm extends FieldValues>({
                         if (whole) {
                             if (val.value === "") comma.current = COMMA_FRESH
                         }
+                        if (frac && val.value === "") fracSt.current = FRAC_FRESH
                         onChange(val.value)
                     }}
                     placeholder={props.placeholder || label}
@@ -177,6 +261,9 @@ export function FormNumberInput<IForm extends FieldValues>({
             </label>
             {wholeError && !fieldState.error && !hideError && (
                 <FieldError>{t("validation.amount_whole")}</FieldError>
+            )}
+            {showFrac && !fieldState.error && !hideError && (
+                <FieldError>{t("validation.amount_fraction", { scale })}</FieldError>
             )}
             {fieldState.error && !hideError && (
                 <FieldError>{fieldState.error?.message}</FieldError>

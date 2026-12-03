@@ -826,6 +826,7 @@
     "validation": {
         "required_field": "Enter {{field}}",
         "amount_whole": "Enter a whole amount: a fraction (dot or comma) cannot be entered",
+        "amount_fraction": "Amount is ambiguous or invalid: write thousands with a space or comma (1 500 000) and decimals with a comma (1500,50); at most {{scale}} decimal places. \"1,500\" is ambiguous",
         "max_amount": "Amount must not exceed 1 000 000 000",
         "end_before_start": "End date cannot be earlier than start date",
         "required": "Required field",
