@@ -12,7 +12,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Asset, AssetMonths, INVESTOR_ASSET_MONTHS, INVESTOR_ASSETS } from "./api"
+import { Asset, AssetMonths, INVESTOR_ASSET_MONTHS, INVESTOR_ASSETS, INVESTOR_SHARES, Shares } from "./api"
 import { AssetTabs } from "./asset-tabs"
 import { MonthBar } from "./month-bar"
 import { OwnersTable } from "./owners-table"
@@ -37,7 +37,9 @@ const InvestorShareSettingsPage = () => {
     const change = (id: number, body: Partial<Asset>) => patch(`${INVESTOR_ASSETS}/${id}`, body)
     const version = info?.version ?? null
     const ownList = !!version && version === month
-    const canEdit = editable && ownList
+    const { data: shares } = useGet<Shares>(INVESTOR_SHARES)
+    const lockedBy = (shares?.months ?? []).filter((m) => m.closed && m.version === version).map((m) => m.month)
+    const canEdit = editable && ownList && lockedBy.length === 0
 
     return (
         <div className="flex min-w-0 flex-col gap-4">
@@ -65,6 +67,14 @@ const InvestorShareSettingsPage = () => {
                     owners={info?.owners ?? []}
                     title={t("investor_shares.owners_of_month", { defaultValue: "{{month}}: investorlar ulushi", month: label(month) })}
                 />
+                {editable && lockedBy.length > 0 && (
+                    <p className="text-sm text-muted-foreground">
+                        {t("investor_shares.locked_hint", {
+                            defaultValue: "Bu ro'yxat yopilgan oyda ({{months}}) ishlatilgan, uni o'zgartirib bo'lmaydi. Yangi o'zgarish uchun keyingi oyga alohida ro'yxat oching.",
+                            months: lockedBy.map((m) => label(m)).join(", "),
+                        })}
+                    </p>
+                )}
                 {editable && !ownList && version && (
                     <p className="text-sm text-muted-foreground">
                         {t("investor_shares.readonly_hint", {
@@ -78,7 +88,6 @@ const InvestorShareSettingsPage = () => {
                     owners={investors}
                     editable={canEdit}
                     onChange={change}
-                    onAdd={(kind, body) => post(INVESTOR_ASSETS, { ...body, kind, month })}
                     onDelete={(r) => remove(`${INVESTOR_ASSETS}/${r.id}`)}
                 />
         </div>

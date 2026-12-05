@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
 import { pct } from "@/pages/home/investors"
 import { amountText, num } from "@/pages/home/kontragent/api"
+import { Lock } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Owner, ShareMonth } from "./api"
 
@@ -48,7 +49,12 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                 title={t("investor_shares.open_month", { defaultValue: "Shu oydagi mashina egalarini ko'rish" })}
                                 onClick={() => onMonth?.(m.month)}
                             >
-                                <td className={cn(td, first, "font-medium", hoverTint)}>{label(m.month)}</td>
+                                <td className={cn(td, first, "font-medium", hoverTint)}>
+                                    <span className="inline-flex items-center gap-1.5">
+                                        {label(m.month)}
+                                        {m.closed && <Lock className="h-3.5 w-3.5 text-muted-foreground" aria-label={t("investor_shares.closed", { defaultValue: "Oy yopilgan" })} />}
+                                    </span>
+                                </td>
                                 <td className={td}>{amountText(m.net)}</td>
                                 <td className={cn(td, "text-muted-foreground")} title={m.rent_rate ? `1$ = ${amountText(m.rent_rate)}` : undefined}>
                                     {num(m.rent) ? amountText(m.rent ?? 0) : "—"}

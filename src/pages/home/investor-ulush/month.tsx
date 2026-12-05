@@ -11,6 +11,7 @@ import { ArrowLeft, Pencil } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Asset, AssetMonths, INVESTOR_ASSET_MONTHS, INVESTOR_ASSETS, INVESTOR_SHARES, Shares } from "./api"
 import { AssetTabs } from "./asset-tabs"
+import { MonthClose } from "./month-close"
 import { SETTINGS_PATH } from "./paths"
 
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
@@ -45,10 +46,13 @@ const InvestorMonthPage = () => {
                         </Badge>
                     )}
                 </div>
-                <Link to={SETTINGS_PATH as any} search={{ month } as any} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                <div className="flex flex-wrap items-center gap-2">
+                    {row && <MonthClose row={row} />}
+                    <Link to={SETTINGS_PATH as any} search={{ month } as any} className={buttonVariants({ variant: "outline", size: "sm" })}>
                         <Pencil className="mr-1 h-4 w-4" />
                         {t("investor_shares.edit_list", { defaultValue: "Ro'yxatni tahrirlash" })}
                     </Link>
+                </div>
             </div>
             {row && (
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
