@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
@@ -11,6 +12,7 @@ import { amountText, num, onApiError, useKontragents } from "@/pages/home/kontra
 import { useQueryClient } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
 import { format } from "date-fns"
+import { Check, X } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -18,6 +20,50 @@ const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whi
 const td = "px-3 py-2 text-right text-sm tabular-nums whitespace-nowrap"
 const left = "text-left"
 const field = "h-9 rounded-md border border-transparent bg-transparent px-2 text-sm outline-none hover:border-input focus:border-ring disabled:hover:border-transparent"
+
+const LeasingInput = ({ value, disabled, label, onSave }: { value: number; disabled: boolean; label: string; onSave: (value: number) => void }) => {
+    const { t } = useTranslation()
+    const [text, setText] = useState(amountText(value))
+    const draft = num(text.replace(/\D/g, ""))
+    const changed = draft !== value
+    const save = () => changed && onSave(draft)
+    return (
+        <div className="flex items-center justify-end gap-1">
+            <input
+                disabled={disabled}
+                aria-label={label}
+                inputMode="numeric"
+                className={cn(field, "w-36 text-right tabular-nums", changed && "border-primary")}
+                value={text}
+                onChange={(e) => setText(amountText(num(e.target.value.replace(/\D/g, ""))))}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter") save()
+                    if (e.key === "Escape") setText(amountText(value))
+                }}
+            />
+            <div className="flex w-[72px] gap-1">
+                {changed && (
+                    <>
+                        <Button type="button" size="icon" className="h-8 w-8" aria-label={t("actions.save")} title={t("actions.save")} onClick={save}>
+                            <Check className="h-4 w-4" />
+                        </Button>
+                        <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            aria-label={t("actions.cancel")}
+                            title={t("actions.cancel")}
+                            onClick={() => setText(amountText(value))}
+                        >
+                            <X className="h-4 w-4" />
+                        </Button>
+                    </>
+                )}
+            </div>
+        </div>
+    )
+}
 
 const InvestorLeasingPage = () => {
     const { t } = useTranslation()
@@ -109,19 +155,12 @@ const InvestorLeasingPage = () => {
                                         <td className={cn(td, left, "text-muted-foreground")}>{r.model || "—"}</td>
                                         <td className={cn(td, left, "text-muted-foreground")}>{kinds[r.kind] ?? r.kind}</td>
                                         <td className={td}>
-                                            <input
+                                            <LeasingInput
                                                 key={`${r.id}-${r.leasing}`}
+                                                value={num(r.leasing ?? 0)}
                                                 disabled={!canEdit}
-                                                aria-label={`${r.plate} ${t("investor_ledger.leasing", { defaultValue: "Lizing" })}`}
-                                                inputMode="numeric"
-                                                className={cn(field, "w-36 text-right tabular-nums")}
-                                                defaultValue={amountText(r.leasing ?? 0)}
-                                                onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-                                                onBlur={(e) => {
-                                                    const value = num(e.target.value.replace(/\D/g, ""))
-                                                    if (value !== num(r.leasing ?? 0)) patch(`${INVESTOR_ASSETS}/${r.id}`, { leasing: String(value) })
-                                                    e.target.value = amountText(value)
-                                                }}
+                                                label={`${r.plate} ${t("investor_ledger.leasing", { defaultValue: "Lizing" })}`}
+                                                onSave={(value) => patch(`${INVESTOR_ASSETS}/${r.id}`, { leasing: String(value) })}
                                             />
                                         </td>
                                     </tr>
