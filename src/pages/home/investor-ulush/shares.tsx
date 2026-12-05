@@ -62,19 +62,12 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                         ) : (
                                         <div className="flex flex-col items-end gap-1">
                                             <span className="font-semibold">{amountText(c.amount)}</span>
-                                            <span className="text-xs text-muted-foreground">
-                                                ${amountText(c.value ?? 0)} · {pct(num(c.share) * 100)}
-                                            </span>
+                                            <span className="text-xs text-muted-foreground">{pct(num(c.share) * 100)}</span>
                                         </div>
                                         )}
                                     </td>
                                 ))}
-                                <td className={cn(td, tint)}>
-                                    <div className="flex flex-col items-end gap-1">
-                                        <span className="font-semibold">{amountText(m.cells.reduce((s, c) => s + num(c.amount), 0))}</span>
-                                        <span className="text-xs text-muted-foreground">${amountText(m.invested ?? 0)} · 100%</span>
-                                    </div>
-                                </td>
+                                <td className={cn(td, tint, "font-semibold")}>${amountText(m.invested ?? 0)}</td>
                             </tr>
                         ))}
                         {!months.length && (
@@ -97,9 +90,7 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     {amountText(months.reduce((s, m) => s + num(m.cells[i].amount), 0))}
                                 </td>
                             ))}
-                            <td className={cn(td, "font-semibold")}>
-                                {amountText(months.reduce((s, m) => s + m.cells.reduce((a, c) => a + num(c.amount), 0), 0))}
-                            </td>
+                            <td className={td} />
                         </tr>
                     </tfoot>
                 </table>
