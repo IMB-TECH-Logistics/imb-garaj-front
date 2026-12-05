@@ -12,9 +12,9 @@ import { useTranslation } from "react-i18next"
 
 export const INVESTOR_JOIN = "kontragent/investor-assets/join"
 
-export type InvestorJoinValues = { inv_month?: string; inv_value?: string | number; inv_kontragent?: number | null }
+export type InvestorJoinValues = { inv_month?: string; inv_value?: string | number; inv_leasing?: string | number; inv_kontragent?: number | null }
 
-export const investorJoinDefaults = (): InvestorJoinValues => ({ inv_month: format(new Date(), "yyyy-MM"), inv_value: "", inv_kontragent: null })
+export const investorJoinDefaults = (): InvestorJoinValues => ({ inv_month: format(new Date(), "yyyy-MM"), inv_value: "", inv_leasing: "", inv_kontragent: null })
 
 export const useInvestorJoin = () => {
     const { t } = useTranslation()
@@ -37,6 +37,7 @@ export const useInvestorJoin = () => {
             model: model ?? "",
             year: year ? Number(year) : null,
             value_usd: String(v.inv_value).replace(",", "."),
+            leasing: v.inv_leasing === "" || v.inv_leasing == null ? "0" : String(v.inv_leasing).replace(",", "."),
             kontragent: v.inv_kontragent,
         })
     }
@@ -57,7 +58,7 @@ export const InvestorJoinFields = ({ form, investors }: { form: UseFormReturn<an
             <p className="mb-3 text-xs text-muted-foreground">
                 {t("investor_shares.join_hint", { defaultValue: "To'ldirilsa, shu oydan boshlab investor ro'yxatiga qo'shiladi. Bo'sh qoldirsangiz qo'shilmaydi." })}
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormCombobox name="inv_kontragent" label={t("investor_shares.owner")} options={investors} control={form.control} labelKey="name" valueKey="id" />
                 <FormCombobox
                     name="inv_month"
@@ -75,6 +76,13 @@ export const InvestorJoinFields = ({ form, investors }: { form: UseFormReturn<an
                     decimalScale={2}
                     allowNegative={false}
                     registerOptions={{ validate: (v: unknown) => !owner || (v !== "" && v != null) || t("validation.required") }}
+                />
+                <FormNumberInput
+                    name="inv_leasing"
+                    label={t("investor_shares.leasing", { defaultValue: "Lizing (oylik, so'm)" })}
+                    control={form.control}
+                    decimalScale={0}
+                    allowNegative={false}
                 />
             </div>
         </section>

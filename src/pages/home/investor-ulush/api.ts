@@ -15,12 +15,13 @@ export type Asset = {
     plate: string
     km: number | null
     value_usd: string
+    leasing?: string
     kontragent: number
 }
 
-export type Owner = { id: number; name: string; trucks: string; trailers: string; others?: string; value: string; share: string; count?: number }
-export type ShareCell = { kontragent: number; share: string; amount: string; given: boolean; owner?: boolean; value?: string }
-export type ShareMonth = { month: string; income: string; net: string; rent?: string; rent_rate?: string | null; invested?: string; office: string; profit: string; finished: boolean; version?: string | null; cells: ShareCell[] }
+export type Owner = { id: number; name: string; trucks: string; trailers: string; others?: string; value: string; share: string; count?: number; leasing?: string }
+export type ShareCell = { kontragent: number; share: string; amount: string; given: boolean; owner?: boolean; value?: string; gross?: string; leasing?: string }
+export type ShareMonth = { month: string; income: string; net: string; rent?: string; rent_rate?: string | null; invested?: string; leasing?: string; office: string; profit: string; finished: boolean; version?: string | null; cells: ShareCell[] }
 export type Shares = { owners: Owner[]; months: ShareMonth[] }
 export type AssetMonths = { versions: string[]; version: string | null; owners: Owner[] }
 export type HistoryRow = { month: string; until: string | null; kind: AssetKind; plate: string; kontragent: number; name: string; value_usd: string }

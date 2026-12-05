@@ -17,17 +17,17 @@ type Props = {
     rows: Asset[]
     owners: { id: number; name: string }[]
     editable: boolean
-    onChange: (id: number, patch: Partial<Pick<Asset, "km" | "value_usd" | "kontragent">>) => void
-    onAdd?: (body: Pick<Asset, "model" | "plate" | "value_usd" | "kontragent">) => void
+    onChange: (id: number, patch: Partial<Pick<Asset, "km" | "value_usd" | "leasing" | "kontragent">>) => void
+    onAdd?: (body: Pick<Asset, "model" | "plate" | "value_usd" | "leasing" | "kontragent">) => void
     onDelete?: (row: Asset) => void
 }
 
 export const AssetsTable = ({ title, header, rows, owners, editable, onChange, onAdd, onDelete }: Props) => {
     const { t } = useTranslation()
-    const [draft, setDraft] = useState({ model: "", plate: "", value_usd: "", kontragent: "" })
+    const [draft, setDraft] = useState({ model: "", plate: "", value_usd: "", leasing: "", kontragent: "" })
     const canAdd = !!draft.plate.trim() && !!draft.kontragent && num(draft.value_usd.replace(/\D/g, "")) >= 0
     const withKm = rows.some((r) => r.km !== null)
-    const numberInput = (r: Asset, key: "km" | "value_usd", label: string) => (
+    const numberInput = (r: Asset, key: "km" | "value_usd" | "leasing", label: string) => (
         <input
             key={`${r.id}-${key}-${r[key]}`}
             disabled={!editable}
@@ -38,7 +38,7 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
             onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
             onBlur={(e) => {
                 const value = num(e.target.value.replace(/\D/g, ""))
-                if (value !== num(r[key] ?? 0)) onChange(r.id, key === "km" ? { km: value } : { value_usd: String(value) })
+                if (value !== num(r[key] ?? 0)) onChange(r.id, key === "km" ? { km: value } : { [key]: String(value) })
                 e.target.value = amountText(value)
             }}
         />
@@ -62,6 +62,7 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                             <th className={cn(th, left)}>{t("investor_shares.plate")}</th>
                             {withKm && <th className={th}>{t("investor_shares.km")}</th>}
                             <th className={th}>{t("investor_shares.value")}</th>
+                            <th className={th}>{t("investor_shares.leasing", { defaultValue: "Lizing (oylik, so'm)" })}</th>
                             <th className={cn(th, left)}>{t("investor_shares.owner")}</th>
                             {editable && onDelete && <th className={th} />}
                         </tr>
@@ -75,6 +76,7 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                 <td className={cn(td, left, "font-medium")}>{r.plate}</td>
                                 {withKm && <td className={td}>{numberInput(r, "km", t("investor_shares.km"))}</td>}
                                 <td className={td}>{numberInput(r, "value_usd", t("investor_shares.value"))}</td>
+                                <td className={td}>{numberInput(r, "leasing", t("investor_shares.leasing", { defaultValue: "Lizing" }))}</td>
                                 <td className={cn(td, left)}>
                                     <select
                                         aria-label={`${r.plate} ${t("investor_shares.owner")}`}
@@ -137,6 +139,16 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                         onChange={(e) => setDraft({ ...draft, value_usd: e.target.value })}
                                     />
                                 </td>
+                                <td className={td}>
+                                    <input
+                                        aria-label={t("investor_shares.leasing", { defaultValue: "Lizing" })}
+                                        inputMode="numeric"
+                                        placeholder="0"
+                                        className={cn(field, "w-28 border-input bg-background text-right tabular-nums")}
+                                        value={draft.leasing}
+                                        onChange={(e) => setDraft({ ...draft, leasing: e.target.value })}
+                                    />
+                                </td>
                                 <td className={cn(td, left)}>
                                     <select
                                         aria-label={t("investor_shares.owner")}
@@ -163,9 +175,10 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                                     model: draft.model.trim(),
                                                     plate: draft.plate.trim(),
                                                     value_usd: String(num(draft.value_usd.replace(/\D/g, ""))),
+                                                    leasing: String(num(draft.leasing.replace(/\D/g, ""))),
                                                     kontragent: Number(draft.kontragent),
                                                 })
-                                                setDraft({ model: "", plate: "", value_usd: "", kontragent: draft.kontragent })
+                                                setDraft({ model: "", plate: "", value_usd: "", leasing: "", kontragent: draft.kontragent })
                                             }}
                                         >
                                             {t("actions.add")}
@@ -181,6 +194,7 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                 {t("investor_hisob.total")}
                             </td>
                             <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(rows.reduce((s, r) => s + num(r.value_usd), 0))}</td>
+                            <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(rows.reduce((s, r) => s + num(r.leasing ?? 0), 0))}</td>
                             <td />
                             {editable && onDelete && <td />}
                         </tr>

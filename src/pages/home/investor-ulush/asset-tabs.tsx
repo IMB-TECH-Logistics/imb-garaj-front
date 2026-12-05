@@ -11,7 +11,7 @@ type Props = {
     owners: { id: number; name: string }[]
     editable: boolean
     onChange?: (id: number, body: Partial<Asset>) => void
-    onAdd?: (kind: AssetKind, body: Pick<Asset, "model" | "plate" | "value_usd" | "kontragent">) => void
+    onAdd?: (kind: AssetKind, body: Pick<Asset, "model" | "plate" | "value_usd" | "leasing" | "kontragent">) => void
     onDelete?: (row: Asset) => void
 }
 
