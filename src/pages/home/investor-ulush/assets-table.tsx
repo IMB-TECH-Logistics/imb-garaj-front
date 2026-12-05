@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { amountText, num } from "@/pages/home/kontragent/api"
 import { Trash2 } from "lucide-react"
-import { useState } from "react"
+import { ReactNode, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Asset } from "./api"
 
@@ -12,7 +12,8 @@ const left = "text-left"
 const field = "h-9 rounded-md border border-transparent bg-transparent px-2 text-sm hover:border-input focus:border-input focus:outline-none focus:ring-2 focus:ring-ring"
 
 type Props = {
-    title: string
+    title?: string
+    header?: ReactNode
     rows: Asset[]
     owners: { id: number; name: string }[]
     editable: boolean
@@ -21,7 +22,7 @@ type Props = {
     onDelete?: (row: Asset) => void
 }
 
-export const AssetsTable = ({ title, rows, owners, editable, onChange, onAdd, onDelete }: Props) => {
+export const AssetsTable = ({ title, header, rows, owners, editable, onChange, onAdd, onDelete }: Props) => {
     const { t } = useTranslation()
     const [draft, setDraft] = useState({ model: "", plate: "", value_usd: "", kontragent: "" })
     const canAdd = !!draft.plate.trim() && !!draft.kontragent && num(draft.value_usd.replace(/\D/g, "")) >= 0
@@ -45,9 +46,13 @@ export const AssetsTable = ({ title, rows, owners, editable, onChange, onAdd, on
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
-                <h2 className="px-3 pb-2 pt-3 text-base font-semibold">
-                    {title} ({rows.length})
-                </h2>
+                {header ? (
+                    <div className="px-3 pb-3 pt-3">{header}</div>
+                ) : (
+                    <h2 className="px-3 pb-2 pt-3 text-base font-semibold">
+                        {title} ({rows.length})
+                    </h2>
+                )}
                 <table className="w-full min-w-[760px]">
                     <thead className="border-y bg-muted/50">
                         <tr>

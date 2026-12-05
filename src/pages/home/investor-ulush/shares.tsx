@@ -40,17 +40,13 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                     </thead>
                     <tbody className="divide-y">
                         {months.map((m) => (
-                            <tr key={m.month}>
-                                <td className={cn(td, first, "font-medium")}>
-                                    <button
-                                        type="button"
-                                        className="text-left text-primary underline-offset-4 hover:underline"
-                                        title={t("investor_shares.open_month", { defaultValue: "Shu oydagi mashina egalarini ko'rish" })}
-                                        onClick={() => onMonth?.(m.month)}
-                                    >
-                                        {label(m.month)}
-                                    </button>
-                                </td>
+                            <tr
+                                key={m.month}
+                                className={cn(onMonth && "group cursor-pointer hover:bg-muted/50")}
+                                title={t("investor_shares.open_month", { defaultValue: "Shu oydagi mashina egalarini ko'rish" })}
+                                onClick={() => onMonth?.(m.month)}
+                            >
+                                <td className={cn(td, first, "font-medium group-hover:bg-muted/50")}>{label(m.month)}</td>
                                 <td className={td}>{amountText(m.income)}</td>
                                 <td className={cn(td, "font-semibold")}>{amountText(m.profit)}</td>
                                 {m.cells.map((c) => (
@@ -66,7 +62,10 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                                                 aria-pressed={c.given}
                                                 disabled={!editable || (!m.finished && !c.given)}
                                                 title={m.finished ? undefined : t("investor_shares.not_finished")}
-                                                onClick={() => onToggle(m.month, c.kontragent, !c.given)}
+                                                onClick={(e) => {
+                                                    e.stopPropagation()
+                                                    onToggle(m.month, c.kontragent, !c.given)
+                                                }}
                                             >
                                                 <Badge
                                                     variant="outline"
