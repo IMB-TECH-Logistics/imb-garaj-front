@@ -355,16 +355,20 @@ export const useItems = () => {
             {
                 label: t("nav.investor_dashboard"),
                 icon: <BarChart3 width={18} />,
-                path: "/investorlar",
-                extraPaths: investorsV1 ? ["/investor-royxati", "/investor-ulush"] : [],
+                path: investorsV1 ? "/investor-royxati" : "/investorlar",
+                extraPaths: investorsV1 ? ["/investor-ulush"] : [],
                 items: [
-                    {
-                        label: t("nav.investor_results"),
-                        path: "/investorlar",
-                        ...(finReportOn
-                            ? { allowKeys: ["fin_report_view", "fin_report_control"] }
-                            : { allowKey: "investor_view" }),
-                    },
+                    ...(investorsV1 ?
+                        []
+                    :   [
+                            {
+                                label: t("nav.investor_results"),
+                                path: "/investorlar",
+                                ...(finReportOn
+                                    ? { allowKeys: ["fin_report_view", "fin_report_control"] }
+                                    : { allowKey: "investor_view" }),
+                            },
+                        ]),
                     ...(investorsV1 ?
                         [
                             {
