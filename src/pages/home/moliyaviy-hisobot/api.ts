@@ -176,6 +176,7 @@ export type TaxCalc = Partial<
         | "cash_in"
         | "taxes"
         | "fuel_bank"
+        | "warehouse_fuel"
         | "fuel_cash",
         string
     >

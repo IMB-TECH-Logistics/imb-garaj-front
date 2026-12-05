@@ -1180,6 +1180,9 @@
             "ok": "All products are sufficiently stocked",
             "receipt": "Add receipt"
         },
+        "fuel_yes": "Fuel",
+        "fuel_label": "Fuel (diesel)",
+        "fuel_hint": "Issues from the warehouse count as fuel expense, not vehicle expense, and are added to the tank",
         "serialized_yes": "Tracked",
         "serialized_label": "Each piece has a factory number",
         "serialize": "Make serialized",

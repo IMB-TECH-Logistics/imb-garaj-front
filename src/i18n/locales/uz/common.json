@@ -1177,6 +1177,9 @@
             "ok": "Hamma mahsulot yetarli",
             "receipt": "Kirim qilish"
         },
+        "fuel_yes": "Yoqilg'i",
+        "fuel_label": "Yoqilg'i (solyarka)",
+        "fuel_hint": "Ombordan chiqimi mashina xarajatiga emas, yoqilg'i xarajatiga yoziladi va bakka qo'shiladi",
         "serialized_yes": "Indeksli",
         "serialized_label": "Har bir dona zavod raqami bilan",
         "serialize": "Raqamli qilish",
@@ -4090,6 +4093,8 @@
                 "dividend_fee": "(Sof foyda − dividend solig'i) × dividend komissiyasi stavkasi"
             },
             "cash_fuel": "Naqd yoqilg'i xarajati",
+            "warehouse_fuel": "Ombordan yoqilg'i",
+            "warehouse_fuel_hint": "Ombordan berilgan solyarka: kassadan pul chiqmaydi, naqd yoqilg'iga kirmaydi",
             "cash_fuel_hint": "Reys yoqilg'isidan perechisleniye ayrilgani (naqd zapravkalar)",
             "bank_service": "Oylik bank xizmati",
             "salary_fee": "Oylik uchun bank komissiyasi ({{rate}}%)",

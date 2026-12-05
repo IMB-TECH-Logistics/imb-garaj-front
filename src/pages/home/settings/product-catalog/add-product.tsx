@@ -22,6 +22,7 @@ type FormValues = {
     name: string
     unit: number | ""
     is_serialized: boolean
+    is_fuel: boolean
     min_quantity: string
     tire_km_limit: string
     serial_prefix: string
@@ -53,6 +54,7 @@ const AddProductModal = () => {
             name: current?.name ?? "",
             unit: current?.unit ?? "",
             is_serialized: current?.is_serialized ?? false,
+            is_fuel: current?.is_fuel ?? false,
             min_quantity: numberText(current?.min_quantity),
             tire_km_limit: numberText(current?.tire_km_limit),
             serial_prefix: current?.serial_prefix ?? "",
@@ -96,6 +98,7 @@ const AddProductModal = () => {
             name: values.name.trim(),
             unit: values.unit,
             is_serialized: values.is_serialized,
+            is_fuel: values.is_fuel,
             min_quantity: values.min_quantity,
             tire_km_limit: values.tire_km_limit === "" ? null : Number(values.tire_km_limit),
             ...(values.is_serialized ?
@@ -176,6 +179,28 @@ const AddProductModal = () => {
                                 <Label htmlFor="is_serialized">
                                     {t("wh.serialized_label")}
                                 </Label>
+                            </div>
+                        )}
+                    />
+
+                    <Controller
+                        name="is_fuel"
+                        control={control}
+                        render={({ field }) => (
+                            <div className="md:col-span-2 flex flex-col gap-1">
+                                <div className="flex items-center gap-2">
+                                    <Switch
+                                        id="is_fuel"
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                    />
+                                    <Label htmlFor="is_fuel">
+                                        {t("wh.fuel_label")}
+                                    </Label>
+                                </div>
+                                <span className="text-xs text-muted-foreground">
+                                    {t("wh.fuel_hint")}
+                                </span>
                             </div>
                         )}
                     />

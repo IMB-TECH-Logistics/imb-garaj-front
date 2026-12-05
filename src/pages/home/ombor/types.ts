@@ -10,6 +10,7 @@ export type WhProduct = {
     unit: number
     unit_name: string
     is_serialized: boolean
+    is_fuel?: boolean
     min_quantity: string | null
     tire_km_limit?: number | null
     serial_prefix?: string | null
@@ -128,6 +129,7 @@ export type WhOtherStock = {
     product_name: string
     unit_name: string
     is_serialized: boolean
+    is_fuel?: boolean
     qty_left: string
     avg_price: string | null
 }
