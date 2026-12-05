@@ -93,6 +93,9 @@ const MainInvestorRoyxatiIdLazyImport = createFileRoute(
 const MainInvestorOldiBerdiIdLazyImport = createFileRoute(
   '/_main/investor-oldi-berdi/$id',
 )()
+const MainInvestorLizingIdLazyImport = createFileRoute(
+  '/_main/investor-lizing/$id',
+)()
 const MainManagersManagersLazyImport = createFileRoute(
   '/_main/_managers/managers',
 )()
@@ -431,6 +434,13 @@ const MainInvestorOldiBerdiIdLazyRoute =
   } as any).lazy(() =>
     import('./routes/_main/investor-oldi-berdi/$id.lazy').then((d) => d.Route),
   )
+
+const MainInvestorLizingIdLazyRoute = MainInvestorLizingIdLazyImport.update({
+  path: '/investor-lizing/$id',
+  getParentRoute: () => MainRoute,
+} as any).lazy(() =>
+  import('./routes/_main/investor-lizing/$id.lazy').then((d) => d.Route),
+)
 
 const MainManagersManagersLazyRoute = MainManagersManagersLazyImport.update({
   path: '/managers',
@@ -817,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/managers'
       fullPath: '/managers'
       preLoaderRoute: typeof MainManagersManagersLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/investor-lizing/$id': {
+      id: '/_main/investor-lizing/$id'
+      path: '/investor-lizing/$id'
+      fullPath: '/investor-lizing/$id'
+      preLoaderRoute: typeof MainInvestorLizingIdLazyImport
       parentRoute: typeof MainImport
     }
     '/_main/investor-oldi-berdi/$id': {
@@ -1328,6 +1345,7 @@ interface MainRouteChildren {
   MainIndexRoute: typeof MainIndexRoute
   MainHaydovchilarIdRoute: typeof MainHaydovchilarIdRouteWithChildren
   MainManagersManagersLazyRoute: typeof MainManagersManagersLazyRoute
+  MainInvestorLizingIdLazyRoute: typeof MainInvestorLizingIdLazyRoute
   MainInvestorOldiBerdiIdLazyRoute: typeof MainInvestorOldiBerdiIdLazyRoute
   MainInvestorRoyxatiIdLazyRoute: typeof MainInvestorRoyxatiIdLazyRoute
   MainInvestorUlushMonthLazyRoute: typeof MainInvestorUlushMonthLazyRoute
@@ -1401,6 +1419,7 @@ const MainRouteChildren: MainRouteChildren = {
   MainIndexRoute: MainIndexRoute,
   MainHaydovchilarIdRoute: MainHaydovchilarIdRouteWithChildren,
   MainManagersManagersLazyRoute: MainManagersManagersLazyRoute,
+  MainInvestorLizingIdLazyRoute: MainInvestorLizingIdLazyRoute,
   MainInvestorOldiBerdiIdLazyRoute: MainInvestorOldiBerdiIdLazyRoute,
   MainInvestorRoyxatiIdLazyRoute: MainInvestorRoyxatiIdLazyRoute,
   MainInvestorUlushMonthLazyRoute: MainInvestorUlushMonthLazyRoute,
@@ -1490,6 +1509,7 @@ export interface FileRoutesByFullPath {
   '/': typeof MainIndexRoute
   '/haydovchilar/$id': typeof MainHaydovchilarIdRouteWithChildren
   '/managers': typeof MainManagersManagersLazyRoute
+  '/investor-lizing/$id': typeof MainInvestorLizingIdLazyRoute
   '/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
   '/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
@@ -1566,6 +1586,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof MainDashboardLazyRoute
   '/': typeof MainIndexRoute
   '/managers': typeof MainManagersManagersLazyRoute
+  '/investor-lizing/$id': typeof MainInvestorLizingIdLazyRoute
   '/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
   '/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
@@ -1645,6 +1666,7 @@ export interface FileRoutesById {
   '/_main/': typeof MainIndexRoute
   '/_main/haydovchilar/$id': typeof MainHaydovchilarIdRouteWithChildren
   '/_main/_managers/managers': typeof MainManagersManagersLazyRoute
+  '/_main/investor-lizing/$id': typeof MainInvestorLizingIdLazyRoute
   '/_main/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/_main/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
   '/_main/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
@@ -1724,6 +1746,7 @@ export interface FileRouteTypes {
     | '/'
     | '/haydovchilar/$id'
     | '/managers'
+    | '/investor-lizing/$id'
     | '/investor-oldi-berdi/$id'
     | '/investor-royxati/$id'
     | '/investor-ulush/$month'
@@ -1799,6 +1822,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/'
     | '/managers'
+    | '/investor-lizing/$id'
     | '/investor-oldi-berdi/$id'
     | '/investor-royxati/$id'
     | '/investor-ulush/$month'
@@ -1876,6 +1900,7 @@ export interface FileRouteTypes {
     | '/_main/'
     | '/_main/haydovchilar/$id'
     | '/_main/_managers/managers'
+    | '/_main/investor-lizing/$id'
     | '/_main/investor-oldi-berdi/$id'
     | '/_main/investor-royxati/$id'
     | '/_main/investor-ulush/$month'
@@ -1986,6 +2011,7 @@ export const routeTree = rootRoute
         "/_main/",
         "/_main/haydovchilar/$id",
         "/_main/_managers/managers",
+        "/_main/investor-lizing/$id",
         "/_main/investor-oldi-berdi/$id",
         "/_main/investor-royxati/$id",
         "/_main/investor-ulush/$month",
@@ -2076,6 +2102,10 @@ export const routeTree = rootRoute
     },
     "/_main/_managers/managers": {
       "filePath": "_main/_managers/managers.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-lizing/$id": {
+      "filePath": "_main/investor-lizing/$id.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/investor-oldi-berdi/$id": {

@@ -1,189 +1,193 @@
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
-import { usePatch } from "@/hooks/usePatch"
-import { usePost } from "@/hooks/usePost"
 import { cn } from "@/lib/utils"
-import { useMonthLabel } from "@/pages/home/investor-hisob/view"
-import { Asset, AssetMonths, INVESTOR_ASSET_MONTHS, INVESTOR_ASSETS, INVESTOR_SHARES, Shares } from "@/pages/home/investor-ulush/api"
-import { MonthBar } from "@/pages/home/investor-ulush/month-bar"
-import { amountText, num, onApiError, useKontragents } from "@/pages/home/kontragent/api"
-import { useQueryClient } from "@tanstack/react-query"
-import { useSearch } from "@tanstack/react-router"
+import { Asset, INVESTOR_ASSETS } from "@/pages/home/investor-ulush/api"
+import { amountText, useKontragents } from "@/pages/home/kontragent/api"
+import { useNavigate } from "@tanstack/react-router"
 import { format } from "date-fns"
-import { Check, X } from "lucide-react"
-import { useState } from "react"
+import { ChevronRight, FileText, Plus } from "lucide-react"
+import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { useContracts } from "./api"
+import { cash, LeaseContract, LeaseVehicle } from "./calc"
+import { ContractForm } from "./contract-form"
+import { PaidBar, Stat, StatusBadge, useKindLabel } from "./parts"
 
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap"
-const td = "px-3 py-2 text-right text-sm tabular-nums whitespace-nowrap"
+const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap"
 const left = "text-left"
-const field = "h-9 rounded-md border border-transparent bg-transparent px-2 text-sm outline-none hover:border-input focus:border-ring disabled:hover:border-transparent"
 
-const LeasingInput = ({ value, disabled, label, onSave }: { value: number; disabled: boolean; label: string; onSave: (value: number) => void }) => {
-    const { t } = useTranslation()
-    const [text, setText] = useState(amountText(value))
-    const draft = num(text.replace(/\D/g, ""))
-    const changed = draft !== value
-    const save = () => changed && onSave(draft)
-    return (
-        <div className="flex items-center justify-end gap-1">
-            <input
-                disabled={disabled}
-                aria-label={label}
-                inputMode="numeric"
-                className={cn(field, "w-36 text-right tabular-nums", changed && "border-primary")}
-                value={text}
-                onChange={(e) => setText(amountText(num(e.target.value.replace(/\D/g, ""))))}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter") save()
-                    if (e.key === "Escape") setText(amountText(value))
-                }}
-            />
-            <div className="flex w-[72px] gap-1">
-                {changed && (
-                    <>
-                        <Button type="button" size="icon" className="h-8 w-8" aria-label={t("actions.save")} title={t("actions.save")} onClick={save}>
-                            <Check className="h-4 w-4" />
-                        </Button>
-                        <Button
-                            type="button"
-                            size="icon"
-                            variant="ghost"
-                            className="h-8 w-8"
-                            aria-label={t("actions.cancel")}
-                            title={t("actions.cancel")}
-                            onClick={() => setText(amountText(value))}
-                        >
-                            <X className="h-4 w-4" />
-                        </Button>
-                    </>
-                )}
-            </div>
-        </div>
-    )
-}
+export const vehicleKey = (v: LeaseVehicle) => `${v.kind}:${v.plate}`
+export const busyVehicles = (contracts: LeaseContract[]) => new Set(contracts.filter((c) => !c.closed).flatMap((c) => c.vehicles.map(vehicleKey)))
+export const toVehicle = (a: Asset): LeaseVehicle => ({ kind: a.kind as LeaseVehicle["kind"], plate: a.plate, model: a.model })
+export const dmy = (s: string) => s.split("-").reverse().join(".")
 
 const InvestorLeasingPage = () => {
     const { t } = useTranslation()
-    const label = useMonthLabel()
-    const qc = useQueryClient()
+    const navigate = useNavigate()
+    const kind = useKindLabel()
     const editable = useHasAction("investor_control")
-    const search = useSearch({ strict: false }) as { month?: string }
-    const [month, setMonth] = useState(() => (search.month && /^\d{4}-\d{2}$/.test(search.month) ? search.month : format(new Date(), "yyyy-MM")))
-    const { data: info } = useGet<AssetMonths>(INVESTOR_ASSET_MONTHS, { params: { month } })
-    const { data: assets = [] } = useGet<Asset[]>(INVESTOR_ASSETS, { params: { month } })
     const { data: investors = [] } = useKontragents("investor")
-    const { data: shares } = useGet<Shares>(INVESTOR_SHARES)
-    const options = {
-        onSettled: () => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith("kontragent/investor-") }),
-        onError: onApiError(t("messages.error")),
-    }
-    const { mutate: patch } = usePatch(options)
-    const { mutate: post, isPending } = usePost(options)
-    const version = info?.version ?? null
-    const lockedBy = (shares?.months ?? []).filter((m) => m.closed && m.version === version).map((m) => m.month)
-    const canEdit = editable && !!version && version === month && lockedBy.length === 0
-    const names = new Map(investors.map((i) => [i.id, i.name]))
-    const kinds: Record<string, string> = {
-        truck: t("investor_shares.trucks", { defaultValue: "Mashina" }),
-        trailer: t("investor_shares.trailers", { defaultValue: "Tirkama" }),
-        other: t("investor_shares.others", { defaultValue: "Boshqa" }),
-    }
-    const groups = [...new Set(assets.map((a) => a.kontragent))]
-        .map((k) => ({ id: k, name: names.get(k) ?? "—", rows: assets.filter((a) => a.kontragent === k) }))
-        .sort((a, b) => a.name.localeCompare(b.name))
-    const sum = (rows: Asset[]) => rows.reduce((s, r) => s + num(r.leasing ?? 0), 0)
+    const { data: assets = [] } = useGet<Asset[]>(INVESTOR_ASSETS, { params: { month: format(new Date(), "yyyy-MM") } })
+    const { contracts, totals } = useContracts()
+    const [adding, setAdding] = useState<{ id: number; name: string } | null>(null)
+
+    const busy = useMemo(() => busyVehicles(contracts), [contracts])
+    const both = (k: "this_month" | "overdue" | "remaining") =>
+        !totals.usd ? amountText(totals[k])
+        : totals.usd.active === totals.active ? cash(totals.usd[k], "USD")
+        : `${cash(totals.usd[k], "USD")} + ${amountText(totals[k])}`
+    const overdueCount = totals.overdue_contracts + (totals.usd?.overdue_contracts ?? 0)
+    const debt = (rows: LeaseContract[]) =>
+        (["USD", "UZS"] as const)
+            .map((cur) => ({ cur, rows: rows.filter((c) => !c.closed && c.currency === cur) }))
+            .filter((x) => x.rows.length > 0)
+            .map((x) => cash(x.rows.reduce((s, c) => s + c.summary.remaining, 0), x.cur))
+            .join(" + ") || "0"
+    const open = (id: number) => navigate({ to: "/investor-lizing/$id", params: { id: String(id) } })
+    const groups = investors
+        .map((i) => ({ ...i, rows: contracts.filter((c) => c.kontragent === i.id), own: assets.filter((a) => a.kontragent === i.id) }))
+        .filter((g) => g.rows.length > 0 || g.own.length > 0)
 
     return (
         <div className="flex min-w-0 flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-xl font-semibold">{t("nav.investor_leasing", { defaultValue: "Lizing" })}</h1>
-                <MonthBar
-                    month={month}
-                    version={version}
-                    versions={info?.versions ?? []}
-                    editable={editable}
-                    busy={isPending}
-                    onMonth={setMonth}
-                    onCreate={(m) => {
-                        post(INVESTOR_ASSET_MONTHS, { month: m })
-                        setMonth(m)
-                    }}
-                />
             </div>
-            <p className="text-sm text-muted-foreground">
-                {t("investor_leasing.hint", {
-                    defaultValue: "Har bir mashina va tirkamaning oylik lizingi (so'm). Investor ulushiga ta'sir qilmaydi — har oy investorning Oldi-berdi balansidan ayiriladi.",
-                })}
-            </p>
-            {editable && lockedBy.length > 0 && (
-                <p className="text-sm text-muted-foreground">
-                    {t("investor_shares.locked_hint", {
-                        defaultValue: "Bu ro'yxat yopilgan oyda ({{months}}) ishlatilgan, uni o'zgartirib bo'lmaydi. Yangi o'zgarish uchun keyingi oyga alohida ro'yxat oching.",
-                        months: lockedBy.map((m) => label(m)).join(", "),
-                    })}
-                </p>
+
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <Stat label={t("leasing.this_month", { defaultValue: "Bu oy to'lanishi kerak" })} value={both("this_month")} />
+                <Stat
+                    label={t("leasing.overdue", { defaultValue: "Kechikkan" })}
+                    value={both("overdue")}
+                    sub={overdueCount ? t("leasing.overdue_n", { defaultValue: "{{n}} ta shartnoma", n: overdueCount }) : undefined}
+                    tone={overdueCount > 0 ? "text-destructive" : undefined}
+                />
+                <Stat label={t("leasing.remaining_all", { defaultValue: "Jami qolgan qarz" })} value={both("remaining")} />
+                <Stat label={t("leasing.active", { defaultValue: "Faol shartnomalar" })} value={String(totals.active)} />
+            </div>
+
+            {groups.map((g) => {
+                return (
+                    <Card key={g.id} className="min-w-0">
+                        <CardContent className="p-0">
+                            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                                <div>
+                                    <h2 className="text-base font-semibold">{g.name}</h2>
+                                    <p className="text-xs text-muted-foreground">
+                                        {g.rows.length ?
+                                            t("leasing.group_sub", {
+                                                defaultValue: "{{n}} ta shartnoma · qolgan qarz {{sum}}",
+                                                n: g.rows.length,
+                                                sum: debt(g.rows),
+                                            })
+                                        :   t("leasing.none", { defaultValue: "Lizing yo'q" })}
+                                    </p>
+                                </div>
+                                {editable && (
+                                    <Button size="sm" variant="outline" onClick={() => setAdding({ id: g.id, name: g.name })}>
+                                        <Plus className="mr-1 h-4 w-4" />
+                                        {t("leasing.add_short", { defaultValue: "Shartnoma qo'shish" })}
+                                    </Button>
+                                )}
+                            </div>
+                            {g.rows.length > 0 && (
+                                <div className="overflow-x-auto border-t">
+                                    <table className="w-full min-w-[900px]">
+                                        <thead className="bg-muted/50">
+                                            <tr>
+                                                <th className={cn(th, left)}>{t("leasing.number", { defaultValue: "Shartnoma" })}</th>
+                                                <th className={cn(th, left)}>{t("leasing.vehicles", { defaultValue: "Mashina" })}</th>
+                                                <th className={th}>{t("leasing.monthly", { defaultValue: "Oylik to'lov" })}</th>
+                                                <th className={cn(th, "w-56")}>{t("leasing.paid_of", { defaultValue: "To'langan / jami" })}</th>
+                                                <th className={th}>{t("leasing.remaining", { defaultValue: "Qolgan" })}</th>
+                                                <th className={th}>{t("leasing.next", { defaultValue: "Keyingi to'lov" })}</th>
+                                                <th className={cn(th, left)}>{t("leasing.state", { defaultValue: "Holat" })}</th>
+                                                <th className="w-8" />
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y">
+                                            {g.rows.map((c) => {
+                                                const s = c.summary
+                                                return (
+                                                    <tr key={c.id} className="cursor-pointer hover:bg-muted/40" onClick={() => open(c.id)}>
+                                                        <td className={cn(td, left)}>
+                                                            <div className="flex items-center gap-2">
+                                                                {c.has_file && <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                                                                <div>
+                                                                    <p className="font-medium">{c.number}</p>
+                                                                    <p className="text-xs text-muted-foreground">{c.company || "—"}</p>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td className={cn(td, left)}>
+                                                            {c.vehicles.map((v) => (
+                                                                <p key={vehicleKey(v)}>
+                                                                    {v.plate} <span className="text-xs text-muted-foreground">{kind(v.kind)}</span>
+                                                                </p>
+                                                            ))}
+                                                        </td>
+                                                        <td className={td}>{c.plan.length ? t("leasing.by_plan", { defaultValue: "jadval bo'yicha" }) : cash(c.monthly, c.currency)}</td>
+                                                        <td className={td}>
+                                                            <div className="flex flex-col items-end gap-1">
+                                                                <span>
+                                                                    {cash(s.paid, c.currency)} <span className="text-muted-foreground">/ {cash(s.total, c.currency)}</span>
+                                                                </span>
+                                                                <PaidBar value={s.progress} className="h-1.5 w-40" />
+                                                            </div>
+                                                        </td>
+                                                        <td className={td}>
+                                                            <p className="font-semibold">{cash(s.remaining, c.currency)}</p>
+                                                            <p className="text-xs text-muted-foreground">{t("leasing.months_left", { defaultValue: "{{n}} oy qoldi", n: s.months_left })}</p>
+                                                        </td>
+                                                        <td className={td}>
+                                                            {s.next ?
+                                                                <>
+                                                                    <p>{dmy(s.next.due_date)}</p>
+                                                                    <p className="text-xs text-muted-foreground">{cash(s.next.amount, c.currency)}</p>
+                                                                </>
+                                                            :   "—"}
+                                                        </td>
+                                                        <td className={cn(td, left)}>
+                                                            {c.closed ?
+                                                                <Badge variant="secondary" className="font-normal">{t("leasing.closed", { defaultValue: "Yopilgan" })}</Badge>
+                                                            : s.overdue > 0 ?
+                                                                <div className="flex flex-col items-start gap-0.5">
+                                                                    <StatusBadge status="overdue" />
+                                                                    <span className="text-xs text-destructive">{cash(s.overdue, c.currency)}</span>
+                                                                </div>
+                                                            : s.remaining === 0 ?
+                                                                <StatusBadge status="paid" />
+                                                            :   <Badge variant="outline" className="font-normal">{t("leasing.on_time", { defaultValue: "O'z vaqtida" })}</Badge>}
+                                                        </td>
+                                                        <td className={td}>
+                                                            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+                )
+            })}
+
+            {adding && (
+                <ContractForm
+                    open
+                    onOpenChange={(o) => !o && setAdding(null)}
+                    investor={adding}
+                    vehicles={assets.filter((a) => a.kontragent === adding.id).map(toVehicle)}
+                    busy={busy}
+                    onSaved={open}
+                />
             )}
-            {editable && version && version !== month && (
-                <p className="text-sm text-muted-foreground">
-                    {t("investor_shares.readonly_hint", {
-                        defaultValue: "Bu oyda {{version}} ro'yxati amal qiladi. O'zgartirish uchun shu ro'yxat oyini tanlang yoki shu oy uchun alohida ro'yxat oching.",
-                        version: label(version),
-                    })}
-                </p>
-            )}
-            <Card className="min-w-0">
-                <CardContent className="overflow-x-auto p-0">
-                    <table className="w-full min-w-[640px]">
-                        <thead className="border-b bg-muted/50">
-                            <tr>
-                                <th className={cn(th, left)}>{t("investor_shares.owner")}</th>
-                                <th className={cn(th, left)}>{t("investor_shares.plate")}</th>
-                                <th className={cn(th, left)}>{t("investor_shares.model")}</th>
-                                <th className={cn(th, left)}>{t("office_fund.type", { defaultValue: "Turi" })}</th>
-                                <th className={th}>{t("investor_shares.leasing", { defaultValue: "Lizing (oylik, so'm)" })}</th>
-                            </tr>
-                        </thead>
-                        {groups.map((g) => (
-                            <tbody key={g.id} className="divide-y border-b">
-                                {g.rows.map((r, i) => (
-                                    <tr key={r.id}>
-                                        <td className={cn(td, left, "font-medium")}>{i === 0 ? g.name : ""}</td>
-                                        <td className={cn(td, left)}>{r.plate}</td>
-                                        <td className={cn(td, left, "text-muted-foreground")}>{r.model || "—"}</td>
-                                        <td className={cn(td, left, "text-muted-foreground")}>{kinds[r.kind] ?? r.kind}</td>
-                                        <td className={td}>
-                                            <LeasingInput
-                                                key={`${r.id}-${r.leasing}`}
-                                                value={num(r.leasing ?? 0)}
-                                                disabled={!canEdit}
-                                                label={`${r.plate} ${t("investor_ledger.leasing", { defaultValue: "Lizing" })}`}
-                                                onSave={(value) => patch(`${INVESTOR_ASSETS}/${r.id}`, { leasing: String(value) })}
-                                            />
-                                        </td>
-                                    </tr>
-                                ))}
-                                <tr className="bg-muted/30">
-                                    <td className={cn(td, left, "text-muted-foreground")} colSpan={4}>
-                                        {g.name}: {t("investor_hisob.total")}
-                                    </td>
-                                    <td className={cn(td, "pr-5 font-semibold")}>{amountText(sum(g.rows))}</td>
-                                </tr>
-                            </tbody>
-                        ))}
-                        <tfoot className="bg-muted/50">
-                            <tr>
-                                <td className={cn(td, left, "py-2.5 font-semibold")} colSpan={4}>
-                                    {t("investor_hisob.total")}
-                                </td>
-                                <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(sum(assets))}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </CardContent>
-            </Card>
         </div>
     )
 }
