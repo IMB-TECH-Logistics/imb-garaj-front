@@ -28,11 +28,11 @@ const InvestorLedgerDetailPage = () => {
         taken: { text: t("investor_ledger.taken", { defaultValue: "Olindi" }), cls: "border-destructive/40 text-destructive", sign: "+" },
     }
     const stats = [
-        { label: t("investor_ledger.balance", { defaultValue: "Balans (bizning qarz)" }), value: data.total.balance, tone: balanceTone(data.total.balance) },
         { label: t("investor_ledger.due_total", { defaultValue: "Jami hisoblangan ulush" }), value: data.total.due },
         { label: t("investor_ledger.leasing_total", { defaultValue: "Jami lizing" }), value: data.total.leasing ?? "0", tone: "text-orange-600" },
         { label: t("investor_ledger.given_total", { defaultValue: "Jami berildi" }), value: data.total.given, tone: "text-green-600" },
         { label: t("investor_ledger.taken_total", { defaultValue: "Jami olindi" }), value: data.total.taken, tone: "text-destructive" },
+        { label: t("investor_ledger.balance", { defaultValue: "Balans (bizning qarz)" }), value: data.total.balance, tone: balanceTone(data.total.balance) },
     ]
     return (
         <div className="flex min-w-0 flex-col gap-4">

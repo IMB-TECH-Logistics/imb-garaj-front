@@ -1,11 +1,17 @@
 import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
+import { MonthPicker } from "@/components/ui/month-picker"
+import { format } from "date-fns"
 import { Plus } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+
+const toDate = (m: string) => {
+    const [y, mo] = m.split("-").map(Number)
+    return new Date(y, mo - 1, 1)
+}
 
 type Props = {
     month: string
@@ -36,13 +42,9 @@ export const MonthBar = ({ month, version, versions, editable, busy, onMonth, on
             ) : (
                 <span className="text-sm text-muted-foreground">{t("investor_shares.no_list", { defaultValue: "Ro'yxat yo'q" })}</span>
             )}
-            <input
-                type="month"
-                aria-label={t("investor_shares.pick_month", { defaultValue: "Oy" })}
-                value={month}
-                onChange={(e) => e.target.value && onMonth(e.target.value)}
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-auto cursor-pointer")}
-            />
+            <div className="w-44">
+                <MonthPicker selectedMonth={toDate(month)} onMonthSelect={(d) => onMonth(format(d, "yyyy-MM"))} />
+            </div>
             {editable && (
                 <Button
                     size="sm"
@@ -70,7 +72,7 @@ export const MonthBar = ({ month, version, versions, editable, busy, onMonth, on
                     <div className="flex flex-col gap-3">
                         <label className="flex flex-col gap-1 text-sm font-medium">
                             {t("investor_shares.from_month", { defaultValue: "Qaysi oydan amal qiladi" })}
-                            <input type="month" value={draft} onChange={(e) => setDraft(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm" />
+                            <MonthPicker selectedMonth={draft ? toDate(draft) : undefined} onMonthSelect={(d) => setDraft(format(d, "yyyy-MM"))} />
                         </label>
                         {exists ? (
                             <p className="text-sm text-destructive">{t("investor_shares.list_exists", { defaultValue: "Bu oy uchun ro'yxat allaqachon bor." })}</p>

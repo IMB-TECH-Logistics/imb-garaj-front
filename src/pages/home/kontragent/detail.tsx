@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useNavigate } from "@tanstack/react-router"
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useMemo, useState } from "react"
@@ -27,6 +28,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const navigate = useNavigate()
     const { data: row, isLoading } = useGet<Kontragent>(kontragentUrl(id))
     const { data: ledger, isLoading: ledgerLoading } = useLedger(id)
+    const [tab, setTab] = useState<"cars" | "tx">("cars")
     const [dirFilter, setDirFilter] = useState("all")
     const [kindFilter, setKindFilter] = useState("all")
     const [fromDate, setFromDate] = useState("")
@@ -46,7 +48,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const { openModal: openTx } = useModal(CONTRAGENT_TX)
     const [dir, setDir] = useState<EntryDir>("in")
 
-    const back = () => navigate({ to: "/kontragentlar" })
+    const listUrl = row?.type === "investor" ? "/investor-royxati" : "/kontragentlar"
+    const back = () => navigate({ to: listUrl as any })
 
     if (!row) {
         return (
@@ -78,7 +81,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    <EditDeleteActions row={row} listUrl="/kontragentlar" />
+                    <EditDeleteActions row={row} listUrl={listUrl} />
                     <Button
                         onClick={() => {
                             setDir("in")
@@ -129,16 +132,29 @@ const ContragentDetail = ({ id }: { id: number }) => {
             <DuesSummary kontragentId={id} />
             <DuesCard kontragentId={id} />
 
-            {owned.length > 0 ?
-                <OwnedVehiclesCard rows={owned} />
-            : row.type === "investor" ?
-                <RentCard row={row} />
-            :   null}
+            {owned.length === 0 && row.type === "investor" && <RentCard row={row} />}
 
+            <Tabs value={owned.length > 0 ? tab : "tx"} onValueChange={(v) => setTab(v as "cars" | "tx")} className="flex flex-col gap-3">
+            {owned.length > 0 && (
+                <TabsList className="w-fit">
+                    <TabsTrigger value="cars">{t("contragent.owned.title", { count: owned.length })}</TabsTrigger>
+                    <TabsTrigger value="tx">
+                        {t("contragent.tx.title")} ({filteredLedger.length})
+                    </TabsTrigger>
+                </TabsList>
+            )}
+            {owned.length > 0 && (
+                <TabsContent value="cars" className="mt-0">
+                    <OwnedVehiclesCard rows={owned} hideTitle />
+                </TabsContent>
+            )}
+            <TabsContent value="tx" className="mt-0">
             <Card>
                 <CardContent className="p-4 flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({filteredLedger.length})</h2>
+                        {owned.length > 0 ?
+                            <span className="mr-auto" />
+                        :   <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({filteredLedger.length})</h2>}
                         <Select
                             className="w-36"
                             value={dirFilter}
@@ -174,6 +190,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     <LedgerTable rows={filteredLedger} loading={ledgerLoading} hideBalance={filtered} />
                 </CardContent>
             </Card>
+            </TabsContent>
+            </Tabs>
 
             <Modal title={t(dir === "in" ? "contragent.tx.in_btn" : "contragent.tx.out_btn")} modalKey={CONTRAGENT_TX}>
                 <ContragentTxForm
