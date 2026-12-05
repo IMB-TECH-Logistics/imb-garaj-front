@@ -319,6 +319,16 @@ export const useItems = () => {
                           allowKeys: ["kassa_payer_view", "kassa_payment_requests_view", "kassa_cashier_view"],
                       }),
             },
+            ...(kassaV2 ?
+                [
+                    {
+                        label: t("nav.office_fund", { defaultValue: "Ofis fondi" }),
+                        icon: <Wallet width={18} />,
+                        path: "/ofis-fondi",
+                        allowKeys: ["kassa_cashier_view", "kassa_cashier_control", "investor_view", "investor_control"],
+                    },
+                ]
+            :   []),
             ...(bankOn ?
                 [
                     {
