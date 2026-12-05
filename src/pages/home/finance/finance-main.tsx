@@ -76,7 +76,6 @@ const FinanceStatisticMain = () => {
         () => (trailerData || []).filter((r) => (Number(r.vehicle_expense) || 0) - (Number(r.investor_expense) || 0) !== 0),
         [trailerData],
     )
-    const trailerIds = useMemo(() => new Set(trailerRows.map((r) => r.id)), [trailerRows])
     const allRows = useMemo(() => [...(statisticsData || []), ...trailerRows], [statisticsData, trailerRows])
 
     const handleCreate = () => {
@@ -96,10 +95,6 @@ const FinanceStatisticMain = () => {
     const handleRowClick = (item: any) => {
         const id = item?.id
         if (!id) return
-        if (trailerIds.has(id)) {
-            navigate({ search: { ...search, inv_tab: "expenses", exp_kind: "trailer" } as any })
-            return
-        }
 
         navigate({
             to: "/truck-detail/$id",
@@ -138,7 +133,8 @@ const FinanceStatisticMain = () => {
         }
     }, [allRows, trailerRows])
 
-    const rowTotals = useMemo(() => computeTotals(allRows), [allRows])
+    const truckRows = useMemo(() => statisticsData || [], [statisticsData])
+    const rowTotals = useMemo(() => computeTotals(truckRows), [truckRows])
     const [totalCol, setTotalCol] = useState<TotalKey | null>(null)
     const openTotal = (key: TotalKey) => {
         setTotalCol(key)
@@ -235,11 +231,11 @@ const FinanceStatisticMain = () => {
                             <DataTable
                                 columns={columns}
                                 loading={isLoading}
-                                data={allRows}
+                                data={truckRows}
                                 numeration
                                 viewAll
                                 onRowClick={handleRowClick}
-                                footer={allRows.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
+                                footer={truckRows.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
                             />
                         ),
                     },
@@ -267,7 +263,7 @@ const FinanceStatisticMain = () => {
                 {totalCol && (
                     <TotalDetail
                         col={totalCol}
-                        rows={allRows}
+                        rows={truckRows}
                         totals={rowTotals}
                         onTruck={(r) => {
                             closeTotalsModal()
