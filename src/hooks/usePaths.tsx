@@ -367,7 +367,14 @@ export const useItems = () => {
                     label: t("nav.investor_dashboard"),
                     icon: <BarChart3 width={18} />,
                     path: "/investor-ulush",
-                    allowKey: "investor_view",
+                    items: [
+                        { label: t("nav.investor_shares"), path: "/investor-ulush", allowKey: "investor_view" },
+                        {
+                            label: t("nav.investor_ledger", { defaultValue: "Oldi-berdi" }),
+                            path: "/investor-oldi-berdi",
+                            allowKey: "investor_view",
+                        },
+                    ],
                 }
             :   {
                     label: t("nav.investor_dashboard"),

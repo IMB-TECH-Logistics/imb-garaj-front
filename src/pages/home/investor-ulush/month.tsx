@@ -89,7 +89,6 @@ const InvestorMonthPage = () => {
                                 <th className={th}>{t("investor_shares.sum")}</th>
                                 <th className={th}>{t("investor_shares.share")}</th>
                                 <th className={th}>{t("investor_shares.amount", { defaultValue: "Ulush summasi" })}</th>
-                                <th className={th}>{t("investor_shares.status", { defaultValue: "Holati" })}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y">
@@ -102,16 +101,6 @@ const InvestorMonthPage = () => {
                                         <td className={td}>{amountText(o.value)}</td>
                                         <td className={cn(td, "font-semibold")}>{pct(num(c?.share ?? o.share) * 100)}</td>
                                         <td className={cn(td, "font-semibold")}>{c ? amountText(c.amount) : "—"}</td>
-                                        <td className={td}>
-                                            {c && (
-                                                <Badge
-                                                    variant="outline"
-                                                    className={c.given ? "border-green-600/40 text-green-600" : "border-destructive/40 text-destructive"}
-                                                >
-                                                    {t(c.given ? "investor_shares.given" : "investor_shares.not_given")}
-                                                </Badge>
-                                            )}
-                                        </td>
                                     </tr>
                                 )
                             })}
@@ -123,7 +112,6 @@ const InvestorMonthPage = () => {
                                 <td className={cn(td, "font-semibold")}>{amountText(owners.reduce((s, o) => s + num(o.value), 0))}</td>
                                 <td className={cn(td, "font-semibold")}>100%</td>
                                 <td className={cn(td, "font-semibold")}>{amountText(owners.reduce((s, o) => s + num(cells.get(o.id)?.amount ?? 0), 0))}</td>
-                                <td />
                             </tr>
                         </tfoot>
                     </table>

@@ -1,26 +1,16 @@
 import { buttonVariants } from "@/components/ui/button"
-import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
-import { usePost } from "@/hooks/usePost"
-import { onApiError } from "@/pages/home/kontragent/api"
-import { useQueryClient } from "@tanstack/react-query"
 import { Link, useNavigate } from "@tanstack/react-router"
 import { Settings } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { INVESTOR_PAYOUTS, INVESTOR_SHARES, Shares } from "./api"
+import { INVESTOR_SHARES, Shares } from "./api"
 import { monthPath, SETTINGS_PATH } from "./paths"
 import { SharesTable } from "./shares"
 
 const InvestorSharesPage = () => {
     const { t } = useTranslation()
-    const qc = useQueryClient()
     const navigate = useNavigate()
-    const editable = useHasAction("investor_control")
     const { data } = useGet<Shares>(INVESTOR_SHARES)
-    const { mutate: post, isPending } = usePost({
-        onSettled: () => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith("kontragent/investor-") }),
-        onError: onApiError(t("messages.error")),
-    })
 
     if (!data) return null
     return (
@@ -35,8 +25,6 @@ const InvestorSharesPage = () => {
             <SharesTable
                 owners={data.owners}
                 months={data.months}
-                editable={editable && !isPending}
-                onToggle={(month, kontragent, given) => post(INVESTOR_PAYOUTS, { month, kontragent, given })}
                 onMonth={(month) => navigate({ to: monthPath(month) as any })}
             />
         </div>

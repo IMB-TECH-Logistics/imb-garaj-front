@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
@@ -16,12 +15,10 @@ const hoverTint = "group-hover:[background-image:linear-gradient(hsl(var(--muted
 type Props = {
     owners: Owner[]
     months: ShareMonth[]
-    editable: boolean
-    onToggle: (month: string, kontragent: number, given: boolean) => void
     onMonth?: (month: string) => void
 }
 
-export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Props) => {
+export const SharesTable = ({ owners, months, onMonth }: Props) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
     return (
@@ -65,23 +62,6 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                                         <div className="flex flex-col items-end gap-1">
                                             <span className="font-semibold">{amountText(c.amount)}</span>
                                             <span className="text-xs text-muted-foreground">{pct(num(c.share) * 100)}</span>
-                                            <button
-                                                type="button"
-                                                aria-pressed={c.given}
-                                                disabled={!editable || (!m.finished && !c.given)}
-                                                title={m.finished ? undefined : t("investor_shares.not_finished")}
-                                                onClick={(e) => {
-                                                    e.stopPropagation()
-                                                    onToggle(m.month, c.kontragent, !c.given)
-                                                }}
-                                            >
-                                                <Badge
-                                                    variant="outline"
-                                                    className={c.given ? "border-green-600/40 text-green-600" : "border-destructive/40 text-destructive"}
-                                                >
-                                                    {t(c.given ? "investor_shares.given" : "investor_shares.not_given")}
-                                                </Badge>
-                                            </button>
                                         </div>
                                         )}
                                     </td>
