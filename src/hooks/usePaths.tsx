@@ -370,6 +370,11 @@ export const useItems = () => {
                     items: [
                         { label: t("nav.investor_shares"), path: "/investor-ulush", allowKey: "investor_view" },
                         {
+                            label: t("nav.investor_list", { defaultValue: "Investorlar" }),
+                            path: "/investor-royxati",
+                            allowKey: "investor_view",
+                        },
+                        {
                             label: t("nav.investor_ledger", { defaultValue: "Oldi-berdi" }),
                             path: "/investor-oldi-berdi",
                             allowKey: "investor_view",

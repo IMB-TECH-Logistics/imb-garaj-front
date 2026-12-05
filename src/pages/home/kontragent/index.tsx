@@ -12,7 +12,7 @@ import { format } from "date-fns"
 import { Plus } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
-import { CONTRAGENT_TYPES, ContragentType, Kontragent, TYPE_STYLE, amountText, num, som, useKontragentSummary, useKontragents } from "./api"
+import { ContragentType, LIST_TYPES, Kontragent, TYPE_STYLE, amountText, num, som, useKontragentSummary, useKontragents } from "./api"
 import { AddContragentForm, CONTRAGENT_CREATE } from "./forms"
 
 const Stat = ({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "red" | "green" }) => (
@@ -50,7 +50,8 @@ const ContragentsPage = () => {
     const { t } = useTranslation()
     const navigate = useNavigate()
     const { openModal } = useModal(CONTRAGENT_CREATE)
-    const { data: all = [], isLoading } = useKontragents()
+    const { data: everyone = [], isLoading } = useKontragents()
+    const all = useMemo(() => everyone.filter((r) => r.type !== "investor"), [everyone])
     const { data: summary } = useKontragentSummary()
     const [type, setType] = useState<RowType | "all">("all")
 
@@ -152,7 +153,7 @@ const ContragentsPage = () => {
                     <Tabs value={type} onValueChange={(v) => setType(v as RowType | "all")}>
                         <TabsList>
                             <TabsTrigger value="all">{t("contragent.all")} ({allRows.length})</TabsTrigger>
-                            {CONTRAGENT_TYPES.map((ct) => (
+                            {LIST_TYPES.map((ct) => (
                                 <TabsTrigger key={ct} value={ct}>
                                     {t(`contragent.type.${ct}`)} ({all.filter((r) => r.type === ct).length})
                                 </TabsTrigger>

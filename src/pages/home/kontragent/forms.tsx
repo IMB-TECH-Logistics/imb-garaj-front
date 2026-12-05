@@ -17,7 +17,7 @@ import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
-import { CONTRAGENT_TYPES, ContragentType, EntryDir, EntryKind, KONTRAGENT, Kontragent, LedgerRow, kontragentUrl, num, onApiError, som, useRefreshFinance } from "./api"
+import { CONTRAGENT_TYPES, ContragentType, LIST_TYPES, EntryDir, EntryKind, KONTRAGENT, Kontragent, LedgerRow, kontragentUrl, num, onApiError, som, useRefreshFinance } from "./api"
 
 export const CONTRAGENT_CREATE = "contragent-create"
 export const CONTRAGENT_EDIT = "contragent-edit"
@@ -86,7 +86,7 @@ export const AddContragentForm = ({
                         control={form.control}
                         name="type"
                         label={t("contragent.fields.type")}
-                        options={CONTRAGENT_TYPES.map((type) => ({ id: type, name: t(`contragent.type.${type}`) }))}
+                        options={(initial?.type === "investor" ? CONTRAGENT_TYPES : LIST_TYPES).map((type) => ({ id: type, name: t(`contragent.type.${type}`) }))}
                         valueKey="id"
                         labelKey="name"
                     />

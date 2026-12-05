@@ -10,6 +10,7 @@ export const kontragentUrl = (id: number, tail = "") => `kontragent/${id}${tail 
 
 export type ContragentType = "investor" | "supplier" | "client" | "other"
 export const CONTRAGENT_TYPES: ContragentType[] = ["investor", "supplier", "client", "other"]
+export const LIST_TYPES: ContragentType[] = CONTRAGENT_TYPES.filter((type) => type !== "investor")
 
 export type Kontragent = {
     id: number
