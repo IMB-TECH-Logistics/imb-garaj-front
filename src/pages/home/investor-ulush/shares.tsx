@@ -9,7 +9,9 @@ import { Owner, ShareMonth } from "./api"
 
 const th = "px-3 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
 const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:text-left align-top"
-const first = "sticky left-0 z-10 bg-card"
+const first = "sticky left-0 z-10 bg-card shadow-[inset_-1px_0_0_hsl(var(--border))]"
+const tint = "[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
+const hoverTint = "group-hover:[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
 
 type Props = {
     owners: Owner[]
@@ -28,7 +30,7 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                 <table className="w-full min-w-[1200px]">
                     <thead className="border-b bg-muted/50">
                         <tr>
-                            <th className={cn(th, first)}>{t("investor_shares.month")}</th>
+                            <th className={cn(th, first, tint)}>{t("investor_shares.month")}</th>
                             <th className={th}>{t("investor_shares.net", { defaultValue: "Sof foyda" })}</th>
                             <th className={th}>{t("investor_shares.office", { defaultValue: "Ofis xarajatlari (10%)" })}</th>
                             <th className={th}>{t("investor_shares.distributable", { defaultValue: "Taqsimlanadigan" })}</th>
@@ -47,7 +49,7 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                                 title={t("investor_shares.open_month", { defaultValue: "Shu oydagi mashina egalarini ko'rish" })}
                                 onClick={() => onMonth?.(m.month)}
                             >
-                                <td className={cn(td, first, "font-medium group-hover:bg-muted/50")}>{label(m.month)}</td>
+                                <td className={cn(td, first, "font-medium", hoverTint)}>{label(m.month)}</td>
                                 <td className={td}>{amountText(m.net)}</td>
                                 <td className={cn(td, "text-muted-foreground")}>{amountText(m.office)}</td>
                                 <td className={cn(td, "font-semibold")}>{amountText(m.profit)}</td>
@@ -92,7 +94,7 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                     </tbody>
                     <tfoot className="border-t bg-muted/50">
                         <tr>
-                            <td className={cn(td, "font-semibold")}>{t("investor_hisob.total")}</td>
+                            <td className={cn(td, first, tint, "font-semibold")}>{t("investor_hisob.total")}</td>
                             <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.net), 0))}</td>
                             <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.office), 0))}</td>
                             <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.profit), 0))}</td>
