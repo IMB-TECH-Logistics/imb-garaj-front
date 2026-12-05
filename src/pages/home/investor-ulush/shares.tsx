@@ -37,6 +37,7 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     {o.name}
                                 </th>
                             ))}
+                            <th className={cn(th, tint)}>{t("investor_hisob.total")}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -61,16 +62,24 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                         ) : (
                                         <div className="flex flex-col items-end gap-1">
                                             <span className="font-semibold">{amountText(c.amount)}</span>
-                                            <span className="text-xs text-muted-foreground">{pct(num(c.share) * 100)}</span>
+                                            <span className="text-xs text-muted-foreground">
+                                                ${amountText(c.value ?? 0)} · {pct(num(c.share) * 100)}
+                                            </span>
                                         </div>
                                         )}
                                     </td>
                                 ))}
+                                <td className={cn(td, tint)}>
+                                    <div className="flex flex-col items-end gap-1">
+                                        <span className="font-semibold">{amountText(m.cells.reduce((s, c) => s + num(c.amount), 0))}</span>
+                                        <span className="text-xs text-muted-foreground">${amountText(m.invested ?? 0)} · 100%</span>
+                                    </div>
+                                </td>
                             </tr>
                         ))}
                         {!months.length && (
                             <tr>
-                                <td colSpan={owners.length + 5} className="p-6 text-center text-sm text-muted-foreground">
+                                <td colSpan={owners.length + 6} className="p-6 text-center text-sm text-muted-foreground">
                                     {t("investor_shares.empty")}
                                 </td>
                             </tr>
@@ -88,6 +97,9 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     {amountText(months.reduce((s, m) => s + num(m.cells[i].amount), 0))}
                                 </td>
                             ))}
+                            <td className={cn(td, "font-semibold")}>
+                                {amountText(months.reduce((s, m) => s + m.cells.reduce((a, c) => a + num(c.amount), 0), 0))}
+                            </td>
                         </tr>
                     </tfoot>
                 </table>
