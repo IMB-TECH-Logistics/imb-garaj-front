@@ -352,33 +352,27 @@ export const useItems = () => {
                     },
                 ]
             :   []),
-            {
-                label: t("nav.investor_dashboard"),
-                icon: <BarChart3 width={18} />,
-                path: investorsV1 ? "/investor-ulush" : "/investorlar",
-                items: [
-                    ...(investorsV1 ?
-                        []
-                    :   [
-                            {
-                                label: t("nav.investor_results"),
-                                path: "/investorlar",
-                                ...(finReportOn
-                                    ? { allowKeys: ["fin_report_view", "fin_report_control"] }
-                                    : { allowKey: "investor_view" }),
-                            },
-                        ]),
-                    ...(investorsV1 ?
-                        [
-                            {
-                                label: t("nav.investor_shares"),
-                                path: "/investor-ulush",
-                                allowKey: "investor_view",
-                            },
-                        ]
-                    :   []),
-                ],
-            },
+            investorsV1 ?
+                {
+                    label: t("nav.investor_dashboard"),
+                    icon: <BarChart3 width={18} />,
+                    path: "/investor-ulush",
+                    allowKey: "investor_view",
+                }
+            :   {
+                    label: t("nav.investor_dashboard"),
+                    icon: <BarChart3 width={18} />,
+                    path: "/investorlar",
+                    items: [
+                        {
+                            label: t("nav.investor_results"),
+                            path: "/investorlar",
+                            ...(finReportOn
+                                ? { allowKeys: ["fin_report_view", "fin_report_control"] }
+                                : { allowKey: "investor_view" }),
+                        },
+                    ],
+                },
             ...(kontragentOn ?
                 [
                     {
