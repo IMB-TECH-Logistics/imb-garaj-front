@@ -1,11 +1,11 @@
 import { FormCombobox } from "@/components/form/combobox"
 import { FormNumberInput } from "@/components/form/number-input"
-import { Label } from "@/components/ui/label"
 import { useHasAction } from "@/constants/useUser"
 import { usePost } from "@/hooks/usePost"
 import { onApiError, useKontragents } from "@/pages/home/kontragent/api"
 import { useQueryClient } from "@tanstack/react-query"
-import { format } from "date-fns"
+import { addMonths, format } from "date-fns"
+import { useMonthLabel } from "@/pages/home/investor-hisob/view"
 import { UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
@@ -45,7 +45,12 @@ export const useInvestorJoin = () => {
 
 export const InvestorJoinFields = ({ form, investors }: { form: UseFormReturn<any>; investors: { id: number; name: string }[] }) => {
     const { t } = useTranslation()
+    const label = useMonthLabel()
     const owner = form.watch("inv_kontragent")
+    const months = Array.from({ length: 27 }, (_, i) => {
+        const value = format(addMonths(new Date(), 2 - i), "yyyy-MM")
+        return { value, label: label(value) }
+    })
     return (
         <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
             <h3 className="mb-1 text-sm font-semibold text-muted-foreground">{t("nav.investor_shares")}</h3>
@@ -54,15 +59,15 @@ export const InvestorJoinFields = ({ form, investors }: { form: UseFormReturn<an
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormCombobox name="inv_kontragent" label={t("investor_shares.owner")} options={investors} control={form.control} labelKey="name" valueKey="id" />
-                <div className="flex flex-col gap-2">
-                    <Label htmlFor="inv_month">{t("investor_shares.since", { defaultValue: "Qachondan bizda (oy)" })}</Label>
-                    <input
-                        id="inv_month"
-                        type="month"
-                        className="h-10 rounded-md border bg-background px-3 text-sm"
-                        {...form.register("inv_month", { validate: (v) => !owner || !!v || t("validation.required") })}
-                    />
-                </div>
+                <FormCombobox
+                    name="inv_month"
+                    label={t("investor_shares.since", { defaultValue: "Qachondan bizda (oy)" })}
+                    options={months}
+                    control={form.control}
+                    labelKey="label"
+                    valueKey="value"
+                    required={!!owner}
+                />
                 <FormNumberInput
                     name="inv_value"
                     label={t("investor_shares.value_usd", { defaultValue: "Narxi ($)" })}
