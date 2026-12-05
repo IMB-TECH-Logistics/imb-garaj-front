@@ -12,8 +12,7 @@ export const OwnersTable = ({ owners, title }: { owners: Owner[]; title?: string
     const { t } = useTranslation()
     const all = (k: "trucks" | "trailers" | "others" | "value") => amountText(owners.reduce((s, o) => s + num(o[k] ?? 0), 0))
     const withOthers = owners.some((o) => num(o.others ?? 0) > 0)
-    const withLeasing = owners.some((o) => num(o.leasing ?? 0) > 0)
-    const cols = ["owner", "count", "trucks", "trailers", ...(withOthers ? ["others"] : []), "sum", "share", ...(withLeasing ? ["leasing"] : [])]
+    const cols = ["owner", "count", "trucks", "trailers", ...(withOthers ? ["others"] : []), "sum", "share"]
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
@@ -38,7 +37,6 @@ export const OwnersTable = ({ owners, title }: { owners: Owner[]; title?: string
                                 {withOthers && <td className={td}>{amountText(o.others ?? 0)}</td>}
                                 <td className={cn(td, "font-semibold")}>{amountText(o.value)}</td>
                                 <td className={cn(td, "font-semibold")}>{pct(num(o.share) * 100)}</td>
-                                {withLeasing && <td className={td}>{amountText(o.leasing ?? 0)}</td>}
                             </tr>
                         ))}
                     </tbody>
@@ -51,7 +49,6 @@ export const OwnersTable = ({ owners, title }: { owners: Owner[]; title?: string
                             {withOthers && <td className={cn(td, "font-semibold")}>{all("others")}</td>}
                             <td className={cn(td, "font-semibold")}>{all("value")}</td>
                             <td className={cn(td, "font-semibold")}>100%</td>
-                            {withLeasing && <td className={cn(td, "font-semibold")}>{amountText(owners.reduce((s, o) => s + num(o.leasing ?? 0), 0))}</td>}
                         </tr>
                     </tfoot>
                 </table>

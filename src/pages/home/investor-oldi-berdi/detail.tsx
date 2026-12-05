@@ -23,12 +23,14 @@ const InvestorLedgerDetailPage = () => {
     if (!data) return null
     const KIND = {
         due: { text: t("investor_ledger.due", { defaultValue: "Ulush hisoblandi" }), cls: "border-primary/40 text-primary", sign: "+" },
+        leasing: { text: t("investor_ledger.leasing", { defaultValue: "Lizing" }), cls: "border-orange-500/40 text-orange-600", sign: "−" },
         given: { text: t("investor_ledger.given", { defaultValue: "Berildi" }), cls: "border-green-600/40 text-green-600", sign: "−" },
         taken: { text: t("investor_ledger.taken", { defaultValue: "Olindi" }), cls: "border-destructive/40 text-destructive", sign: "+" },
     }
     const stats = [
         { label: t("investor_ledger.balance", { defaultValue: "Balans (bizning qarz)" }), value: data.total.balance, tone: balanceTone(data.total.balance) },
         { label: t("investor_ledger.due_total", { defaultValue: "Jami hisoblangan ulush" }), value: data.total.due },
+        { label: t("investor_ledger.leasing_total", { defaultValue: "Jami lizing" }), value: data.total.leasing ?? "0", tone: "text-orange-600" },
         { label: t("investor_ledger.given_total", { defaultValue: "Jami berildi" }), value: data.total.given, tone: "text-green-600" },
         { label: t("investor_ledger.taken_total", { defaultValue: "Jami olindi" }), value: data.total.taken, tone: "text-destructive" },
     ]
@@ -40,7 +42,7 @@ const InvestorLedgerDetailPage = () => {
                 </Link>
                 <h1 className="text-xl font-semibold">{data.name}</h1>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
                 {stats.map((s) => (
                     <Card key={s.label} className="border-none bg-muted/50 shadow-none">
                         <CardContent className="p-4">
@@ -79,7 +81,7 @@ const InvestorLedgerDetailPage = () => {
                                             {amountText(num(x.amount))}
                                         </td>
                                         <td className={cn(td, "max-w-[360px] whitespace-pre-wrap break-words text-muted-foreground")}>
-                                            {x.kind === "due" ? label(x.comment) : x.comment || "—"}
+                                            {x.kind === "due" || x.kind === "leasing" ? label(x.comment) : x.comment || "—"}
                                         </td>
                                         <td className={cn(td, "whitespace-nowrap text-right tabular-nums", balanceTone(x.balance))}>{amountText(x.balance)}</td>
                                     </tr>

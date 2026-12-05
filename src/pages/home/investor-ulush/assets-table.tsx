@@ -62,7 +62,6 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                             <th className={cn(th, left)}>{t("investor_shares.plate")}</th>
                             {withKm && <th className={th}>{t("investor_shares.km")}</th>}
                             <th className={th}>{t("investor_shares.value")}</th>
-                            <th className={th}>{t("investor_shares.leasing", { defaultValue: "Lizing (oylik, so'm)" })}</th>
                             <th className={cn(th, left)}>{t("investor_shares.owner")}</th>
                             {editable && onDelete && <th className={th} />}
                         </tr>
@@ -76,7 +75,6 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                 <td className={cn(td, left, "font-medium")}>{r.plate}</td>
                                 {withKm && <td className={td}>{numberInput(r, "km", t("investor_shares.km"))}</td>}
                                 <td className={td}>{numberInput(r, "value_usd", t("investor_shares.value"))}</td>
-                                <td className={td}>{numberInput(r, "leasing", t("investor_shares.leasing", { defaultValue: "Lizing" }))}</td>
                                 <td className={cn(td, left)}>
                                     <select
                                         aria-label={`${r.plate} ${t("investor_shares.owner")}`}
@@ -139,16 +137,6 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                         onChange={(e) => setDraft({ ...draft, value_usd: e.target.value })}
                                     />
                                 </td>
-                                <td className={td}>
-                                    <input
-                                        aria-label={t("investor_shares.leasing", { defaultValue: "Lizing" })}
-                                        inputMode="numeric"
-                                        placeholder="0"
-                                        className={cn(field, "w-28 border-input bg-background text-right tabular-nums")}
-                                        value={draft.leasing}
-                                        onChange={(e) => setDraft({ ...draft, leasing: e.target.value })}
-                                    />
-                                </td>
                                 <td className={cn(td, left)}>
                                     <select
                                         aria-label={t("investor_shares.owner")}
@@ -194,7 +182,6 @@ export const AssetsTable = ({ title, header, rows, owners, editable, onChange, o
                                 {t("investor_hisob.total")}
                             </td>
                             <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(rows.reduce((s, r) => s + num(r.value_usd), 0))}</td>
-                            <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(rows.reduce((s, r) => s + num(r.leasing ?? 0), 0))}</td>
                             <td />
                             {editable && onDelete && <td />}
                         </tr>

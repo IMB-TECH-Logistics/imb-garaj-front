@@ -17,7 +17,7 @@ const InvestorLedgerPage = () => {
     const navigate = useNavigate()
     const { data } = useGet<Ledger>(INVESTOR_LEDGER)
     if (!data) return null
-    const investors = data.investors.filter((i) => [i.total.due, i.total.given, i.total.taken].some((v) => num(v) !== 0))
+    const investors = data.investors.filter((i) => [i.total.due, i.total.leasing ?? 0, i.total.given, i.total.taken].some((v) => num(v) !== 0))
     const total = investors.reduce((s, i) => s + num(i.total.balance), 0)
     return (
         <div className="flex min-w-0 flex-col gap-4">

@@ -69,11 +69,6 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                         <div className="flex flex-col items-end gap-1">
                                             <span className="font-semibold">{amountText(c.amount)}</span>
                                             <span className="text-xs text-muted-foreground">{pct(num(c.share) * 100)}</span>
-                                            {num(c.leasing) > 0 && (
-                                                <span className="text-xs text-destructive" title={`${amountText(c.gross ?? 0)} − ${amountText(c.leasing ?? 0)}`}>
-                                                    {t("investor_shares.leasing_short", { defaultValue: "lizing" })} −{amountText(c.leasing ?? 0)}
-                                                </span>
-                                            )}
                                         </div>
                                         )}
                                     </td>

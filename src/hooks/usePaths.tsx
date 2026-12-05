@@ -374,6 +374,11 @@ export const useItems = () => {
                             path: "/investor-oldi-berdi",
                             allowKey: "investor_view",
                         },
+                        {
+                            label: t("nav.investor_leasing", { defaultValue: "Lizing" }),
+                            path: "/investor-lizing",
+                            allowKey: "investor_view",
+                        },
                     ],
                 }
             :   {
