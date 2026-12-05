@@ -29,8 +29,9 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                     <thead className="border-b bg-muted/50">
                         <tr>
                             <th className={cn(th, first)}>{t("investor_shares.month")}</th>
-                            <th className={th}>{t("investor_shares.income")}</th>
-                            <th className={th}>{t("investor_shares.profit")}</th>
+                            <th className={th}>{t("investor_shares.net", { defaultValue: "Sof foyda" })}</th>
+                            <th className={th}>{t("investor_shares.office", { defaultValue: "Ofis xarajatlari (10%)" })}</th>
+                            <th className={th}>{t("investor_shares.distributable", { defaultValue: "Taqsimlanadigan" })}</th>
                             {owners.map((o) => (
                                 <th key={o.id} className={th}>
                                     {o.name}
@@ -47,7 +48,8 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                                 onClick={() => onMonth?.(m.month)}
                             >
                                 <td className={cn(td, first, "font-medium group-hover:bg-muted/50")}>{label(m.month)}</td>
-                                <td className={td}>{amountText(m.income)}</td>
+                                <td className={td}>{amountText(m.net)}</td>
+                                <td className={cn(td, "text-muted-foreground")}>{amountText(m.office)}</td>
                                 <td className={cn(td, "font-semibold")}>{amountText(m.profit)}</td>
                                 {m.cells.map((c) => (
                                     <td key={c.kontragent} className={td}>
@@ -82,7 +84,7 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                         ))}
                         {!months.length && (
                             <tr>
-                                <td colSpan={owners.length + 3} className="p-6 text-center text-sm text-muted-foreground">
+                                <td colSpan={owners.length + 4} className="p-6 text-center text-sm text-muted-foreground">
                                     {t("investor_shares.empty")}
                                 </td>
                             </tr>
@@ -91,7 +93,8 @@ export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Pro
                     <tfoot className="border-t bg-muted/50">
                         <tr>
                             <td className={cn(td, "font-semibold")}>{t("investor_hisob.total")}</td>
-                            <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.income), 0))}</td>
+                            <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.net), 0))}</td>
+                            <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.office), 0))}</td>
                             <td className={cn(td, "font-semibold")}>{amountText(months.reduce((s, m) => s + num(m.profit), 0))}</td>
                             {owners.map((o, i) => (
                                 <td key={o.id} className={cn(td, "font-semibold")}>

@@ -54,13 +54,19 @@ const InvestorMonthPage = () => {
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     <Card className="border-none bg-muted/50 shadow-none">
                         <CardContent className="p-4">
-                            <p className="text-sm text-muted-foreground">{t("investor_shares.income")}</p>
-                            <p className="text-xl font-bold tabular-nums">{amountText(row.income)}</p>
+                            <p className="text-sm text-muted-foreground">{t("investor_shares.net", { defaultValue: "Sof foyda" })}</p>
+                            <p className="text-xl font-bold tabular-nums">{amountText(row.net)}</p>
                         </CardContent>
                     </Card>
                     <Card className="border-none bg-muted/50 shadow-none">
                         <CardContent className="p-4">
-                            <p className="text-sm text-muted-foreground">{t("investor_shares.profit")}</p>
+                            <p className="text-sm text-muted-foreground">{t("investor_shares.office", { defaultValue: "Ofis xarajatlari (10%)" })}</p>
+                            <p className="text-xl font-bold tabular-nums">{amountText(row.office)}</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="border-none bg-muted/50 shadow-none">
+                        <CardContent className="p-4">
+                            <p className="text-sm text-muted-foreground">{t("investor_shares.distributable", { defaultValue: "Taqsimlanadigan" })}</p>
                             <p className="text-xl font-bold tabular-nums">{amountText(row.profit)}</p>
                         </CardContent>
                     </Card>

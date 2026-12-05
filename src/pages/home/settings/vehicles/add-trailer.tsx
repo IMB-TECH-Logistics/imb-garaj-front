@@ -13,8 +13,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
+import { InvestorJoinFields, InvestorJoinValues, investorJoinDefaults, useInvestorJoin } from "./investor-join"
 
-type TrailerForm = {
+type TrailerForm = InvestorJoinValues & {
     vehicle: number | null
     trailer_number: string
     trailer_type: number | null
@@ -49,12 +50,21 @@ const AddTrailerModal = () => {
                 current?.trailer_capacity_tons != null ?
                     String(current.trailer_capacity_tons)
                 :   "",
+            ...investorJoinDefaults(),
         },
     })
     const { handleSubmit, reset, control } = form
+    const investor = useInvestorJoin()
+    const showInvestor = !current?.trailer_number && investor.enabled
+    const joinInvestor = () => {
+        if (!showInvestor) return
+        const v = form.getValues()
+        investor.join("trailer", v.trailer_number, trailerTypes.find((tt) => tt.id === v.trailer_type)?.name, null, v)
+    }
 
     const { mutate, isPending } = usePatch({
         onSuccess: () => {
+            joinInvestor()
             toast.success(current?.id ? t("messages.success_edit") : t("messages.success_add"))
             reset()
             clearKey(VEHICLES)
@@ -66,6 +76,7 @@ const AddTrailerModal = () => {
     // Mashina tanlanmasa — mustaqil tirkama (Texnik baza), keyin mashinaga biriktiriladi
     const { mutate: createStandalone, isPending: isCreating } = usePost({
         onSuccess: () => {
+            joinInvestor()
             toast.success(t("messages.success_add"))
             reset()
             clearKey(VEHICLES)
@@ -150,6 +161,8 @@ const AddTrailerModal = () => {
                     />
                 </div>
             </section>
+
+            {showInvestor && <InvestorJoinFields form={form} investors={investor.investors} />}
 
             <div className="flex items-center justify-end gap-2 md:col-span-2">
                 <Button className="min-w-36 w-full md:w-max" type="submit" loading={isPending || isCreating}>
