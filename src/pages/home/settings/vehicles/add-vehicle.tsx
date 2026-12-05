@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import { InvestorJoinFields, investorJoinDefaults, useInvestorJoin } from "./investor-join"
+import { VehicleRentFields, rentDefaults, useVehicleRent } from "./vehicle-rent"
 
 const MIN_VEHICLE_YEAR = 1950
 
@@ -58,10 +59,13 @@ const AddVehicleSettingsModal = () => {
         .filter((u) => u.full_name)
 
     const form = useForm({
-        defaultValues: current || { fuel: "methane", ...investorJoinDefaults() },
+        defaultValues: current || { fuel: "methane", ...investorJoinDefaults(), ...rentDefaults() },
     })
     const investor = useInvestorJoin()
-    const showInvestor = !current?.id && investor.enabled
+    const rent = useVehicleRent()
+    const rentOn = form.watch("rent_on")
+    const showRent = !current?.id && rent.enabled
+    const showInvestor = !current?.id && investor.enabled && !rentOn
 
     const { handleSubmit, reset, control, watch } = form
     const fuel = watch("fuel")
@@ -70,10 +74,11 @@ const AddVehicleSettingsModal = () => {
             t("settings.vehicles.consumption_diesel")
         :   t("settings.vehicles.consumption_methane")
 
-    const onSuccess = () => {
+    const onSuccess = (res?: { id?: number }) => {
         if (!current?.id) {
             const v = form.getValues()
-            investor.join("truck", v.truck_number, truckModels.find((m) => m.id === v.truck_model)?.name, v.year, v)
+            if (v.rent_on) rent.save(res?.id, "head", v)
+            else investor.join("truck", v.truck_number, truckModels.find((m) => m.id === v.truck_model)?.name, v.year, v)
         }
         toast.success(
             current?.id ? t("toast.truck_updated") : t("toast.truck_added"),
@@ -92,7 +97,7 @@ const AddVehicleSettingsModal = () => {
         const formData = new FormData()
 
         Object.entries(values).forEach(([key, value]) => {
-            if (LEGACY_PHOTO_KEY.test(key) || key.startsWith("inv_")) {
+            if (LEGACY_PHOTO_KEY.test(key) || key.startsWith("inv_") || key.startsWith("rent_")) {
                 return
             }
             if (value === undefined || value === null || value === "") {
@@ -256,6 +261,7 @@ const AddVehicleSettingsModal = () => {
                     </div>
                 </section>
 
+                {showRent && <VehicleRentFields form={form} kontragents={rent.kontragents} />}
                 {showInvestor && <InvestorJoinFields form={form} investors={investor.investors} />}
 
                 <div className="flex items-center justify-end gap-2 md:col-span-2">

@@ -60,6 +60,12 @@ const InvestorMonthPage = () => {
                     </Card>
                     <Card className="border-none bg-muted/50 shadow-none">
                         <CardContent className="p-4">
+                            <p className="text-sm text-muted-foreground">{t("investor_shares.rent", { defaultValue: "Ijara" })}</p>
+                            <p className="text-xl font-bold tabular-nums">{amountText(row.rent ?? 0)}</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="border-none bg-muted/50 shadow-none">
+                        <CardContent className="p-4">
                             <p className="text-sm text-muted-foreground">{t("investor_shares.office", { defaultValue: "Ofis xarajatlari (10%)" })}</p>
                             <p className="text-xl font-bold tabular-nums">{amountText(row.office)}</p>
                         </CardContent>
