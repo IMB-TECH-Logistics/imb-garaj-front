@@ -1,6 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { amountText, num } from "@/pages/home/kontragent/api"
+import { Trash2 } from "lucide-react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Asset } from "./api"
 
@@ -15,10 +17,14 @@ type Props = {
     owners: { id: number; name: string }[]
     editable: boolean
     onChange: (id: number, patch: Partial<Pick<Asset, "km" | "value_usd" | "kontragent">>) => void
+    onAdd?: (body: Pick<Asset, "model" | "plate" | "value_usd" | "kontragent">) => void
+    onDelete?: (row: Asset) => void
 }
 
-export const AssetsTable = ({ title, rows, owners, editable, onChange }: Props) => {
+export const AssetsTable = ({ title, rows, owners, editable, onChange, onAdd, onDelete }: Props) => {
     const { t } = useTranslation()
+    const [draft, setDraft] = useState({ model: "", plate: "", value_usd: "", kontragent: "" })
+    const canAdd = !!draft.plate.trim() && !!draft.kontragent && num(draft.value_usd.replace(/\D/g, "")) >= 0
     const withKm = rows.some((r) => r.km !== null)
     const numberInput = (r: Asset, key: "km" | "value_usd", label: string) => (
         <input
@@ -52,6 +58,7 @@ export const AssetsTable = ({ title, rows, owners, editable, onChange }: Props) 
                             {withKm && <th className={th}>{t("investor_shares.km")}</th>}
                             <th className={th}>{t("investor_shares.value")}</th>
                             <th className={cn(th, left)}>{t("investor_shares.owner")}</th>
+                            {editable && onDelete && <th className={th} />}
                         </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -78,8 +85,90 @@ export const AssetsTable = ({ title, rows, owners, editable, onChange }: Props) 
                                         ))}
                                     </select>
                                 </td>
+                                {editable && onDelete && (
+                                    <td className={td}>
+                                        <button
+                                            type="button"
+                                            aria-label={`${r.plate} ${t("actions.delete")}`}
+                                            className="rounded p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                                            onClick={() => onDelete(r)}
+                                        >
+                                            <Trash2 className="h-4 w-4" />
+                                        </button>
+                                    </td>
+                                )}
                             </tr>
                         ))}
+                        {editable && onAdd && (
+                            <tr className="bg-muted/20">
+                                <td className={cn(td, left, "text-muted-foreground")}>+</td>
+                                <td className={cn(td, left)}>
+                                    <input
+                                        aria-label={t("investor_shares.model")}
+                                        placeholder={t("investor_shares.model")}
+                                        className={cn(field, "w-32 border-input bg-background")}
+                                        value={draft.model}
+                                        onChange={(e) => setDraft({ ...draft, model: e.target.value })}
+                                    />
+                                </td>
+                                <td className={td} />
+                                <td className={cn(td, left)}>
+                                    <input
+                                        aria-label={t("investor_shares.plate")}
+                                        placeholder={t("investor_shares.plate")}
+                                        className={cn(field, "w-32 border-input bg-background")}
+                                        value={draft.plate}
+                                        onChange={(e) => setDraft({ ...draft, plate: e.target.value })}
+                                    />
+                                </td>
+                                {withKm && <td className={td} />}
+                                <td className={td}>
+                                    <input
+                                        aria-label={t("investor_shares.value")}
+                                        inputMode="numeric"
+                                        placeholder="0"
+                                        className={cn(field, "w-28 border-input bg-background text-right tabular-nums")}
+                                        value={draft.value_usd}
+                                        onChange={(e) => setDraft({ ...draft, value_usd: e.target.value })}
+                                    />
+                                </td>
+                                <td className={cn(td, left)}>
+                                    <select
+                                        aria-label={t("investor_shares.owner")}
+                                        className={cn(field, "w-56 border-input bg-background")}
+                                        value={draft.kontragent}
+                                        onChange={(e) => setDraft({ ...draft, kontragent: e.target.value })}
+                                    >
+                                        <option value="">—</option>
+                                        {owners.map((o) => (
+                                            <option key={o.id} value={o.id}>
+                                                {o.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </td>
+                                {onDelete && (
+                                    <td className={td}>
+                                        <button
+                                            type="button"
+                                            disabled={!canAdd}
+                                            className="h-9 rounded-md border px-3 text-sm hover:bg-muted disabled:opacity-50"
+                                            onClick={() => {
+                                                onAdd({
+                                                    model: draft.model.trim(),
+                                                    plate: draft.plate.trim(),
+                                                    value_usd: String(num(draft.value_usd.replace(/\D/g, ""))),
+                                                    kontragent: Number(draft.kontragent),
+                                                })
+                                                setDraft({ model: "", plate: "", value_usd: "", kontragent: draft.kontragent })
+                                            }}
+                                        >
+                                            {t("actions.add")}
+                                        </button>
+                                    </td>
+                                )}
+                            </tr>
+                        )}
                     </tbody>
                     <tfoot className="border-t bg-muted/50">
                         <tr>
@@ -88,6 +177,7 @@ export const AssetsTable = ({ title, rows, owners, editable, onChange }: Props) 
                             </td>
                             <td className={cn(td, "py-2.5 pr-5 font-semibold")}>{amountText(rows.reduce((s, r) => s + num(r.value_usd), 0))}</td>
                             <td />
+                            {editable && onDelete && <td />}
                         </tr>
                     </tfoot>
                 </table>

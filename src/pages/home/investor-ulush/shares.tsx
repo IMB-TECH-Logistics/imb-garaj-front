@@ -16,9 +16,10 @@ type Props = {
     months: ShareMonth[]
     editable: boolean
     onToggle: (month: string, kontragent: number, given: boolean) => void
+    onMonth?: (month: string) => void
 }
 
-export const SharesTable = ({ owners, months, editable, onToggle }: Props) => {
+export const SharesTable = ({ owners, months, editable, onToggle, onMonth }: Props) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
     return (
@@ -40,11 +41,23 @@ export const SharesTable = ({ owners, months, editable, onToggle }: Props) => {
                     <tbody className="divide-y">
                         {months.map((m) => (
                             <tr key={m.month}>
-                                <td className={cn(td, first, "font-medium")}>{label(m.month)}</td>
+                                <td className={cn(td, first, "font-medium")}>
+                                    <button
+                                        type="button"
+                                        className="text-left text-primary underline-offset-4 hover:underline"
+                                        title={t("investor_shares.open_month", { defaultValue: "Shu oydagi mashina egalarini ko'rish" })}
+                                        onClick={() => onMonth?.(m.month)}
+                                    >
+                                        {label(m.month)}
+                                    </button>
+                                </td>
                                 <td className={td}>{amountText(m.income)}</td>
                                 <td className={cn(td, "font-semibold")}>{amountText(m.profit)}</td>
                                 {m.cells.map((c) => (
                                     <td key={c.kontragent} className={td}>
+                                        {c.owner === false && !c.given ? (
+                                            <span className="text-muted-foreground">—</span>
+                                        ) : (
                                         <div className="flex flex-col items-end gap-1">
                                             <span className="font-semibold">{amountText(c.amount)}</span>
                                             <span className="text-xs text-muted-foreground">{pct(num(c.share) * 100)}</span>
@@ -63,6 +76,7 @@ export const SharesTable = ({ owners, months, editable, onToggle }: Props) => {
                                                 </Badge>
                                             </button>
                                         </div>
+                                        )}
                                     </td>
                                 ))}
                             </tr>
