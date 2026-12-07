@@ -5,7 +5,7 @@ import { SalaryMissingBadge } from "@/components/custom/salary-missing-badge"
 
 import type { TFunction } from "i18next"
 import type { EmptyLegSalary, Expense, ExtraPaySalary, FlowRow, ManualSalary, SalaryOrder } from "./kassa-close-types"
-import { route } from "./kassa-close-types"
+import { route, salaryDiffers, salaryNeedsReason } from "./kassa-close-types"
 
 export const expenseColumns = (t: TFunction): ColumnDef<Expense>[] => [
     { header: t("form.amount_total"), accessorKey: "amount", cell: ({ row }) => <span className="text-red-500 font-medium whitespace-nowrap">-{formatMoney(Number(row.original.amount))}</span> },
@@ -25,8 +25,21 @@ export const incomeColumns = (t: TFunction): ColumnDef<FlowRow>[] => [
     { header: t("form.date"), accessorKey: "created", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{formatDateTime(row.original.created)}</span> },
 ]
 
-export const salaryColumns = (t: TFunction, salaries: Record<number, number>): ColumnDef<SalaryOrder>[] => [
-    { header: t("trips.kclose.salary"), id: "amount", cell: ({ row }) => <span className={`font-medium whitespace-nowrap${row.original.salary_missing ? " text-red-600" : ""}`}>{formatMoney(salaries[row.original.order] ?? 0)}</span> },
+// G-28: tarifdan farqli summa qizil (G-97: tarif topilmagani ham qizil); sabab (yoki «sabab kiriting») ostida
+const SalaryCell = ({ t, row, amount, reason }: { t: TFunction; row: SalaryOrder; amount: number; reason: string | undefined }) => {
+    const differs = salaryDiffers(row, amount)
+    const missing = salaryNeedsReason(row, amount) && !reason?.trim()
+    return (
+        <div className="flex flex-col">
+            <span className={differs || row.salary_missing ? "font-medium whitespace-nowrap text-destructive" : "font-medium whitespace-nowrap"}>{formatMoney(amount)}</span>
+            {differs && reason?.trim() && <span className="text-xs text-destructive max-w-48 truncate" title={reason}>{t("trips.kclose.salary_reason_short", { reason })}</span>}
+            {missing && <span className="text-xs text-destructive">{t("trips.kclose.salary_reason_required")}</span>}
+        </div>
+    )
+}
+
+export const salaryColumns = (t: TFunction, salaries: Record<number, number>, reasons: Record<number, string> = {}): ColumnDef<SalaryOrder>[] => [
+    { header: t("trips.kclose.salary"), id: "amount", cell: ({ row }) => <SalaryCell t={t} row={row.original} amount={salaries[row.original.order] ?? 0} reason={reasons[row.original.order]} /> },
     { header: t("trips.kclose.trip"), accessorKey: "route" },
     { header: t("trips.kclose.state"), accessorKey: "status_label", cell: ({ row }) => row.original.status_label || "—" },
     // G-97/G-10: tarif topilmagan reys — haydovchi reyslari jadvalidagi bilan bir xil belgi

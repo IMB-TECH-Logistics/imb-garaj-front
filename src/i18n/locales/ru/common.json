@@ -73,6 +73,10 @@
         "error": "Не удалось получить местоположение"
     },
     "bank_page": {
+        "delete_reason": "Причина удаления",
+        "delete_reason_placeholder": "Почему удаляется? Например: выписка загружена дважды",
+        "delete_reason_required": "Укажите причину удаления",
+        "delete_history_hint": "Удаление записывается в историю: кто, когда, сумма, дата и причина.",
         "add_expense": "Добавить расход",
         "expense_added": "Расход добавлен",
         "expense_type": "Тип расхода",
@@ -1730,6 +1734,9 @@
             "tab_vehicle_expenses": "Расходы на машины"
         },
         "kv2": {
+            "salary_changed_badge": "Зарплата отличается от тарифа",
+            "salary_changed_title": "Зарплата отличается от тарифа (изменил менеджер)",
+            "salary_change_line": "{{route}}: тариф {{tariff}} → {{amount}}, причина: {{reason}}",
             "from_who": "От кого: {{name}}",
             "from_kassa": "Касса",
             "year": "Год",
@@ -1924,6 +1931,9 @@
             "trip_st_closing_pending": "Ожидается закрытие",
             "trip_st_closing_rejected": "Закрытие отклонено",
             "trip_st_closed": "Закрыт",
+            "trip_state_open": "Открытые обороты",
+            "trip_state_closed": "Закрытые обороты",
+            "trip_state_label": "Состояние оборота",
             "undo_reject": "Отменить отклонение",
             "col_vehicle_driver": "Машина / водитель",
             "advance_rejected_lbl": "отклонён",
@@ -3080,6 +3090,10 @@
             "done": "Перенесено: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Причина отличия",
+            "salary_reason_placeholder": "Почему отличается от тарифа? Например: бонус, штраф, договорённость",
+            "salary_reason_required": "Сумма отличается от тарифа — укажите причину",
+            "salary_reason_short": "Причина: {{reason}}",
             "refresh_request": "Обновить запрос",
             "request_pending": "Запрос на закрытие отправлен в кассу",
             "request_rejected": "Запрос на закрытие отклонён",

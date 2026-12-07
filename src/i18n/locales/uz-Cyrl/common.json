@@ -73,6 +73,10 @@
         "error": "Жойлашувни олиб бўлмади"
     },
     "bank_page": {
+        "delete_reason": "Ўчириш сабаби",
+        "delete_reason_placeholder": "Нега ўчирилияпти? Масалан: кўчирма икки марта юкланган",
+        "delete_reason_required": "Ўчириш сабабини ёзинг",
+        "delete_history_hint": "Ўчириш тарихга ёзилади: ким, қачон, сумма, сана ва сабаб.",
         "add_expense": "Чиқим қўшиш",
         "expense_added": "Чиқим қўшилди",
         "expense_type": "Чиқим тури",
@@ -1701,6 +1705,9 @@
             "tab_vehicle_expenses": "Машина харажатлари"
         },
         "kv2": {
+            "salary_changed_badge": "Ойлик тарифдан фарқ қилади",
+            "salary_changed_title": "Ойлик тарифдан фарқ қилади (менежер ўзгартирган)",
+            "salary_change_line": "{{route}}: тариф {{tariff}} → {{amount}}, сабаб: {{reason}}",
             "from_who": "Кимдан: {{name}}",
             "from_kassa": "Касса",
             "year": "Йил",
@@ -1893,6 +1900,9 @@
             "trip_st_closing_pending": "Ёпиш кутилмоқда",
             "trip_st_closing_rejected": "Ёпиш рад этилди",
             "trip_st_closed": "Ёпилди",
+            "trip_state_open": "Очиқ айланмалар",
+            "trip_state_closed": "Ёпилган айланмалар",
+            "trip_state_label": "Айланма ҳолати",
             "undo_reject": "Рад этишни қайтариш",
             "col_vehicle_driver": "Машина / ҳайдовчи",
             "advance_rejected_lbl": "рад этилган",
@@ -3048,6 +3058,10 @@
             "done": "Кўчирилди: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Фарқ сабаби",
+            "salary_reason_placeholder": "Нега тарифдан фарқ қилади? Масалан: бонус, жарима, келишув",
+            "salary_reason_required": "Сумма тарифдан фарқ қилади — сабабини ёзинг",
+            "salary_reason_short": "Сабаб: {{reason}}",
             "carry_in_owed": "Олдинги айланмадан ҳайдовчига бериладиган",
             "carry_in_avans": "Олдинги айланмадан қолган аванс",
             "settle_take": "Касса ҳозир олади",

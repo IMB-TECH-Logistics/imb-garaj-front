@@ -23,23 +23,23 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     onCloseDateChange?: ((d: string) => void) | undefined
 }) {
     const { t } = useTranslation()
-    const { preview, isLoading, categories, salaries, setSalaries, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, carryOut, carryIn, carryAvans, advanceRows } = useKassaCloseData({ tripId, closeDate, onChange, t })
+    const { preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, carryOut, carryIn, carryAvans, advanceRows } = useKassaCloseData({ tripId, closeDate, onChange, t })
     const { mutate: patch, isPending: saving } = usePatch({ meta: { skipGlobalError: true } })
     const form = useForm<{ amount: number | ""; category: string; comment: string }>({ defaultValues: { amount: "", category: "", comment: "" } })
     useEffect(() => {
         if (edit.isOpen && selected)
             form.reset({ amount: Number(selected.amount), category: selected.category ? String(selected.category) : "", comment: selected.comment ?? "" })
     }, [edit.isOpen, selected, form])
-    const salaryForm = useForm<{ amount: number | "" }>({ defaultValues: { amount: "" } })
+    const salaryForm = useForm<{ amount: number | ""; reason: string }>({ defaultValues: { amount: "", reason: "" } })
     useEffect(() => {
-        if (salaryModal.isOpen && salaryRow) salaryForm.reset({ amount: salaries[salaryRow.order] ?? 0 })
+        if (salaryModal.isOpen && salaryRow) salaryForm.reset({ amount: salaries[salaryRow.order] ?? 0, reason: reasons[salaryRow.order] ?? "" })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- forma modal ochilganda/qator almashganda to'ldiriladi; salaries qo'shilsa ochiq modaldagi kiritilgan summa qayta yoziladi
     }, [salaryModal.isOpen, salaryRow])
 
     const expenseCols = useMemo<ColumnDef<Expense>[]>(() => expenseColumns(t), [t])
     const advanceCols = useMemo<ColumnDef<FlowRow>[]>(() => advanceColumns(t), [t])
     const incomeCols = useMemo<ColumnDef<FlowRow>[]>(() => incomeColumns(t), [t])
-    const salaryCols = useMemo<ColumnDef<SalaryOrder>[]>(() => salaryColumns(t, salaries), [salaries, t])
+    const salaryCols = useMemo<ColumnDef<SalaryOrder>[]>(() => salaryColumns(t, salaries, reasons), [salaries, reasons, t])
 
     const emptyLegCols = useMemo<ColumnDef<EmptyLegSalary["legs"][number]>[]>(() => emptyLegColumns(t), [t])
 
@@ -78,7 +78,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
 
             <ExpenseEditModal form={form} selected={selected} patch={patch} saving={saving} refresh={refresh} edit={edit} catList={catList} />
 
-            <SalaryEditModal salaryForm={salaryForm} salaryRow={salaryRow} setSalaries={setSalaries} salaryModal={salaryModal} />
+            <SalaryEditModal salaryForm={salaryForm} salaryRow={salaryRow} setSalaries={setSalaries} setReasons={setReasons} salaryModal={salaryModal} />
 
             <DeleteModal path={MANAGERS_EXPENSES} id={selected?.id} modalKey={DELETE_MODAL} onSuccessAction={refresh} />
         </div>

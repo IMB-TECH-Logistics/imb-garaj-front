@@ -73,6 +73,10 @@
         "error": "Could not load location"
     },
     "bank_page": {
+        "delete_reason": "Reason for deletion",
+        "delete_reason_placeholder": "Why is it being deleted? E.g.: statement imported twice",
+        "delete_reason_required": "Enter the reason for deletion",
+        "delete_history_hint": "Deletion is recorded in history: who, when, amount, date and reason.",
         "add_expense": "Add expense",
         "expense_added": "Expense added",
         "expense_type": "Expense type",
@@ -1722,6 +1726,9 @@
             "tab_vehicle_expenses": "Vehicle expenses"
         },
         "kv2": {
+            "salary_changed_badge": "Salary differs from tariff",
+            "salary_changed_title": "Salary differs from tariff (changed by manager)",
+            "salary_change_line": "{{route}}: tariff {{tariff}} → {{amount}}, reason: {{reason}}",
             "from_who": "From: {{name}}",
             "from_kassa": "Cash desk",
             "year": "Year",
@@ -1916,6 +1923,9 @@
             "trip_st_closing_pending": "Closing pending",
             "trip_st_closing_rejected": "Closing rejected",
             "trip_st_closed": "Closed",
+            "trip_state_open": "Open turnovers",
+            "trip_state_closed": "Closed turnovers",
+            "trip_state_label": "Turnover state",
             "undo_reject": "Undo rejection",
             "col_vehicle_driver": "Vehicle / driver",
             "advance_rejected_lbl": "rejected",
@@ -3072,6 +3082,10 @@
             "done": "Moved: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Reason for difference",
+            "salary_reason_placeholder": "Why does it differ from the tariff? E.g.: bonus, penalty, agreement",
+            "salary_reason_required": "Amount differs from the tariff — enter the reason",
+            "salary_reason_short": "Reason: {{reason}}",
             "refresh_request": "Refresh request",
             "request_pending": "Close request sent to the cash desk",
             "request_rejected": "Close request rejected",

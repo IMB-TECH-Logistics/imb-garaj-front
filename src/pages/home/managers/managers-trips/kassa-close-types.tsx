@@ -60,7 +60,7 @@ export type KassaCloseState = {
     amount: number
     settle: number
     salary: number
-    salaries: { order: number; amount: number }[]
+    salaries: { order: number; amount: number; reason?: string | undefined }[]
     expenses: { id: number; amount: number; category: number | null; comment: string | null }[]
 }
 
@@ -89,5 +89,12 @@ export const Row = ({ label, value, className }: { label: ReactNode; value: Reac
         <span className="tabular-nums whitespace-nowrap">{value}</span>
     </div>
 )
+
+const sameMoney = (a: number, b: number) => Math.abs(a - b) < 0.005
+// G-28: summa tarifdan farq qiladimi (tarif topilmasa 0)
+export const salaryDiffers = (row: SalaryOrder, amount: number) => amount > 0 && !sameMoney(amount, Number(row.tariff ?? 0))
+// G-28: be `_salary_change` bilan bir xil — solishtirish HAR DOIM tarif bilan: tarifdan farq qilsa sabab majburiy
+// (oylik yozuvi/taklif summasi tarifdan farqli bo'lsa ham — yozuvni oldindan o'zgartirib sababsiz yopib bo'lmaydi)
+export const salaryNeedsReason = (row: SalaryOrder, amount: number) => salaryDiffers(row, amount)
 
 export const route = (a?: string | null, b?: string | null) => [a, b].filter(Boolean).join(" → ") || "—"

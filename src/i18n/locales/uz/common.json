@@ -73,6 +73,10 @@
         "error": "Joylashuvni olib bo'lmadi"
     },
     "bank_page": {
+        "delete_reason": "O'chirish sababi",
+        "delete_reason_placeholder": "Nega o'chirilyapti? Masalan: ko'chirma ikki marta yuklangan",
+        "delete_reason_required": "O'chirish sababini yozing",
+        "delete_history_hint": "O'chirish tarixga yoziladi: kim, qachon, summa, sana va sabab.",
         "add_expense": "Chiqim qo'shish",
         "expense_added": "Chiqim qo'shildi",
         "expense_type": "Chiqim turi",
@@ -1721,6 +1725,9 @@
             "tab_vehicle_expenses": "Mashina xarajatlari"
         },
         "kv2": {
+            "salary_changed_badge": "Oylik tarifdan farq qiladi",
+            "salary_changed_title": "Oylik tarifdan farq qiladi (menejer o'zgartirgan)",
+            "salary_change_line": "{{route}}: tarif {{tariff}} → {{amount}}, sabab: {{reason}}",
             "from_who": "Kimdan: {{name}}",
             "from_kassa": "Kassa",
             "year": "Yil",
@@ -1915,6 +1922,9 @@
             "trip_st_closing_pending": "Yopish kutilmoqda",
             "trip_st_closing_rejected": "Yopish rad etildi",
             "trip_st_closed": "Yopildi",
+            "trip_state_open": "Ochiq aylanmalar",
+            "trip_state_closed": "Yopilgan aylanmalar",
+            "trip_state_label": "Aylanma holati",
             "undo_reject": "Rad etishni qaytarish",
             "col_vehicle_driver": "Mashina / haydovchi",
             "advance_rejected_lbl": "rad etilgan",
@@ -3071,6 +3081,10 @@
             "done": "Ko'chirildi: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Farq sababi",
+            "salary_reason_placeholder": "Nega tarifdan farq qiladi? Masalan: bonus, jarima, kelishuv",
+            "salary_reason_required": "Summa tarifdan farq qiladi — sababini yozing",
+            "salary_reason_short": "Sabab: {{reason}}",
             "refresh_request": "So‘rovni yangilash",
             "request_pending": "Kassaga yopish so‘rovi yuborilgan",
             "request_rejected": "Yopish so‘rovi rad etilgan",

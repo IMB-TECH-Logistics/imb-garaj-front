@@ -19,7 +19,7 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
 }) => {
     const { t } = useTranslation()
     const {
-        cashier, wideTable, plate, setPlate, plates, data, isLoading, trips,
+        cashier, wideTable, plate, setPlate, plates, tripState, setTripState, tripStates, data, isLoading, trips,
         posting, unreject, detail, expTrip, openDetail,
     } = useTripsTable()
     const columns = useTripColumns()
@@ -58,6 +58,15 @@ export const TripsTable = ({ switcher, onPay, onReject, onReverse, actions }: {
                             labelKey="name"
                             valueKey="id"
                             className="h-10 w-44"
+                        />
+                        <Combobox
+                            label={t("fin.kv2.trip_state_label")}
+                            options={tripStates}
+                            value={tripState}
+                            setValue={setTripState}
+                            labelKey="name"
+                            valueKey="id"
+                            className="h-10 w-48"
                         />
                         <CloseDetailModal row={detail} onReject={onReject} />
                         <TripExpensesModal trip={expTrip} />
