@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button"
-import { MANAGERS_ORDERS, MANAGERS_RUNS } from "@/constants/api-endpoints"
+import { MANAGERS_ORDERS, MANAGERS_RUNS, MANAGERS_TRIPS } from "@/constants/api-endpoints"
+import { useGet } from "@/hooks/useGet"
+import { reysDateOutOfRange, formatRangeDay } from "@/lib/reys-date-range"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { useGlobalStore } from "@/store/global-store"
@@ -56,6 +58,12 @@ const EditReysModal = () => {
         const value = current?.[field]
         return isLogisticsOrder && value != null && (value as unknown) !== ""
     }
+    // G-66: sana tanlagichda aylanma oralig'idan tashqari kunlar o'chiriladi
+    const { data: tripData } = useGet<{ start?: string | null | undefined; end?: string | null | undefined }>(
+        `${MANAGERS_TRIPS}/${current?.trip}`,
+        { enabled: !!current?.trip },
+    )
+    const tripRange = useMemo(() => ({ start: tripData?.start, end: tripData?.end }), [tripData?.start, tripData?.end])
     const { clientsData, loadsData, unloadsData, cargoTypesData, vehicleOptions } =
         useEditReysLookups(current, setValue, t)
 
@@ -71,6 +79,18 @@ const EditReysModal = () => {
     const onSubmit = (values: ReysFormValues) => {
         if (!current?.id) {
             toast.error(t("page.order_id_not_found"))
+            return
+        }
+
+        // G-66: sana o'zgargan bo'lsa aylanma oralig'iga mos bo'lishi shart (backend ham rad etadi)
+        const outOfRange =
+            !isLogisticsOrder && values.date !== current.date ? reysDateOutOfRange(values.date, tripRange) : null
+        if (outOfRange) {
+            toast.error(
+                outOfRange === "before"
+                    ? t("trips.create_reys.date_before_trip", { date: formatRangeDay(tripRange.start!) })
+                    : t("trips.create_reys.date_after_trip", { date: formatRangeDay(tripRange.end!) }),
+            )
             return
         }
 
@@ -93,7 +113,7 @@ const EditReysModal = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-            <ClientDateSection control={control} t={t} clientsData={clientsData} logisticsLocked={logisticsLocked} isLogisticsOrder={isLogisticsOrder} />
+            <ClientDateSection control={control} t={t} clientsData={clientsData} logisticsLocked={logisticsLocked} isLogisticsOrder={isLogisticsOrder} tripRange={tripRange} />
 
             <PlacesSection control={control} t={t} loadsData={loadsData} unloadsData={unloadsData} logisticsLocked={logisticsLocked} />
 

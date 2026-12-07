@@ -3012,6 +3012,8 @@
         "create_reys": {
             "point_placeholder": "Координаты или ссылка Google Maps",
             "trip_info": "Данные рейса",
+            "date_before_trip": "Дата рейса не может быть раньше начала оборота ({{date}}).",
+            "date_after_trip": "Дата рейса не может быть позже окончания оборота ({{date}}).",
             "idle_fee": "Плата за простой",
             "example_idle_fee": "Пример: 150 000",
             "images": "Фото",

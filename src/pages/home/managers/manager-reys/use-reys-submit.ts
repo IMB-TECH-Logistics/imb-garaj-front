@@ -10,6 +10,7 @@ import type { ReysFormValues } from "./create-reys-defaults"
 import { buildReysFormData } from "./create-reys-formdata"
 import type { useReysDirections } from "./use-reys-directions"
 import type { TripOrdersRow } from '@/types/trip'
+import { reysDateOutOfRange, formatRangeDay, type TripDateRange } from "@/lib/reys-date-range"
 
 type SubmitArgs = {
     t: TFunction
@@ -24,10 +25,11 @@ type SubmitArgs = {
     isDraft: boolean
     images: File[]
     removedImageIds: number[]
+    tripRange?: TripDateRange | undefined
 }
 
 /** Reys formasini yuborish: yaratish / tahrirlash / tasdiqlash so'rovlari. */
-export const useReysSubmit = ({ t, id, currentTripOrder, reset, clearKey, closeModal, queryClient, matchedDirection, isLogisticsOrder, isDraft, images, removedImageIds }: SubmitArgs) => {
+export const useReysSubmit = ({ t, id, currentTripOrder, reset, clearKey, closeModal, queryClient, matchedDirection, isLogisticsOrder, isDraft, images, removedImageIds, tripRange }: SubmitArgs) => {
     const finalize = (approved: boolean) => {
         toast.success(
             approved
@@ -74,6 +76,18 @@ export const useReysSubmit = ({ t, id, currentTripOrder, reset, clearKey, closeM
         const isReysSel = activity === 1
         const isCityOnlySel = activity === 4 || activity === 5
         const isNaqdSel = !!data.is_naqd
+
+        // G-66: reys sanasi aylanma oralig'idan tashqarida bo'lmasin (backend ham rad etadi; mavjud reysda sana o'zgarmagan bo'lsa tegilmaydi).
+        const dateChanged = !currentTripOrder?.id || String(data.date).slice(0, 10) !== String(currentTripOrder.date ?? "").slice(0, 10)
+        const outOfRange = !isLogisticsOrder && dateChanged ? reysDateOutOfRange(data.date, tripRange) : null
+        if (outOfRange) {
+            toast.error(
+                outOfRange === "before"
+                    ? t("trips.create_reys.date_before_trip", { date: formatRangeDay(tripRange!.start!) })
+                    : t("trips.create_reys.date_after_trip", { date: formatRangeDay(tripRange!.end!) }),
+            )
+            return
+        }
 
         if (isReysSel && !isNaqdSel && !matchedDirection) {
             toast.error(t("page.direction_config_not_found"))

@@ -7,8 +7,10 @@ import type { ReysFormValues } from "./create-reys-defaults"
 import type { LogisticsLocked, Option, Pick1 } from "./create-reys-fields"
 import { ReysCityFields, ReysCommonFields, ReysRouteFields } from "./create-reys-fields"
 import type { TripOrdersRow } from '@/types/trip'
+import type { TripDateRange } from "@/lib/reys-date-range"
 
 export type ReysTripInfoSectionProps = {
+    tripRange?: TripDateRange | undefined
     control: Control<ReysFormValues>
     form: UseFormReturn<ReysFormValues>
     setValue: UseFormSetValue<ReysFormValues>
@@ -37,7 +39,7 @@ export type ReysTripInfoSectionProps = {
 
 export function ReysTripInfoSection(p: ReysTripInfoSectionProps) {
     const { t } = useTranslation()
-    const { control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS } = p
+    const { tripRange, control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS } = p
     return (
                 <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
                     <h3 className="mb-3 text-sm font-semibold text-muted-foreground">{t("trips.create_reys.trip_info")}</h3>
@@ -83,6 +85,7 @@ export function ReysTripInfoSection(p: ReysTripInfoSectionProps) {
                         )}
 
                         <ReysCommonFields
+                            tripRange={tripRange}
                             control={control}
                             isReysActivity={isReysActivity}
                             cargoTypesData={cargoTypesData}

@@ -2970,6 +2970,8 @@
         },
         "create_reys": {
             "trip_info": "便の詳細",
+            "date_before_trip": "便の日付はサイクル開始日（{{date}}）より前にできません。",
+            "date_after_trip": "便の日付はサイクル終了日（{{date}}）より後にできません。",
             "idle_fee": "待機料",
             "example_idle_fee": "例: 150 000",
             "images": "画像",
