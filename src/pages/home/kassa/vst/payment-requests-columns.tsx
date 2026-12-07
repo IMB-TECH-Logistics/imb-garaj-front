@@ -41,7 +41,11 @@ export const usePaymentRequestColumns = () => {
             {
                 header: t("form.amount"),
                 accessorKey: "amount",
-                cell: ({ row }) => <span className="font-medium">{formatMoney(Number(row.original.amount))}</span>,
+                cell: ({ row }) => (
+                    <span className="font-medium">
+                        {row.original.amount == null ? "—" : formatMoney(Number(row.original.amount))}
+                    </span>
+                ),
             },
             {
                 header: t("vst.who_pays"),
