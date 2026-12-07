@@ -12,6 +12,7 @@ import { usePost } from "@/hooks/usePost"
 import { cn } from "@/lib/utils"
 import { Kontragent, kontragentUrl, num, onApiError, som, useKontragents, useRefreshFinance } from "@/pages/home/kontragent/api"
 import { AddContragentForm } from "@/pages/home/kontragent/forms"
+import { MAX_AMOUNT } from "@/pages/home/kontragent/forms-consts"
 import { LedgerTable, useLedgerPage } from "@/pages/home/kontragent/ledger-table"
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpRight, Plus } from "lucide-react"
@@ -78,7 +79,7 @@ const PayForm = ({ supplier }: { supplier: Kontragent }) => {
                 thousandSeparator=" "
                 decimalScale={0}
                 allowNegative={false}
-                isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= max}
+                isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT} // G-74: qarzdan ko'p ham to'lash mumkin (ortig'i ta'minotchining bizdan qarzi)
             />
             {bankEnabled && <PaymentMethodToggle value={via} onChange={setVia} />}
             <p className="text-xs text-muted-foreground">{byBank ? t("suppliers.pay_hint_bank") : t("suppliers.pay_hint")}</p>
@@ -121,7 +122,7 @@ const SupplierDetail = ({ supplier }: { supplier: Kontragent }) => {
                 <p className="text-xs text-muted-foreground">{t("contragent.pending_sum", { amount: som(supplier.pending) })}</p>
             )}
             <div className="flex justify-end">
-                <Button onClick={openPay} disabled={openDebt(supplier) <= 0}>
+                <Button onClick={openPay}>
                     <ArrowUpRight className="w-4 h-4" />
                     {t("suppliers.actions.pay")}
                 </Button>
