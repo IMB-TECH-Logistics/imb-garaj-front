@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge"
 import { DataTable } from "@/components/ui/datatable"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { cn } from "@/lib/utils"
+import { salaryMissingRow } from "@/lib/salary-missing"
 import type { ColumnDef } from "@tanstack/react-table"
 import type { Dispatch, SetStateAction } from "react"
 import { useTranslation } from "react-i18next"
@@ -108,6 +109,7 @@ export function KassaCloseAccordion({ preview, tripId, pendingCount, pendingSum,
                             className={COMPACT}
                             columns={salaryCols}
                             data={salaryRows}
+                            rowColor={(r) => salaryMissingRow(r.salary_missing)}
                             numeration
                             viewAll
                             onEdit={({ original }) => { setSalaryRow(original); salaryModal.openModal() }}
