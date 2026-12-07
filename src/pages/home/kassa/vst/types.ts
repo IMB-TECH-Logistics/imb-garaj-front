@@ -39,7 +39,7 @@ export type PaymentRequest = {
     vehicle_number: string | null
     category: number | null
     category_name: string | null
-    amount: string
+    amount: string | null
     comment: string | null
     payer_type: 1 | 2
     payer_type_display: string
