@@ -3698,7 +3698,10 @@
         },
         "stat_net": "Jami",
         "stat_net_sub": "Bizga qarzdorlar − biz qarzdormiz",
-        "with_stations": "Zapravkalar bilan birga"
+        "with_stations": "Zapravkalar bilan birga",
+        "duplicate_title": "Shu nomli kontragent bor",
+        "duplicate_name": "«{{name}}» nomli kontragent allaqachon bor: {{names}}. Baribir saqlansinmi?",
+        "duplicate_saved": "Saqlandi, lekin shu nomli boshqa kontragent ham bor — takror emasligini tekshiring."
     },
     "dismiss": {
         "badge": "Ishdan bo'shatilgan",

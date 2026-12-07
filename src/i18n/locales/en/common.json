@@ -3699,7 +3699,10 @@
         },
         "stat_net": "Net",
         "stat_net_sub": "Owed to us − we owe",
-        "with_stations": "Including petrol stations"
+        "with_stations": "Including petrol stations",
+        "duplicate_title": "A counterparty with this name exists",
+        "duplicate_name": "A counterparty named “{{name}}” already exists: {{names}}. Save anyway?",
+        "duplicate_saved": "Saved, but another counterparty has the same name — check it is not a duplicate."
     },
     "dismiss": {
         "badge": "Dismissed",

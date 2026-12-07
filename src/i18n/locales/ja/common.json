@@ -3685,7 +3685,10 @@
         },
         "stat_net": "合計",
         "stat_net_sub": "当社への債務 − 当社の債務",
-        "with_stations": "給油所を含む"
+        "with_stations": "給油所を含む",
+        "duplicate_title": "同名の取引先が存在します",
+        "duplicate_name": "「{{name}}」という取引先は既に存在します: {{names}}。それでも保存しますか？",
+        "duplicate_saved": "保存しましたが、同名の取引先が他にもあります。重複でないか確認してください。"
     },
     "dismiss": {
         "badge": "退職",
