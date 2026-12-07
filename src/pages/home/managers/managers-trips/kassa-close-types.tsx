@@ -10,6 +10,8 @@ export type SalaryOrder = {
     order: number; route: string; date: string | null; status_label: string | null; tariff: number | null; amount: number | null
     /** G-97/G-10: oylik 0 bilan yozilgan / yozilmagan (tarif topilmagan) reys — qizil qator. */
     salary_missing?: boolean | undefined; salary_missing_label?: string | null | undefined; tariff_from_place?: number | null | undefined
+    /** G-28 (3-raund): tarif umuman hisoblanadimi (REYS); false — prastoy / bo'sh reys. */
+    tariff_auto?: boolean | undefined
 }
 
 export type EmptyLegSalary = {
@@ -91,8 +93,10 @@ export const Row = ({ label, value, className }: { label: ReactNode; value: Reac
 )
 
 const sameMoney = (a: number, b: number) => Math.abs(a - b) < 0.005
-// G-28: summa tarifdan farq qiladimi (tarif topilmasa 0)
-export const salaryDiffers = (row: SalaryOrder, amount: number) => amount > 0 && !sameMoney(amount, Number(row.tariff ?? 0))
+// G-28: summa tarifdan farq qiladimi (tarif hisoblanadigan, lekin topilmagan bo'lsa 0).
+// Tarif umuman hisoblanmaydigan qator (prastoy, bo'sh reys: tariff_auto === false) solishtirilmaydi — be bilan bir xil (3-raund)
+export const salaryDiffers = (row: SalaryOrder, amount: number) =>
+    row.tariff_auto !== false && amount > 0 && !sameMoney(amount, Number(row.tariff ?? 0))
 // G-28: be `_salary_change` bilan bir xil — solishtirish HAR DOIM tarif bilan: tarifdan farq qilsa sabab majburiy
 // (oylik yozuvi/taklif summasi tarifdan farqli bo'lsa ham — yozuvni oldindan o'zgartirib sababsiz yopib bo'lmaydi)
 export const salaryNeedsReason = (row: SalaryOrder, amount: number) => salaryDiffers(row, amount)

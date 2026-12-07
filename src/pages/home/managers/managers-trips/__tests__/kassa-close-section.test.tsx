@@ -180,4 +180,22 @@ describe("KassaCloseSection submit", () => {
         expect(last.ready).toBe(true)
         expect(last.salaries.find((x) => x.order === 12)).toEqual({ order: 12, amount: 150000, reason: "kelishilgan" })
     })
+    it("G-28 (3-raund): prastoy (tarif hisoblanmaydi) tarif bilan solishtirilmaydi — sabab so'ralmaydi", async () => {
+        fill()
+        state.get["checkout/kassa-v2/trips/5/close-preview"] = {
+            ...preview,
+            salary_orders: [{ order: 13, route: "A — bekor turish", date: null, status_label: null, tariff: null, amount: 80000, tariff_auto: false }],
+        }
+        const { container } = setup()
+        type St = { ready: boolean; salaries: { order: number; amount: number; reason?: string }[] }
+        expect((state.onChange[state.onChange.length - 1] as St).ready).toBe(true)
+        act(() => { (container.querySelectorAll("button[data-edit='0']")[1] as HTMLElement).click() })
+        const form = container.querySelectorAll("form")[1]!
+        fireEvent.change(form.querySelector("input[name='amount']") as HTMLInputElement, { target: { value: "95000" } })
+        expect(form.querySelector("textarea[name='reason']")).toBeNull()
+        await act(async () => { fireEvent.submit(form); await new Promise((r) => setTimeout(r, 50)) })
+        const last = state.onChange[state.onChange.length - 1] as St
+        expect(last.ready).toBe(true)
+        expect(last.salaries.find((x) => x.order === 13)?.amount).toBe(95000)
+    })
 })
