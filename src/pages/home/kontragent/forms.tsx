@@ -3,6 +3,8 @@ import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
 import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
+import { useConfirm } from "@/hooks/useConfirm"
+import { getRequest } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
@@ -11,9 +13,12 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { requiredSelect, requiredText } from "@/lib/required-schema"
 import { useTranslation } from "react-i18next"
+import { useState } from "react"
+import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 import { toast } from "sonner"
 import { CONTRAGENT_TYPES, ContragentType, KONTRAGENT, Kontragent, kontragentUrl, onApiError, useRefreshFinance } from "./api"
 import { CONTRAGENT_CREATE } from "./forms-consts"
+import { needsNameCheck, sameNameOthers } from "./dublikat"
 
 export { CONTRAGENT_CREATE, CONTRAGENT_EDIT, CONTRAGENT_DELETE, CONTRAGENT_TX, CONTRAGENT_CASH, CONTRAGENT_ENTRY_EDIT } from "./forms-consts"
 export { ContragentTxForm, CashForm } from "./forms-cash"
@@ -32,6 +37,10 @@ export const AddContragentForm = ({
     const { t } = useTranslation()
     const { closeModal } = useModal(modalKey)
     const refresh = useRefreshFinance()
+    const confirm = useConfirm()
+    const { scope } = useTenantRequest(KONTRAGENT)
+    // G-91: nom tekshiruvi + tasdiq oynasi davomida tugma o'chiq (tez qayta bosish nusxa yaratmasin)
+    const [checking, setChecking] = useState(false)
     const schema = z
         .object({
             name: requiredText(t, t("contragent.fields.name")),
@@ -44,17 +53,22 @@ export const AddContragentForm = ({
             { name: initial.name, phone: initial.phone, inn: initial.inn ?? "", type: initial.type, comment: initial.comment, trip_collector: !!initial.trip_collector }
         :   { name: "", phone: "", inn: "", type: fixedType ?? "", comment: "", trip_collector: false },
     })
+    const warnDuplicate = (data: { warning?: string } | undefined) => {
+        if (data?.warning) toast.warning(t("contragent.duplicate_saved"))
+    }
     const { mutate: update, isPending: updating } = usePatch({
-        onSuccess: () => {
+        onSuccess: (data: { warning?: string } | undefined) => {
             toast.success(t("messages.success_edit"))
+            warnDuplicate(data)
             closeModal()
             refresh()
         },
         onError: onApiError(t("messages.error")),
     })
     const { mutate, isPending } = usePost({
-        onSuccess: (data: { id: number }) => {
+        onSuccess: (data: { id: number; warning?: string }) => {
             toast.success(t("messages.success_add"))
+            warnDuplicate(data)
             form.reset()
             closeModal()
             refresh()
@@ -66,8 +80,24 @@ export const AddContragentForm = ({
     return (
         <form
             className="flex flex-col gap-3"
-            onSubmit={form.handleSubmit((v) => {
+            onSubmit={form.handleSubmit(async (v) => {
+                if (checking || isPending || updating) return
                 const payload = { name: v.name.trim(), phone: v.phone.trim(), inn: v.inn.replace(/\s/g, ""), type: fixedType ?? v.type, comment: v.comment.trim(), trip_collector: v.trip_collector }
+                if (needsNameCheck(payload.name, payload.inn, initial?.name)) {
+                    setChecking(true)
+                    try {
+                        const list = await getRequest(KONTRAGENT, { ...withReadTenant(scope), params: { name: payload.name } })
+                            .then((data: Kontragent[] | { results?: Kontragent[] }) => (Array.isArray(data) ? data : (data?.results ?? [])))
+                            .catch(() => [] as Kontragent[])
+                        const same = sameNameOthers(list, payload.name, initial?.id)
+                        if (same.length && !(await confirm({
+                            title: t("contragent.duplicate_title"),
+                            description: t("contragent.duplicate_name", { name: payload.name, names: same.map((k) => (k.inn ? `${k.name} (${k.inn})` : k.name)).join(", ") }),
+                        }))) return
+                    } finally {
+                        setChecking(false)
+                    }
+                }
                 if (initial) update(kontragentUrl(initial.id), payload)
                 else mutate(KONTRAGENT, payload)
             })}
@@ -96,7 +126,7 @@ export const AddContragentForm = ({
                 <p className="text-xs text-muted-foreground pl-6">{t("contragent.fields.trip_collector_hint")}</p>
             </div>
             <div className="flex justify-end">
-                <Button className="min-w-32" type="submit" loading={isPending || updating}>{t("actions.save")}</Button>
+                <Button className="min-w-32" type="submit" loading={isPending || updating || checking}>{t("actions.save")}</Button>
             </div>
         </form>
     )

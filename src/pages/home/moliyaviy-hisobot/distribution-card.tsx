@@ -15,6 +15,7 @@ import { toast } from "sonner"
 import { InfoTip } from "./tax-card"
 import { MonthlyReport, reportUrl } from "./api"
 import { DistributionTable, PCT_RE, roundEven } from "./distribution-table"
+import { paymentsWarning, UnapprovePayment, UnapprovePaymentsDialog } from "./unapprove-payments"
 import { roundMoney } from "@/lib/number-format"
 import { mulMoney, subMoney, sumMoneyBy } from "@/lib/money-math"
 
@@ -69,11 +70,17 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
         ),
         onError,
     })
-    const { mutate: unapprove, isPending: unapproving } = usePost({
+    // G-30: shu davrda kontragentga to'lov bo'lsa be 409 qaytaradi -> ro'yxat ko'rsatiladi, tasdiqlansa confirm=true
+    const [payments, setPayments] = useState<UnapprovePayment[] | null>(null)
+    const { mutate: unapprove, isPending: unapproving } = usePost<{ confirm?: boolean }>({
         onSuccess: () => (
             toast.success(t("fin_report.dist.unapproved_ok")), refresh()
         ),
-        onError,
+        onError: (e) => {
+            const warn = paymentsWarning(e)
+            if (warn) setPayments(warn)
+            else onError(e)
+        },
     })
 
     const owner = (id: number) => report.owners.find((o) => o.kontragent === id)
@@ -197,6 +204,14 @@ export const DistributionCard = ({ report }: { report: MonthlyReport }) => {
                         }
                     </div>
                 )}
+                <UnapprovePaymentsDialog
+                    payments={payments}
+                    onCancel={() => setPayments(null)}
+                    onConfirm={() => {
+                        setPayments(null)
+                        unapprove(reportUrl(report.id, "unapprove"), { confirm: true })
+                    }}
+                />
             </CardContent>
         </Card>
     )

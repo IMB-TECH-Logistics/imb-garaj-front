@@ -411,9 +411,9 @@
         "discount": "Chegirma",
         "device": "Qurilma",
         "balance": "Qoldiq",
-        "period_running_total": "Davr yig'indisi",
-        "period_running_total_hint": "Davr boshidagi qoldiq + shu qatorgacha kirim − chiqim − avans yig'indisi. Kassa qoldig'i emas — kassa qoldig'i yuqoridagi «Qoldiq» kartasida.",
-        "period_opening_balance": "Davr boshidagi qoldiq",
+        "period_running_total": "Daftar natijasi (reys va xarajatlar)",
+        "period_running_total_hint": "Davr boshidagi daftar natijasi + shu qatorgacha reys va xarajat yozuvlari (kirim − chiqim − avans). Kassa qoldig'i emas: kassalar o'rtasidagi o'tkazma, texnik ko'rik, bank kabi yozuvlar bunga kirmaydi. Kassadagi haqiqiy pul yuqoridagi «Kassa qoldig'i» kartasida.",
+        "period_opening_balance": "Davr boshidagi daftar natijasi",
         "income": "Tushum",
         "expense": "Chiqim",
         "advance": "Avans",
@@ -1936,7 +1936,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}} (davr oxiriga)",
-            "advance_hint": "Avans: {{amount}} (xarajatga kirmaydi)"
+            "advance_hint": "Avans: {{amount}} (xarajatga kirmaydi)",
+            "cash_balance": "Kassa qoldig'i (hamma kassa yozuvlari)",
+            "cash_balance_period_end": "Kassa qoldig'i, davr oxiriga (hamma kassa yozuvlari)"
         },
         "edit_reys": {
             "status_finished": "Tugallandi",
@@ -3685,7 +3687,10 @@
         },
         "stat_net": "Jami",
         "stat_net_sub": "Bizga qarzdorlar − biz qarzdormiz",
-        "with_stations": "Zapravkalar bilan birga"
+        "with_stations": "Zapravkalar bilan birga",
+        "duplicate_title": "Shu nomli kontragent bor",
+        "duplicate_name": "«{{name}}» nomli kontragent allaqachon bor: {{names}}. Baribir saqlansinmi?",
+        "duplicate_saved": "Saqlandi, lekin shu nomli boshqa kontragent ham bor — takror emasligini tekshiring."
     },
     "dismiss": {
         "badge": "Ishdan bo'shatilgan",
@@ -3826,9 +3831,13 @@
             "approve_confirm_title": "Oylik hisobotni tasdiqlaysizmi?",
             "approve_confirm_desc": "Taqsimot kontragentlar hisobiga yoziladi. Keyin uni «Tasdiqni bekor qilish» orqali qaytarish mumkin.",
             "unapprove_confirm_title": "Tasdiqni bekor qilasizmi?",
-            "unapprove_confirm_desc": "Kontragentlarga yozilgan taqsimot yozuvlari olib tashlanadi va hisobot qoralama holatiga qaytadi.",
+            "unapprove_confirm_desc": "Kontragentlarga yozilgan taqsimot yozuvlari hisobdan chiqariladi (bekor qilingan deb belgilanadi, tarixda qoladi) va hisobot qoralama holatiga qaytadi.",
             "approved_ok": "Tasdiqlandi, kontragentlarga yozildi",
-            "unapproved_ok": "Tasdiq bekor qilindi, kontragent yozuvlari olib tashlandi",
+            "unapproved_ok": "Tasdiq bekor qilindi, kontragent yozuvlari bekor qilingan deb belgilandi",
+            "payments_warn_title": "Shu davrda kontragentlarga to'lov qilingan",
+            "payments_warn_desc": "Tasdiqni bekor qilsangiz, quyidagi kontragentlar hisobidan hisobot yozuvlari chiqariladi va to'lov ortiqcha (avans) bo'lib qolishi mumkin. Baribir bekor qilinsinmi?",
+            "payments_warn_pending": "kutilmoqda",
+            "payments_warn_confirm": "Baribir bekor qilish",
             "who": "Kimga",
             "pct": "Ulush",
             "profit_share": "Foyda ulushi",

@@ -411,9 +411,9 @@
         "discount": "Discount",
         "device": "Device",
         "balance": "Balance",
-        "period_running_total": "Period running total",
-        "period_running_total_hint": "Opening balance of the period + income − expense − advance up to this row. Not the cash balance — the cash balance is shown in the “Balance” card above.",
-        "period_opening_balance": "Opening balance of the period",
+        "period_running_total": "Ledger result (trips and expenses)",
+        "period_running_total_hint": "Ledger result at the start of the period + trip and expense records up to this row (income − expense − advance). Not the cash balance: transfers between cash desks, inspections, bank and similar records are not included. The actual cash is shown in the “Cash balance” card above.",
+        "period_opening_balance": "Ledger result at the start of the period",
         "income": "Income",
         "expense": "Expense",
         "advance": "Advance",
@@ -1937,7 +1937,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}} (end of period)",
-            "advance_hint": "Advance: {{amount}} (not included in expenses)"
+            "advance_hint": "Advance: {{amount}} (not included in expenses)",
+            "cash_balance": "Cash balance (all cash records)",
+            "cash_balance_period_end": "Cash balance at end of period (all cash records)"
         },
         "edit_reys": {
             "status_finished": "Finished",
@@ -3686,7 +3688,10 @@
         },
         "stat_net": "Net",
         "stat_net_sub": "Owed to us − we owe",
-        "with_stations": "Including petrol stations"
+        "with_stations": "Including petrol stations",
+        "duplicate_title": "A counterparty with this name exists",
+        "duplicate_name": "A counterparty named “{{name}}” already exists: {{names}}. Save anyway?",
+        "duplicate_saved": "Saved, but another counterparty has the same name — check it is not a duplicate."
     },
     "dismiss": {
         "badge": "Dismissed",
@@ -3827,9 +3832,13 @@
             "approve_confirm_title": "Approve the monthly report?",
             "approve_confirm_desc": "The distribution will be posted to the contractors' accounts. You can reverse it later with \"Cancel approval\".",
             "unapprove_confirm_title": "Cancel the approval?",
-            "unapprove_confirm_desc": "The distribution entries posted to contractors will be removed and the report returns to draft.",
+            "unapprove_confirm_desc": "The distribution entries posted to counterparties will be excluded from their balances (marked as cancelled, kept in history) and the report returns to draft.",
             "approved_ok": "Approved and posted to counterparties",
-            "unapproved_ok": "Approval cancelled, counterparty entries removed",
+            "unapproved_ok": "Approval cancelled, counterparty entries marked as cancelled",
+            "payments_warn_title": "Counterparties were paid in this period",
+            "payments_warn_desc": "If you cancel the approval, the report entries will be excluded from these counterparties' balances and the payment may become an overpayment (advance). Cancel anyway?",
+            "payments_warn_pending": "pending",
+            "payments_warn_confirm": "Cancel anyway",
             "who": "To",
             "pct": "Share",
             "profit_share": "Profit share",

@@ -411,9 +411,9 @@
         "discount": "割引",
         "device": "デバイス",
         "balance": "残高",
-        "period_running_total": "期間累計",
-        "period_running_total_hint": "期首残高 + この行までの入金 − 出金 − 前払の累計。現金残高ではありません（現金残高は上の「残高」カードに表示）。",
-        "period_opening_balance": "期首残高",
+        "period_running_total": "台帳結果（運行と経費）",
+        "period_running_total_hint": "期首の台帳結果 + この行までの運行・経費記録（入金 − 出金 − 前払）。現金残高ではありません：現金間の振替、車検、銀行などの記録は含まれません。実際の現金は上の「現金残高」カードに表示されます。",
+        "period_opening_balance": "期首の台帳結果",
         "income": "収入",
         "expense": "支出",
         "advance": "前払い",
@@ -1931,7 +1931,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}}（期末）",
-            "advance_hint": "前渡金: {{amount}}（費用には含まれません）"
+            "advance_hint": "前渡金: {{amount}}（費用には含まれません）",
+            "cash_balance": "現金残高（全現金記録）",
+            "cash_balance_period_end": "期末の現金残高（全現金記録）"
         },
         "edit_reys": {
             "status_finished": "完了",
@@ -3672,7 +3674,10 @@
         },
         "stat_net": "合計",
         "stat_net_sub": "当社への債務 − 当社の債務",
-        "with_stations": "給油所を含む"
+        "with_stations": "給油所を含む",
+        "duplicate_title": "同名の取引先が存在します",
+        "duplicate_name": "「{{name}}」という取引先は既に存在します: {{names}}。それでも保存しますか？",
+        "duplicate_saved": "保存しましたが、同名の取引先が他にもあります。重複でないか確認してください。"
     },
     "dismiss": {
         "badge": "退職",
@@ -3813,9 +3818,13 @@
             "approve_confirm_title": "月次レポートを承認しますか？",
             "approve_confirm_desc": "配分は取引先の勘定に記帳されます。後で「承認を取り消す」で元に戻せます。",
             "unapprove_confirm_title": "承認を取り消しますか？",
-            "unapprove_confirm_desc": "取引先に記帳された配分が削除され、レポートは下書きに戻ります。",
+            "unapprove_confirm_desc": "取引先に記帳された配分は残高から除外され（取消済みとして履歴に残ります）、レポートは下書きに戻ります。",
             "approved_ok": "承認し、取引先に記帳しました",
-            "unapproved_ok": "承認を取り消し、取引先の記帳を削除しました",
+            "unapproved_ok": "承認を取り消し、取引先の記帳を取消済みにしました",
+            "payments_warn_title": "この期間に取引先への支払いがあります",
+            "payments_warn_desc": "承認を取り消すと、以下の取引先の残高からレポートの記帳が除外され、支払いが過払い（前払）になる可能性があります。それでも取り消しますか？",
+            "payments_warn_pending": "保留中",
+            "payments_warn_confirm": "それでも取り消す",
             "who": "配分先",
             "pct": "割合",
             "profit_share": "利益配分",

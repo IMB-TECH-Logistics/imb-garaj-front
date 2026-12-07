@@ -63,7 +63,8 @@ export default function MoliyaPage() {
             {/* Stats row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
                 <StatCard
-                    label={search?.to_date ? t("fin.moliya.balance_period_end", { balance: t("form.balance") }) : t("form.balance")}
+                    // G-89: kassadagi haqiqiy pul (hamma kassa yozuvlari) — daftar ro'yxatidagi "Daftar natijasi" bilan adashmasin
+                    label={search?.to_date ? t("fin.moliya.cash_balance_period_end") : t("fin.moliya.cash_balance")}
                     value={Number(summary?.balance ?? 0)}
                     icon={<WalletIcon />}
                     color="blue"
