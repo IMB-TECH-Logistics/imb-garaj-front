@@ -42,17 +42,3 @@ export const collectErrors =(data: unknown): string[] => {
     }
     return []
 }
-
-// H22: /warehouse/other-stock qatorlarida `id` yo'q — DataTable getRowId hammasiga "undefined" berib,
-// React «two children with the same key» ogohlantirishini chiqarardi. Barqaror kalit: tenant:product
-// (takror bo'lsa tartib raqami qo'shiladi; index emas, takrorsiz juftlar uchun kalit o'zgarmaydi).
-export const withOtherStockIds = <T extends { tenant: number; product: number }>(rows: T[] | undefined) => {
-    if (!rows) return rows
-    const seen = new Map<string, number>()
-    return rows.map((row) => {
-        const base = `${row.tenant}:${row.product}`
-        const n = seen.get(base) ?? 0
-        seen.set(base, n + 1)
-        return { ...row, id: n ? `${base}#${n}` : base }
-    })
-}

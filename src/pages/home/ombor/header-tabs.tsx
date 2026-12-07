@@ -29,18 +29,13 @@ const OmborHeaderTabs = () => {
             <TabsList className="gap-2 bg-transparent">
                 <TabsTrigger value="stock">{t("wh.tab_stock")}</TabsTrigger>
                 <TabsTrigger value="moves">{t("wh.tab_moves")}</TabsTrigger>
-                {vst ?
+                {vst && (
                     <>
                         <TabsTrigger value="suppliers">{t("suppliers.title")}</TabsTrigger>
                         <TabsTrigger value="catalog">{t("wh.catalog")}</TabsTrigger>
                         <TabsTrigger value="units">{t("wh.units")}</TabsTrigger>
                     </>
-                :   <>
-                        <TabsTrigger value="others">{t("wh.tab_others")}</TabsTrigger>
-                        <TabsTrigger value="transfers">{t("wh.tab_transfers")}</TabsTrigger>
-                        <TabsTrigger value="debts">{t("wh.tab_debts")}</TabsTrigger>
-                    </>
-                }
+                )}
             </TabsList>
         </Tabs>
     )

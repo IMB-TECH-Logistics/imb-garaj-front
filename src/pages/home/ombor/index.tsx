@@ -11,13 +11,10 @@ import { Plus } from "lucide-react"
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useProductCols } from "./cols"
-import DebtsSection from "./debts-section"
 import SuppliersSection from "./suppliers-section"
 import ProductCatalogPage from "@/pages/home/settings/product-catalog"
 import UnitsPage from "@/pages/home/settings/units"
 import LinesSection from "./lines-section"
-import OtherStockSection from "./other-stock-section"
-import TransfersSection from "./transfers-section"
 import ReceiptModal, { RECEIPT_MODAL_KEY } from "./receipt-modal"
 import SaleModal, { SALE_MODAL_KEY } from "./sale-modal"
 import { ShoppingCart } from "lucide-react"
@@ -151,12 +148,6 @@ const Ombor = () => {
         <div className="flex flex-col w-full gap-3">
             {section === "moves" ?
                 <Moves />
-            : section === "others" ?
-                <OtherStockSection />
-            : section === "transfers" ?
-                <TransfersSection />
-            : section === "debts" ?
-                <DebtsSection />
             : section === "suppliers" ?
                 <SuppliersSection />
             : section === "catalog" ?
