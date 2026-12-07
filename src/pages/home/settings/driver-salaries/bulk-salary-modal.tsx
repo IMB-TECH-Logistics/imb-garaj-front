@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { localTodayIso, VILOYAT_TARIFFS, type ViloyatTariffRow } from "./cols"
+import { useSalaryChangeSave } from "./salary-change-confirm"
 
 type FormValues = { amount: string | null; valid_from: string | null }
 
@@ -42,6 +43,7 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
             toast.error(unique.length ? unique.join(" · ") : t("messages.error"), { duration: 5000 })
         },
     })
+    const saveWithConfirm = useSalaryChangeSave()
     const submitting = useRef(false)
 
     const onSubmit = async ({ amount, valid_from }: FormValues) => {
@@ -49,7 +51,8 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
         if (submitting.current) return
         submitting.current = true
         try {
-            await mutateAsync(`${VILOYAT_TARIFFS}/bulk`, {
+            // G-27: to'lanmagan oyliklarga ta'sir bo'lsa — avval tasdiq
+            const saved = await saveWithConfirm(mutateAsync, `${VILOYAT_TARIFFS}/bulk`, {
                 items: selected.map((r) => ({
                     from_region: r.from_region,
                     to_region: r.to_region,
@@ -57,6 +60,7 @@ const BulkSalaryModal = ({ selected, onApplied }: Props) => {
                     valid_from,
                 })),
             })
+            if (!saved) return
             toast.success(t("page.vt_updated", { count: selected.length }))
             await queryClient.invalidateQueries({
                 queryKey: [VILOYAT_TARIFFS],

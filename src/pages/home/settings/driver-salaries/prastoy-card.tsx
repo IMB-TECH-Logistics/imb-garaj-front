@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { formatDate, localTodayIso, VILOYAT_TARIFFS } from "./cols"
+import { useSalaryChangeSave } from "./salary-change-confirm"
 
 type FormValues = { amount: string | null; valid_from: string | null }
 
@@ -32,6 +33,7 @@ const PrastoyForm = ({ amount }: { amount: string | null }) => {
         defaultValues: { amount, valid_from: localTodayIso() },
     })
     const { mutateAsync, isPending } = usePost()
+    const saveWithConfirm = useSalaryChangeSave()
     const submitting = useRef(false)
 
     const onSubmit = async (values: FormValues) => {
@@ -39,10 +41,12 @@ const PrastoyForm = ({ amount }: { amount: string | null }) => {
         if (submitting.current) return
         submitting.current = true
         try {
-            await mutateAsync(`${VILOYAT_TARIFFS}/prastoy`, {
+            // G-27: to'lanmagan prastoy oyliklariga ta'sir bo'lsa — avval tasdiq
+            const saved = await saveWithConfirm(mutateAsync, `${VILOYAT_TARIFFS}/prastoy`, {
                 amount: values.amount,
                 valid_from: values.valid_from,
             })
+            if (!saved) return
             toast.success(t("page.vt_prastoy_updated"))
             await queryClient.invalidateQueries({
                 queryKey: [VILOYAT_TARIFFS],
