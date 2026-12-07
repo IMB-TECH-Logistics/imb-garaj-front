@@ -15,3 +15,10 @@ describe("G-32: to'lashda kassir ko'rgan summa yuboriladi", () => {
         expect(isAmountChanged(undefined)).toBe(false)
     })
 })
+
+describe("G-42: yashirin (null) summa to'lov tanasiga yuborilmaydi", () => {
+    it("amount null bo'lsa 'amount' kaliti yo'q", () => {
+        expect(payBody({ amount: null }, null)).toEqual({})
+        expect(payBody({ amount: null }, "2026-12-07")).toEqual({ date: "2026-12-07" })
+    })
+})

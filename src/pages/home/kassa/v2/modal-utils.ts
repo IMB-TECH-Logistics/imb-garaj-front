@@ -15,7 +15,7 @@ export const toLocalInput = (iso: string) => {
 export const onErr = (e: unknown) => toast.error(errorText(e))
 
 // G-32: kassir ekranda ko'rgan summa to'lash so'roviga qo'shiladi — bazadagidan farq qilsa server 400 "Summa o'zgargan, yangilang" qaytaradi
-export const payBody = (request: { amount: string }, payDate?: string | null) => ({ amount: request.amount, ...(payDate ? { date: payDate } : {}) })
+export const payBody = (request: { amount: string | null }, payDate?: string | null) => ({ ...(request.amount !== null ? { amount: request.amount } : {}), ...(payDate ? { date: payDate } : {}) })
 
 export const isAmountChanged = (e: unknown) => {
     const data = (e as { response?: { data?: { amount?: unknown } } } | undefined)?.response?.data

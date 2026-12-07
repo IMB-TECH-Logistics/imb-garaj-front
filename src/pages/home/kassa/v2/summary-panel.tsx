@@ -79,6 +79,7 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                     <Line sub label={t("fin.kv2.vst_investor_income")} value={byType?.investor ?? sm?.income.external} {...lineProps(byType ? "in_investor" : "in_external", "fin.kv2.vst_investor_income")} />
                     <Line sub label={t("fin.kv2.investor_loans")} value={byType?.other ?? 0} {...lineProps("in_other", "fin.kv2.investor_loans")} />
                     {!!n(kf?.income.reversals) && <Line sub label={t("fin.kv2.reversed_expenses")} value={kf?.income.reversals} {...lineProps("in_reversals", "fin.kv2.reversed_expenses")} />}
+                    {!!n(kf?.income.other) && <Line sub label={t("fin.kv2.other_income")} value={kf?.income.other} />}
                 </Box>
                 <Box className="bg-red-600/5 border-red-600/30">
                     <Line strong tone="red" label={t("fin.kv2.kassa_outcome")} value={-n(kf?.outcome.total)} />
@@ -93,6 +94,7 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                         <Line sub label={t("fin.kv2.vehicle_expenses")} value={-n(sm?.other_expense?.chiqim)} {...lineProps("out_chiqim", "fin.kv2.vehicle_expenses")} />
                     </div>
                     {!!n(kf?.outcome.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(kf?.outcome.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
+                    {!!n(kf?.outcome.other) && <Line sub label={t("fin.kv2.other_expenses")} value={-n(kf?.outcome.other)} />}
                 </Box>
                 <Box className="bg-muted/30 border-muted-foreground/20">
                     <Line strong label={t("fin.kv2.driver_pocket_expenses")} value={-n(sm?.expense.cash)} />
