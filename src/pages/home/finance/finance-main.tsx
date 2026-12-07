@@ -3,26 +3,27 @@ import Modal from "@/components/custom/modal"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { DataTable } from "@/components/ui/datatable"
 import { OWNER_MAIN_STATISTIC, VEHICLES } from "@/constants/api-endpoints"
-import { formatMoney } from "@/lib/format-money"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, TrendingDown, TrendingUp, Wrench } from "lucide-react"
 import { keepPreviousData } from "@tanstack/react-query"
-import { useEffect, useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import ParamYearMonth from "@/components/as-params/year-month-range"
 import { useCostCols, OwnerStatistic } from "./cols"
 
-import { MonthlyReport, VehicleExpenses, useInvestors } from "./investor-report"
+import { MonthlyReport, VehicleExpensesByKind, useInvestors } from "./investor-report"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamTabs from "@/components/as-params/tabs"
 import AddTransport from "./create"
+import { TotalDetail, TotalKey, TotalsFooterRow, computeTotals } from "./totals"
 import { useTranslation } from "react-i18next"
 import type { TripRow } from '@/types/trip'
 import { roundMoneyUi } from "@/lib/number-format"
-import { subMoney } from "@/lib/money-math"
+import { addMoney, subMoney, sumMoneyBy } from "@/lib/money-math"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
 type StatisticPage = {
@@ -40,6 +41,7 @@ const FinanceStatisticMain = () => {
     const { getData } = useGlobalStore()
     useModal("create")
     useModal("delete")
+    const { openModal: openTotalsModal, closeModal: closeTotalsModal } = useModal("truck-totals")
     const currentTrip = getData<TripRow>(VEHICLES)
 
     const currentDate = new Date()
@@ -85,6 +87,28 @@ const FinanceStatisticMain = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
 
+    // Tirkamalar (kind=trailer) alohida so'raladi (sahifalanmaydi): faqat mashina xarajati bor tirkamalar kartalarga qo'shiladi
+    const { data: trailerData } = useGet<OwnerStatistic[]>(
+        OWNER_MAIN_STATISTIC,
+        {
+            params: {
+                search: search?.search,
+                from_date: search?.from_date,
+                to_date: search?.to_date,
+                owner: search?.owner,
+                kind: "trailer",
+            },
+            enabled: isValidRange && rangeReady,
+        },
+    )
+    const trailerRows = useMemo(
+        () =>
+            (Array.isArray(trailerData) ? trailerData : []).filter(
+                (r) => subMoney(Number(r.vehicle_expense) || 0, Number(r.investor_expense) || 0) !== 0,
+            ),
+        [trailerData],
+    )
+
     const handleRowClick = (item: OwnerStatistic) => {
         const id = item?.id
         if (!id) return
@@ -106,10 +130,13 @@ const FinanceStatisticMain = () => {
     const totals = useMemo(() => {
         const sums = statisticsPage?.totals
                 const toNum = (v: string | number | null | undefined) => Number(v ?? 0) || 0
-        const totalIncome = toNum(sums?.income)
-        const totalExpense = toNum(sums?.expense)
-        const totalInvestorExpense = toNum(sums?.investor_expense)
-        const totalVehicleExpense = subMoney(toNum(sums?.vehicle_expense), totalInvestorExpense)
+        const trailerSum = (key: "income" | "expense" | "vehicle_expense" | "investor_expense") =>
+            sumMoneyBy(trailerRows, (r) => toNum(r[key]))
+        const totalIncome = addMoney(toNum(sums?.income), trailerSum("income"))
+        const totalExpense = addMoney(toNum(sums?.expense), trailerSum("expense"))
+        const totalInvestorExpense = addMoney(toNum(sums?.investor_expense), trailerSum("investor_expense"))
+        const totalVehicleExpense = subMoney(addMoney(toNum(sums?.vehicle_expense), trailerSum("vehicle_expense")), totalInvestorExpense)
+        const trailerVehicleExpense = subMoney(trailerSum("vehicle_expense"), trailerSum("investor_expense"))
         const totalProfit = subMoney(totalIncome, totalExpense)
         const totalUnpriced = toNum(sums?.unpriced_count)
         return {
@@ -120,8 +147,18 @@ const FinanceStatisticMain = () => {
             totalVehicleExpense: roundMoneyUi(totalVehicleExpense),
             totalNet: roundMoneyUi(subMoney(totalProfit, totalVehicleExpense)),
             totalInvestorExpense: roundMoneyUi(totalInvestorExpense),
+            trailerVehicleExpense: roundMoneyUi(trailerVehicleExpense),
         }
-    }, [statisticsPage?.totals])
+    }, [statisticsPage?.totals, trailerRows])
+
+    const truckRows = useMemo(() => statisticsData ?? [], [statisticsData])
+    // «Jami» qatori — sahifalangan bo'lsa faqat ko'rinib turgan sahifa qatorlari yig'indisi (butun tanlov jami — yuqoridagi kartalarda)
+    const rowTotals = useMemo(() => computeTotals(truckRows), [truckRows])
+    const [totalCol, setTotalCol] = useState<TotalKey | null>(null)
+    const openTotal = (key: TotalKey) => {
+        setTotalCol(key)
+        openTotalsModal()
+    }
 
     const columns = useCostCols()
     const investors = useInvestors()
@@ -130,7 +167,18 @@ const FinanceStatisticMain = () => {
         { title: t("fin.cols.trip_income"), value: totals.totalIncome, icon: ArrowUpCircle, tone: "green", signed: true },
         { title: t("fin.finance_main.trip_expense"), value: totals.totalExpense, icon: ArrowDownCircle, tone: "yellow", expense: true },
         { title: t("fin.cols.trip_profit"), value: totals.totalProfit, icon: totals.totalProfit >= 0 ? TrendingUp : TrendingDown, tone: totals.totalProfit >= 0 ? "green" : "red", signed: true, hint: totals.totalUnpriced > 0 ? t("fin.cols.unpriced_warn", { count: totals.totalUnpriced }) : undefined },
-        { title: t("fin.cols.vehicle_expense"), value: totals.totalVehicleExpense, icon: Wrench, tone: "yellow", expense: true },
+        {
+            title: t("fin.cols.vehicle_expense"),
+            value: totals.totalVehicleExpense,
+            icon: Wrench,
+            tone: "yellow",
+            expense: true,
+            ...(totals.trailerVehicleExpense
+                ? {
+                      hint: `${t("fin.finance_main.kind_truck")}: ${formatMoneyText(subMoney(totals.totalVehicleExpense, totals.trailerVehicleExpense))} · ${t("fin.finance_main.kind_trailer")}: ${formatMoneyText(totals.trailerVehicleExpense)}`,
+                  }
+                : {}),
+        },
         { title: t("fin.cols.net_profit"), value: totals.totalNet, icon: totals.totalNet >= 0 ? TrendingUp : TrendingDown, tone: totals.totalNet >= 0 ? "green" : "red", signed: true },
         ...(totals.totalInvestorExpense
             ? [{ title: t("fin.cols.investor_expense"), hint: t("fin.cols.investor_expense_hint"), value: totals.totalInvestorExpense, icon: Wrench, tone: "orange", expense: true } as const]
@@ -202,16 +250,17 @@ const FinanceStatisticMain = () => {
                             <DataTable
                                 columns={columns}
                                 loading={isLoading}
-                                data={statisticsData || []}
+                                data={truckRows}
                                 numeration
                                 manualSorting
                                 paginationProps={{ totalPages: statisticsPage?.total_pages, paramName: "st_page", pageSizeParamName: "st_page_size" }}
                                 onRowClick={handleRowClick}
+                                footer={truckRows.length ? <TotalsFooterRow totals={rowTotals} onCell={openTotal} /> : null}
                             />
                         ),
                     },
                     { value: "monthly", label: t("fin.finance_main.tab_monthly"), content: <MonthlyReport /> },
-                    { value: "expenses", label: t("fin.finance_main.tab_vehicle_expenses"), content: <VehicleExpenses /> },
+                    { value: "expenses", label: t("fin.finance_main.tab_vehicle_expenses"), content: <VehicleExpensesByKind /> },
                 ]}
             />
 
@@ -224,6 +273,24 @@ const FinanceStatisticMain = () => {
                 <div className="max-h-[80vh] overflow-y-auto p-0.5">
                     <AddTransport />
                 </div>
+            </Modal>
+            <Modal
+                modalKey="truck-totals"
+                size="max-w-6xl"
+                classNameTitle="font-medium text-xl"
+                title={t("fin.totals.title", { defaultValue: "Jami summa qayerdan" })}
+            >
+                {totalCol && (
+                    <TotalDetail
+                        col={totalCol}
+                        rows={truckRows}
+                        totals={rowTotals}
+                        onTruck={(r) => {
+                            closeTotalsModal()
+                            handleRowClick(r)
+                        }}
+                    />
+                )}
             </Modal>
             <DeleteModal path={VEHICLES} id={currentTrip?.id} />
         </div>

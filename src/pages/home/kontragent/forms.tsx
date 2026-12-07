@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next"
 import { useState } from "react"
 import { useTenantRequest, withReadTenant } from "@/lib/tenant-scope"
 import { toast } from "sonner"
-import { CONTRAGENT_TYPES, ContragentType, KONTRAGENT, Kontragent, kontragentUrl, onApiError, useRefreshFinance } from "./api"
+import { CONTRAGENT_TYPES, ContragentType, LIST_TYPES, KONTRAGENT, Kontragent, kontragentUrl, onApiError, useRefreshFinance } from "./api"
 import { CONTRAGENT_CREATE } from "./forms-consts"
 import { needsNameCheck, sameNameOthers } from "./dublikat"
 
@@ -112,7 +112,7 @@ export const AddContragentForm = ({
                         control={form.control}
                         name="type"
                         label={t("contragent.fields.type")}
-                        options={CONTRAGENT_TYPES.map((type) => ({ id: type, name: t(`contragent.type.${type}`) }))}
+                        options={(initial?.type === "investor" ? CONTRAGENT_TYPES : LIST_TYPES).map((type) => ({ id: type, name: t(`contragent.type.${type}`) }))}
                         valueKey="id"
                         labelKey="name"
                     />

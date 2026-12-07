@@ -40,6 +40,7 @@ export default function ParamYearMonth({ from = "from_date", to = "to_date" }: {
                 ...prev,
                 [from]: format(start, "yyyy-MM-dd"),
                 [to]: format(endOfMonth(start), "yyyy-MM-dd"),
+                page: undefined,
             }),
         } as never)
     }

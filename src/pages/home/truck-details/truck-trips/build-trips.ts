@@ -23,7 +23,6 @@ const spreadOtherItems = (trip: TripDailyStatisticType, rows: TripRow[]) => {
         }
         target.expense = (Number(target.expense) || 0) + amount
         target.rest_expense = (Number(target.rest_expense) || 0) + amount
-        target.other_notes = [...(target.other_notes ?? []), { text: item.comment || item.category || "—", amount }]
     })
     return unassigned
 }
@@ -55,7 +54,20 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
         })
     }
 
-    const sumOf = (key: "expense" | "salary_expense" | "fuel_expense" | "rest_expense") => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
+    const fuelPrice = Number(trip.fuel_price) || 0
+    if (fuelPrice) {
+        rows.forEach((r) => {
+            if (r.is_residual) {
+                r.expense = (Number(r.expense) || 0) - (Number(r.fuel_expense) || 0)
+                r.fuel_money = 0
+                return
+            }
+            r.fuel_money = r.fuel_consume != null ? Math.round((Number(r.fuel_consume) || 0) * fuelPrice) : 0
+            r.fuel_price = fuelPrice
+            r.expense = (Number(r.salary_expense) || 0) + r.fuel_money + (Number(r.rest_expense) || 0)
+        })
+    }
+    const sumOf = (key: "expense" | "salary_expense" | "fuel_expense" | "rest_expense" | "fuel_money") => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
     rows.push({
         is_summary: true,
         id: trip.id,
@@ -66,6 +78,8 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
         rest_expense: sumOf("rest_expense"),
         total_mileage: trip.total_mileage,
         fuel_consume: trip.fuel_consume,
+        fuel_price: fuelPrice || null,
+        fuel_money: fuelPrice ? sumOf("fuel_money") : undefined,
         income: totalIncome,
     })
 

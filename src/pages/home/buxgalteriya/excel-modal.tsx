@@ -32,6 +32,7 @@ const BuxgalteriyaExcelModal = () => {
     const [loading, setLoading] = useState<string>("")
     const [unloading, setUnloading] = useState<string>("")
     const [cargoType, setCargoType] = useState<string>("")
+    const [paymentType, setPaymentType] = useState<string>("")
     const [searchText, setSearchText] = useState<string>("")
     const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined)
 
@@ -41,6 +42,7 @@ const BuxgalteriyaExcelModal = () => {
         setLoading(toStr(search?.loading))
         setUnloading(toStr(search?.unloading))
         setCargoType(toStr(search?.cargo_type))
+        setPaymentType(toStr(search?.payment_type))
         setSearchText(toStr(search?.search))
         setDateRange({
             from: search?.from_date ? new Date(search.from_date) : undefined,
@@ -60,6 +62,7 @@ const BuxgalteriyaExcelModal = () => {
         loading: loading || undefined,
         unloading: unloading || undefined,
         cargo_type: cargoType || undefined,
+        payment_type: paymentType || undefined,
         search: searchText || undefined,
         from_date: dateRange?.from ? format(dateRange.from, "yyyy-MM-dd") : undefined,
         to_date: dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : undefined,
@@ -70,6 +73,7 @@ const BuxgalteriyaExcelModal = () => {
         unloadingOptions,
         clientOptions,
         cargoTypeOptions,
+        paymentTypeOptions,
     } = useRunFilterOptions({
         from_date: params.from_date,
         to_date: params.to_date,
@@ -138,6 +142,14 @@ const BuxgalteriyaExcelModal = () => {
                         setValue={(v: unknown) => setSearchText(toStr(v))}
                         labelKey="truck_number"
                         valueKey="truck_number"
+                    />
+                    <Combobox
+                        label={t("form.payment_type")}
+                        options={paymentTypeOptions}
+                        value={paymentType}
+                        setValue={(v: unknown) => setPaymentType(toStr(v))}
+                        labelKey="name"
+                        valueKey="id"
                     />
                     <DatePickerWithRange
                         date={dateRange}

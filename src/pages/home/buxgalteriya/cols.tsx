@@ -22,6 +22,7 @@ export interface ReysOrder {
     unloading_name: string | null
     cargo_type: number
     cargo_type_name: string | null
+    payment_type_name: string | null
     client_name: string | null
     client_code: string | null
     summa: string | number
@@ -103,6 +104,13 @@ export const useAccountingCols = () => {
                 accessorKey: "cargo_type_name",
                 size: 160,
                 enableSorting: true,
+            },
+            {
+                header: t("form.payment_type"),
+                accessorKey: "payment_type_name",
+                size: 130,
+                enableSorting: true,
+                cell: ({ row }) => row.original.payment_type_name || "—",
             },
             {
                 header: t("form.amount_total"),

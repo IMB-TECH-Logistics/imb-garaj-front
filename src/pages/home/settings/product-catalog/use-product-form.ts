@@ -17,6 +17,7 @@ export type FormValues = {
     name: string
     unit: number | ""
     is_serialized: boolean
+    is_fuel: boolean
     min_quantity: string
     tire_km_limit: string
     serial_prefix: string
@@ -49,6 +50,7 @@ export const useProductForm = () => {
             name: current?.name ?? "",
             unit: current?.unit ?? "",
             is_serialized: current?.is_serialized ?? false,
+            is_fuel: current?.is_fuel ?? false,
             min_quantity: numberText(current?.min_quantity),
             tire_km_limit: numberText(current?.tire_km_limit),
             serial_prefix: current?.serial_prefix ?? "",
@@ -92,6 +94,7 @@ export const useProductForm = () => {
             name: values.name.trim(),
             unit: values.unit,
             is_serialized: values.is_serialized,
+            is_fuel: values.is_fuel,
             min_quantity: values.min_quantity,
             tire_km_limit: values.tire_km_limit === "" ? null : Number(values.tire_km_limit),
             ...(values.is_serialized ?

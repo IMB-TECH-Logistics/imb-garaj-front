@@ -2,13 +2,16 @@ import { AlertTriangle, Bot, Copy, Pencil, ThumbsDown, ThumbsUp } from "lucide-r
 import { RefObject } from "react"
 import { toast } from "sonner"
 import { IconBtn } from "./icon-btn"
+import { Chart, SuggestionChips } from "./parts-chart"
 import { Denied, FeatureCard, FileCard, ProposalCard, RichText, Steps, Table, ThinkingLabel } from "./parts"
 import type { ActionProposal, Attachment, ChatMessage } from "./types"
 
 export function MessageList({
-    messages, download, onProposal, onFeature, onFeedback, onShortcoming, setInput, taRef,
+    messages, busy, onPickSuggestion, download, onProposal, onFeature, onFeedback, onShortcoming, setInput, taRef,
 }: {
     messages: ChatMessage[]
+    busy: boolean
+    onPickSuggestion: (text: string) => void
     download: (f: Attachment) => void
     onProposal: (msgId: string, i: number, prop: ActionProposal, action: "approve" | "reject" | "undo") => void
     onFeature: (msgId: string, i: number, id: string) => void
@@ -17,6 +20,7 @@ export function MessageList({
     setInput: (s: string) => void
     taRef: RefObject<HTMLTextAreaElement>
 }) {
+    const lastAssistantId = messages.length ? messages[messages.length - 1]?.id : null
     return (
     <div className="mx-auto w-full max-w-[760px] space-y-6 px-4 py-6">
         {messages.map((m) =>
@@ -88,6 +92,12 @@ export function MessageList({
                                     return <div key={i}><FileCard file={p.file} onDownload={() => download(p.file)} /></div>
                                 case "denied":
                                     return <Denied key={i} text={p.text} permission={p.permission} />
+                                case "chart":
+                                    return <Chart key={i} chart={p.chart} />
+                                case "suggestions":
+                                    return m.id === lastAssistantId && !m.pending && !busy ?
+                                            <SuggestionChips key={i} items={p.items} onPick={onPickSuggestion} />
+                                        :   null
                                 case "proposal":
                                     return (
                                         <ProposalCard

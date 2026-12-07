@@ -33,11 +33,8 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
         resolver: zodResolver(
             formSchema({
                 date: requiredValue(reqMsg.date(t)),
-                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) =>
-                    Number(v) <= 0 ? t("investors.errors.gt_zero")
-                    : limit !== undefined && Number(v) > limit ? `${t("investors.list.loan_left")}: ${som(limit)}`
-                    : true,
-                ),
+                // Qarzdan ko'p ham to'lash mumkin — ortig'i kontragentning bizdan qarzi bo'ladi (prod 5a99ea67)
+                amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => (Number(v) <= 0 ? t("investors.errors.gt_zero") : true)),
             }),
         ),
     })
@@ -188,7 +185,7 @@ export const CashForm = ({
                     thousandSeparator=" "
                     decimalScale={0}
                     allowNegative={false}
-                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= (max ?? MAX_AMOUNT)}
+                    isAllowed={({ floatValue }) => floatValue === undefined || floatValue <= MAX_AMOUNT}
                 />
             </div>
             <FormTextarea name="comment" label={t("contragent.fields.comment")} methods={form} rows={3} />

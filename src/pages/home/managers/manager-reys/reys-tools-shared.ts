@@ -3,7 +3,6 @@ import { useQueryClient } from "@tanstack/react-query"
 import { format } from "date-fns"
 import type { ManagerOrders } from '@/types/managers'
 
-export const GPS_SEQUENCE_MODAL_KEY = `${MANAGERS_TRIPS}-gps-sequence`
 export const GPS_REBUILD_MODAL_KEY = `${MANAGERS_TRIPS}-gps-rebuild`
 export const LOGISTICS_IMPORT_MODAL_KEY = `${MANAGERS_ORDERS}-import-logistics`
 export const COMPLETED = 2

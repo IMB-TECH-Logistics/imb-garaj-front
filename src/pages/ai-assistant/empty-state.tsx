@@ -1,8 +1,8 @@
 import { Bot } from "lucide-react"
 import { ReactNode } from "react"
-import { SUGGESTIONS } from "./ai-utils"
+import type { Starter } from "./ai-utils"
 
-export function EmptyState({ firstName, composer, send }: { firstName: string; composer: ReactNode; send: (text?: string) => void }) {
+export function EmptyState({ firstName, composer, send, starters }: { firstName: string; composer: ReactNode; send: (text?: string) => void; starters: Starter[] }) {
     return (
         <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8">
             <div className="w-full max-w-[720px]">
@@ -20,7 +20,7 @@ export function EmptyState({ firstName, composer, send }: { firstName: string; c
                 </div>
                 {composer}
                 <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {SUGGESTIONS.map((s) => (
+                    {starters.map((s) => (
                         <button
                             key={s.title}
                             type="button"

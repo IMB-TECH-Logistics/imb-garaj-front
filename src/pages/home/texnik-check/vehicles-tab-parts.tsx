@@ -14,15 +14,18 @@ import {
 } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { usePost } from "@/hooks/usePost"
+import { formatMoney } from "@/lib/format-money"
+import { sumMoneyBy } from "@/lib/money-math"
 import { handleFormError } from "@/lib/show-form-errors"
 import { cn } from "@/lib/utils"
 import { useQueryClient } from "@tanstack/react-query"
 import { useSearch } from "@tanstack/react-router"
+import { endOfMonth, format, startOfMonth } from "date-fns"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { fmtDate } from "../ombor/utils"
 import { expenseNote, lifespanHint, type VehicleExpenseRow } from "./cols"
-import { ExpenseBreakdown } from "./expense-breakdown"
+import { ExpenseBreakdown, expenseParts } from "./expense-breakdown"
 import type { ListResponse } from '@/types/others'
 import type { GarageState, InstalledItem, VehicleRow } from "./vehicles-tab-types"
 
@@ -108,15 +111,18 @@ export const VehicleExpenses = ({
 }) => {
     const { t } = useTranslation()
     const search = useSearch({ strict: false }) as Record<string, unknown>
+    const hasRange = !!search.from_date || !!search.to_date
+    const now = new Date()
     const { data, isLoading } = useGet<ListResponse<VehicleExpenseRow>>(TECHNICAL_INSPECT, {
         params: {
             vehicle: vehicleId,
-            from_date: search.from_date || undefined,
-            to_date: search.to_date || undefined,
+            from_date: hasRange ? search.from_date || undefined : format(startOfMonth(now), "yyyy-MM-dd"),
+            to_date: hasRange ? search.to_date || undefined : format(endOfMonth(now), "yyyy-MM-dd"),
             page_size: 10000,
         },
     })
     const rows = data?.results ?? []
+    const total = sumMoneyBy(rows, (r) => expenseParts(r).total)
 
     if (isLoading) {
         return <p className="py-6 text-center text-sm text-muted-foreground">…</p>
@@ -157,6 +163,15 @@ export const VehicleExpenses = ({
                         </TableCell>
                     </TableRow>
                 ))}
+                <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={3} className="font-semibold">
+                        {t("texnik.breakdown.total")}
+                    </TableCell>
+                    <TableCell className="text-right font-semibold text-red-600 tabular-nums whitespace-nowrap">
+                        {formatMoney(total)}
+                    </TableCell>
+                    <TableCell />
+                </TableRow>
             </TableBody>
         </Table>
     )

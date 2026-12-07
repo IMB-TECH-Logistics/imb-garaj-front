@@ -72,6 +72,16 @@ export const buildMenuItems = (
                         // kassirga (faqat kassa_cashier_view) menyuda Kassa ko'rsatilmaydi.
                         { allowKey: "manager_cashflow_view" }),
             },
+            ...(kassaV2 ?
+                [
+                    {
+                        label: t("nav.office_fund", { defaultValue: "Ofis fondi" }),
+                        icon: <Wallet width={18} />,
+                        path: "/ofis-fondi",
+                        allowKeys: ["kassa_cashier_view", "kassa_cashier_control", "investor_view", "investor_control"],
+                    },
+                ]
+            :   []),
             ...(bankOn ?
                 [
                     {
@@ -105,28 +115,44 @@ export const buildMenuItems = (
                     },
                 ]
             :   []),
-            {
-                label: t("nav.investor_dashboard"),
-                icon: <BarChart3 width={18} />,
-                path: "/investorlar",
-                extraPaths: investorsV1 ? ["/investor-royxati"] : [],
-                items: [
-                    {
-                        label: t("nav.investor_results"),
-                        path: "/investorlar",
-                        allowKey: "investor_view",
-                    },
-                    ...(investorsV1 ?
-                        [
-                            {
-                                label: t("nav.investors_info"),
-                                path: "/investor-royxati",
-                                allowKey: "investor_view",
-                            },
-                        ]
-                    :   []),
-                ],
-            },
+            investorsV1 ?
+                {
+                    label: t("nav.investor_dashboard"),
+                    icon: <BarChart3 width={18} />,
+                    path: "/investor-ulush",
+                    items: [
+                        { label: t("nav.investor_shares"), path: "/investor-ulush", allowKey: "investor_view" },
+                        {
+                            label: t("nav.investor_list", { defaultValue: "Investorlar" }),
+                            path: "/investor-royxati",
+                            allowKey: "investor_view",
+                        },
+                        {
+                            label: t("nav.investor_ledger", { defaultValue: "Oldi-berdi" }),
+                            path: "/investor-oldi-berdi",
+                            allowKey: "investor_view",
+                        },
+                        {
+                            label: t("nav.investor_leasing", { defaultValue: "Lizing" }),
+                            path: "/investor-lizing",
+                            allowKey: "investor_view",
+                        },
+                    ],
+                }
+            :   {
+                    label: t("nav.investor_dashboard"),
+                    icon: <BarChart3 width={18} />,
+                    path: "/investorlar",
+                    items: [
+                        {
+                            label: t("nav.investor_results"),
+                            path: "/investorlar",
+                            ...(finReportOn
+                                ? { allowKeys: ["fin_report_view", "fin_report_control"] }
+                                : { allowKey: "investor_view" }),
+                        },
+                    ],
+                },
             ...(kontragentOn ?
                 [
                     {

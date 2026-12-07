@@ -68,13 +68,17 @@ export const useCostCols = () => {
             },
             {
                 header: t("route_norms.cols.trips"),
-                accessorKey: "order_count_busy",
+                id: "order_count_busy",
+                accessorFn: (r) => toNum(r.order_count_busy),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => <span>{row.original.order_count_busy}</span>,
             },
             {
                 header: t("fin.cols.unpriced_trips"),
-                accessorKey: "unpriced_count",
+                id: "unpriced_count",
+                accessorFn: (r) => toNum(r.unpriced_count),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) =>
                     row.original.unpriced_count ?
@@ -85,7 +89,9 @@ export const useCostCols = () => {
             },
             {
                 header: t("table.mileage_km"),
-                accessorKey: "total_mileage",
+                id: "total_mileage",
+                accessorFn: (r) => toNum(r.total_mileage),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const r = row.original
@@ -112,7 +118,9 @@ export const useCostCols = () => {
             },
             {
                 header: t("table.fuel_consumption"),
-                accessorKey: "fuel_consume",
+                id: "fuel_consume",
+                accessorFn: (r) => toNum(r.fuel_consume),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     if (row.original.fuel_consume === null) return <span>—</span>
@@ -128,7 +136,9 @@ export const useCostCols = () => {
             },
             {
                 header: t("fin.cols.fuel_per_100km"),
-                accessorKey: "fuel_per_km",
+                id: "fuel_per_km",
+                accessorFn: (r) => toNum(r.fuel_per_km),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const v = row.original.fuel_per_km
@@ -145,7 +155,9 @@ export const useCostCols = () => {
             },
             {
                 header: t("fin.cols.trip_income"),
-                accessorKey: "income",
+                id: "income",
+                accessorFn: (r) => toNum(r.income),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const v = moneyUi(toNum(row.original.income))
@@ -154,7 +166,9 @@ export const useCostCols = () => {
             },
             {
                 header: t("fin.finance_main.trip_expense"),
-                accessorKey: "expense",
+                id: "expense",
+                accessorFn: (r) => toNum(r.expense),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const v = moneyUi(row.original.expense)
@@ -165,6 +179,7 @@ export const useCostCols = () => {
                 header: t("fin.cols.trip_profit"),
                 id: "profit",
                 accessorFn: (r) => subMoney(toNum(r.income), toNum(r.expense)),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const profit = moneyUi(subMoney(toNum(row.original.income), toNum(row.original.expense)))
@@ -175,6 +190,7 @@ export const useCostCols = () => {
                 header: t("fin.cols.vehicle_expense"),
                 id: "vehicle_expense",
                 accessorFn: (r) => subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense)),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const v = moneyUi(subMoney(toNum(row.original.vehicle_expense), toNum(row.original.investor_expense)))
@@ -186,6 +202,7 @@ export const useCostCols = () => {
                 id: "net",
                 accessorFn: (r) =>
                     subMoney(subMoney(toNum(r.income), toNum(r.expense)), subMoney(toNum(r.vehicle_expense), toNum(r.investor_expense))),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const net = moneyUi(
@@ -201,6 +218,7 @@ export const useCostCols = () => {
                 header: t("fin.cols.investor_expense"),
                 id: "investor_expense",
                 accessorFn: (r) => toNum(r.investor_expense),
+                sortingFn: "basic",
                 enableSorting: true,
                 cell: ({ row }) => {
                     const v = moneyUi(row.original.investor_expense)

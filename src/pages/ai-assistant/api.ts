@@ -26,8 +26,12 @@ export interface ChatSource {
         messageId: string,
         onUpdate: (m: ChatMessage) => void,
         signal: { cancelled: boolean },
+        /** shu xodim xabari ham yangilanadi (ovozli xabar matni «🎙 …» keyin qo'shiladi) */
+        userMessageId?: string,
     ): Promise<void>
     cancel(messageId: string): Promise<void>
+    /** 🎙 diktovka: yuklangan ovozli fayl → matn (chatga yuborilmaydi) */
+    transcribe(attachmentId: string | number, signal?: { cancelled: boolean }): Promise<string>
     proposal(id: string, action: "approve" | "reject" | "undo"): Promise<ActionProposal>
     sendFeature(id: string): Promise<FeatureRequest>
     feedback(messageId: string, value: "up" | "down" | ""): Promise<void>
@@ -101,13 +105,15 @@ export const apiSource: ChatSource = {
         onUpdate(userMsg)
         onUpdate(assistant)
         // Xabar serverga yetdi — shundan keyingi kuzatish xatosi «yuborilmadi» degani emas (GARAJ-03-BIZ-92)
+        const hasVoice = files.some((f) => f.kind === "audio")
         try {
-            await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal)
+            await apiSource.follow(String(data.conversation.id), assistant.id, onUpdate, signal, hasVoice ? userMsg.id : undefined)
         } catch (e) {
             throw Object.assign(e instanceof Error ? e : new Error("follow"), { afterSend: true, response: (e as { response?: unknown } | null)?.response })
         }
     },
-    async follow(convId, messageId, onUpdate, signal) {
+    async follow(convId, messageId, onUpdate, signal, userMessageId) {
+        let userSeen = ""
         // javob tayyor bo'lguncha so'rab turamiz (WebSocket emas — JWT bilan xavfsiz).
         // Xodim boshqa bo'limga o'tib qaytsa ham — suhbat ochilganda shu yerdan davom etadi.
         // Cheksiz so'rov yo'q (GARAJ-02-PERF-151): dastlabki 20 s ~0,65 s, keyin 2 s, 10 daqiqadan keyin to'xtaydi
@@ -119,13 +125,32 @@ export const apiSource: ChatSource = {
             await wait(hidden ? 3000 : elapsed < 20_000 ? 650 : 2000)
             if (signal.cancelled) break
             const res = await axiosInstance.get(`ai/conversations/${convId}/`, {
-                params: { after: messageId },
+                params: { after: userMessageId ?? messageId },
             })
+            if (userMessageId) {
+                const u = (res.data.messages as ApiMsg[]).find((x) => String(x.id) === userMessageId)
+                const key = u ? JSON.stringify(u.parts) : ""
+                if (u && key !== userSeen) {
+                    userSeen = key
+                    onUpdate(toMsg(u))
+                }
+            }
             const m = (res.data.messages as ApiMsg[]).find((x) => String(x.id) === messageId)
             if (!m) break
             onUpdate(toMsg(m))
             if (!m.pending) break
         }
+    },
+    async transcribe(attachmentId, signal) {
+        await axiosInstance.post(`ai/attachments/${attachmentId}/transcribe/`)
+        const t0 = Date.now()
+        while (!signal?.cancelled && Date.now() - t0 < 90_000) {
+            await wait(600)
+            const { data } = await axiosInstance.get(`ai/attachments/${attachmentId}/transcribe/`)
+            if (data.status === "done") return data.text as string
+            if (data.status === "error") throw new Error(data.error || "Ovozni matnga aylantirib bo'lmadi")
+        }
+        throw new Error("Ovozni matnga aylantirish juda uzoq davom etdi — qaytadan urinib ko'ring")
     },
     async cancel(messageId) {
         await axiosInstance.post(`ai/messages/${messageId}/cancel/`)

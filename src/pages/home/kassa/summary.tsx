@@ -6,7 +6,7 @@ import { CHECKOUT_SUMMARY } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
-import { useSearch } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { endOfDay, startOfMonth } from "date-fns"
 import { ReactNode, useMemo } from "react"
 import { TriangleAlert } from "lucide-react"
@@ -39,7 +39,7 @@ export type KassaSummaryData = {
         trips: { total: string; cash: string; card: string }
         other: { total: string; by_source: Record<string, string> }
     }
-    residue: { total: string; cash: string; drivers: string; card: string }
+    residue: { total: string; cash: string; office_fund?: string; drivers: string; card: string }
     end_balance: string
 }
 
@@ -105,6 +105,7 @@ const Block = ({ children, className }: { children: ReactNode; className?: strin
 const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: Props) => {
     const { t } = useTranslation()
     const search = useSearch({ strict: false }) as UrlSearch
+    const navigate = useNavigate()
     const defaultRange = useMemo(() => {
         const now = todayDate()
         return { from: startOfMonth(now), to: endOfDay(now) }
@@ -199,6 +200,14 @@ const KassaSummary = ({ activeGroup, activeKind, onGroup, onKind, onDrivers }: P
                             onClick={() => onKind("cash")}
                             active={!activeGroup && activeKind === "cash"}
                         />
+                        {data.residue.office_fund != null && Number(data.residue.office_fund) !== 0 && (
+                            <Row
+                                sub
+                                label={t("nav.office_fund", { defaultValue: "Ofis fondi" })}
+                                value={data.residue.office_fund}
+                                onClick={() => navigate({ to: "/ofis-fondi" })}
+                            />
+                        )}
                         <Row
                             sub
                             label={t("kassa.summary_drivers")}

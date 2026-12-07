@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { FileSpreadsheet, FileText, Image as ImageIcon, Loader2, Lock, X } from "lucide-react"
+import { FileSpreadsheet, FileText, Image as ImageIcon, Loader2, Lock, Mic, X } from "lucide-react"
 import type { Attachment, TablePart } from "./types"
 import { RichText } from "./parts-rich"
 
@@ -61,6 +61,7 @@ export const fmtSize = (n: number) =>
 export const FileIcon = ({ kind, className }: { kind: Attachment["kind"]; className?: string | undefined }) =>
     kind === "excel" ? <FileSpreadsheet className={cn("text-emerald-600", className)} />
     : kind === "image" ? <ImageIcon className={cn("text-sky-600", className)} />
+    : kind === "audio" ? <Mic className={cn("text-violet-600", className)} />
     : <FileText className={cn("text-rose-600", className)} />
 
 export const FileCard = ({

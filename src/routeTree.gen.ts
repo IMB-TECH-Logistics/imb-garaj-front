@@ -39,6 +39,7 @@ const MainVehicleQueueIndexLazyImport = createFileRoute(
 const MainTexnikCheckIndexLazyImport = createFileRoute('/_main/texnik-check/')()
 const MainTexnikBazaIndexLazyImport = createFileRoute('/_main/texnik-baza/')()
 const MainRouteNormsIndexLazyImport = createFileRoute('/_main/route-norms/')()
+const MainOfisFondiIndexLazyImport = createFileRoute('/_main/ofis-fondi/')()
 const MainMonitoringIndexLazyImport = createFileRoute('/_main/monitoring/')()
 const MainMoliyaviyHisobotIndexLazyImport = createFileRoute(
   '/_main/moliyaviy-hisobot/',
@@ -49,8 +50,17 @@ const MainKontragentlarIndexLazyImport = createFileRoute(
 )()
 const MainKassaIndexLazyImport = createFileRoute('/_main/kassa/')()
 const MainInvestorlarIndexLazyImport = createFileRoute('/_main/investorlar/')()
+const MainInvestorUlushIndexLazyImport = createFileRoute(
+  '/_main/investor-ulush/',
+)()
 const MainInvestorRoyxatiIndexLazyImport = createFileRoute(
   '/_main/investor-royxati/',
+)()
+const MainInvestorOldiBerdiIndexLazyImport = createFileRoute(
+  '/_main/investor-oldi-berdi/',
+)()
+const MainInvestorLizingIndexLazyImport = createFileRoute(
+  '/_main/investor-lizing/',
 )()
 const MainHaydovchilarIndexLazyImport = createFileRoute(
   '/_main/haydovchilar/',
@@ -71,8 +81,17 @@ const MainMoliyaviyHisobotIdLazyImport = createFileRoute(
 const MainKontragentlarIdLazyImport = createFileRoute(
   '/_main/kontragentlar/$id',
 )()
+const MainInvestorUlushSozlamalarLazyImport = createFileRoute(
+  '/_main/investor-ulush/sozlamalar',
+)()
+const MainInvestorUlushMonthLazyImport = createFileRoute(
+  '/_main/investor-ulush/$month',
+)()
 const MainInvestorRoyxatiIdLazyImport = createFileRoute(
   '/_main/investor-royxati/$id',
+)()
+const MainInvestorOldiBerdiIdLazyImport = createFileRoute(
+  '/_main/investor-oldi-berdi/$id',
 )()
 const MainManagersManagersLazyImport = createFileRoute(
   '/_main/_managers/managers',
@@ -220,6 +239,13 @@ const MainRouteNormsIndexLazyRoute = MainRouteNormsIndexLazyImport.update({
   import('./routes/_main/route-norms/index.lazy').then((d) => d.Route),
 )
 
+const MainOfisFondiIndexLazyRoute = MainOfisFondiIndexLazyImport.update({
+  path: '/ofis-fondi/',
+  getParentRoute: () => MainRoute,
+} as any).lazy(() =>
+  import('./routes/_main/ofis-fondi/index.lazy').then((d) => d.Route),
+)
+
 const MainMonitoringIndexLazyRoute = MainMonitoringIndexLazyImport.update({
   path: '/monitoring/',
   getParentRoute: () => MainRoute,
@@ -265,12 +291,39 @@ const MainInvestorlarIndexLazyRoute = MainInvestorlarIndexLazyImport.update({
   import('./routes/_main/investorlar/index.lazy').then((d) => d.Route),
 )
 
+const MainInvestorUlushIndexLazyRoute = MainInvestorUlushIndexLazyImport.update(
+  {
+    path: '/investor-ulush/',
+    getParentRoute: () => MainRoute,
+  } as any,
+).lazy(() =>
+  import('./routes/_main/investor-ulush/index.lazy').then((d) => d.Route),
+)
+
 const MainInvestorRoyxatiIndexLazyRoute =
   MainInvestorRoyxatiIndexLazyImport.update({
     path: '/investor-royxati/',
     getParentRoute: () => MainRoute,
   } as any).lazy(() =>
     import('./routes/_main/investor-royxati/index.lazy').then((d) => d.Route),
+  )
+
+const MainInvestorOldiBerdiIndexLazyRoute =
+  MainInvestorOldiBerdiIndexLazyImport.update({
+    path: '/investor-oldi-berdi/',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-oldi-berdi/index.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+
+const MainInvestorLizingIndexLazyRoute =
+  MainInvestorLizingIndexLazyImport.update({
+    path: '/investor-lizing/',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-lizing/index.lazy').then((d) => d.Route),
   )
 
 const MainHaydovchilarIndexLazyRoute = MainHaydovchilarIndexLazyImport.update({
@@ -345,12 +398,39 @@ const MainKontragentlarIdLazyRoute = MainKontragentlarIdLazyImport.update({
   import('./routes/_main/kontragentlar/$id.lazy').then((d) => d.Route),
 )
 
+const MainInvestorUlushSozlamalarLazyRoute =
+  MainInvestorUlushSozlamalarLazyImport.update({
+    path: '/investor-ulush/sozlamalar',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-ulush/sozlamalar.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+
+const MainInvestorUlushMonthLazyRoute = MainInvestorUlushMonthLazyImport.update(
+  {
+    path: '/investor-ulush/$month',
+    getParentRoute: () => MainRoute,
+  } as any,
+).lazy(() =>
+  import('./routes/_main/investor-ulush/$month.lazy').then((d) => d.Route),
+)
+
 const MainInvestorRoyxatiIdLazyRoute = MainInvestorRoyxatiIdLazyImport.update({
   path: '/investor-royxati/$id',
   getParentRoute: () => MainRoute,
 } as any).lazy(() =>
   import('./routes/_main/investor-royxati/$id.lazy').then((d) => d.Route),
 )
+
+const MainInvestorOldiBerdiIdLazyRoute =
+  MainInvestorOldiBerdiIdLazyImport.update({
+    path: '/investor-oldi-berdi/$id',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-oldi-berdi/$id.lazy').then((d) => d.Route),
+  )
 
 const MainManagersManagersLazyRoute = MainManagersManagersLazyImport.update({
   path: '/managers',
@@ -739,11 +819,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainManagersManagersLazyImport
       parentRoute: typeof MainImport
     }
+    '/_main/investor-oldi-berdi/$id': {
+      id: '/_main/investor-oldi-berdi/$id'
+      path: '/investor-oldi-berdi/$id'
+      fullPath: '/investor-oldi-berdi/$id'
+      preLoaderRoute: typeof MainInvestorOldiBerdiIdLazyImport
+      parentRoute: typeof MainImport
+    }
     '/_main/investor-royxati/$id': {
       id: '/_main/investor-royxati/$id'
       path: '/investor-royxati/$id'
       fullPath: '/investor-royxati/$id'
       preLoaderRoute: typeof MainInvestorRoyxatiIdLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/investor-ulush/$month': {
+      id: '/_main/investor-ulush/$month'
+      path: '/investor-ulush/$month'
+      fullPath: '/investor-ulush/$month'
+      preLoaderRoute: typeof MainInvestorUlushMonthLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/investor-ulush/sozlamalar': {
+      id: '/_main/investor-ulush/sozlamalar'
+      path: '/investor-ulush/sozlamalar'
+      fullPath: '/investor-ulush/sozlamalar'
+      preLoaderRoute: typeof MainInvestorUlushSozlamalarLazyImport
       parentRoute: typeof MainImport
     }
     '/_main/kontragentlar/$id': {
@@ -816,11 +917,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainHaydovchilarIndexLazyImport
       parentRoute: typeof MainImport
     }
+    '/_main/investor-lizing/': {
+      id: '/_main/investor-lizing/'
+      path: '/investor-lizing'
+      fullPath: '/investor-lizing'
+      preLoaderRoute: typeof MainInvestorLizingIndexLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/investor-oldi-berdi/': {
+      id: '/_main/investor-oldi-berdi/'
+      path: '/investor-oldi-berdi'
+      fullPath: '/investor-oldi-berdi'
+      preLoaderRoute: typeof MainInvestorOldiBerdiIndexLazyImport
+      parentRoute: typeof MainImport
+    }
     '/_main/investor-royxati/': {
       id: '/_main/investor-royxati/'
       path: '/investor-royxati'
       fullPath: '/investor-royxati'
       preLoaderRoute: typeof MainInvestorRoyxatiIndexLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/investor-ulush/': {
+      id: '/_main/investor-ulush/'
+      path: '/investor-ulush'
+      fullPath: '/investor-ulush'
+      preLoaderRoute: typeof MainInvestorUlushIndexLazyImport
       parentRoute: typeof MainImport
     }
     '/_main/investorlar/': {
@@ -863,6 +985,13 @@ declare module '@tanstack/react-router' {
       path: '/monitoring'
       fullPath: '/monitoring'
       preLoaderRoute: typeof MainMonitoringIndexLazyImport
+      parentRoute: typeof MainImport
+    }
+    '/_main/ofis-fondi/': {
+      id: '/_main/ofis-fondi/'
+      path: '/ofis-fondi'
+      fullPath: '/ofis-fondi'
+      preLoaderRoute: typeof MainOfisFondiIndexLazyImport
       parentRoute: typeof MainImport
     }
     '/_main/route-norms/': {
@@ -1199,7 +1328,10 @@ interface MainRouteChildren {
   MainIndexRoute: typeof MainIndexRoute
   MainHaydovchilarIdRoute: typeof MainHaydovchilarIdRouteWithChildren
   MainManagersManagersLazyRoute: typeof MainManagersManagersLazyRoute
+  MainInvestorOldiBerdiIdLazyRoute: typeof MainInvestorOldiBerdiIdLazyRoute
   MainInvestorRoyxatiIdLazyRoute: typeof MainInvestorRoyxatiIdLazyRoute
+  MainInvestorUlushMonthLazyRoute: typeof MainInvestorUlushMonthLazyRoute
+  MainInvestorUlushSozlamalarLazyRoute: typeof MainInvestorUlushSozlamalarLazyRoute
   MainKontragentlarIdLazyRoute: typeof MainKontragentlarIdLazyRoute
   MainMoliyaviyHisobotIdLazyRoute: typeof MainMoliyaviyHisobotIdLazyRoute
   MainOmborIdLazyRoute: typeof MainOmborIdLazyRoute
@@ -1210,13 +1342,17 @@ interface MainRouteChildren {
   MainBankIndexLazyRoute: typeof MainBankIndexLazyRoute
   MainBuxgalteriyaIndexLazyRoute: typeof MainBuxgalteriyaIndexLazyRoute
   MainHaydovchilarIndexLazyRoute: typeof MainHaydovchilarIndexLazyRoute
+  MainInvestorLizingIndexLazyRoute: typeof MainInvestorLizingIndexLazyRoute
+  MainInvestorOldiBerdiIndexLazyRoute: typeof MainInvestorOldiBerdiIndexLazyRoute
   MainInvestorRoyxatiIndexLazyRoute: typeof MainInvestorRoyxatiIndexLazyRoute
+  MainInvestorUlushIndexLazyRoute: typeof MainInvestorUlushIndexLazyRoute
   MainInvestorlarIndexLazyRoute: typeof MainInvestorlarIndexLazyRoute
   MainKassaIndexLazyRoute: typeof MainKassaIndexLazyRoute
   MainKontragentlarIndexLazyRoute: typeof MainKontragentlarIndexLazyRoute
   MainMoliyaIndexLazyRoute: typeof MainMoliyaIndexLazyRoute
   MainMoliyaviyHisobotIndexLazyRoute: typeof MainMoliyaviyHisobotIndexLazyRoute
   MainMonitoringIndexLazyRoute: typeof MainMonitoringIndexLazyRoute
+  MainOfisFondiIndexLazyRoute: typeof MainOfisFondiIndexLazyRoute
   MainRouteNormsIndexLazyRoute: typeof MainRouteNormsIndexLazyRoute
   MainTexnikBazaIndexLazyRoute: typeof MainTexnikBazaIndexLazyRoute
   MainTexnikCheckIndexLazyRoute: typeof MainTexnikCheckIndexLazyRoute
@@ -1265,7 +1401,10 @@ const MainRouteChildren: MainRouteChildren = {
   MainIndexRoute: MainIndexRoute,
   MainHaydovchilarIdRoute: MainHaydovchilarIdRouteWithChildren,
   MainManagersManagersLazyRoute: MainManagersManagersLazyRoute,
+  MainInvestorOldiBerdiIdLazyRoute: MainInvestorOldiBerdiIdLazyRoute,
   MainInvestorRoyxatiIdLazyRoute: MainInvestorRoyxatiIdLazyRoute,
+  MainInvestorUlushMonthLazyRoute: MainInvestorUlushMonthLazyRoute,
+  MainInvestorUlushSozlamalarLazyRoute: MainInvestorUlushSozlamalarLazyRoute,
   MainKontragentlarIdLazyRoute: MainKontragentlarIdLazyRoute,
   MainMoliyaviyHisobotIdLazyRoute: MainMoliyaviyHisobotIdLazyRoute,
   MainOmborIdLazyRoute: MainOmborIdLazyRoute,
@@ -1276,13 +1415,17 @@ const MainRouteChildren: MainRouteChildren = {
   MainBankIndexLazyRoute: MainBankIndexLazyRoute,
   MainBuxgalteriyaIndexLazyRoute: MainBuxgalteriyaIndexLazyRoute,
   MainHaydovchilarIndexLazyRoute: MainHaydovchilarIndexLazyRoute,
+  MainInvestorLizingIndexLazyRoute: MainInvestorLizingIndexLazyRoute,
+  MainInvestorOldiBerdiIndexLazyRoute: MainInvestorOldiBerdiIndexLazyRoute,
   MainInvestorRoyxatiIndexLazyRoute: MainInvestorRoyxatiIndexLazyRoute,
+  MainInvestorUlushIndexLazyRoute: MainInvestorUlushIndexLazyRoute,
   MainInvestorlarIndexLazyRoute: MainInvestorlarIndexLazyRoute,
   MainKassaIndexLazyRoute: MainKassaIndexLazyRoute,
   MainKontragentlarIndexLazyRoute: MainKontragentlarIndexLazyRoute,
   MainMoliyaIndexLazyRoute: MainMoliyaIndexLazyRoute,
   MainMoliyaviyHisobotIndexLazyRoute: MainMoliyaviyHisobotIndexLazyRoute,
   MainMonitoringIndexLazyRoute: MainMonitoringIndexLazyRoute,
+  MainOfisFondiIndexLazyRoute: MainOfisFondiIndexLazyRoute,
   MainRouteNormsIndexLazyRoute: MainRouteNormsIndexLazyRoute,
   MainTexnikBazaIndexLazyRoute: MainTexnikBazaIndexLazyRoute,
   MainTexnikCheckIndexLazyRoute: MainTexnikCheckIndexLazyRoute,
@@ -1347,7 +1490,10 @@ export interface FileRoutesByFullPath {
   '/': typeof MainIndexRoute
   '/haydovchilar/$id': typeof MainHaydovchilarIdRouteWithChildren
   '/managers': typeof MainManagersManagersLazyRoute
+  '/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
+  '/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
+  '/investor-ulush/sozlamalar': typeof MainInvestorUlushSozlamalarLazyRoute
   '/kontragentlar/$id': typeof MainKontragentlarIdLazyRoute
   '/moliyaviy-hisobot/$id': typeof MainMoliyaviyHisobotIdLazyRoute
   '/ombor/$id': typeof MainOmborIdLazyRoute
@@ -1358,13 +1504,17 @@ export interface FileRoutesByFullPath {
   '/bank': typeof MainBankIndexLazyRoute
   '/buxgalteriya': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar': typeof MainHaydovchilarIndexLazyRoute
+  '/investor-lizing': typeof MainInvestorLizingIndexLazyRoute
+  '/investor-oldi-berdi': typeof MainInvestorOldiBerdiIndexLazyRoute
   '/investor-royxati': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/investor-ulush': typeof MainInvestorUlushIndexLazyRoute
   '/investorlar': typeof MainInvestorlarIndexLazyRoute
   '/kassa': typeof MainKassaIndexLazyRoute
   '/kontragentlar': typeof MainKontragentlarIndexLazyRoute
   '/moliya': typeof MainMoliyaIndexLazyRoute
   '/moliyaviy-hisobot': typeof MainMoliyaviyHisobotIndexLazyRoute
   '/monitoring': typeof MainMonitoringIndexLazyRoute
+  '/ofis-fondi': typeof MainOfisFondiIndexLazyRoute
   '/route-norms': typeof MainRouteNormsIndexLazyRoute
   '/texnik-baza': typeof MainTexnikBazaIndexLazyRoute
   '/texnik-check': typeof MainTexnikCheckIndexLazyRoute
@@ -1416,7 +1566,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof MainDashboardLazyRoute
   '/': typeof MainIndexRoute
   '/managers': typeof MainManagersManagersLazyRoute
+  '/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
+  '/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
+  '/investor-ulush/sozlamalar': typeof MainInvestorUlushSozlamalarLazyRoute
   '/kontragentlar/$id': typeof MainKontragentlarIdLazyRoute
   '/moliyaviy-hisobot/$id': typeof MainMoliyaviyHisobotIdLazyRoute
   '/ombor/$id': typeof MainOmborIdLazyRoute
@@ -1427,13 +1580,17 @@ export interface FileRoutesByTo {
   '/bank': typeof MainBankIndexLazyRoute
   '/buxgalteriya': typeof MainBuxgalteriyaIndexLazyRoute
   '/haydovchilar': typeof MainHaydovchilarIndexLazyRoute
+  '/investor-lizing': typeof MainInvestorLizingIndexLazyRoute
+  '/investor-oldi-berdi': typeof MainInvestorOldiBerdiIndexLazyRoute
   '/investor-royxati': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/investor-ulush': typeof MainInvestorUlushIndexLazyRoute
   '/investorlar': typeof MainInvestorlarIndexLazyRoute
   '/kassa': typeof MainKassaIndexLazyRoute
   '/kontragentlar': typeof MainKontragentlarIndexLazyRoute
   '/moliya': typeof MainMoliyaIndexLazyRoute
   '/moliyaviy-hisobot': typeof MainMoliyaviyHisobotIndexLazyRoute
   '/monitoring': typeof MainMonitoringIndexLazyRoute
+  '/ofis-fondi': typeof MainOfisFondiIndexLazyRoute
   '/route-norms': typeof MainRouteNormsIndexLazyRoute
   '/texnik-baza': typeof MainTexnikBazaIndexLazyRoute
   '/texnik-check': typeof MainTexnikCheckIndexLazyRoute
@@ -1488,7 +1645,10 @@ export interface FileRoutesById {
   '/_main/': typeof MainIndexRoute
   '/_main/haydovchilar/$id': typeof MainHaydovchilarIdRouteWithChildren
   '/_main/_managers/managers': typeof MainManagersManagersLazyRoute
+  '/_main/investor-oldi-berdi/$id': typeof MainInvestorOldiBerdiIdLazyRoute
   '/_main/investor-royxati/$id': typeof MainInvestorRoyxatiIdLazyRoute
+  '/_main/investor-ulush/$month': typeof MainInvestorUlushMonthLazyRoute
+  '/_main/investor-ulush/sozlamalar': typeof MainInvestorUlushSozlamalarLazyRoute
   '/_main/kontragentlar/$id': typeof MainKontragentlarIdLazyRoute
   '/_main/moliyaviy-hisobot/$id': typeof MainMoliyaviyHisobotIdLazyRoute
   '/_main/ombor/$id': typeof MainOmborIdLazyRoute
@@ -1499,13 +1659,17 @@ export interface FileRoutesById {
   '/_main/bank/': typeof MainBankIndexLazyRoute
   '/_main/buxgalteriya/': typeof MainBuxgalteriyaIndexLazyRoute
   '/_main/haydovchilar/': typeof MainHaydovchilarIndexLazyRoute
+  '/_main/investor-lizing/': typeof MainInvestorLizingIndexLazyRoute
+  '/_main/investor-oldi-berdi/': typeof MainInvestorOldiBerdiIndexLazyRoute
   '/_main/investor-royxati/': typeof MainInvestorRoyxatiIndexLazyRoute
+  '/_main/investor-ulush/': typeof MainInvestorUlushIndexLazyRoute
   '/_main/investorlar/': typeof MainInvestorlarIndexLazyRoute
   '/_main/kassa/': typeof MainKassaIndexLazyRoute
   '/_main/kontragentlar/': typeof MainKontragentlarIndexLazyRoute
   '/_main/moliya/': typeof MainMoliyaIndexLazyRoute
   '/_main/moliyaviy-hisobot/': typeof MainMoliyaviyHisobotIndexLazyRoute
   '/_main/monitoring/': typeof MainMonitoringIndexLazyRoute
+  '/_main/ofis-fondi/': typeof MainOfisFondiIndexLazyRoute
   '/_main/route-norms/': typeof MainRouteNormsIndexLazyRoute
   '/_main/texnik-baza/': typeof MainTexnikBazaIndexLazyRoute
   '/_main/texnik-check/': typeof MainTexnikCheckIndexLazyRoute
@@ -1560,7 +1724,10 @@ export interface FileRouteTypes {
     | '/'
     | '/haydovchilar/$id'
     | '/managers'
+    | '/investor-oldi-berdi/$id'
     | '/investor-royxati/$id'
+    | '/investor-ulush/$month'
+    | '/investor-ulush/sozlamalar'
     | '/kontragentlar/$id'
     | '/moliyaviy-hisobot/$id'
     | '/ombor/$id'
@@ -1571,13 +1738,17 @@ export interface FileRouteTypes {
     | '/bank'
     | '/buxgalteriya'
     | '/haydovchilar'
+    | '/investor-lizing'
+    | '/investor-oldi-berdi'
     | '/investor-royxati'
+    | '/investor-ulush'
     | '/investorlar'
     | '/kassa'
     | '/kontragentlar'
     | '/moliya'
     | '/moliyaviy-hisobot'
     | '/monitoring'
+    | '/ofis-fondi'
     | '/route-norms'
     | '/texnik-baza'
     | '/texnik-check'
@@ -1628,7 +1799,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/'
     | '/managers'
+    | '/investor-oldi-berdi/$id'
     | '/investor-royxati/$id'
+    | '/investor-ulush/$month'
+    | '/investor-ulush/sozlamalar'
     | '/kontragentlar/$id'
     | '/moliyaviy-hisobot/$id'
     | '/ombor/$id'
@@ -1639,13 +1813,17 @@ export interface FileRouteTypes {
     | '/bank'
     | '/buxgalteriya'
     | '/haydovchilar'
+    | '/investor-lizing'
+    | '/investor-oldi-berdi'
     | '/investor-royxati'
+    | '/investor-ulush'
     | '/investorlar'
     | '/kassa'
     | '/kontragentlar'
     | '/moliya'
     | '/moliyaviy-hisobot'
     | '/monitoring'
+    | '/ofis-fondi'
     | '/route-norms'
     | '/texnik-baza'
     | '/texnik-check'
@@ -1698,7 +1876,10 @@ export interface FileRouteTypes {
     | '/_main/'
     | '/_main/haydovchilar/$id'
     | '/_main/_managers/managers'
+    | '/_main/investor-oldi-berdi/$id'
     | '/_main/investor-royxati/$id'
+    | '/_main/investor-ulush/$month'
+    | '/_main/investor-ulush/sozlamalar'
     | '/_main/kontragentlar/$id'
     | '/_main/moliyaviy-hisobot/$id'
     | '/_main/ombor/$id'
@@ -1709,13 +1890,17 @@ export interface FileRouteTypes {
     | '/_main/bank/'
     | '/_main/buxgalteriya/'
     | '/_main/haydovchilar/'
+    | '/_main/investor-lizing/'
+    | '/_main/investor-oldi-berdi/'
     | '/_main/investor-royxati/'
+    | '/_main/investor-ulush/'
     | '/_main/investorlar/'
     | '/_main/kassa/'
     | '/_main/kontragentlar/'
     | '/_main/moliya/'
     | '/_main/moliyaviy-hisobot/'
     | '/_main/monitoring/'
+    | '/_main/ofis-fondi/'
     | '/_main/route-norms/'
     | '/_main/texnik-baza/'
     | '/_main/texnik-check/'
@@ -1801,7 +1986,10 @@ export const routeTree = rootRoute
         "/_main/",
         "/_main/haydovchilar/$id",
         "/_main/_managers/managers",
+        "/_main/investor-oldi-berdi/$id",
         "/_main/investor-royxati/$id",
+        "/_main/investor-ulush/$month",
+        "/_main/investor-ulush/sozlamalar",
         "/_main/kontragentlar/$id",
         "/_main/moliyaviy-hisobot/$id",
         "/_main/ombor/$id",
@@ -1812,13 +2000,17 @@ export const routeTree = rootRoute
         "/_main/bank/",
         "/_main/buxgalteriya/",
         "/_main/haydovchilar/",
+        "/_main/investor-lizing/",
+        "/_main/investor-oldi-berdi/",
         "/_main/investor-royxati/",
+        "/_main/investor-ulush/",
         "/_main/investorlar/",
         "/_main/kassa/",
         "/_main/kontragentlar/",
         "/_main/moliya/",
         "/_main/moliyaviy-hisobot/",
         "/_main/monitoring/",
+        "/_main/ofis-fondi/",
         "/_main/route-norms/",
         "/_main/texnik-baza/",
         "/_main/texnik-check/",
@@ -1886,8 +2078,20 @@ export const routeTree = rootRoute
       "filePath": "_main/_managers/managers.lazy.tsx",
       "parent": "/_main"
     },
+    "/_main/investor-oldi-berdi/$id": {
+      "filePath": "_main/investor-oldi-berdi/$id.lazy.tsx",
+      "parent": "/_main"
+    },
     "/_main/investor-royxati/$id": {
       "filePath": "_main/investor-royxati/$id.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-ulush/$month": {
+      "filePath": "_main/investor-ulush/$month.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-ulush/sozlamalar": {
+      "filePath": "_main/investor-ulush/sozlamalar.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/kontragentlar/$id": {
@@ -1930,8 +2134,20 @@ export const routeTree = rootRoute
       "filePath": "_main/haydovchilar/index.lazy.tsx",
       "parent": "/_main"
     },
+    "/_main/investor-lizing/": {
+      "filePath": "_main/investor-lizing/index.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-oldi-berdi/": {
+      "filePath": "_main/investor-oldi-berdi/index.lazy.tsx",
+      "parent": "/_main"
+    },
     "/_main/investor-royxati/": {
       "filePath": "_main/investor-royxati/index.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-ulush/": {
+      "filePath": "_main/investor-ulush/index.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/investorlar/": {
@@ -1956,6 +2172,10 @@ export const routeTree = rootRoute
     },
     "/_main/monitoring/": {
       "filePath": "_main/monitoring/index.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/ofis-fondi/": {
+      "filePath": "_main/ofis-fondi/index.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/route-norms/": {

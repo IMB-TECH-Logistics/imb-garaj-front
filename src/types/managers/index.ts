@@ -113,7 +113,9 @@ export type ManagerOrders = {
         id?: number | undefined
         payment_type: number | null
         amount?: string | number | undefined
-        cash_receiver?: "driver" | "kassa" | undefined
+        cash_receiver?: "driver" | "kassa" | "kontragent" | undefined
+        cash_kontragent?: number | null | undefined
+        cash_kontragent_name?: string | null | undefined
         kassa_request?: { id: number; status: "pending" | "accepted" | "rejected"; rejected_comment?: string | null | undefined } | null | undefined
     }[] | undefined
     truck_number?: string | null | undefined

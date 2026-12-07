@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
@@ -16,6 +17,7 @@ import { EntryDir, Kontragent, TYPE_STYLE, kontragentUrl, num, som } from "./api
 import { EditDeleteActions } from "./edit-actions"
 import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedgerPage } from "./ledger-table"
+import { DuesCard, DuesSummary, useKontragentDues } from "./dues-card"
 import { RentCard } from "./rent-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 import { subMoney } from "@/lib/money-math"
@@ -24,8 +26,10 @@ import { looseSearch } from "@/lib/router-search"
 const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
     const { data: owned = [] } = useOwnedVehicles(id)
+    const hasDues = useKontragentDues(id).rows.length > 0
     const navigate = useNavigate()
     const { data: row, isLoading, refetch: refetchRow } = useGet<Kontragent>(kontragentUrl(id))
+    const [tab, setTab] = useState<"cars" | "tx">("cars")
     const [dirFilter, setDirFilter] = useState("all")
     const [kindFilter, setKindFilter] = useState("all")
     const [fromDate, setFromDate] = useState("")
@@ -60,7 +64,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const { openModal: openTx } = useModal(CONTRAGENT_TX)
     const [dir, setDir] = useState<EntryDir>("in")
 
-    const back = () => navigate({ to: "/kontragentlar" })
+    const listUrl = row?.type === "investor" ? "/investor-royxati" : "/kontragentlar"
+    const back = () => navigate({ to: listUrl })
 
     if (!row) {
         return (
@@ -92,7 +97,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                    <EditDeleteActions row={row} listUrl="/kontragentlar" />
+                    <EditDeleteActions row={row} listUrl={listUrl} />
                     <Button
                         onClick={() => {
                             setDir("in")
@@ -116,7 +121,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className={cn("grid grid-cols-1 gap-3", hasDues ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
                 <Card>
                     <CardContent className="p-4 flex flex-col gap-1">
                         <span className="text-sm text-muted-foreground">{t("contragent.tx.in_total")}</span>
@@ -130,7 +135,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                         {num(row.pending) > 0 && <span className="text-xs text-muted-foreground">{t("contragent.pending_sum", { amount: som(row.pending) })}</span>}
                     </CardContent>
                 </Card>
-                <Card className={cn(balance > 0 && "border-destructive/40", balance < 0 && "border-green-600/40")}>
+                {!hasDues && <Card className={cn(balance > 0 && "border-destructive/40", balance < 0 && "border-green-600/40")}>
                     <CardContent className="p-4 flex flex-col gap-1">
                         <span className="text-sm text-muted-foreground">
                             {balance ? t(balance > 0 ? "contragent.we_owe" : "contragent.they_owe") : t("contragent.fields.balance")}
@@ -139,19 +144,35 @@ const ContragentDetail = ({ id }: { id: number }) => {
                             {balance ? som(Math.abs(balance)) : t("contragent.settled")}
                         </span>
                     </CardContent>
-                </Card>
+                </Card>}
             </div>
 
-            {owned.length > 0 ?
-                <OwnedVehiclesCard rows={owned} />
-            : row.type === "investor" ?
-                <RentCard row={row} />
-            :   null}
+            <DuesSummary kontragentId={id} />
+            <DuesCard kontragentId={id} />
 
+            {owned.length === 0 && row.type === "investor" && <RentCard row={row} />}
+
+            <Tabs value={owned.length > 0 ? tab : "tx"} onValueChange={(v) => setTab(v as "cars" | "tx")} className="flex flex-col gap-3">
+            {owned.length > 0 && (
+                <TabsList className="w-fit">
+                    <TabsTrigger value="cars">{t("contragent.owned.title", { count: owned.length })}</TabsTrigger>
+                    <TabsTrigger value="tx">
+                        {t("contragent.tx.title")} ({ledger?.count ?? 0})
+                    </TabsTrigger>
+                </TabsList>
+            )}
+            {owned.length > 0 && (
+                <TabsContent value="cars" className="mt-0">
+                    <OwnedVehiclesCard rows={owned} hideTitle />
+                </TabsContent>
+            )}
+            <TabsContent value="tx" className="mt-0">
             <Card>
                 <CardContent className="p-4 flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({ledger?.count ?? 0})</h2>
+                        {owned.length > 0 ?
+                            <span className="mr-auto" />
+                        :   <h2 className="text-base font-semibold mr-auto">{t("contragent.tx.title")} ({ledger?.count ?? 0})</h2>}
                         <Select
                             className="w-36"
                             value={dirFilter}
@@ -187,6 +208,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     <LedgerTable rows={ledger?.results} loading={ledgerLoading} hideBalance={filtered} totalPages={ledger?.total_pages} />
                 </CardContent>
             </Card>
+            </TabsContent>
+            </Tabs>
 
             <Modal title={t(dir === "in" ? "contragent.tx.in_btn" : "contragent.tx.out_btn")} modalKey={CONTRAGENT_TX}>
                 <ContragentTxForm

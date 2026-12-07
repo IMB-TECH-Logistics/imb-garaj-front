@@ -8,13 +8,15 @@ import ApproveTripModal from "./approve-trip-modal"
 import EmptyLegPayModal, { type EmptyLeg } from "./empty-leg-pay-modal"
 import ExtraPayModal, { type ExtraPayTarget } from "./extra-pay-modal"
 import MoveTripModal from "./move-trip-modal"
-import { GpsRebuildModal, GpsSequenceModal, LogisticsImportModal } from "./reys-order-tools"
+import { GpsMarkModal } from "./gps-mark-modal"
+import { GpsRebuildModal, LogisticsImportModal } from "./reys-order-tools"
 import { ReysPreviewDialog } from "./reys-preview-dialog"
 
-export function ReysModals({ currentId, approveOrder, moveOrder, vehicle, tripId, payLeg, extraPay, previewImages, previewIndex, setPreviewIndex }: {
+export function ReysModals({ currentId, approveOrder, moveOrder, markOrder, vehicle, tripId, payLeg, extraPay, previewImages, previewIndex, setPreviewIndex }: {
     currentId: number | undefined
     approveOrder: ManagerOrders | null
     moveOrder: ManagerOrders | null
+    markOrder: ManagerOrders | null
     vehicle: number | undefined
     tripId: string | undefined
     payLeg: EmptyLeg | null
@@ -36,8 +38,8 @@ export function ReysModals({ currentId, approveOrder, moveOrder, vehicle, tripId
             <ApproveTripModal order={approveOrder} />
             <MoveTripModal order={moveOrder} vehicle={vehicle} />
 
-            <GpsSequenceModal tripId={tripId} />
             <GpsRebuildModal tripId={tripId} />
+            <GpsMarkModal order={markOrder} />
             <LogisticsImportModal tripId={tripId} />
             <EmptyLegPayModal leg={payLeg} />
             <ExtraPayModal target={extraPay} />

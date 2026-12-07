@@ -24,6 +24,7 @@ import { DetailHeader } from "./detail-header"
 import { Section } from "./detail-lines"
 import { SimpleReportCard } from "./detail-simple-card"
 import { DistributionCard } from "./distribution-card"
+import { DuesList } from "./dues"
 import { RateEditor } from "./rate-editor"
 import { TaxReport, TaxToggle } from "./tax-card"
 
@@ -162,6 +163,11 @@ const FinanceReportDetail = ({ id }: { id: number }) => {
                     <DistributionCard report={r} />
                 </div>
             </div>
+
+            <section className="flex flex-col gap-3">
+                <h2 className="text-lg font-semibold">{t("fin_report.dues.title")}</h2>
+                <DuesList report={id} />
+            </section>
 
             <DeleteModal
                 path={MONTHLY_REPORTS}

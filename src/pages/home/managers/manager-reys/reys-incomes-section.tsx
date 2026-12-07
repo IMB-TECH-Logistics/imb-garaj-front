@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next"
 import { isWithinMoneyLimit } from "@/lib/money-limit"
 import type { ReysFormValues, ReysIncomeValue } from "./create-reys-defaults"
 import { Control } from "react-hook-form"
+import { useKontragents } from "@/pages/home/kontragent/api"
 
 export function ReysIncomesSection({ control, incomeFields, allPaymentTypes, selectedPaymentTypeIds, incomes, removeIncome, appendIncome }: {
     control: Control<ReysFormValues>
@@ -21,15 +22,19 @@ export function ReysIncomesSection({ control, incomeFields, allPaymentTypes, sel
     const receiverOptions = [
         { id: "driver", name: t("trips.reys_cols.receiver_driver") },
         { id: "kassa", name: t("trips.reys_cols.receiver_kassa") },
+        { id: "kontragent", name: t("trips.reys_cols.receiver_kontragent") },
     ]
+    const needKontragent = incomes.some((inc) => inc?.cash_receiver === "kontragent")
+    const { data: kontragents } = useKontragents(undefined, needKontragent)
     return (
             <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
                 <div className="space-y-3">
                 {incomeFields.map((field, index) => {
                     const naqd = isNaqdPaymentTypeName(allPaymentTypes.find((pt) => pt.id === incomes[index]?.payment_type)?.name)
+                    const toKontragent = naqd && incomes[index]?.cash_receiver === "kontragent"
                     return (
+                    <div key={field.id} className="space-y-2">
                     <div
-                        key={field.id}
                         className={naqd ? "grid grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end" : "grid grid-cols-[1fr_1fr_auto] gap-2 items-end"}
                     >
                         <FormCombobox
@@ -85,6 +90,20 @@ export function ReysIncomesSection({ control, incomeFields, allPaymentTypes, sel
                                 <Trash2 size={16} />
                             </Button>
                         )}
+                    </div>
+                    {toKontragent && (
+                        <FormCombobox
+                            required
+                            hideError={false}
+                            control={control}
+                            name={`incomes.${index}.cash_kontragent`}
+                            label={t("trips.reys_cols.receiver_kontragent_pick")}
+                            options={kontragents ?? []}
+                            valueKey="id"
+                            labelKey="name"
+                            placeholder={t("trips.reys_cols.receiver_kontragent_pick")}
+                        />
+                    )}
                     </div>
                     )
                 })}

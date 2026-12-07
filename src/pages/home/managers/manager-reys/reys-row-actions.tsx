@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { ArrowRightLeft, Check, Download, Plus, Route } from "lucide-react"
+import { ArrowRightLeft, Check, Download, MapPinned, Plus, Route } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { isVirtualRow } from "./reys-rows"
@@ -7,9 +7,8 @@ import type { ManagerOrders } from '@/types/managers'
 
 type LockProps = { locked: boolean; lockedTitle?: string | undefined }
 
-export function ReysHeadActions({ canReorder, locked, lockedTitle, openGpsSequence, openGpsRebuild, openLogisticsImport, handleAdd }: LockProps & {
+export function ReysHeadActions({ canReorder, locked, lockedTitle, openGpsRebuild, openLogisticsImport, handleAdd }: LockProps & {
     canReorder: boolean
-    openGpsSequence: () => void
     openGpsRebuild: () => void
     openLogisticsImport: () => void
     handleAdd: () => void
@@ -18,13 +17,7 @@ export function ReysHeadActions({ canReorder, locked, lockedTitle, openGpsSequen
     return (
     <div className="flex flex-wrap items-center gap-2">
         {canReorder && (
-            <Button variant="outline" disabled={locked} title={lockedTitle ?? t("reys_order.gps_title")} onClick={openGpsSequence}>
-                <Route size={16} />
-                {t("reys_order.gps_button")}
-            </Button>
-        )}
-        {canReorder && (
-            <Button variant="outline" disabled={locked} title={lockedTitle ?? t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
+            <Button variant="outline" title={t("reys_order.rebuild_title")} onClick={openGpsRebuild}>
                 <Route size={16} />
                 {t("reys_order.rebuild_button")}
             </Button>
@@ -79,12 +72,31 @@ export function ReysMoveButton({ order, locked, lockedTitle, onMove }: LockProps
     )
 }
 
-export function reysRowAction({ order, hasControl, locked, lockedTitle, swapCell, onApprove, onMove }: LockProps & {
+export function ReysGpsMarkButton({ order, locked, lockedTitle, onMark }: LockProps & { order: ManagerOrders; onMark: (order: ManagerOrders) => void }) {
+    const { t } = useTranslation()
+    return (
+        <Button
+            size="sm"
+            variant="ghost"
+            className="h-3 p-0"
+            title={lockedTitle ?? t("gps_mark.title")}
+            disabled={locked}
+            icon={<MapPinned className="text-emerald-600" size={16} />}
+            onClick={(e) => {
+                e.stopPropagation()
+                onMark(order)
+            }}
+        />
+    )
+}
+
+export function reysRowAction({ order, hasControl, locked, lockedTitle, swapCell, onApprove, onMove, onMark }: LockProps & {
     order: ManagerOrders
     hasControl: boolean
     swapCell: (order: ManagerOrders) => ReactNode
     onApprove: (order: ManagerOrders) => void
     onMove: (order: ManagerOrders) => void
+    onMark: (order: ManagerOrders) => void
 }) {
     if (isVirtualRow(order)) return null
     if (!hasControl) return swapCell(order)
@@ -94,6 +106,9 @@ export function reysRowAction({ order, hasControl, locked, lockedTitle, swapCell
     return (
         <span className="inline-flex items-center gap-2">
             <ReysMoveButton order={order} locked={locked} lockedTitle={lockedTitle} onMove={onMove} />
+            {order.activity === 1 && order.type === 1 && (
+                <ReysGpsMarkButton order={order} locked={locked} lockedTitle={lockedTitle} onMark={onMark} />
+            )}
             {swapCell(order)}
         </span>
     )

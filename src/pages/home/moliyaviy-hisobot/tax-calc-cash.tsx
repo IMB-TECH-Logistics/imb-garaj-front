@@ -33,6 +33,14 @@ export const TaxCashSection = ({ report: r, open, toggle, byLine }: {
                 value={-num(c.fuel_cash)}
                 hint={t("fin_report.tf.cash_fuel_hint")}
             />
+            {num(c.warehouse_fuel) !== 0 && (
+                <Row
+                    sub
+                    label={t("fin_report.tf.warehouse_fuel")}
+                    value={-num(c.warehouse_fuel)}
+                    hint={t("fin_report.tf.warehouse_fuel_hint")}
+                />
+            )}
             <Row
                 sub
                 label={t("fin_report.tf.cash_salary")}

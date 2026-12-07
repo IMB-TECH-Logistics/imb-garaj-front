@@ -9,7 +9,7 @@ type Trip = {
     rejected_advance?: { amount: number; reason: string | null } | null | undefined
 }
 
-export function ReysHead({ counts, tripLabel, showActions, trip, fuel, canReorder, locked, lockedTitle, openGpsSequence, openGpsRebuild, openLogisticsImport, handleAdd }: {
+export function ReysHead({ counts, tripLabel, showActions, trip, fuel, canReorder, locked, lockedTitle, openGpsRebuild, openLogisticsImport, handleAdd }: {
     counts: (number | undefined)[]
     tripLabel: string
     showActions: boolean
@@ -18,7 +18,6 @@ export function ReysHead({ counts, tripLabel, showActions, trip, fuel, canReorde
     canReorder: boolean
     locked: boolean
     lockedTitle: string | undefined
-    openGpsSequence: () => void
     openGpsRebuild: () => void
     openLogisticsImport: () => void
     handleAdd: () => void
@@ -34,7 +33,6 @@ export function ReysHead({ counts, tripLabel, showActions, trip, fuel, canReorde
                                 canReorder={canReorder}
                                 locked={locked}
                                 lockedTitle={lockedTitle}
-                                openGpsSequence={openGpsSequence}
                                 openGpsRebuild={openGpsRebuild}
                                 openLogisticsImport={openLogisticsImport}
                                 handleAdd={handleAdd}

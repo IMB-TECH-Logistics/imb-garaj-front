@@ -93,7 +93,9 @@ export type TripOrdersRow = {
         id?: number | undefined
         payment_type: number | null
         amount: number | string | null
-        cash_receiver?: "driver" | "kassa" | undefined
+        cash_receiver?: "driver" | "kassa" | "kontragent" | undefined
+        cash_kontragent?: number | null | undefined
+        cash_kontragent_name?: string | null | undefined
     }[] | undefined
     payments: [
         {

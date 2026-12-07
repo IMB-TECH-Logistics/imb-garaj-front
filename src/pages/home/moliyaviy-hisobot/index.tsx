@@ -18,6 +18,7 @@ import { Plus } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { MONTHLY_REPORTS, MonthlyReport, REPORT_CREATE } from "./api"
+import { DuesList } from "./dues"
 
 export const Money = ({
     value,
@@ -118,6 +119,7 @@ const FinanceReportsPage = () => {
                     { value: "pul_oqimi", label: "Pul oqimi" },
                     { value: "kapital", label: "Kapital o'zgarishi" },
                     { value: "qarzlar", label: "Debitor / Kreditor" },
+                    { value: "tolovlar", label: t("fin_report.dues.title") },
                 ]}
                 right={
                     tab === "reports" && canEdit ?
@@ -136,6 +138,8 @@ const FinanceReportsPage = () => {
                 <KapitalPage />
             : tab === "qarzlar" ?
                 <QarzlarPage />
+            : tab === "tolovlar" ?
+                <DuesList />
             :   <PnlMatrix onOpen={open} />
             }
             <Modal

@@ -10,6 +10,7 @@ import { useGlobalStore } from "@/store/global-store"
 import { useSearch } from "@tanstack/react-router"
 import ParamDateRange, { useDefaultRangeApplied } from "@/components/as-params/date-picker-range"
 import { ParamCombobox } from "@/components/as-params/combobox"
+import ParamYearMonth from "@/components/as-params/year-month-range"
 import { useAccountingCols, ReysOrder } from "./cols"
 import EditReysModal from "./edit-reys"
 import BuxgalteriyaExcelModal, {
@@ -43,6 +44,7 @@ const BuxgalteriyaPage = () => {
         unloadingOptions,
         clientOptions,
         cargoTypeOptions,
+        paymentTypeOptions,
     } = useRunFilterOptions({
         from_date: search?.from_date,
         to_date: search?.to_date,
@@ -64,6 +66,7 @@ const BuxgalteriyaPage = () => {
                 loading: search?.loading,
                 unloading: search?.unloading,
                 cargo_type: search?.cargo_type,
+                payment_type: search?.payment_type,
                 ordering: search?.ordering,
             },
         },
@@ -134,6 +137,13 @@ const BuxgalteriyaPage = () => {
                                 label={t("form.cargo_type")}
                                 addButtonProps={comboStyle}
                             />
+                            <ParamCombobox
+                                paramName="payment_type"
+                                options={paymentTypeOptions}
+                                label={t("form.payment_type")}
+                                addButtonProps={comboStyle}
+                            />
+                            <ParamYearMonth />
                             <ParamDateRange
                                 from="from_date"
                                 to="to_date"
