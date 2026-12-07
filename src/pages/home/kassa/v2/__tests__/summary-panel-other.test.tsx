@@ -20,10 +20,10 @@ const baseKassa = {
     outcome: { total: 0, avans: 0, farq: 0, other_expense: 0, reversals: 0, other: 0 },
 }
 
-const renderPanel = (kassa: typeof baseKassa) =>
+const renderPanel = (kassa: typeof baseKassa, other_expense?: Record<string, number>) =>
     render(
         <SummaryPanel
-            sm={{ income: { total: 0 }, expense: { cash: 0 }, kassa } as never}
+            sm={{ income: { total: 0 }, expense: { cash: 0 }, kassa, other_expense } as never}
             ov={undefined}
             drivers={[]}
             from_date={undefined}
@@ -47,5 +47,21 @@ describe("G-45: VST panelida 'Boshqa' qatorlari", () => {
         renderPanel({ ...baseKassa, income: { ...baseKassa.income, other: 1500 }, outcome: { ...baseKassa.outcome, other: 700 } })
         expect(screen.getByText("fin.kv2.other_income")).toBeTruthy()
         expect(screen.getByText("fin.kv2.other_expenses")).toBeTruthy()
+    })
+})
+
+describe("G-67: turi belgilanmagan eski chiqim", () => {
+    it("reysdan tashqari xarajatlar ichida alohida qator, 'Boshqa xarajatlar' ga ikkinchi marta chiqmaydi", () => {
+        // kategoriyali 150 000 + eski 400 000: backend other = 0 (unclassified alohida kalitda)
+        renderPanel(
+            { ...baseKassa, outcome: { ...baseKassa.outcome, total: 550000, other_expense: 150000, other: 0 } },
+            { total: 550000, garaj: 0, ombor: 0, ofis: 0, chiqim: 150000, unclassified: 400000 },
+        )
+        expect(screen.getByText("fin.kv2.unclassified_expense")).toBeTruthy()
+        expect(screen.queryByText("fin.kv2.other_expenses")).toBeNull()
+    })
+    it("nol yoki eski backend (kalit yo'q) bo'lsa chiqmaydi", () => {
+        renderPanel(baseKassa, { total: 150000, garaj: 0, chiqim: 150000 })
+        expect(screen.queryByText("fin.kv2.unclassified_expense")).toBeNull()
     })
 })

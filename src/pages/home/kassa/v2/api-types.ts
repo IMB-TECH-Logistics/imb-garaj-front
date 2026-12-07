@@ -25,7 +25,8 @@ export type Overview = {
         drivers_closing?: number | undefined
         income: { total: number; external: number; trip_cash: number; reversals: number; loans?: number | undefined; vst_trips?: number | undefined }
         expense: { total: number; cash: number; fuel?: number | undefined; other?: number | undefined; salary_cash?: number | undefined; by_category?: ExpenseByCategory[] | undefined; oylik?: number | undefined; garaj: number; reversals: number }
-        other_expense?: { total: number; garaj: number; chiqim: number; ombor?: number | undefined; ofis?: number | undefined; kontragent?: number | undefined; ofis_by_category?: { id: number; name: string; amount: number }[] | undefined } | undefined
+        // G-67: unclassified — turi belgilanmagan eski usuldagi chiqim (total ichida; eski backendda yo'q = 0)
+        other_expense?: { total: number; garaj: number; chiqim: number; unclassified?: number | undefined; ombor?: number | undefined; ofis?: number | undefined; kontragent?: number | undefined; ofis_by_category?: { id: number; name: string; amount: number }[] | undefined } | undefined
         income_by_type?: { vst: number; investor: number; other: number } | null | undefined
         income_by_kontragent?: { id: number; name: string; amount: number }[] | null | undefined
         drivers: { net: number; given: number; trip_cash: number; cash: number; returned: number }
@@ -34,14 +35,14 @@ export type Overview = {
             opening: number | null
             closing: number
             income: { total: number; drivers: number; trips_direct: number; external: number; noncash: number; reversals: number; other: number }
-            outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; other_expense: number; reversals: number; other: number }
+            outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; other_expense: number; unclassified?: number | undefined; reversals: number; other: number }
         } | undefined
     }
     balance: number
     start_balance: number | null
     started_at: string | null
     income: { total: number; external: number; trips: number; drivers: number; reversals: number }
-    outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; garaj: number; reversals: number }
+    outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; garaj: number; unclassified?: number | undefined; reversals: number }
     drivers: {
         id: number
         name: string

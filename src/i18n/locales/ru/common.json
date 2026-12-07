@@ -1849,6 +1849,7 @@
             "expense_short": "расход",
             "trip_expenses": "Расходы по рейсам",
             "other_expenses": "Прочие расходы",
+            "unclassified_expense": "Прочий расход (тип не указан)",
             "cash_out": "Расход из кассы",
             "edit_expense": "Редактировать расход",
             "record_expense": "Провести расход",

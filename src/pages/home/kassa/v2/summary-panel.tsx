@@ -92,6 +92,8 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                         <Line sub label={t("fin.kv2.warehouse_expense")} value={-n(sm?.other_expense?.ombor)} {...lineProps("out_ombor", "fin.kv2.warehouse_expense")} />
                         <Line sub label={t("fin.kv2.office_expenses")} value={-n(sm?.other_expense?.ofis)} {...lineProps("out_ofis", "fin.kv2.office_expenses")} />
                         <Line sub label={t("fin.kv2.vehicle_expenses")} value={-n(sm?.other_expense?.chiqim)} {...lineProps("out_chiqim", "fin.kv2.vehicle_expenses")} />
+                        {/* G-67: turi belgilanmagan eski chiqim — yuqoridagi jami ichida; kassa.outcome.other ga kirmaydi */}
+                        {!!n(sm?.other_expense?.unclassified) && <Line sub label={t("fin.kv2.unclassified_expense")} value={-n(sm?.other_expense?.unclassified)} />}
                     </div>
                     {!!n(kf?.outcome.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(kf?.outcome.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
                     {!!n(kf?.outcome.other) && <Line sub label={t("fin.kv2.other_expenses")} value={-n(kf?.outcome.other)} />}

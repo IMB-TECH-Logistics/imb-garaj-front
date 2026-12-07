@@ -99,8 +99,10 @@ export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, li
             avans: -n(kf?.outcome.avans),
             farq: -n(kf?.outcome.farq),
             salary: kf?.outcome.oylik === undefined ? null : -n(kf.outcome.oylik),
-            other: -(n(sm?.other_expense?.total ?? sm?.expense.garaj) - n(sm?.other_expense?.kontragent)),
+            // G-67: turi belgilanmagan eski chiqim alohida qatorda — `other` ichida yashirin qolmasin
+            other: -(n(sm?.other_expense?.total ?? sm?.expense.garaj) - n(sm?.other_expense?.kontragent) - n(sm?.other_expense?.unclassified)),
             kontragent: -n(sm?.other_expense?.kontragent),
+            unclassified: -n(sm?.other_expense?.unclassified),
             reversals: -n(kf?.outcome.reversals),
         },
         pocket: {
@@ -137,6 +139,7 @@ export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, li
                     {M.outcome.salary !== null && <Line sub label={t("table.monthly_salary")} value={M.outcome.salary} {...lineProps("out_oylik", "table.monthly_salary")} />}
                     <Line sub label={<span title={t("fin.kv2.non_trip_expenses")}>{t("fin.kv2.non_trip_short")}</span>} value={M.outcome.other} {...lineProps("out_nontrip_own", "fin.kv2.non_trip_expenses")} />
                     <Line sub label={<span title={t("fin.kv2.kontragent_expenses_hint")}>{t("fin.kv2.kontragent_expenses")}</span>} value={M.outcome.kontragent} {...lineProps("out_kontragent", "fin.kv2.kontragent_expenses")} />
+                    {!!M.outcome.unclassified && <Line sub label={t("fin.kv2.unclassified_expense")} value={M.outcome.unclassified} />}
                     {!!M.outcome.reversals && <Line sub label={t("fin.kv2.reversed_incomes")} value={M.outcome.reversals} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
                 </Box>
                 <Box className="bg-muted/30 border-muted-foreground/20">
