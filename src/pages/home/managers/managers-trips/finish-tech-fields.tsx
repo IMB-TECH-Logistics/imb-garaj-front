@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import { useTranslation } from "react-i18next"
+import type { ReactNode } from "react"
 import type { Control } from "react-hook-form"
 import { IS_READY } from "@/store/ready-mode"
 import type { ManagerTrips } from "@/types/managers"
@@ -19,9 +20,10 @@ type Props = {
     endImage: File | string | null
     endMileage: unknown
     onRemoveImage: () => void
+    gpsHint?: ReactNode | undefined
 }
 
-export function FinishTechFields({ control, item, isKassaV2, closeDate, setCloseDate, minEndDate, fuelUnit, endImage, endMileage, onRemoveImage }: Props) {
+export function FinishTechFields({ control, item, isKassaV2, closeDate, setCloseDate, minEndDate, fuelUnit, endImage, endMileage, onRemoveImage, gpsHint }: Props) {
     const { t } = useTranslation()
     return (
         <>
@@ -59,6 +61,8 @@ export function FinishTechFields({ control, item, isKassaV2, closeDate, setClose
                         control={control}
                     />
                 </div>
+
+                {gpsHint}
 
                 <FinishEndImage endImage={endImage} endMileage={endMileage} control={control} onRemove={onRemoveImage} />
 

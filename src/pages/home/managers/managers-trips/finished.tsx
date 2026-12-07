@@ -9,6 +9,7 @@ import KassaCloseSection, { KassaCloseState } from "./kassa-close-section"
 import { FinishTechFields } from "./finish-tech-fields"
 import { useFinishSubmit } from "./use-finish-submit"
 import { SalaryStatusBanner, UnconfirmedWarning } from "./finished-parts"
+import { GpsMileageHint, useGpsMileage } from "./gps-mileage"
 import { useModal } from "@/hooks/useModal"
 import { useGlobalStore } from "@/store/global-store"
 import { IS_READY } from "@/store/ready-mode"
@@ -97,6 +98,13 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
     const startMileage = watch("start_mileage")
     void startMileage
     const endMileage = watch("end_mileage")
+    const endDate = watch("end")
+    const gps = useGpsMileage({
+        tripId,
+        date: (isKassaV2 ? closeDate : endDate) || undefined,
+        getEndMileage: () => form.getValues("end_mileage"),
+        setEndMileage: (v) => setValue("end_mileage", v as never),
+    })
 
     function removeImage(name: "start_mileage_image" | "end_mileage_image") {
         setValue(name, null)
@@ -126,6 +134,7 @@ export default function FinishManagerTrips({ onTabChange }: { tab?: "info" | "ka
             endImage={endImage}
             endMileage={endMileage}
             onRemoveImage={() => removeImage("end_mileage_image")}
+            gpsHint={<GpsMileageHint gps={gps} endMileage={endMileage} />}
         />
     )
 

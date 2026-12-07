@@ -10,6 +10,7 @@ import { vehicleSettingsSchema } from "@/lib/form-schemas/settings-simple"
 import { useForm, type FieldValues } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { useVehicleSubmit } from "./use-vehicle-submit"
+import DriverTransferDialog from "./driver-transfer-dialog"
 import {
     VehicleDriverSection,
     VehicleMainSection,
@@ -66,7 +67,7 @@ const AddVehicleSettingsModal = () => {
             t("settings.vehicles.consumption_diesel")
         :   t("settings.vehicles.consumption_methane")
 
-    const { isPending, onSubmit } = useVehicleSubmit({
+    const { isPending, onSubmit, transfer, confirmTransfer, cancelTransfer } = useVehicleSubmit({
         current,
         reset,
         clearKey,
@@ -82,7 +83,7 @@ const AddVehicleSettingsModal = () => {
     return (
         <div className="w-full max-w-4xl mx-auto p-1 max-h-[75vh] overflow-y-auto pr-2">
             <form
-                onSubmit={handleSubmit(onSubmit)}
+                onSubmit={handleSubmit((v) => onSubmit(v))}
                 className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
                 <VehicleMainSection
@@ -109,6 +110,7 @@ const AddVehicleSettingsModal = () => {
                     </Button>
                 </div>
             </form>
+            <DriverTransferDialog transfer={transfer} pending={isPending} onConfirm={confirmTransfer} onCancel={cancelTransfer} />
         </div>
     )
 }
