@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import { LedgerRow, kontragentUrl, num, onApiError, amountText, useRefreshFinance } from "./api"
 import { CONTRAGENT_ENTRY_EDIT, EntryEditForm } from "./forms"
+import { SALE_DELETE_MODAL, SaleDeleteModal } from "./sale-delete"
 
 export const useLedger = (id: number) => useGet<LedgerRow[]>(kontragentUrl(id, "ledger"))
 
@@ -46,6 +47,8 @@ export const LedgerTable = ({
     const data = useMemo(() => (rows ?? []).filter((r) => !onlyCash || r.kind === "cash"), [rows, onlyCash])
     const [editing, setEditing] = useState<LedgerRow | null>(null)
     const { openModal: openEdit } = useModal(CONTRAGENT_ENTRY_EDIT)
+    const [saleToDelete, setSaleToDelete] = useState<number | null>(null)
+    const { openModal: openSaleDelete } = useModal(SALE_DELETE_MODAL)
 
     const remove = (row: LedgerRow) =>
         axiosInstance
@@ -151,9 +154,17 @@ export const LedgerTable = ({
                             }}
                             onDelete={() => remove(row)}
                         />
+                    : row.source.type === "sale" && row.source.id ?
+                        <TableActions
+                            onDelete={() => {
+                                setSaleToDelete(row.source.id)
+                                openSaleDelete()
+                            }}
+                        />
                     :   null
                 }
             />
+            <SaleDeleteModal saleId={saleToDelete} />
             <Modal title={t("contragent.tx.edit_title")} modalKey={CONTRAGENT_ENTRY_EDIT}>
                 {editing && <EntryEditForm key={editing.id} row={editing} />}
             </Modal>

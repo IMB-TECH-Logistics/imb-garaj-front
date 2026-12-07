@@ -1369,7 +1369,15 @@
             "err_qty_price": "Miqdor va narx 0 dan katta bo'lsin",
             "err_stock": "Omborda yetarli emas: {{name}}",
             "tx_comment": "Ombordan sotuv",
-            "paid_comment": "Sotuv uchun to'lov"
+            "paid_comment": "Sotuv uchun to'lov",
+            "delete_question": "Sotuv #{{id}} o'chirilsinmi?",
+            "delete_hint": "Mahsulot omborga qaytadi. Bu sotuvga to'lov yo'q.",
+            "refund_question": "Pulni mijozga qaytardingizmi?",
+            "refund_paid": "Mijoz bu sotuvga {{amount}} so'm to'lagan.",
+            "refund_yes": "Ha, qaytardim",
+            "refund_yes_hint": "Kassadan shu summa chiqim bo'ladi (kontragent hisobida \"qaytarildi\").",
+            "refund_no": "Yo'q, qaytarmadim",
+            "refund_no_hint": "Pul mijozning avansi bo'lib qoladi (izohda \"Sotuv bekor qilindi\")."
         }
     },
     "reys_move": {
@@ -1881,6 +1889,7 @@
             "pay_date": "To'lov sanasi",
             "pay_date_hint": "Bo'sh qolsa bugungi sana; o'tgan sana tanlansa to'lov shu sanada yoziladi",
             "pay_out_text": "Kassadan chiqim qilinadi.",
+            "amount_edited_by": "{{name}} summani {{old}} dan {{new}} ga o'zgartirgan",
             "pay_in_text": "Kassaga kirim qilinadi.",
             "received": "Oldim",
             "paid_out_done": "Kassadan chiqim qilindi",

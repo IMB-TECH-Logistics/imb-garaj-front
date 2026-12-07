@@ -24,7 +24,9 @@ import {
     STATUS,
     useKassaPost,
     useKassaRoles,
+    useRefreshKassa,
 } from "./api"
+import { isAmountChanged, payBody } from "./modal-utils"
 import { Money, Part, SalaryChanges } from "./table-cells"
 import PayDateField, { usePayDate } from "@/pages/home/managers/managers-trips/pay-date-field"
 import { KassaRow, tripPeriod } from "./kassa-rows"
@@ -169,6 +171,7 @@ export const CloseDetailModal = ({ row, onReject }: { row: KassaRow | null; onRe
     const { cashier } = useKassaRoles()
     const { closeModal } = useModal(DETAIL_MODAL)
     const { mutate: post, isPending } = useKassaPost(closeModal)
+    const refresh = useRefreshKassa()
     const out = !!q && KIND_DIR[q.kind] === "out"
     const [payDate, setPayDate] = usePayDate(q?.trip_end ?? c?.trip_end, q?.id)
     return (
@@ -204,9 +207,12 @@ export const CloseDetailModal = ({ row, onReject }: { row: KassaRow | null; onRe
                                 <Button
                                     className="min-w-32 gap-1"
                                     loading={isPending}
-                                    onClick={() => post(`${KV2_REQUESTS}/${q.id}/pay`, payDate ? { date: payDate } : {}, {
+                                    onClick={() => post(`${KV2_REQUESTS}/${q.id}/pay`, payBody(q, payDate), {
                                         onSuccess: () => toast.success(out ? t("fin.kv2.toast_close_paid_out") : t("fin.kv2.toast_close_paid_in")),
-                                        onError: (e: unknown) => toast.error(errorText(e)),
+                                        onError: (e: unknown) => {
+                                            toast.error(errorText(e))
+                                            if (isAmountChanged(e)) { refresh(); closeModal() }
+                                        },
                                     })}
                                 >
                                     <Check size={16} />

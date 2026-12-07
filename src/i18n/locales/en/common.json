@@ -1372,7 +1372,15 @@
             "err_qty_price": "Quantity and price must be greater than 0",
             "err_stock": "Not enough in stock: {{name}}",
             "tx_comment": "Warehouse sale",
-            "paid_comment": "Payment for sale"
+            "paid_comment": "Payment for sale",
+            "delete_question": "Delete sale #{{id}}?",
+            "delete_hint": "The goods return to stock. This sale has no payment.",
+            "refund_question": "Did you give the money back to the customer?",
+            "refund_paid": "The customer paid {{amount}} UZS for this sale.",
+            "refund_yes": "Yes, refunded",
+            "refund_yes_hint": "The same amount is paid out of the cash desk (marked \"refunded\" in the counterparty account).",
+            "refund_no": "No, not refunded",
+            "refund_no_hint": "The money stays as the customer's advance (comment \"Sale cancelled\")."
         }
     },
     "reys_move": {
@@ -1882,6 +1890,7 @@
             "pay_date": "Payment date",
             "pay_date_hint": "Empty means today; a past date backdates the payment",
             "pay_out_text": "An expense will be recorded from the cash desk.",
+            "amount_edited_by": "{{name}} changed the amount from {{old}} to {{new}}",
             "pay_in_text": "An income will be recorded in the cash desk.",
             "received": "Received",
             "paid_out_done": "Expense recorded from the cash desk",

@@ -1348,7 +1348,15 @@
             "err_qty_price": "数量と価格は 0 より大きくしてください",
             "err_stock": "在庫不足: {{name}}",
             "tx_comment": "倉庫からの販売",
-            "paid_comment": "販売代金"
+            "paid_comment": "販売代金",
+            "delete_question": "販売 #{{id}} を削除しますか？",
+            "delete_hint": "商品は在庫に戻ります。この販売に入金はありません。",
+            "refund_question": "お客様に返金しましたか？",
+            "refund_paid": "お客様はこの販売に {{amount}} UZS を支払っています。",
+            "refund_yes": "はい、返金しました",
+            "refund_yes_hint": "同額がレジから支出されます（取引先の勘定に「返金」と記録）。",
+            "refund_no": "いいえ、返金していません",
+            "refund_no_hint": "代金は顧客の前払いとして残ります（コメント「販売取消」）。"
         }
     },
     "reys_move": {
@@ -1849,6 +1857,7 @@
             "pay_date": "支払日",
             "pay_date_hint": "空欄の場合は本日。過去の日付を指定すると遡って記録されます",
             "pay_out_text": "レジから出金が記録されます。",
+            "amount_edited_by": "{{name}} が金額を {{old}} から {{new}} に変更しました",
             "pay_in_text": "レジに入金が記録されます。",
             "received": "受領済み",
             "paid_out_done": "レジからの出金を記録しました",

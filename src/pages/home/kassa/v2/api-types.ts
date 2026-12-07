@@ -110,6 +110,7 @@ export type KassaRequest = {
     comment: string | null
     rejected_comment: string | null
     creator_name: string | null
+    edits?: { by: number | null; by_name: string | null; at: string; old_amount: string; new_amount: string }[] | undefined
     paid_by_name: string | null
     paid_at: string | null
     created: string
