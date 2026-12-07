@@ -48,7 +48,7 @@ vi.mock("@/components/custom/table-actions", () => ({
 }))
 vi.mock("@/components/ui/combobox", () => ({
     Combobox: (p: { label: string; options: unknown; value: unknown; setValue: (v: unknown) => void }) => (
-        <button data-combo onClick={() => p.setValue(p.value ? null : "01A123BC")}>{p.label}:{JSON.stringify(p.options)}:{String(p.value)}</button>
+        <button data-combo onClick={() => p.setValue(p.value ? null : p.label === "fin.kv2.trip_state_label" ? "closed" : "01A123BC")}>{p.label}:{JSON.stringify(p.options)}:{String(p.value)}</button>
     ),
 }))
 vi.mock("../close-detail-modal", () => ({
@@ -206,6 +206,21 @@ describe("TripsTable SUBMIT / xulq", () => {
         mount()
         fireEvent.click(document.querySelector("[data-combo]")!)
         expect(state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/trips").map((c) => JSON.stringify(c[1]))).toMatchSnapshot()
+    })
+    it("G-96: yopilganlar filtri — state=closed, sana tartibi (ordering yo'q), sahifa tashlanadi", () => {
+        state.list = { results: [trips[0]], total_pages: 1 }
+        mount()
+        const combos = document.querySelectorAll("[data-combo]")
+        expect(combos).toHaveLength(2)
+        fireEvent.click(combos[1]!)
+        const last = state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/trips").at(-1)![1] as { params: Record<string, unknown> }
+        expect(last.params.state).toBe("closed")
+        expect(last.params.ordering).toBeUndefined()
+        expect(state.navigate).toHaveBeenCalledTimes(1)
+        fireEvent.click(document.querySelectorAll("[data-combo]")[1]!)
+        const back = state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/trips").at(-1)![1] as { params: Record<string, unknown> }
+        expect(back.params.state).toBeUndefined()
+        expect(back.params.ordering).toBe("status")
     })
     it("filtr o'zgarsa sahifa tashlanadi (navigate), birinchi marta davr yozilsa yo'q", () => {
         state.list = { results: [trips[0]], total_pages: 1 }

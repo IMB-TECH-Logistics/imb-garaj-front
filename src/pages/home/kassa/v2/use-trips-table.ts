@@ -36,6 +36,10 @@ function useMinWidth(px: number) {
     return ok
 }
 
+const TRIP_STATES = ["open", "closed"] as const
+type TripState = (typeof TRIP_STATES)[number]
+const isTripState = (v: unknown): v is TripState => TRIP_STATES.includes(v as TripState)
+
 export const useTripsTable = () => {
     const { t } = useTranslation()
     const { cashier } = useKassaRoles()
@@ -44,9 +48,20 @@ export const useTripsTable = () => {
     const navigate = useNavigate()
     const paging = usePaging()
     const [plate, setPlate] = useState<string | null>(null)
+    // G-96: ochiq/yopilgan filtri; yopilganlar sana bo'yicha (yangisi tepada) — storno qilinadiganini topish uchun
+    const [tripState, setTripStateRaw] = useState<TripState | null>(null)
+    const setTripState = (v: unknown) => setTripStateRaw(isTripState(v) ? v : null)
+    const tripStates = useMemo(
+        () => TRIP_STATES.map((v) => ({ id: v, name: t(`fin.kv2.trip_state_${v}`) })),
+        [t],
+    )
     // 02-PERF-61 / 08-PERF-52: jadval sahifalab olinadi; holat tartibi va mashina filtri serverda
     const { data, isLoading } = useGet<Paged<KassaTrip>>(KV2_TRIPS, {
-        params: { ...period, page: paging.page ?? 1, page_size: paging.page_size, ordering: "status", plate: plate ?? undefined },
+        params: {
+            ...period, page: paging.page ?? 1, page_size: paging.page_size,
+            ordering: tripState === "closed" ? undefined : "status",
+            plate: plate ?? undefined, state: tripState ?? undefined,
+        },
         options: { placeholderData: keepPreviousData },
     })
     const { data: summary } = useTripSummary()
@@ -54,14 +69,15 @@ export const useTripsTable = () => {
     const trips = data?.results
     // Davr yoki mashina filtri o'zgarsa 1-sahifaga qaytamiz (birinchi yuklanish va davr URL ga birinchi marta yozilishi — emas:
     // `?page=2` havolasi saqlanadi)
-    const filterKey = `${plate ?? ""}|${period.from_date ?? ""}|${period.to_date ?? ""}`
+    const filterKey = `${plate ?? ""}|${period.from_date ?? ""}|${period.to_date ?? ""}|${tripState ?? ""}`
     const prevKey = useRef(filterKey)
     useEffect(() => {
         const prev = prevKey.current
         prevKey.current = filterKey
-        const [prevPlate, prevFrom, prevTo] = prev.split("|")
+        const [prevPlate, prevFrom, prevTo, prevState] = prev.split("|")
         // faqat davr birinchi marta URL ga yozilgan bo'lsa (bo'sh -> qiymat) sahifa saqlanadi
-        if (prev === filterKey || (prevPlate === (plate ?? "") && prevFrom === "" && prevTo === "")) return
+        const sameFilters = prevPlate === (plate ?? "") && prevState === (tripState ?? "")
+        if (prev === filterKey || (sameFilters && prevFrom === "" && prevTo === "")) return
         navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterKey])
@@ -86,7 +102,7 @@ export const useTripsTable = () => {
     }
 
     return {
-        cashier, wideTable, plate, setPlate, plates, data, isLoading, trips,
+        cashier, wideTable, plate, setPlate, plates, tripState, setTripState, tripStates, data, isLoading, trips,
         posting, unreject, detail, expTrip, openDetail,
     }
 }
