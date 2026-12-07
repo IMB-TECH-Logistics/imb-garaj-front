@@ -3,6 +3,9 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { z } from "zod"
+import type { TFunction } from "i18next"
+import { zodResolver } from "@hookform/resolvers/zod"
 
 import { FormCombobox } from "@/components/form/combobox"
 import FormInput from "@/components/form/input"
@@ -19,6 +22,7 @@ import { useDelete } from "@/hooks/useDelete"
 import { useGet } from "@/hooks/useGet"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
+import { reqMsg, requiredValue } from "@/lib/required-schema"
 import { useGlobalStore } from "@/store/global-store"
 import { Check, Edit, Plus, Trash } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -41,6 +45,24 @@ type Props = {
     expenses: ExpensesManager[]
 }
 
+const positive = (v: unknown) => Number(v) > 0
+
+/** G-93/G-41: summa (> 0), xarajat turi va to'lov turi majburiy — bo'sh qator saqlanmaydi. */
+export function expensesSchema(t: TFunction) {
+    const selected = (label: string) => requiredValue(reqMsg.select(t, label), (v) => positive(v) || reqMsg.select(t, label))
+    return z.object({
+        expenses: z.array(
+            z.object({
+                amount: requiredValue(reqMsg.number(t, t("form.amount")), (v) => positive(v) || t("kassa.amount_gt_zero")),
+                category: selected(t("table.category")),
+                payment_type: selected(t("form.payment_type")),
+            }).passthrough(),
+        ),
+    })
+}
+
+const ROW_FIELDS = ["amount", "category", "payment_type"] as const
+
 export default function ExpensesModal({ expenses }: Props) {
     const { t } = useTranslation()
     const { getData } = useGlobalStore()
@@ -58,8 +80,8 @@ export default function ExpensesModal({ expenses }: Props) {
     const { mutate: editExpense } = usePatch()
     const { mutate: deleteExpense } = useDelete()
 
-    const form = useForm<FormValues>({ defaultValues: { expenses: [] } })
-    const { control, reset, getValues } = form
+    const form = useForm<FormValues>({ defaultValues: { expenses: [] }, resolver: zodResolver(expensesSchema(t)) })
+    const { control, reset, getValues, trigger } = form
     const { fields, append, remove, update } = useFieldArray({
         control,
         name: "expenses",
@@ -104,7 +126,10 @@ export default function ExpensesModal({ expenses }: Props) {
         update(index, { ...field, editable: !field.editable })
     }
 
-    const handleSave = (index: number) => {
+    const handleSave = async (index: number) => {
+        // Faqat shu qator tekshiriladi: boshqa (saqlangan) qatorlar saqlashni to'smaydi.
+        const valid = await trigger(ROW_FIELDS.map((f) => `expenses.${index}.${f}` as const))
+        if (!valid) return
         const expense = getValues(`expenses.${index}`)
         const payload = {
             amount: expense.amount,
@@ -230,7 +255,7 @@ export default function ExpensesModal({ expenses }: Props) {
                                 <Button
                                     type="button"
                                     size="sm"
-                                    onClick={() => handleSave(index)}
+                                    onClick={() => void handleSave(index)}
                                 >
                                     <Check className="h-4 w-4 mr-1" /> {t("actions.save")}
                                 </Button>

@@ -19,26 +19,6 @@ type Shape = Record<string, ReturnType<typeof requiredValue>>
 const when = (cond: unknown, shape: Shape): Shape => (cond ? shape : {})
 const build = (...parts: Shape[]) => formSchema(Object.assign({}, ...parts))
 
-/** kassa/v2/request-modal.tsx — editing: prop'dan, kind/expense_type: qiymatdan */
-export const kassaV2RequestResolver = (
-    t: TFunction,
-    o: { lockedKind: boolean; legacyGarage: boolean },
-) =>
-    dynamicResolver((v: FieldValues) => {
-        const garage = v.kind === "garaj_xarajat"
-        const expenseType = v.expense_type
-        return build(
-            when(!o.lockedKind, { kind: sel(t, t("fin.kv2.request_type")) }),
-            when(!garage && !o.lockedKind, { trip: sel(t, t("fin.kv2.driver_open_turnover")) }),
-            when(garage && o.legacyGarage, { expense_type: sel(t, t("form.expense_type")) }),
-            when(garage && (!o.legacyGarage || (expenseType && expenseType !== "ombor")), {
-                vehicle: sel(t, t("vst.vehicle_short")),
-            }),
-            when(garage && expenseType === "ombor", { warehouse: sel(t, t("fin.kv2.warehouse")) }),
-            { amount: amountGt0(t, t("form.amount")) },
-        )
-    })
-
 /** kassa/v2/income-modals.tsx LegacyIncomeModal */
 export const kassaV2LegacyIncomeResolver = (t: TFunction, o: { out: boolean; editing: boolean }) =>
     dynamicResolver((v: FieldValues) =>

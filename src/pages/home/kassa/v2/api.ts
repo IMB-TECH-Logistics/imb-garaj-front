@@ -15,7 +15,7 @@ import { isReversedRange } from "@/components/as-params/date-picker-range"
 import { formatGrouped } from "@/lib/number-format"
 import { Overview, KassaTx, KassaRequest, TripSummary, Paged } from "./api-types"
 
-export { KIND_LABEL_KEY, KIND_DIR, EXPENSE_TYPE_LABEL_KEY, WAREHOUSES, STATUS } from "./api-types"
+export { KIND_DIR, STATUS } from "./api-types"
 export type { Dir, RequestKind, ExpenseType, TripStatus, Overview, KassaTx, KassaRequest, KassaTrip, TripSummary, CloseBreakdown, ClosePreview, LedgerRow, Paged, ExpenseByCategory, DriverExpense } from "./api-types"
 export const KV2 = "checkout/kassa-v2"
 export const KV2_OVERVIEW = `${KV2}/overview`

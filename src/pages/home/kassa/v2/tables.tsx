@@ -27,7 +27,6 @@ import { KassaTableHead } from "./kassa-table-head"
 import { buildKassaRows, kassaTxParams, useResetPageOnFilter } from "./kassa-table-utils"
 import { useKassaColumns } from "./use-kassa-columns"
 export { CloseLines } from "./table-cells"
-export { RequestsTable } from "./requests-table"
 export { TripsTable } from "./trips-table"
 export { LedgerTable, DriverExpensesTable } from "./ledger-tables"
 
@@ -42,7 +41,6 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
     onReverse: (r: KassaTx) => void
     onReject: (r: KassaRequest) => void
     onPay: (r: KassaRequest) => void
-    onEditRequest: (r: KassaRequest) => void
 }) => {
     const { t } = useTranslation()
     const { cashier } = useKassaRoles()

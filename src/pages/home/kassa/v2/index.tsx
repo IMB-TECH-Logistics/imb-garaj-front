@@ -20,7 +20,7 @@ import {
     useTripSummary,
     usePeriod,
 } from "./api"
-import { CloseTripModal, DeleteIncomeModal, IncomeModal, M, PayModal, RejectModal, RequestModal, ReverseModal } from "./modals"
+import { CloseTripModal, DeleteIncomeModal, IncomeModal, M, PayModal, RejectModal, ReverseModal } from "./modals"
 import { DriverExpensesTable, KassaTable, LedgerTable, TripsTable } from "./tables"
 import { Exp, SummaryPanel } from "./summary-panel"
 import { IzumiSummaryPanel } from "./summary-panel-izumi"
@@ -79,7 +79,6 @@ const KassaV2 = () => {
         { key: "other", kind: "other" as const, label: t("fin.kv2.expense_other"), amount: n(sm?.expense.other) },
     ]
     const [driver, setDriver] = useState<number | null>(null)
-    const [editing, setEditing] = useState<KassaRequest | null>(null)
     const [rejecting, setRejecting] = useState<KassaRequest | null>(null)
     const [paying, setPaying] = useState<KassaRequest | null>(null)
     const [closing] = useState<KassaTrip | null>(null)
@@ -89,7 +88,6 @@ const KassaV2 = () => {
 
     const income = useModal(M.income)
     const delIncome = useModal(M.deleteIncome)
-    const request = useModal(M.request)
     const reject = useModal(M.reject)
     const pay = useModal(M.pay)
     useModal(M.close)
@@ -148,7 +146,6 @@ const KassaV2 = () => {
                         onReverse={(r) => { setReverseRow(r); reverseM.openModal() }}
                         onReject={(r) => { setRejecting(r); reject.openModal() }}
                         onPay={(r) => { setPaying(r); pay.openModal() }}
-                        onEditRequest={(r) => { setEditing(r); request.openModal() }}
                         actions={<>
                             {cashier && !group && <>
                             <Button onClick={() => { setIncomeRow(null); setIncomeOut(false); income.openModal() }}>
@@ -167,7 +164,6 @@ const KassaV2 = () => {
 
             <Modal modalKey={M.income} title={incomeRow ? t(incomeOut ? "fin.kv2.edit_expense" : "fin.kv2.edit_income") : t(incomeOut ? "fin.kv2.cash_out" : "fin.kv2.cash_in")} size="max-w-md"><IncomeModal editing={incomeRow} out={incomeOut} /></Modal>
             <Modal modalKey={M.deleteIncome} title={t("fin.kv2.delete_income")} size="max-w-md"><DeleteIncomeModal row={incomeRow} /></Modal>
-            <Modal modalKey={M.request} title={!editing ? t("vst.new_request") : editing.status === 10 ? t("fin.kv2.edit_request") : t("fin.kv2.fix_request")} size="max-w-md"><RequestModal editing={editing} /></Modal>
             <Modal modalKey={M.reject} title={t("kassa.reject_title")} size="max-w-md"><RejectModal request={rejecting} /></Modal>
             <Modal modalKey={M.pay} title={paying && KIND_DIR[paying.kind] === "out" ? t("fin.kv2.give_money") : t("fin.kv2.receive_money")} size="max-w-md"><PayModal request={paying} /></Modal>
             <Modal modalKey={M.close} title={closing ? t("fin.kv2.close_trip_title", { id: closing.id }) : ""} size="max-w-xl"><CloseTripModal trip={closing} /></Modal>

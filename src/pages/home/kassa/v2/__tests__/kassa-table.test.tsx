@@ -122,7 +122,7 @@ const txs = [
 const clean = (s: string) => s.replace(/id="[^"]*"|aria-[a-z]+="[^"]*"|for="[^"]*"/g, "")
 const dump = (c: HTMLElement) => clean(c.innerHTML)
 const mount = (extra: Record<string, unknown> = {}) => {
-    const fns = { onEdit: vi.fn(), onDelete: vi.fn(), onReverse: vi.fn(), onReject: vi.fn(), onPay: vi.fn(), onEditRequest: vi.fn() }
+    const fns = { onEdit: vi.fn(), onDelete: vi.fn(), onReverse: vi.fn(), onReject: vi.fn(), onPay: vi.fn() }
     const r = render(<KassaTable switcher={<b>SW</b>} actions={<u>ACT</u>} {...fns} {...(extra as object)} />)
     return { ...r, ...fns }
 }
@@ -233,7 +233,7 @@ describe("KassaTable so'rovlar va xulq", () => {
     })
     it("filtr/davr o'zgarsa sahifa tashlanadi (navigate), birinchi davr yozilsa yo'q", () => {
         state.list = { results: [txs[0]], total_pages: 1 }
-        const el = () => <KassaTable switcher={null} actions={null} onEdit={vi.fn()} onDelete={vi.fn()} onReverse={vi.fn()} onReject={vi.fn()} onPay={vi.fn()} onEditRequest={vi.fn()} />
+        const el = () => <KassaTable switcher={null} actions={null} onEdit={vi.fn()} onDelete={vi.fn()} onReverse={vi.fn()} onReject={vi.fn()} onPay={vi.fn()} />
         const { rerender } = render(el())
         expect(state.navigate).not.toHaveBeenCalled()
         state.period = { from_date: "2026-11-01", to_date: "2026-11-30" }
