@@ -1,6 +1,7 @@
 import { formatDateTime } from "@/lib/format-date"
 import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
+import { SalaryMissingBadge } from "@/components/custom/salary-missing-badge"
 
 import type { TFunction } from "i18next"
 import type { EmptyLegSalary, Expense, ExtraPaySalary, FlowRow, ManualSalary, SalaryOrder } from "./kassa-close-types"
@@ -25,10 +26,11 @@ export const incomeColumns = (t: TFunction): ColumnDef<FlowRow>[] => [
 ]
 
 export const salaryColumns = (t: TFunction, salaries: Record<number, number>): ColumnDef<SalaryOrder>[] => [
-    { header: t("trips.kclose.salary"), id: "amount", cell: ({ row }) => <span className="font-medium whitespace-nowrap">{formatMoney(salaries[row.original.order] ?? 0)}</span> },
+    { header: t("trips.kclose.salary"), id: "amount", cell: ({ row }) => <span className={`font-medium whitespace-nowrap${row.original.salary_missing ? " text-red-600" : ""}`}>{formatMoney(salaries[row.original.order] ?? 0)}</span> },
     { header: t("trips.kclose.trip"), accessorKey: "route" },
     { header: t("trips.kclose.state"), accessorKey: "status_label", cell: ({ row }) => row.original.status_label || "—" },
-    { header: t("trips.kclose.by_tariff"), accessorKey: "tariff", cell: ({ row }) => <span className="text-muted-foreground whitespace-nowrap">{row.original.tariff != null ? formatMoney(Number(row.original.tariff)) : "—"}</span> },
+    // G-97/G-10: tarif topilmagan reys — haydovchi reyslari jadvalidagi bilan bir xil belgi
+    { header: t("trips.kclose.by_tariff"), accessorKey: "tariff", cell: ({ row }) => row.original.salary_missing ? <SalaryMissingBadge fromPlace={row.original.tariff_from_place} reason={row.original.salary_missing_label} /> : <span className="text-muted-foreground whitespace-nowrap">{row.original.tariff != null ? formatMoney(Number(row.original.tariff)) : "—"}</span> },
     { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{row.original.date || "—"}</span> },
 ]
 

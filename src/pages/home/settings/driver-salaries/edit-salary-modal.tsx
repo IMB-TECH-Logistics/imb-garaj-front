@@ -18,6 +18,7 @@ import {
     VILOYAT_TARIFFS,
     type ViloyatTariffRow,
 } from "./cols"
+import { useSalaryChangeSave } from "./salary-change-confirm"
 
 type FormValues = { amount: string | null; valid_from: string | null }
 
@@ -38,6 +39,7 @@ const EditSalaryModal = ({ row, title }: Props) => {
         },
     })
     const { mutateAsync, isPending } = usePost()
+    const saveWithConfirm = useSalaryChangeSave()
     const submitting = useRef(false)
 
     const today = localTodayIso()
@@ -51,12 +53,14 @@ const EditSalaryModal = ({ row, title }: Props) => {
         if (submitting.current) return
         submitting.current = true
         try {
-            await mutateAsync(VILOYAT_TARIFFS, {
+            // G-27: o'tgan sanadan o'zgarish to'lanmagan oyliklarga ta'sir qilsa — avval tasdiq
+            const saved = await saveWithConfirm(mutateAsync, VILOYAT_TARIFFS, {
                 from_region: row.from_region,
                 to_region: row.to_region,
                 amount,
                 valid_from,
             })
+            if (!saved) return
             toast.success(t("page.vt_updated", { count: 1 }))
             await queryClient.invalidateQueries({
                 queryKey: [VILOYAT_TARIFFS],

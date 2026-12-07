@@ -6,7 +6,11 @@ import { formatGrouped, roundMoney } from "@/lib/number-format"
 
 export type Expense = { id: number; amount: number; category: number | null; category_name: string | null; comment: string | null; date: string }
 
-export type SalaryOrder = { order: number; route: string; date: string | null; status_label: string | null; tariff: number | null; amount: number | null }
+export type SalaryOrder = {
+    order: number; route: string; date: string | null; status_label: string | null; tariff: number | null; amount: number | null
+    /** G-97/G-10: oylik 0 bilan yozilgan / yozilmagan (tarif topilmagan) reys — qizil qator. */
+    salary_missing?: boolean | undefined; salary_missing_label?: string | null | undefined; tariff_from_place?: number | null | undefined
+}
 
 export type EmptyLegSalary = {
     label: string

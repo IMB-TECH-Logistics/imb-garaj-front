@@ -1,12 +1,14 @@
 import { format } from "date-fns"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SalaryMissingBadge } from "@/components/custom/salary-missing-badge"
+import { salaryMissingRow } from "@/lib/salary-missing"
 import { DataTable } from "@/components/ui/datatable"
 import { DRIVERS_OVERVIEW } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { formatMoney } from "@/lib/format-money"
 import { ColumnDef } from "@tanstack/react-table"
-import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
@@ -28,6 +30,7 @@ type OrderRow = {
     salary_given: boolean
     salary_tariff_uzs: string | number | null
     salary_tariff_missing?: boolean | undefined
+    salary_missing_label?: string | null | undefined
 }
 
 const num = (v: unknown) => Number(v ?? 0) || 0
@@ -108,28 +111,12 @@ const useOrderCols = () => {
                 header: t("table.tariff_uzs"),
                 accessorKey: "salary_tariff_uzs",
                 cell: ({ row }) => {
-                    const v = row.original.salary_tariff_uzs
-                    if (v == null) {
-                        const o = row.original
-                        // G-10: tarifsiz reys — oylik yaratilmaydi; belgi tarif sahifasini shu yo'nalish bo'yicha ochadi
-                        if (o.salary_tariff_missing)
-                            return (
-                                <Link
-                                    to="/driver-salaries"
-                                    search={{
-                                        sf_unpriced: "1",
-                                        ...(o.loading ? { sf_viloyat: String(o.loading) } : {}),
-                                    } as never}
-                                    onClick={(e) => e.stopPropagation()}
-                                    title={t("form.salary_missing")}
-                                >
-                                    <Badge variant="destructive" className="w-fit whitespace-nowrap cursor-pointer">
-                                        {t("form.salary_missing")}
-                                    </Badge>
-                                </Link>
-                            )
-                        return <span className="text-muted-foreground">—</span>
-                    }
+                    const o = row.original
+                    const v = o.salary_tariff_uzs
+                    // G-97/G-10: oylik 0 bilan yozilgan (tarif topilmagan) reys — kassa yopishdagi qizil qator bilan bir xil belgi
+                    if (o.salary_tariff_missing)
+                        return <SalaryMissingBadge fromPlace={o.loading} reason={o.salary_missing_label} />
+                    if (v == null) return <span className="text-muted-foreground">—</span>
                     return (
                         <span className="tabular-nums">{formatMoney(num(v))}</span>
                     )
@@ -140,6 +127,8 @@ const useOrderCols = () => {
                 accessorKey: "salary_paid_uzs",
                 cell: ({ row }) => {
                     const paid = num(row.original.salary_paid_uzs)
+                    if (row.original.salary_tariff_missing)
+                        return <span className="tabular-nums font-medium text-red-600">{formatMoney(0)}</span>
                     return paid > 0 ? (
                         <span className="tabular-nums">{formatMoney(paid)}</span>
                     ) : (
@@ -266,6 +255,7 @@ export default function AylanmaDetail() {
                 loading={isLoading}
                 columns={orderCols}
                 data={orders ?? []}
+                rowColor={(o) => salaryMissingRow(o.salary_tariff_missing)}
                 numeration
                 viewAll
                 head={
