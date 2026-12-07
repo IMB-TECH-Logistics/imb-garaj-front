@@ -61,7 +61,7 @@ export type Overview = {
 
 export type KassaTx = {
     id: number
-    amount: string
+    amount: string | null // null — kassirga oylik so'rovi summasi yashirin (G-42)
     dir: Dir
     kind: string
     kind_label: string
@@ -95,7 +95,8 @@ export type KassaRequest = {
     kind_label: string
     status: number
     status_display: string
-    amount: string
+    // G-42: kassirga to'langan/rad etilgan OYLIK so'rovida summa yashirin (null) — faqat to'lash paytida (PENDING) ko'rinadi
+    amount: string | null
     expected_amount: string | null
     driver: number | null
     driver_name: string | null

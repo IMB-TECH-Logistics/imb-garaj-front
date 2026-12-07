@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next"
 import { roundMoney } from "@/lib/number-format"
 import { fmtDate, CloseBreakdown, money, n } from "./api"
 
-export const Money = ({ v, dir }: { v: number | string; dir?: "in" | "out" | undefined }) => {
+export const Money = ({ v, dir }: { v: number | string | null; dir?: "in" | "out" | undefined }) => {
+    if (v === null) return <span className="tabular-nums whitespace-nowrap text-muted-foreground">—</span> // summa yashirin (G-42)
     const x = n(v)
     if (roundMoney(x) === 0) return <span className="font-semibold tabular-nums whitespace-nowrap text-muted-foreground">0</span> // «±0» emas (GARAJ-06-UI-01)
     const sign = dir ? (dir === "in" ? "+" : "-") : x < 0 ? "-" : "+"
