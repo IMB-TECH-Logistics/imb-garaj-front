@@ -4,7 +4,7 @@ import { formatMoney } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { useTranslation } from "react-i18next"
 import { KassaPeriodFilter } from "./period-filter"
-import { Fragment, ReactNode } from "react"
+import { ReactNode } from "react"
 import { n, usePeriod, Overview } from "./api"
 
 const COLS = "grid grid-cols-[minmax(0,1fr)_112px] items-stretch"
@@ -52,14 +52,19 @@ const Box = ({ children, className }: { children: ReactNode; className?: string 
     <div className={cn("rounded-lg border px-3 py-2 flex flex-col", className)}>{children}</div>
 )
 
-const incomeRows = (sm: Overview["summary"] | undefined, transport: string, other: string) => {
+// G-45: kirim = kassaga HAQIQATDA kirgan pul (haydovchi topshirgani, kontragent/investor, boshqa); reysda olingan, lekin topshirilmagan pul kirimga kirmaydi
+const incomeRows = (sm: Overview["summary"] | undefined, labels: { handed: string; direct: string; other: string }) => {
     const byK = sm?.income_by_kontragent ?? []
+    const kf = sm?.kassa
     const linked = sumMoney(byK.map((r) => n(r.amount)))
-    const rest = subMoney(subMoney(n(sm?.income.total), n(sm?.income.trip_cash)), linked)
+    const drivers = n(kf?.income.drivers)
+    const direct = n(kf?.income.trips_direct)
+    const rest = subMoney(subMoney(subMoney(n(kf?.income.total ?? sm?.income.total), drivers), direct), linked)
     return [
         ...byK.map((r) => ({ g: `in_kontragent:${r.id}`, name: r.name, cash: n(r.amount) as number | null })),
-        { g: "in_trips", name: transport, cash: n(sm?.income.trip_cash) as number | null },
-        ...(rest ? [{ g: "in_unlinked", name: other, cash: rest as number | null }] : []),
+        { g: "drv_returned", name: labels.handed, cash: drivers as number | null },
+        ...(direct ? [{ g: "in_trips_direct", name: labels.direct, cash: direct as number | null }] : []),
+        ...(rest ? [{ g: "in_unlinked", name: labels.other, cash: rest as number | null }] : []),
     ]
 }
 
@@ -82,20 +87,28 @@ type SummaryPanelProps = {
 export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, expProps, expenseLines, setDriver, setView }: SummaryPanelProps) => {
     const { t } = useTranslation()
     const kassaBalance = n(sm?.closing ?? ov?.balance)
+    const kf = sm?.kassa
     const M = {
         opening: { cash: n(sm?.opening) + n(sm?.drivers_opening), kassa: n(sm?.opening), drivers: n(sm?.drivers_opening) },
         income: {
-            cash: n(sm?.income.total),
-            rows: incomeRows(sm, t("fin.kv2.transport_service"), t("fin.kv2.other_income")),
+            cash: n(kf?.income.total ?? sm?.income.total),
+            rows: incomeRows(sm, { handed: t("fin.kv2.drivers_handed_over"), direct: t("fin.kv2.trip_cash_direct"), other: t("fin.kv2.other_income") }),
         },
-        trip: {
-            cash: -n(sm?.expense.total),
-            fuel: { cash: -n(sm?.expense.fuel) },
-            salary: { cash: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) },
-            other: { cash: -n(sm?.expense.other) },
+        outcome: {
+            cash: -n(kf?.outcome.total),
+            avans: -n(kf?.outcome.avans),
+            farq: -n(kf?.outcome.farq),
+            salary: kf?.outcome.oylik === undefined ? null : -n(kf.outcome.oylik),
+            other: -(n(sm?.other_expense?.total ?? sm?.expense.garaj) - n(sm?.other_expense?.kontragent)),
+            kontragent: -n(sm?.other_expense?.kontragent),
+            reversals: -n(kf?.outcome.reversals),
         },
-        other: { cash: -(n(sm?.other_expense?.total ?? sm?.expense.garaj) - n(sm?.other_expense?.kontragent)) },
-        kontragent: { cash: -n(sm?.other_expense?.kontragent) },
+        pocket: {
+            cash: -n(sm?.expense.cash),
+            fuel: -n(sm?.expense.fuel),
+            other: -n(sm?.expense.other),
+            salary: -n(sm?.expense.salary_cash),
+        },
         closing: { cash: kassaBalance + n(sm?.drivers_closing ?? ov?.drivers_total), kassa: kassaBalance, drivers: n(sm?.drivers_closing ?? ov?.drivers_total) },
     }
     return (
@@ -106,9 +119,9 @@ export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, li
                 <Head />
                 {from_date && (
                     <Box className="bg-muted/40 border-muted-foreground/30">
-                        <Line strong label={t("fin.kv2.opening_balance")} value={M.opening.cash} tone={M.opening.cash < 0 ? "red" : undefined} />
-                        <Line sub label={t("fin.kv2.cash_balance")} value={M.opening.kassa} />
+                        <Line strong label={t("fin.kv2.opening_balance")} value={M.opening.kassa} tone={M.opening.kassa < 0 ? "red" : undefined} />
                         <Line sub label={t("fin.kv2.drivers_holding", { count: drivers.length })} value={M.opening.drivers} />
+                        <Line sub label={t("fin.kv2.col_sum")} value={M.opening.cash} />
                     </Box>
                 )}
                 <Box className="bg-green-600/5 border-green-600/30">
@@ -118,38 +131,31 @@ export const IzumiSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, li
                     ))}
                 </Box>
                 <Box className="bg-red-600/5 border-red-600/30">
-                    <Line strong tone="red" label={t("fin.kv2.trip_expenses")} value={M.trip.cash} />
+                    <Line strong tone="red" label={t("fin.kv2.kassa_outcome")} value={M.outcome.cash} />
+                    <Line sub label={t("fin.kv2.advance_given")} value={M.outcome.avans} {...lineProps("out_avans", "fin.kv2.advance_given")} />
+                    {!!M.outcome.farq && <Line sub label={t("fin.kv2.close_given")} value={M.outcome.farq} {...lineProps("out_farq", "fin.kv2.close_given")} />}
+                    {M.outcome.salary !== null && <Line sub label={t("table.monthly_salary")} value={M.outcome.salary} {...lineProps("out_oylik", "table.monthly_salary")} />}
+                    <Line sub label={<span title={t("fin.kv2.non_trip_expenses")}>{t("fin.kv2.non_trip_short")}</span>} value={M.outcome.other} {...lineProps("out_nontrip_own", "fin.kv2.non_trip_expenses")} />
+                    <Line sub label={<span title={t("fin.kv2.kontragent_expenses_hint")}>{t("fin.kv2.kontragent_expenses")}</span>} value={M.outcome.kontragent} {...lineProps("out_kontragent", "fin.kv2.kontragent_expenses")} />
+                    {!!M.outcome.reversals && <Line sub label={t("fin.kv2.reversed_incomes")} value={M.outcome.reversals} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
+                </Box>
+                <Box className="bg-muted/30 border-muted-foreground/20">
+                    <Line strong label={t("fin.kv2.driver_pocket_expenses")} value={M.pocket.cash} />
                     {expenseLines.map((l) => (
-                        <Fragment key={l.key}>
-                            <Line
-                                sub
-                                label={l.label}
-                                value={M.trip[l.kind === "fuel" ? "fuel" : "other"].cash}
-                                {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
-                            />
-                            {l.kind === "fuel" && (
-                                (sm?.expense.oylik !== undefined || sm?.expense.salary_cash !== undefined) && <Line sub label={t("table.monthly_salary")} value={M.trip.salary.cash} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />
-                            )}
-                        </Fragment>
+                        <Line
+                            key={l.key}
+                            sub
+                            label={l.label}
+                            value={l.kind === "fuel" ? M.pocket.fuel : M.pocket.other}
+                            {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
+                        />
                     ))}
-                    {!!n(sm?.expense.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(sm?.expense.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
-                </Box>
-                <Box className="bg-orange-500/5 border-orange-500/30">
-                    <Line strong tone="red" label={<span className="whitespace-nowrap" title={t("fin.kv2.non_trip_expenses")}>{t("fin.kv2.non_trip_short")}</span>} value={M.other.cash} {...lineProps("out_nontrip_own", "fin.kv2.non_trip_expenses")} />
-                </Box>
-                <Box className="bg-violet-500/5 border-violet-500/30">
-                    <Line
-                        strong
-                        tone="red"
-                        label={<span className="whitespace-nowrap" title={t("fin.kv2.kontragent_expenses_hint")}>{t("fin.kv2.kontragent_expenses")}</span>}
-                        value={M.kontragent.cash}
-                        {...lineProps("out_kontragent", "fin.kv2.kontragent_expenses")}
-                    />
+                    {!!M.pocket.salary && <Line sub label={t("table.monthly_salary")} value={M.pocket.salary} />}
                 </Box>
                 <Box className="bg-primary/5 border-primary/30">
-                    <Line strong label={t("fin.kv2.closing_balance")} value={M.closing.cash} tone={M.closing.cash < 0 ? "red" : undefined} />
-                    <Line sub label={t("fin.kv2.cash_balance")} value={M.closing.kassa} />
+                    <Line strong label={t("fin.kv2.closing_balance")} value={M.closing.kassa} tone={M.closing.kassa < 0 ? "red" : undefined} />
                     <Line sub label={t("fin.kv2.drivers_holding", { count: drivers.length })} value={M.closing.drivers} />
+                    <Line sub label={t("fin.kv2.col_sum")} value={M.closing.cash} />
                 </Box>
 
                 <div className="rounded-lg border border-muted-foreground/20 bg-muted/20 p-3 flex flex-col min-h-0">

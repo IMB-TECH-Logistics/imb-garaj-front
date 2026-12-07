@@ -59,6 +59,7 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
     const { data: finance } = useKontragentSummary(true, to_date)
     const supplierDebts = finance?.suppliers ?? []
     const byType = sm?.income_by_type
+    const kf = sm?.kassa
     const openSuppliers = () => navigate({ to: "/ombor", search: { section: "suppliers" } as never })
     return (
         <Card className="lg:h-full min-h-0 overflow-hidden">
@@ -71,41 +72,40 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                     </Box>
                 )}
                 <Box className="bg-green-600/5 border-green-600/30">
-                    <Line strong tone="green" label={t("kassa.report_income")} value={sm?.income.total} />
+                    <Line strong tone="green" label={t("kassa.report_income")} value={kf?.income.total ?? sm?.income.total} />
                     <Line sub label={t("fin.kv2.vst_trip_payment")} value={byType?.vst ?? 0} {...lineProps("in_vst", "fin.kv2.vst_trip_payment")} />
-                    <Line sub label={t("fin.kv2.street_trip_cash")} value={sm?.income.trip_cash} {...expProps({ key: "trip_cash", kind: "trip_cash", label: t("fin.kv2.street_trip_cash"), amount: n(sm?.income.trip_cash) })} />
+                    <Line sub label={t("fin.kv2.drivers_handed_over")} value={kf?.income.drivers ?? 0} {...lineProps("drv_returned", "fin.kv2.drivers_handed_over")} />
+                    {!!n(kf?.income.trips_direct) && <Line sub label={t("fin.kv2.trip_cash_direct")} value={kf?.income.trips_direct} {...lineProps("in_trips_direct", "fin.kv2.trip_cash_direct")} />}
                     <Line sub label={t("fin.kv2.vst_investor_income")} value={byType?.investor ?? sm?.income.external} {...lineProps(byType ? "in_investor" : "in_external", "fin.kv2.vst_investor_income")} />
                     <Line sub label={t("fin.kv2.investor_loans")} value={byType?.other ?? 0} {...lineProps("in_other", "fin.kv2.investor_loans")} />
+                    {!!n(kf?.income.reversals) && <Line sub label={t("fin.kv2.reversed_expenses")} value={kf?.income.reversals} {...lineProps("in_reversals", "fin.kv2.reversed_expenses")} />}
                 </Box>
                 <Box className="bg-red-600/5 border-red-600/30">
-                    <Line strong tone="red" label={t("fin.kv2.trip_expenses")} value={-n(sm?.expense.total)} />
-                    {expenseLines.filter((l) => l.kind === "fuel").map((l) => (
-                        <Line
-                            key={l.key}
-                            sub
-                            label={l.label}
-                            value={-l.amount}
-                            {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
-                        />
-                    ))}
-                    {(sm?.expense.oylik !== undefined || sm?.expense.salary_cash !== undefined) && <Line sub label={t("table.monthly_salary")} value={-(n(sm?.expense.oylik) + n(sm?.expense.salary_cash))} {...expProps({ key: "salary", kind: "salary", label: t("table.monthly_salary"), amount: -(n(sm?.expense.oylik) + n(sm?.expense.salary_cash)) })} />}
-                    {expenseLines.filter((l) => l.kind !== "fuel").map((l) => (
-                        <Line
-                            key={l.key}
-                            sub
-                            label={l.label}
-                            value={-l.amount}
-                            {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
-                        />
-                    ))}
-                    {!!n(sm?.expense.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(sm?.expense.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
+                    <Line strong tone="red" label={t("fin.kv2.kassa_outcome")} value={-n(kf?.outcome.total)} />
+                    <Line sub label={t("fin.kv2.advance_given")} value={-n(kf?.outcome.avans)} {...lineProps("out_avans", "fin.kv2.advance_given")} />
+                    {!!n(kf?.outcome.farq) && <Line sub label={t("fin.kv2.close_given")} value={-n(kf?.outcome.farq)} {...lineProps("out_farq", "fin.kv2.close_given")} />}
+                    {kf?.outcome.oylik !== undefined && <Line sub label={t("table.monthly_salary")} value={-n(kf.outcome.oylik)} {...lineProps("out_oylik", "table.monthly_salary")} />}
+                    <Line sub label={t("fin.kv2.non_trip_expenses")} value={-n(sm?.other_expense?.total ?? sm?.expense.garaj)} {...lineProps("out_nontrip", "fin.kv2.non_trip_expenses")} />
+                    <div className="pl-3 flex flex-col gap-1.5">
+                        <Line sub label={t("fin.kv2.vst_repair_expense")} value={-n(sm?.other_expense?.garaj ?? sm?.expense.garaj)} {...lineProps("out_garaj", "fin.kv2.vst_repair_expense")} />
+                        <Line sub label={t("fin.kv2.warehouse_expense")} value={-n(sm?.other_expense?.ombor)} {...lineProps("out_ombor", "fin.kv2.warehouse_expense")} />
+                        <Line sub label={t("fin.kv2.office_expenses")} value={-n(sm?.other_expense?.ofis)} {...lineProps("out_ofis", "fin.kv2.office_expenses")} />
+                        <Line sub label={t("fin.kv2.vehicle_expenses")} value={-n(sm?.other_expense?.chiqim)} {...lineProps("out_chiqim", "fin.kv2.vehicle_expenses")} />
+                    </div>
+                    {!!n(kf?.outcome.reversals) && <Line sub label={t("fin.kv2.reversed_incomes")} value={-n(kf?.outcome.reversals)} {...lineProps("out_reversals", "fin.kv2.reversed_incomes")} />}
                 </Box>
-                <Box className="bg-orange-500/5 border-orange-500/30">
-                    <Line strong tone="red" label={t("fin.kv2.non_trip_expenses")} value={-n(sm?.other_expense?.total ?? sm?.expense.garaj)} {...lineProps("out_nontrip", "fin.kv2.non_trip_expenses")} />
-                    <Line sub label={t("fin.kv2.vst_repair_expense")} value={-n(sm?.other_expense?.garaj ?? sm?.expense.garaj)} {...lineProps("out_garaj", "fin.kv2.vst_repair_expense")} />
-                    <Line sub label={t("fin.kv2.warehouse_expense")} value={-n(sm?.other_expense?.ombor)} {...lineProps("out_ombor", "fin.kv2.warehouse_expense")} />
-                    <Line sub label={t("fin.kv2.office_expenses")} value={-n(sm?.other_expense?.ofis)} {...lineProps("out_ofis", "fin.kv2.office_expenses")} />
-                    <Line sub label={t("fin.kv2.vehicle_expenses")} value={-n(sm?.other_expense?.chiqim)} {...lineProps("out_chiqim", "fin.kv2.vehicle_expenses")} />
+                <Box className="bg-muted/30 border-muted-foreground/20">
+                    <Line strong label={t("fin.kv2.driver_pocket_expenses")} value={-n(sm?.expense.cash)} />
+                    {expenseLines.map((l) => (
+                        <Line
+                            key={l.key}
+                            sub
+                            label={l.label}
+                            value={-l.amount}
+                            {...expProps({ key: l.key, kind: l.kind, label: l.label, amount: -l.amount })}
+                        />
+                    ))}
+                    {!!n(sm?.expense.salary_cash) && <Line sub label={t("table.monthly_salary")} value={-n(sm?.expense.salary_cash)} />}
                 </Box>
                 <Box className="bg-amber-500/5 border-amber-500/30">
                     <Line strong label={t("suppliers.kassa_debt")} value={num(finance?.supplier_debt)} onClick={openSuppliers} />
@@ -116,9 +116,9 @@ const VstSummaryPanel = ({ sm, ov, drivers, from_date, view, driver, lineProps, 
                     </div>
                 </Box>
                 <Box className="bg-primary/5 border-primary/30">
-                    <Line strong label={t("fin.kv2.closing_balance")} value={n(sm?.closing ?? ov?.balance) + n(ov?.drivers_total)} tone={n(sm?.closing ?? ov?.balance) + n(ov?.drivers_total) < 0 ? "red" : undefined} />
-                    <Line sub label={t("fin.kv2.cash_balance")} value={sm?.closing ?? ov?.balance} {...lineProps("all", "fin.kv2.cash_balance")} />
+                    <Line strong label={t("fin.kv2.closing_balance")} value={sm?.closing ?? ov?.balance} tone={n(sm?.closing ?? ov?.balance) < 0 ? "red" : undefined} {...lineProps("all", "fin.kv2.cash_balance")} />
                     <Line sub label={t("fin.kv2.drivers_holding", { count: drivers.length })} value={ov?.drivers_total} />
+                    <Line sub label={t("fin.kv2.col_sum")} value={n(sm?.closing ?? ov?.balance) + n(ov?.drivers_total)} />
                 </Box>
 
                 <div className="rounded-lg border border-muted-foreground/20 bg-muted/20 p-3 flex flex-col min-h-0">
