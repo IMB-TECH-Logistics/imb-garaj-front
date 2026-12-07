@@ -53,7 +53,7 @@ const RASTER_TILES = (
     .map((url: string) => url.trim())
     .filter(Boolean)
 
-const OSM_STYLE: maplibregl.StyleSpecification = {
+export const OSM_STYLE: maplibregl.StyleSpecification = {
     version: 8,
     sources: {
         osm: {

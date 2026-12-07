@@ -19,7 +19,7 @@ import { useModal } from "@/hooks/useModal"
 import { formatMoney } from "@/lib/format-money"
 import { useGlobalStore } from "@/store/global-store"
 import { useParams, useSearch } from "@tanstack/react-router"
-import { ArrowRightLeft, Check, ChevronLeft, ChevronRight, Download, Plus, Route, X } from "lucide-react"
+import { ArrowRightLeft, Check, ChevronLeft, ChevronRight, Download, MapPinned, Plus, Route, X } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useColumnsManagersOrders } from "./cols"
@@ -31,6 +31,7 @@ import AdvanceBadge from "../managers-trips/advance-badge"
 import TripFuelSummary, { type TripFuel } from "./trip-fuel-summary"
 import EmptyLegPayModal, { EMPTY_LEG_PAY_MODAL_KEY, type EmptyLeg } from "./empty-leg-pay-modal"
 import ExtraPayModal, { EXTRA_PAY_MODAL_KEY, type ExtraPayTarget } from "./extra-pay-modal"
+import { GPS_MARK_MODAL_KEY, GpsMarkModal } from "./gps-mark-modal"
 import {
     GPS_REBUILD_MODAL_KEY,
     GpsRebuildModal,
@@ -105,6 +106,8 @@ export default function ManagerReys() {
     const [approveOrder, setApproveOrder] = useState<ManagerOrders | null>(null)
     const { openModal: openApproveModal } = useModal(APPROVE_TRIP_MODAL_KEY)
     const [moveOrder, setMoveOrder] = useState<ManagerOrders | null>(null)
+    const [markOrder, setMarkOrder] = useState<ManagerOrders | null>(null)
+    const { openModal: openGpsMark } = useModal(GPS_MARK_MODAL_KEY)
     const { openModal: openMoveModal } = useModal(MOVE_TRIP_MODAL_KEY)
     const canReorder = useHasAction("manager_flights_control")
     const { openModal: openGpsRebuild } = useModal(GPS_REBUILD_MODAL_KEY)
@@ -341,6 +344,21 @@ export default function ManagerReys() {
                                           openMoveModal()
                                       }}
                                   />
+                                  {order.activity === 1 && order.type === 1 && (
+                                      <Button
+                                          size="sm"
+                                          variant="ghost"
+                                          className="h-3 p-0"
+                                          title={lockedTitle ?? t("gps_mark.title")}
+                                          disabled={locked}
+                                          icon={<MapPinned className="text-emerald-600" size={16} />}
+                                          onClick={(e) => {
+                                              e.stopPropagation()
+                                              setMarkOrder(order)
+                                              openGpsMark()
+                                          }}
+                                      />
+                                  )}
                                   {swapCell(order)}
                                   </span>
                               )
@@ -401,6 +419,7 @@ export default function ManagerReys() {
             <MoveTripModal order={moveOrder} vehicle={trip?.vehicle} />
 
             <GpsRebuildModal tripId={tripId} />
+            <GpsMarkModal order={markOrder} />
             <LogisticsImportModal tripId={tripId} />
             <EmptyLegPayModal leg={payLeg} />
             <ExtraPayModal target={extraPay} />
