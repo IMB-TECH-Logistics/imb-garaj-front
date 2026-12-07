@@ -1840,6 +1840,7 @@
             "expense_short": "xarajat",
             "trip_expenses": "Reys xarajatlari",
             "other_expenses": "Boshqa xarajatlar",
+            "unclassified_expense": "Boshqa chiqim (turi belgilanmagan)",
             "cash_out": "Kassadan chiqim",
             "edit_expense": "Chiqimni tahrirlash",
             "record_expense": "Chiqim qilish",

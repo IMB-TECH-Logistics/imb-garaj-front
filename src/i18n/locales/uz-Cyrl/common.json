@@ -1818,6 +1818,7 @@
             "expense_short": "харажат",
             "trip_expenses": "Рейс харажатлари",
             "other_expenses": "Бошқа харажатлар",
+            "unclassified_expense": "Бошқа чиқим (тури белгиланмаган)",
             "cash_out": "Кассадан чиқим",
             "edit_expense": "Чиқимни таҳрирлаш",
             "record_expense": "Чиқим қилиш",
