@@ -6,7 +6,7 @@ exports[`KassaCloseSection render > closeDate bilan (oqimlar filtrlanadi) 2`] = 
 {
   "amount": 840000,
   "expenses": [],
-  "ready": true,
+  "ready": false,
   "salaries": [
     {
       "amount": 300000,
@@ -28,7 +28,7 @@ exports[`KassaCloseSection render > net manfiy (kassir beradi) 2`] = `
 {
   "amount": -360000,
   "expenses": [],
-  "ready": true,
+  "ready": false,
   "salaries": [
     {
       "amount": 300000,
@@ -70,7 +70,7 @@ exports[`KassaCloseSection render > to'la (preview + oqimlar) 2`] = `
 {
   "amount": 840000,
   "expenses": [],
-  "ready": true,
+  "ready": false,
   "salaries": [
     {
       "amount": 300000,
@@ -92,7 +92,7 @@ exports[`KassaCloseSection submit > ish haqi tahrirlash — onChange holati 1`] 
 {
   "amount": 740000,
   "expenses": [],
-  "ready": true,
+  "ready": false,
   "salaries": [
     {
       "amount": 400000,

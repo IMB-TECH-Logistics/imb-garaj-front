@@ -164,4 +164,20 @@ describe("KassaCloseSection submit", () => {
         expect(state.onChange.length).toBe(before)
         expect(last.salaries.find((x) => x.order === 11)?.amount).toBe(300000)
     })
+    it("G-28 (2-raund): taklif (oylik yozuvi) tarifdan farqli bo'lsa ham sabab so'raladi", async () => {
+        // order 12: tarif yo'q (0), oylik yozuvi 150 000 — sababsiz yopib bo'lmaydi
+        fill()
+        const { container } = setup()
+        type St = { ready: boolean; salaries: { order: number; amount: number; reason?: string }[] }
+        expect((state.onChange[state.onChange.length - 1] as St).ready).toBe(false)
+        act(() => { (container.querySelectorAll("button[data-edit='1']")[0] as HTMLElement).click() })
+        const form = container.querySelectorAll("form")[1]!
+        const reason = form.querySelector("textarea[name='reason']") as HTMLTextAreaElement
+        expect(reason).toBeTruthy()
+        fireEvent.change(reason, { target: { value: "kelishilgan" } })
+        await act(async () => { fireEvent.submit(form); await new Promise((r) => setTimeout(r, 50)) })
+        const last = state.onChange[state.onChange.length - 1] as St
+        expect(last.ready).toBe(true)
+        expect(last.salaries.find((x) => x.order === 12)).toEqual({ order: 12, amount: 150000, reason: "kelishilgan" })
+    })
 })
