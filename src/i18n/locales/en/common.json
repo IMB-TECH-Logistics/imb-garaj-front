@@ -407,9 +407,9 @@
         "discount": "Discount",
         "device": "Device",
         "balance": "Balance",
-        "period_running_total": "Period running total",
-        "period_running_total_hint": "Opening balance of the period + income − expense − advance up to this row. Not the cash balance — the cash balance is shown in the “Balance” card above.",
-        "period_opening_balance": "Opening balance of the period",
+        "period_running_total": "Ledger result (trips and expenses)",
+        "period_running_total_hint": "Ledger result at the start of the period + trip and expense records up to this row (income − expense − advance). Not the cash balance: transfers between cash desks, inspections, bank and similar records are not included. The actual cash is shown in the “Cash balance” card above.",
+        "period_opening_balance": "Ledger result at the start of the period",
         "income": "Income",
         "expense": "Expense",
         "advance": "Advance",
@@ -1952,7 +1952,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}} (end of period)",
-            "advance_hint": "Advance: {{amount}} (not included in expenses)"
+            "advance_hint": "Advance: {{amount}} (not included in expenses)",
+            "cash_balance": "Cash balance (all cash records)",
+            "cash_balance_period_end": "Cash balance at end of period (all cash records)"
         },
         "edit_reys": {
             "status_finished": "Finished",

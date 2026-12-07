@@ -407,9 +407,9 @@
         "discount": "Chegirma",
         "device": "Qurilma",
         "balance": "Qoldiq",
-        "period_running_total": "Davr yig'indisi",
-        "period_running_total_hint": "Davr boshidagi qoldiq + shu qatorgacha kirim − chiqim − avans yig'indisi. Kassa qoldig'i emas — kassa qoldig'i yuqoridagi «Qoldiq» kartasida.",
-        "period_opening_balance": "Davr boshidagi qoldiq",
+        "period_running_total": "Daftar natijasi (reys va xarajatlar)",
+        "period_running_total_hint": "Davr boshidagi daftar natijasi + shu qatorgacha reys va xarajat yozuvlari (kirim − chiqim − avans). Kassa qoldig'i emas: kassalar o'rtasidagi o'tkazma, texnik ko'rik, bank kabi yozuvlar bunga kirmaydi. Kassadagi haqiqiy pul yuqoridagi «Kassa qoldig'i» kartasida.",
+        "period_opening_balance": "Davr boshidagi daftar natijasi",
         "income": "Tushum",
         "expense": "Chiqim",
         "advance": "Avans",
@@ -1951,7 +1951,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}} (davr oxiriga)",
-            "advance_hint": "Avans: {{amount}} (xarajatga kirmaydi)"
+            "advance_hint": "Avans: {{amount}} (xarajatga kirmaydi)",
+            "cash_balance": "Kassa qoldig'i (hamma kassa yozuvlari)",
+            "cash_balance_period_end": "Kassa qoldig'i, davr oxiriga (hamma kassa yozuvlari)"
         },
         "edit_reys": {
             "status_finished": "Tugallandi",

@@ -407,9 +407,9 @@
         "discount": "割引",
         "device": "デバイス",
         "balance": "残高",
-        "period_running_total": "期間累計",
-        "period_running_total_hint": "期首残高 + この行までの入金 − 出金 − 前払の累計。現金残高ではありません（現金残高は上の「残高」カードに表示）。",
-        "period_opening_balance": "期首残高",
+        "period_running_total": "台帳結果（運行と経費）",
+        "period_running_total_hint": "期首の台帳結果 + この行までの運行・経費記録（入金 − 出金 − 前払）。現金残高ではありません：現金間の振替、車検、銀行などの記録は含まれません。実際の現金は上の「現金残高」カードに表示されます。",
+        "period_opening_balance": "期首の台帳結果",
         "income": "収入",
         "expense": "支出",
         "advance": "前払い",
@@ -1946,7 +1946,9 @@
         },
         "moliya": {
             "balance_period_end": "{{balance}}（期末）",
-            "advance_hint": "前渡金: {{amount}}（費用には含まれません）"
+            "advance_hint": "前渡金: {{amount}}（費用には含まれません）",
+            "cash_balance": "現金残高（全現金記録）",
+            "cash_balance_period_end": "期末の現金残高（全現金記録）"
         },
         "edit_reys": {
             "status_finished": "完了",
