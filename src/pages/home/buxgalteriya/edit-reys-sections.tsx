@@ -4,12 +4,13 @@ import { FormDatePicker } from "@/components/form/date-picker"
 import type { Control } from "react-hook-form"
 import type { TFunction } from "i18next"
 import type { ReysFormValues, Client } from "./edit-reys-parts"
+import { reysDateDisabledMatchers, type TripDateRange } from "@/lib/reys-date-range"
 
 type Opt = { id: number | string; name: string }
 type LockFn = (field: "client" | "loading" | "unloading" | "cargo_type") => boolean
 type Base = { control: Control<ReysFormValues>; t: TFunction }
 
-export const ClientDateSection = ({ control, t, clientsData, logisticsLocked, isLogisticsOrder }: Base & { clientsData: Client[] | undefined; logisticsLocked: LockFn; isLogisticsOrder: boolean }) => (
+export const ClientDateSection = ({ control, t, clientsData, logisticsLocked, isLogisticsOrder, tripRange }: Base & { clientsData: Client[] | undefined; logisticsLocked: LockFn; isLogisticsOrder: boolean; tripRange?: TripDateRange | undefined }) => (
     <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormCombobox
@@ -32,6 +33,7 @@ export const ClientDateSection = ({ control, t, clientsData, logisticsLocked, is
                 placeholder={t("form.select_date")}
                 className="w-full"
                 disabled={isLogisticsOrder}
+                calendarProps={{ disabled: reysDateDisabledMatchers(tripRange) }}
             />
         </div>
     </section>

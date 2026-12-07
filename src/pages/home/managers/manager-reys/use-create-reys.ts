@@ -8,7 +8,8 @@ import { Direction } from "./create-reys-options"
 import type { ListResponse } from '@/types/others'
 import type { TripOrdersRow } from '@/types/trip'
 
-export const useReysLookups = (id: string | undefined) => {
+export const useReysLookups = (id: string | undefined, fallbackTripId?: number | string | null) => {
+    const tripId = id && id !== "all" ? id : fallbackTripId ? String(fallbackTripId) : undefined
     const { data: directionsResponse } = useGet<ListResponse<Direction>>(
         COMMON_DIRECTIONS,
         { params: { page_size: 10000 } },
@@ -29,9 +30,9 @@ export const useReysLookups = (id: string | undefined) => {
         { params: { page_size: 10000 } },
     )
 
-    const { data: tripData } = useGet<{ driver: number | null; vehicle: number | null }>(
-        `${MANAGERS_TRIPS}/${id}`,
-        { enabled: !!id && id !== "all" },
+    const { data: tripData } = useGet<{ driver: number | null; vehicle: number | null; start?: string | null | undefined; end?: string | null | undefined }>(
+        `${MANAGERS_TRIPS}/${tripId}`,
+        { enabled: !!tripId },
     )
     const { data: driversData } = useGet<ListResponse<{ id: number; first_name: string; last_name?: string | undefined }>>(
         SETTINGS_DRIVERS,

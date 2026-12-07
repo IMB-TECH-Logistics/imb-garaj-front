@@ -3004,6 +3004,8 @@
         "create_reys": {
             "point_placeholder": "Coordinates or Google Maps link",
             "trip_info": "Trip details",
+            "date_before_trip": "Trip date cannot be before the cycle start ({{date}}).",
+            "date_after_trip": "Trip date cannot be after the cycle end ({{date}}).",
             "idle_fee": "Idle fee",
             "example_idle_fee": "Example: 150 000",
             "images": "Images",

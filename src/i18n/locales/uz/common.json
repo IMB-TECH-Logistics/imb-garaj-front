@@ -3003,6 +3003,8 @@
         "create_reys": {
             "point_placeholder": "Koordinata yoki Google Maps havolasi",
             "trip_info": "Reys ma'lumotlari",
+            "date_before_trip": "Reys sanasi aylanma boshlanishidan ({{date}}) oldin bo'lishi mumkin emas.",
+            "date_after_trip": "Reys sanasi aylanma tugashidan ({{date}}) keyin bo'lishi mumkin emas.",
             "idle_fee": "Bekor turish haqi",
             "example_idle_fee": "Misol: 150 000",
             "images": "Rasmlar",

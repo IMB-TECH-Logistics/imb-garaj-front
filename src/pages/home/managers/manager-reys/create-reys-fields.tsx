@@ -1,5 +1,6 @@
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
+import { reysDateDisabledMatchers, type TripDateRange } from "@/lib/reys-date-range"
 import FormInput from "@/components/form/input"
 import { FormNumberInput } from "@/components/form/number-input"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -163,7 +164,8 @@ export function ReysCityFields({ control, loadsData, activityValue }: {
     )
 }
 
-export function ReysCommonFields({ control, isReysActivity, cargoTypesData, driverOptions, trailerOptions, logisticsLocked, loadingValue, unloadingValue }: {
+export function ReysCommonFields({ tripRange, control, isReysActivity, cargoTypesData, driverOptions, trailerOptions, logisticsLocked, loadingValue, unloadingValue }: {
+    tripRange?: TripDateRange | undefined
     control: Control<ReysFormValues>
     isReysActivity: boolean
     cargoTypesData: Option[]
@@ -207,6 +209,7 @@ export function ReysCommonFields({ control, isReysActivity, cargoTypesData, driv
                         placeholder={t("form.select_date")}
                         className="w-full"
                         disabled={logisticsLocked("date")}
+                        calendarProps={{ disabled: reysDateDisabledMatchers(tripRange) }}
                     />
                 </div>
             </div>

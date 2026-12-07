@@ -72,7 +72,9 @@ const AddTripOrders = () => {
         if (!isReysActivity) form.unregister(["load_point", "unload_point"], { keepDefaultValue: true })
     }, [isReysActivity, form])
 
-    const { directionsResponse, paymentTypesData, clientsData, cargoTypesResponse, tripData, managerVehicles, driverOptions, trailerOptions } = useReysLookups(id)
+    const { directionsResponse, paymentTypesData, clientsData, cargoTypesResponse, tripData, managerVehicles, driverOptions, trailerOptions } = useReysLookups(id, currentTripOrder?.trip)
+
+    const tripRange = useMemo(() => ({ start: tripData?.start, end: tripData?.end }), [tripData?.start, tripData?.end])
 
     useReysTripPrefill(form, setValue, currentTripOrder, { tripData, managerVehicles })
 
@@ -127,7 +129,7 @@ const AddTripOrders = () => {
 
     const { approving, isPending, approveOnly, onSubmit } = useReysSubmit({
         t, id, currentTripOrder, reset, clearKey, closeModal, queryClient,
-        matchedDirection, isLogisticsOrder, isDraft, images, removedImageIds,
+        matchedDirection, isLogisticsOrder, isDraft, images, removedImageIds, tripRange,
     })
 
     return (
@@ -137,7 +139,7 @@ const AddTripOrders = () => {
                 className="flex flex-col gap-4 max-h-[72vh] overflow-y-auto pr-1 no-scrollbar-x"
             >
                 <ReysTripInfoSection
-                    {...{ control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData: clientsData ?? [], loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS }}
+                    {...{ tripRange, control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData: clientsData ?? [], loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS }}
                 />
 
                 {isReysActivity && isNaqd && (
