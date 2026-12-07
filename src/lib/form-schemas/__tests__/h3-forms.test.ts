@@ -8,7 +8,6 @@ import {
     bankExpenseResolver,
     bankIncomeResolver,
     kassaV2LegacyIncomeResolver,
-    kassaV2RequestResolver,
     kassaV2VstIncomeResolver,
     vstRequestResolver,
 } from "../h3"
@@ -60,36 +59,6 @@ const dt = (label: string): RegisterOptions<FieldValues> => ({ required: reqMsg.
 const area = (label: string): RegisterOptions<FieldValues> => ({ required: reqMsg.textarea(t, label) })
 
 describe("H3 formalar: RHF qoidasi == zodResolver (shartli maydonlar)", () => {
-    // kassa/v2/request-modal: garage/legacyGarage/lockedKind
-    for (const lockedKind of [false, true])
-        for (const legacyGarage of [false, true]) {
-            it(`kassa v2 request locked=${lockedKind} legacy=${legacyGarage}`, () => {
-                const rulesFor = (v: FieldValues): Rules => {
-                    const garage = v.kind === "garaj_xarajat"
-                    const et = v.expense_type
-                    return {
-                        ...(!lockedKind ? { kind: sel(t("fin.kv2.request_type")) } : {}),
-                        ...(!garage && !lockedKind ? { trip: sel(t("fin.kv2.driver_open_turnover")) } : {}),
-                        ...(garage && legacyGarage ? { expense_type: sel(t("form.expense_type")) } : {}),
-                        ...(garage && (!legacyGarage || (et && et !== "ombor")) ? { vehicle: sel(t("vst.vehicle_short")) } : {}),
-                        ...(garage && et === "ombor" ? { warehouse: sel(t("fin.kv2.warehouse")) } : {}),
-                        amount: amt(t("form.amount")),
-                        comment: {},
-                    }
-                }
-                const base = { amount: 5, comment: "", product: "", trip: 1, vehicle: 2, warehouse: "w", expense_type: null }
-                const goods = [
-                    { ...base, kind: "qoshimcha" },
-                    { ...base, kind: "oylik" },
-                    { ...base, kind: "garaj_xarajat", expense_type: "texnik_korik" },
-                    { ...base, kind: "garaj_xarajat", expense_type: "ombor" },
-                    { ...base, kind: "garaj_xarajat", expense_type: null },
-                    { ...base, kind: "qaytarish" },
-                ]
-                return compare(rulesFor, goods, ["kind", "trip", "expense_type", "vehicle", "warehouse", "amount", "product"], kassaV2RequestResolver(t, { lockedKind, legacyGarage }))
-            })
-        }
-
     // kassa/v2/income-modals LegacyIncomeModal
     for (const out of [false, true])
         for (const editing of [false, true]) {

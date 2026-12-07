@@ -5,16 +5,6 @@ export type RequestKind = "avans" | "qoshimcha" | "qaytarish" | "berish" | "oyli
 export type ExpenseType = "texnik_korik" | "tamir" | "ombor"
 export type TripStatus = "avans_kutilmoqda" | "avans_rad_etildi" | "yolda" | "yopilmoqda" | "rad_etildi" | "yopildi"
 
-export const KIND_LABEL_KEY: Record<RequestKind, string> = {
-    avans: "fin.kv2_kind.avans",
-    qoshimcha: "fin.kv2_kind.qoshimcha",
-    qaytarish: "fin.kv2_kind.qaytarish",
-    berish: "fin.kv2_kind.berish",
-    oylik: "fin.kv2_kind.oylik",
-    garaj_xarajat: "fin.kv2_kind.garaj_xarajat",
-    avans_qaytarish: "fin.kv2_kind.avans_qaytarish",
-    naqd_reys_kassa: "fin.kv2_kind.naqd_reys_kassa",
-}
 export const KIND_DIR: Record<RequestKind, Dir> = {
     avans: "out",
     qoshimcha: "out",
@@ -25,13 +15,6 @@ export const KIND_DIR: Record<RequestKind, Dir> = {
     avans_qaytarish: "in",
     naqd_reys_kassa: "in",
 }
-export const EXPENSE_TYPE_LABEL_KEY: Record<ExpenseType, string> = {
-    texnik_korik: "fin.kv2_expense_type.texnik_korik",
-    tamir: "fin.kv2_expense_type.tamir",
-    ombor: "fin.kv2_expense_type.ombor",
-}
-export const WAREHOUSES = ["Asosiy ombor", "Ehtiyot qismlar ombori"]
-
 export const STATUS = { PENDING: 10, PAID: 20, REJECTED: -10, CANCELED: -20 } as const
 
 export type Overview = {

@@ -18,7 +18,6 @@ import { inputCls } from "./income-modals"
 export { IncomeModal } from "./income-modals"
 export { DeleteIncomeModal, ReverseModal, PayModal, RejectModal } from "./request-action-modals"
 export { M } from "./modal-keys"
-export { RequestModal } from "./request-modal"
 
 
 
