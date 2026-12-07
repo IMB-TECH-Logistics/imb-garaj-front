@@ -1,7 +1,6 @@
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import ParamTabs from "@/components/as-params/tabs"
 import { Badge } from "@/components/ui/badge"
-import DeleteModal from "@/components/custom/delete-modal"
 import Modal from "@/components/custom/modal"
 import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
@@ -14,6 +13,7 @@ import { useSearch } from "@tanstack/react-router"
 import { ArrowDownCircle, ArrowUpCircle, FileUp, Landmark, Minus, Plus } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
+import BankDeleteModal from "./delete-modal"
 import BankExpenseModal, { BANK_EXPENSE_MODAL } from "./expense-modal"
 import BankImportModal, { BANK_IMPORT_MODAL } from "./import-modal"
 import BankIncomeModal, { BANK_INCOME_MODAL } from "./income-modal"
@@ -169,12 +169,12 @@ const BankPage = () => {
             <Modal title={edit ? t("bank_page.edit_income") : t("bank_page.add_income")} modalKey={BANK_INCOME_MODAL} size="max-w-lg">
                 <BankIncomeModal refetchKeys={[BANK_OVERVIEW, BANK_TRANSACTIONS]} edit={edit} />
             </Modal>
-            <DeleteModal
+            <BankDeleteModal
+                key={edit?.id ?? "none"}
                 modalKey={BANK_DELETE_MODAL}
                 path={BANK_TRANSACTIONS}
                 id={edit?.id}
                 name={edit ? `${formatMoneyText(Number(edit.amount))} · ${edit.source || ""}` : ""}
-                disableRefetch
                 refetchKeys={[BANK_OVERVIEW, BANK_TRANSACTIONS]}
             />
         </>

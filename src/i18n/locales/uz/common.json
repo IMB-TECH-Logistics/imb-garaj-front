@@ -73,6 +73,10 @@
         "error": "Joylashuvni olib bo'lmadi"
     },
     "bank_page": {
+        "delete_reason": "O'chirish sababi",
+        "delete_reason_placeholder": "Nega o'chirilyapti? Masalan: ko'chirma ikki marta yuklangan",
+        "delete_reason_required": "O'chirish sababini yozing",
+        "delete_history_hint": "O'chirish tarixga yoziladi: kim, qachon, summa, sana va sabab.",
         "add_expense": "Chiqim qo'shish",
         "expense_added": "Chiqim qo'shildi",
         "expense_type": "Chiqim turi",

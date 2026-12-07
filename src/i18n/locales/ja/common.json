@@ -73,6 +73,10 @@
         "error": "位置情報を取得できませんでした"
     },
     "bank_page": {
+        "delete_reason": "削除理由",
+        "delete_reason_placeholder": "削除する理由は？例：明細が二重に取り込まれた",
+        "delete_reason_required": "削除理由を入力してください",
+        "delete_history_hint": "削除は履歴に記録されます：誰が、いつ、金額、日付、理由。",
         "add_expense": "出金を追加",
         "expense_added": "出金を追加しました",
         "expense_type": "出金種別",
