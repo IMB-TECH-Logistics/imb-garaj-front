@@ -1852,6 +1852,7 @@
             "pay_date": "支払日",
             "pay_date_hint": "空欄の場合は本日。過去の日付を指定すると遡って記録されます",
             "pay_out_text": "レジから出金が記録されます。",
+            "amount_edited_by": "{{name}} が金額を {{old}} から {{new}} に変更しました",
             "pay_in_text": "レジに入金が記録されます。",
             "received": "受領済み",
             "paid_out_done": "レジからの出金を記録しました",

@@ -1885,6 +1885,7 @@
             "pay_date": "Payment date",
             "pay_date_hint": "Empty means today; a past date backdates the payment",
             "pay_out_text": "An expense will be recorded from the cash desk.",
+            "amount_edited_by": "{{name}} changed the amount from {{old}} to {{new}}",
             "pay_in_text": "An income will be recorded in the cash desk.",
             "received": "Received",
             "paid_out_done": "Expense recorded from the cash desk",

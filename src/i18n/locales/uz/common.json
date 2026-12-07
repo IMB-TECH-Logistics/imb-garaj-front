@@ -1884,6 +1884,7 @@
             "pay_date": "To'lov sanasi",
             "pay_date_hint": "Bo'sh qolsa bugungi sana; o'tgan sana tanlansa to'lov shu sanada yoziladi",
             "pay_out_text": "Kassadan chiqim qilinadi.",
+            "amount_edited_by": "{{name}} summani {{old}} dan {{new}} ga o'zgartirgan",
             "pay_in_text": "Kassaga kirim qilinadi.",
             "received": "Oldim",
             "paid_out_done": "Kassadan chiqim qilindi",
