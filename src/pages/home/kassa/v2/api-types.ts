@@ -29,6 +29,13 @@ export type Overview = {
         income_by_type?: { vst: number; investor: number; other: number } | null | undefined
         income_by_kontragent?: { id: number; name: string; amount: number }[] | null | undefined
         drivers: { net: number; given: number; trip_cash: number; cash: number; returned: number }
+        // G-45: kassaga HAQIQATDA kirgan/chiqqan pul (opening + income.total - outcome.total = closing)
+        kassa?: {
+            opening: number | null
+            closing: number
+            income: { total: number; drivers: number; trips_direct: number; external: number; noncash: number; reversals: number; other: number }
+            outcome: { total: number; avans: number; farq: number; oylik?: number | undefined; other_expense: number; reversals: number; other: number }
+        } | undefined
     }
     balance: number
     start_balance: number | null
@@ -152,7 +159,7 @@ export type CloseBreakdown = {
     spent: number
     due: number
     avans_left: number
-    salary: number
+    salary?: number | undefined // G-42: kassirga ro'yxatda yashirin (faqat to'lanayotgan so'rovda keladi)
     net: number
     salary_changes?: SalaryChange[] | undefined
 }
