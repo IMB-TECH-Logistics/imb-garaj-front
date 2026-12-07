@@ -40,10 +40,11 @@ export function FinanceFuelFields({ control, withStation, isEdit, editItem }: {
     )
 }
 
-export function FinanceAmountRow({ control, hidePayment, paymentOptions }: {
+export function FinanceAmountRow({ control, hidePayment, paymentOptions, paymentRequired = false }: {
     control: Control<FinanceFormValues>
     hidePayment: boolean
     paymentOptions: Opt[]
+    paymentRequired?: boolean | undefined
 }) {
     const { t } = useTranslation()
     return (
@@ -62,6 +63,7 @@ export function FinanceAmountRow({ control, hidePayment, paymentOptions }: {
             {!hidePayment && (
                 <div className="flex-1 min-w-0">
                     <FormCombobox
+                        required={paymentRequired}
                         control={control}
                         label={t("form.payment_type")}
                         name="payment_type"

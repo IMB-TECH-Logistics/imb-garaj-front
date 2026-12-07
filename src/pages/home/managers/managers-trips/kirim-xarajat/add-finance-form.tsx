@@ -53,6 +53,9 @@ export function AddFinanceForm({
     const showOrderSelect = isOrderCategory || type === "xarajat"
     const orderRequired = isOrderCategory || isCodedExpense
     const isSalaryExpense = type === "xarajat" && selectedCategoryCode === "salary"
+    const hidePayment = withStation && !isEdit
+    // G-93: yangi reys xarajatida to'lov turi majburiy (zapravka orqali yoqilg'ida stansiya to'laydi — maydon yo'q)
+    const paymentRequired = type === "xarajat" && !isEdit && !hidePayment
 
     const form = useForm<FinanceFormValues>({
         defaultValues: financeFormValues(editItem),
@@ -62,6 +65,7 @@ export function AddFinanceForm({
                 amount: requiredValue(reqMsg.number(t, t("form.amount")), (v) => isWithinMoneyLimit(v) || t("validation.max_amount")),
                 ...(showOrderSelect && orderRequired ? { order: requiredValue(reqMsg.select(t, t("trips.kirim.order"))) } : {}),
                 comment: requiredValue(reqMsg.textarea(t, t("form.comment"))),
+                ...(paymentRequired ? { payment_type: requiredValue(reqMsg.select(t, t("form.payment_type"))) } : {}),
             }),
         ),
     })
@@ -83,7 +87,8 @@ export function AddFinanceForm({
             )}
             <FinanceAmountRow
                 control={control}
-                hidePayment={withStation && !isEdit}
+                hidePayment={hidePayment}
+                paymentRequired={paymentRequired}
                 paymentOptions={paymentTypes?.results ?? []}
             />
             {isSalaryExpense && (
