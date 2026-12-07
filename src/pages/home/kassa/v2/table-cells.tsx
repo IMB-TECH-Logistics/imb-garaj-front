@@ -56,6 +56,30 @@ export const CloseLines = ({ c }: { c: CloseBreakdown }) => {
                 </span>
             )}
             {roundMoney(n(c.salary)) !== 0 && <span>{t("table.monthly_salary")}: <span className="text-destructive">-{money(c.salary)}</span></span>}
+            {!!c.salary_changes?.length && <span className="text-destructive font-medium">{t("fin.kv2.salary_changed_badge")}</span>}
+        </div>
+    )
+}
+
+// G-28: kassir yopish so'rovida tarifdan farqli oylikni qizil ko'radi: «tarif X → Y, sabab: ...»
+export const SalaryChanges = ({ items }: { items: CloseBreakdown["salary_changes"] }) => {
+    const { t } = useTranslation()
+    if (!items?.length) return null
+    return (
+        <div className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive" data-salary-changes>
+            <p className="font-medium">{t("fin.kv2.salary_changed_title")}</p>
+            <ul className="mt-1 flex flex-col gap-1">
+                {items.map((i) => (
+                    <li key={i.order}>
+                        {t("fin.kv2.salary_change_line", {
+                            route: i.route || `#${i.order}`,
+                            tariff: money(i.tariff),
+                            amount: money(i.amount),
+                            reason: i.reason || "—",
+                        })}
+                    </li>
+                ))}
+            </ul>
         </div>
     )
 }

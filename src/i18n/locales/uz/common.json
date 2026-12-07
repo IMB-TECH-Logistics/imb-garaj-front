@@ -1721,6 +1721,9 @@
             "tab_vehicle_expenses": "Mashina xarajatlari"
         },
         "kv2": {
+            "salary_changed_badge": "Oylik tarifdan farq qiladi",
+            "salary_changed_title": "Oylik tarifdan farq qiladi (menejer o'zgartirgan)",
+            "salary_change_line": "{{route}}: tarif {{tariff}} → {{amount}}, sabab: {{reason}}",
             "from_who": "Kimdan: {{name}}",
             "from_kassa": "Kassa",
             "year": "Yil",
@@ -3074,6 +3077,10 @@
             "done": "Ko'chirildi: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Farq sababi",
+            "salary_reason_placeholder": "Nega tarifdan farq qiladi? Masalan: bonus, jarima, kelishuv",
+            "salary_reason_required": "Summa tarifdan farq qiladi — sababini yozing",
+            "salary_reason_short": "Sabab: {{reason}}",
             "refresh_request": "So‘rovni yangilash",
             "request_pending": "Kassaga yopish so‘rovi yuborilgan",
             "request_rejected": "Yopish so‘rovi rad etilgan",

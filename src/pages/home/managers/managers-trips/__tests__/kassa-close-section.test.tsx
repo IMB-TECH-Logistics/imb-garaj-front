@@ -138,10 +138,30 @@ describe("KassaCloseSection submit", () => {
         const forms = container.querySelectorAll("form")
         const amount = forms[1]!.querySelector("input[name='amount']") as HTMLInputElement
         fireEvent.change(amount, { target: { value: "400000" } })
+        // G-28: tarifdan (300 000) farq qiladi -> sabab majburiy
+        const reason = forms[1]!.querySelector("textarea[name='reason']") as HTMLTextAreaElement
+        expect(reason).toBeTruthy()
+        fireEvent.change(reason, { target: { value: "bonus" } })
         await act(async () => { fireEvent.submit(forms[1]!); await new Promise((r) => setTimeout(r, 50)) })
         {
             expect(state.onChange[state.onChange.length - 1]).toMatchSnapshot()
             expect(html(container)).toMatchSnapshot()
         }
+    })
+    it("G-28: tarifdan farqli summa sababsiz saqlanmaydi; tarifga teng bo'lsa sabab maydoni yo'q", async () => {
+        fill()
+        const { container } = setup()
+        act(() => { (container.querySelectorAll("button[data-edit='0']")[1] as HTMLElement).click() })
+        const form = container.querySelectorAll("form")[1]!
+        const amount = form.querySelector("input[name='amount']") as HTMLInputElement
+        fireEvent.change(amount, { target: { value: "300000" } })
+        expect(form.querySelector("textarea[name='reason']")).toBeNull()
+        fireEvent.change(amount, { target: { value: "250000" } })
+        expect(form.querySelector("textarea[name='reason']")).toBeTruthy()
+        const before = state.onChange.length
+        await act(async () => { fireEvent.submit(form); await new Promise((r) => setTimeout(r, 50)) })
+        const last = state.onChange[state.onChange.length - 1] as { salaries: { order: number; amount: number }[] }
+        expect(state.onChange.length).toBe(before)
+        expect(last.salaries.find((x) => x.order === 11)?.amount).toBe(300000)
     })
 })

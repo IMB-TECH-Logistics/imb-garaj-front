@@ -25,7 +25,7 @@ import {
     useKassaPost,
     useKassaRoles,
 } from "./api"
-import { Money, Part } from "./table-cells"
+import { Money, Part, SalaryChanges } from "./table-cells"
 import PayDateField, { usePayDate } from "@/pages/home/managers/managers-trips/pay-date-field"
 import { KassaRow, tripPeriod } from "./kassa-rows"
 
@@ -187,6 +187,7 @@ export const CloseDetailModal = ({ row, onReject }: { row: KassaRow | null; onRe
                             <Money v={row.amount} dir={row.dir} />
                         </DetailRow>
                     </div>
+                    <SalaryChanges items={c.salary_changes} />
                     {q && cashier && (
                         <div className="flex flex-col gap-3">
                             <PayDateField value={payDate} onChange={setPayDate} />

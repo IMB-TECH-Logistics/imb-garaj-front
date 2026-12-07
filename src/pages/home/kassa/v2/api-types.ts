@@ -158,6 +158,9 @@ export type TripSummary = {
     open?: { id: number; driver: number | null; driver_name: string | null; plate: string | null; status: TripStatus }[] | undefined
 }
 
+// G-28: yopishda tarifdan farqli kiritilgan oylik (tarif -> yangi summa, sabab)
+export type SalaryChange = { order: number; route: string | null; tariff: number | string; amount: number | string; reason: string | null }
+
 export type CloseBreakdown = {
     trip_start: string | null
     trip_end: string | null
@@ -168,6 +171,7 @@ export type CloseBreakdown = {
     avans_left: number
     salary: number
     net: number
+    salary_changes?: SalaryChange[] | undefined
 }
 
 export type ClosePreview = {

@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next"
 import type { Dispatch, SetStateAction } from "react"
 import type { UseFormReturn } from "react-hook-form"
 import type { Expense, SalaryOrder } from "./kassa-close-types"
-import { EDIT_MODAL, SALARY_MODAL, errorText, money } from "./kassa-close-types"
+import { EDIT_MODAL, SALARY_MODAL, errorText, money, salaryNeedsReason } from "./kassa-close-types"
 
 export const ExpenseEditModal = ({ form, selected, patch, saving, refresh, edit, catList }: {
     form: UseFormReturn<{ amount: number | ""; category: string; comment: string }>
@@ -52,20 +52,25 @@ export const ExpenseEditModal = ({ form, selected, patch, saving, refresh, edit,
     )
 }
 
-export const SalaryEditModal = ({ salaryForm, salaryRow, setSalaries, salaryModal }: {
-    salaryForm: UseFormReturn<{ amount: number | "" }>
+export const SalaryEditModal = ({ salaryForm, salaryRow, setSalaries, setReasons, salaryModal }: {
+    salaryForm: UseFormReturn<{ amount: number | ""; reason: string }>
     salaryRow: SalaryOrder | null
     setSalaries: Dispatch<SetStateAction<Record<number, number>>>
+    setReasons: Dispatch<SetStateAction<Record<number, string>>>
     salaryModal: ReturnType<typeof useModal>
 }) => {
     const { t } = useTranslation()
+    // G-28: summa tarifdan farq qilsa sabab majburiy (be ham tekshiradi)
+    const needsReason = !!salaryRow && salaryNeedsReason(salaryRow, Number(salaryForm.watch("amount")) || 0)
     return (
             <Modal modalKey={SALARY_MODAL} title={t("trips.kclose.edit_salary")} size="max-w-md">
                 <form
                     className="flex flex-col gap-3"
                     onSubmit={salaryForm.handleSubmit((v) => {
                         if (!salaryRow) return
+                        const reason = needsReason ? v.reason.trim() : ""
                         setSalaries((s) => ({ ...s, [salaryRow.order]: Number(v.amount) || 0 }))
+                        setReasons((r) => ({ ...r, [salaryRow.order]: reason }))
                         salaryModal.closeModal()
                     })}
                 >
@@ -76,6 +81,17 @@ export const SalaryEditModal = ({ salaryForm, salaryRow, setSalaries, salaryModa
                         })}
                     </p>
                     <FormNumberInput decimalScale={2} control={salaryForm.control} name="amount" label={t("trips.kclose.salary")} thousandSeparator=" " allowNegative={false} />
+                    {needsReason && (
+                        <FormTextarea
+                            required
+                            maxLength={500}
+                            label={t("trips.kclose.salary_reason")}
+                            placeholder={t("trips.kclose.salary_reason_placeholder")}
+                            name="reason"
+                            methods={salaryForm}
+                            registerOptions={{ validate: (v: unknown) => !!String(v ?? "").trim() || t("trips.kclose.salary_reason_required") }}
+                        />
+                    )}
                     <div className="flex justify-end">
                         <Button type="submit" className="min-w-32">{t("actions.save")}</Button>
                     </div>

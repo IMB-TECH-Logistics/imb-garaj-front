@@ -1730,6 +1730,9 @@
             "tab_vehicle_expenses": "Расходы на машины"
         },
         "kv2": {
+            "salary_changed_badge": "Зарплата отличается от тарифа",
+            "salary_changed_title": "Зарплата отличается от тарифа (изменил менеджер)",
+            "salary_change_line": "{{route}}: тариф {{tariff}} → {{amount}}, причина: {{reason}}",
             "from_who": "От кого: {{name}}",
             "from_kassa": "Касса",
             "year": "Год",
@@ -3083,6 +3086,10 @@
             "done": "Перенесено: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Причина отличия",
+            "salary_reason_placeholder": "Почему отличается от тарифа? Например: бонус, штраф, договорённость",
+            "salary_reason_required": "Сумма отличается от тарифа — укажите причину",
+            "salary_reason_short": "Причина: {{reason}}",
             "refresh_request": "Обновить запрос",
             "request_pending": "Запрос на закрытие отправлен в кассу",
             "request_rejected": "Запрос на закрытие отклонён",

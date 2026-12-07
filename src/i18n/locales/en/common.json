@@ -1722,6 +1722,9 @@
             "tab_vehicle_expenses": "Vehicle expenses"
         },
         "kv2": {
+            "salary_changed_badge": "Salary differs from tariff",
+            "salary_changed_title": "Salary differs from tariff (changed by manager)",
+            "salary_change_line": "{{route}}: tariff {{tariff}} → {{amount}}, reason: {{reason}}",
             "from_who": "From: {{name}}",
             "from_kassa": "Cash desk",
             "year": "Year",
@@ -3075,6 +3078,10 @@
             "done": "Moved: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Reason for difference",
+            "salary_reason_placeholder": "Why does it differ from the tariff? E.g.: bonus, penalty, agreement",
+            "salary_reason_required": "Amount differs from the tariff — enter the reason",
+            "salary_reason_short": "Reason: {{reason}}",
             "refresh_request": "Refresh request",
             "request_pending": "Close request sent to the cash desk",
             "request_rejected": "Close request rejected",

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react"
 import type { TFunction } from "i18next"
 import { parseWholeAmount } from "@/lib/amount-input"
 import { roundMoney } from "@/lib/number-format"
-import { DELETE_MODAL, EDIT_MODAL, ORDER_STATUS, SALARY_MODAL, route, type Expense, type FlowRow, type KassaCloseState, type OrderRow, type Preview, type SalaryOrder } from "./kassa-close-types"
+import { DELETE_MODAL, EDIT_MODAL, ORDER_STATUS, SALARY_MODAL, route, salaryNeedsReason, type Expense, type FlowRow, type KassaCloseState, type OrderRow, type Preview, type SalaryOrder } from "./kassa-close-types"
 
 // KassaCloseSection holati: so'rovlar, ish haqi/hisob-kitob, ota-komponentga onChange (tartib o'zgarmagan)
 export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
@@ -32,6 +32,8 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
     })
 
     const [salaries, setSalaries] = useState<Record<number, number>>({})
+    // G-28: tarifdan farqli oylik sababi (buyurtma bo'yicha)
+    const [reasons, setReasons] = useState<Record<number, string>>({})
     const [selected, setSelected] = useState<Expense | null>(null)
     const [salaryRow, setSalaryRow] = useState<SalaryOrder | null>(null)
     const edit = useModal(EDIT_MODAL)
@@ -73,7 +75,9 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
         const init: Record<number, number> = {}
         salaryRows.forEach((r) => { init[r.order] = Number(r.amount ?? r.tariff ?? 0) })
         setSalaries(init)
+        setReasons({})
     }, [salaryRows])
+    const reasonMissing = salaryRows.some((r) => salaryNeedsReason(r, Number(salaries[r.order]) || 0) && !reasons[r.order]?.trim())
 
     const emptyLegs = preview?.empty_leg_salary
     const emptyLegAmount = Number(emptyLegs?.amount ?? 0)
@@ -105,15 +109,18 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
 
     useEffect(() => {
         onChange({
-            ready: !!preview && !preview.out_of_range?.length && !settleBad,
+            ready: !!preview && !preview.out_of_range?.length && !settleBad && !reasonMissing,
             amount: net,
             settle: settleNow,
             salary: salaryTotal + emptyLegAmount + extraPayAmount + manualAmount,
-            salaries: Object.entries(salaries).map(([order, value]) => ({ order: Number(order), amount: Number(value) || 0 })),
+            salaries: Object.entries(salaries).map(([order, value]) => {
+                const reason = reasons[Number(order)]?.trim()
+                return { order: Number(order), amount: Number(value) || 0, ...(reason ? { reason } : {}) }
+            }),
             expenses: [],
         })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- onChange ota-komponentning har renderda yangi funksiyasi; qo'shilsa ota setState -> qayta render -> onChange sikli
-    }, [preview, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries])
+    }, [preview, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries, reasons, reasonMissing])
 
-    return { previewUrl, preview, isLoading, categories, salaries, setSalaries, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, settleNow, carryOut, carryIn, carryAvans, advanceRows }
+    return { previewUrl, preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, settleNow, carryOut, carryIn, carryAvans, advanceRows }
 }

@@ -1701,6 +1701,9 @@
             "tab_vehicle_expenses": "Машина харажатлари"
         },
         "kv2": {
+            "salary_changed_badge": "Ойлик тарифдан фарқ қилади",
+            "salary_changed_title": "Ойлик тарифдан фарқ қилади (менежер ўзгартирган)",
+            "salary_change_line": "{{route}}: тариф {{tariff}} → {{amount}}, сабаб: {{reason}}",
             "from_who": "Кимдан: {{name}}",
             "from_kassa": "Касса",
             "year": "Йил",
@@ -3051,6 +3054,10 @@
             "done": "Кўчирилди: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "Фарқ сабаби",
+            "salary_reason_placeholder": "Нега тарифдан фарқ қилади? Масалан: бонус, жарима, келишув",
+            "salary_reason_required": "Сумма тарифдан фарқ қилади — сабабини ёзинг",
+            "salary_reason_short": "Сабаб: {{reason}}",
             "carry_in_owed": "Олдинги айланмадан ҳайдовчига бериладиган",
             "carry_in_avans": "Олдинги айланмадан қолган аванс",
             "settle_take": "Касса ҳозир олади",

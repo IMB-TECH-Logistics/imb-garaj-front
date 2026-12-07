@@ -1718,6 +1718,9 @@
             "tab_vehicle_expenses": "車両費用"
         },
         "kv2": {
+            "salary_changed_badge": "給与が料金表と異なります",
+            "salary_changed_title": "給与が料金表と異なります（マネージャーが変更）",
+            "salary_change_line": "{{route}}：料金表 {{tariff}} → {{amount}}、理由：{{reason}}",
             "from_who": "出金元: {{name}}",
             "from_kassa": "レジ",
             "year": "年",
@@ -3068,6 +3071,10 @@
             "done": "移動しました: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "salary_reason": "差異の理由",
+            "salary_reason_placeholder": "料金表と異なる理由は？例：ボーナス、罰金、合意",
+            "salary_reason_required": "金額が料金表と異なります — 理由を入力してください",
+            "salary_reason_short": "理由：{{reason}}",
             "carry_in_owed": "前回のターンからのドライバーへの未払い分",
             "carry_in_avans": "前回のターンからの前払い残",
             "settle_take": "レジが今受け取る額",
