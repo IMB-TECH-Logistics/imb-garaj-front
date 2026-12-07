@@ -17,15 +17,17 @@ export type OwnedVehicle = {
 export const useOwnedVehicles = (kontragent: number) =>
     useGet<OwnedVehicle[]>(VEHICLE_OWNERS, { params: { kontragent } })
 
-export const OwnedVehiclesCard = ({ rows }: { rows: OwnedVehicle[] }) => {
+export const OwnedVehiclesCard = ({ rows, hideTitle }: { rows: OwnedVehicle[]; hideTitle?: boolean }) => {
     const { t } = useTranslation()
     return (
         <Card>
             <CardContent className="p-4 flex flex-col gap-3">
                 <div className="flex flex-col">
-                    <h2 className="text-base font-semibold">
-                        {t("contragent.owned.title", { count: rows.length })}
-                    </h2>
+                    {!hideTitle && (
+                        <h2 className="text-base font-semibold">
+                            {t("contragent.owned.title", { count: rows.length })}
+                        </h2>
+                    )}
                     <span className="text-xs text-muted-foreground">
                         {t("contragent.owned.hint")}
                     </span>

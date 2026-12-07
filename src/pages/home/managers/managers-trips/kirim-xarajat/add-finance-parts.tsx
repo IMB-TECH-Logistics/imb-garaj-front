@@ -49,8 +49,9 @@ export function buildFinanceFormData(p: {
     showOrderSelect: boolean
     advanceId?: number | undefined
     editItem?: FinanceRow | undefined
+    lockPaymentType?: boolean | undefined
 }) {
-    const { data, tripId, selectedCategoryId, action, isEdit, withStation, showOrderSelect, advanceId, editItem } = p
+    const { data, tripId, selectedCategoryId, action, isEdit, withStation, showOrderSelect, advanceId, editItem, lockPaymentType } = p
     const fd = new FormData()
 
         if (tripId != null) fd.append("trip", String(tripId))
@@ -60,7 +61,7 @@ export function buildFinanceFormData(p: {
         // Faqat so'm: tahrirda valyuta yuborilmaydi (eski yozuv valyutasi o'zgarmaydi)
         if (!isEdit) fd.append("currency", "1")
         if (data.comment) fd.append("comment", data.comment)
-        if (data.payment_type && !(withStation && !isEdit)) fd.append("payment_type", String(data.payment_type))
+        if (data.payment_type && !lockPaymentType && !(withStation && !isEdit)) fd.append("payment_type", String(data.payment_type))
         if (data.quantity) fd.append("quantity", String(data.quantity))
         if (withStation && data.petrol_station) fd.append("petrol_station", String(data.petrol_station))
         if (showOrderSelect && data.order) fd.append("order", String(data.order))

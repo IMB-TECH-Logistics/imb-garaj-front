@@ -120,10 +120,13 @@ vi.mock("../reys-preview-dialog", () => ({
         <i data-m="preview">{JSON.stringify({ i: p.previewImages, x: p.previewIndex })}</i>
     ),
 }))
+vi.mock("../gps-mark-modal", () => ({
+    GPS_MARK_MODAL_KEY: "gps-mark-key",
+    GpsMarkModal: (p: unknown) => <i data-m="gps-mark">{JSON.stringify(p)}</i>,
+}))
 vi.mock("../reys-order-tools", async (orig) => ({
     ...(await orig<typeof import("../reys-order-tools")>()),
     useSwapOrders: (tripId: unknown) => ({ swap: (a: { id: unknown }, b: { id: unknown }) => swap(tripId, a.id, b.id), isPending: false }),
-    GpsSequenceModal: (p: unknown) => <i data-m="gps-seq">{JSON.stringify(p)}</i>,
     GpsRebuildModal: (p: unknown) => <i data-m="gps-rebuild">{JSON.stringify(p)}</i>,
     LogisticsImportModal: (p: unknown) => <i data-m="import">{JSON.stringify(p)}</i>,
 }))

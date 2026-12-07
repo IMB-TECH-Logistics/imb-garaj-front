@@ -1,4 +1,5 @@
 import type { ReactNode, RefObject } from "react"
+import type { Starter } from "./ai-utils"
 import { EmptyState } from "./empty-state"
 import { MessageList } from "./message-list"
 import type { Attachment, Conversation } from "./types"
@@ -7,7 +8,7 @@ import type { useMessageActions } from "./use-message-actions"
 type Actions = ReturnType<typeof useMessageActions>
 
 export function AiChatBody({
-    active, firstName, composer, send, scrollRef, download, actions, setInput, taRef,
+    active, firstName, composer, send, scrollRef, download, actions, setInput, taRef, starters, busy,
 }: {
     active: Conversation | null
     firstName: string
@@ -18,16 +19,20 @@ export function AiChatBody({
     actions: Actions
     setInput: (s: string) => void
     taRef: RefObject<HTMLTextAreaElement>
+    starters: Starter[]
+    busy: boolean
 }) {
     const { onProposal, onFeature, onFeedback, onShortcoming } = actions
     if (!active || active.messages.length === 0) {
-        return <EmptyState firstName={firstName} composer={composer} send={send} />
+        return <EmptyState firstName={firstName} composer={composer} send={send} starters={starters} />
     }
     return (
         <>
             <div ref={scrollRef} className="flex-1 overflow-y-auto">
                 <MessageList
                     messages={active.messages}
+                    busy={busy}
+                    onPickSuggestion={(q) => send(q)}
                     download={download}
                     onProposal={onProposal}
                     onFeature={onFeature}

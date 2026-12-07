@@ -94,7 +94,8 @@ export const paymentTypeCell = (order: ManagerOrders, t: TFunction, paymentTypeN
     ]
     if (!names.length) return <span className="text-muted-foreground">—</span>
     const kassa = (order.incomes ?? []).filter((i) => i.cash_receiver === "kassa")
-    if (!kassa.length) return <span className="whitespace-nowrap">{names.join(", ")}</span>
+    const kontr = (order.incomes ?? []).filter((i) => i.cash_receiver === "kontragent")
+    if (!kassa.length && !kontr.length) return <span className="whitespace-nowrap">{names.join(", ")}</span>
     return (
         <div className="flex flex-col gap-1">
             <span className="whitespace-nowrap">{names.join(", ")}</span>
@@ -115,6 +116,15 @@ export const paymentTypeCell = (order: ManagerOrders, t: TFunction, paymentTypeN
                     </Badge>
                 )
             })}
+            {kontr.map((i) => (
+                <Badge
+                    key={i.id}
+                    variant="outline"
+                    className="w-fit whitespace-nowrap border-transparent bg-violet-500/10 text-violet-600"
+                >
+                    {t("trips.reys_cols.receiver_kontragent_short")} · {i.cash_kontragent_name ?? "—"}
+                </Badge>
+            ))}
         </div>
     )
 }

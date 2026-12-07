@@ -79,6 +79,28 @@ export const ProductMainSection = ({ form, control, units, unitsLoading, unitNam
                     )}
                 />
 
+                <Controller
+                    name="is_fuel"
+                    control={control}
+                    render={({ field }) => (
+                        <div className="md:col-span-2 flex flex-col gap-1">
+                            <div className="flex items-center gap-2">
+                                <Switch
+                                    id="is_fuel"
+                                    checked={field.value}
+                                    onCheckedChange={field.onChange}
+                                />
+                                <Label htmlFor="is_fuel">
+                                    {t("wh.fuel_label")}
+                                </Label>
+                            </div>
+                            <span className="text-xs text-muted-foreground">
+                                {t("wh.fuel_hint")}
+                            </span>
+                        </div>
+                    )}
+                />
+
                 {isSerialized && (
                     <FormInput
                         name="serial_prefix"

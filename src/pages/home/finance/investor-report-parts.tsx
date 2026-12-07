@@ -84,12 +84,15 @@ export const useInvestors = () => {
     return data ?? []
 }
 
-export const useReportParams = (vehicleId?: string | number) => {
+export type VehicleKind = "truck" | "trailer"
+
+export const useReportParams = (vehicleId?: string | number, kind?: VehicleKind) => {
     const search = useSearch({ strict: false }) as UrlSearch
     return {
         from_date: search?.from_date,
         to_date: search?.to_date,
         owner: vehicleId ? undefined : search?.owner,
         vehicle_id: vehicleId,
+        kind: kind === "trailer" ? kind : undefined,
     }
 }

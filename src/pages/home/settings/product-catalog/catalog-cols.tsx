@@ -22,6 +22,9 @@ export const useColumnsCatalogTable = (
                         {row.original.is_serialized && (
                             <Badge>{t("wh.serialized_yes")}</Badge>
                         )}
+                        {row.original.is_fuel && (
+                            <Badge variant="secondary">{t("wh.fuel_yes")}</Badge>
+                        )}
                     </div>
                 ),
             },

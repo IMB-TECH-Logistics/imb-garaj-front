@@ -15,6 +15,8 @@ import {
     VehicleMainSection,
     VehicleOwnerSection,
 } from "./vehicle-form-sections"
+import { InvestorJoinFields, investorJoinDefaults, useInvestorJoin } from "./investor-join"
+import { VehicleRentFields, rentDefaults, useVehicleRent } from "./vehicle-rent"
 
 const AddVehicleSettingsModal = () => {
     const { t } = useTranslation()
@@ -49,8 +51,13 @@ const AddVehicleSettingsModal = () => {
 
     const form = useForm<FieldValues>({
         resolver: zodResolver(vehicleSettingsSchema(t)) as never,
-        defaultValues: current || { fuel: "methane" },
+        defaultValues: current || { fuel: "methane", ...investorJoinDefaults(), ...rentDefaults() },
     })
+    const investor = useInvestorJoin()
+    const rent = useVehicleRent()
+    const rentOn = form.watch("rent_on")
+    const showRent = !current?.id && rent.enabled
+    const showInvestor = !current?.id && investor.enabled && !rentOn
 
     const { handleSubmit, reset, control, watch } = form
     const fuel = watch("fuel")
@@ -65,6 +72,11 @@ const AddVehicleSettingsModal = () => {
         clearKey,
         closeModal,
         refetch: () => queryClient.refetchQueries({ queryKey: [VEHICLES] }),
+        onCreated: (res) => {
+            const v = form.getValues()
+            if (v.rent_on) rent.save(res?.id, "head", v)
+            else investor.join("truck", v.truck_number, truckModels.find((m) => m.id === v.truck_model)?.name, v.year, v)
+        },
     })
 
     return (
@@ -83,6 +95,9 @@ const AddVehicleSettingsModal = () => {
                 />
                 <VehicleDriverSection control={control} drivers={drivers?.results ?? []} />
                 <VehicleOwnerSection form={form} control={control} ownerOptions={ownerOptions} />
+
+                {showRent && <VehicleRentFields form={form} kontragents={rent.kontragents} />}
+                {showInvestor && <InvestorJoinFields form={form} investors={investor.investors} />}
 
                 <div className="flex items-center justify-end gap-2 md:col-span-2">
                     <Button

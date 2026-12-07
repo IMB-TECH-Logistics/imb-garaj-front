@@ -7,7 +7,12 @@ export const toLocalInput = (value?: string | null) => (value ? format(new Date(
 
 type Pick1 = number | string | null | undefined
 
-export type ReysIncomeValue = { payment_type: number | null; amount: string | number | null; cash_receiver?: string | undefined }
+export type ReysIncomeValue = {
+    payment_type: number | null
+    amount: string | number | null
+    cash_receiver?: string | undefined
+    cash_kontragent?: number | null | undefined
+}
 
 /** Reys formasi qiymatlari (useForm<ReysFormValues>). Resolver dinamik, shuning uchun tur qo'lda. */
 export type ReysFormValues = {
@@ -62,6 +67,7 @@ export const buildReysDefaultValues = (currentTripOrder: TripOrdersRow | undefin
                         payment_type: p.payment_type,
                         amount: p.amount,
                         cash_receiver: p.cash_receiver ?? "driver",
+                        cash_kontragent: p.cash_kontragent ?? null,
                     }))
                     : [
                         {

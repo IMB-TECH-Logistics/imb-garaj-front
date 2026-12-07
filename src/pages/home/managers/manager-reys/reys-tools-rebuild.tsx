@@ -16,6 +16,7 @@ export type RebuildRow = {
     found: boolean
     reason: string | null
     will_change: boolean
+    moved: boolean
     km: number | null
     set_load: boolean
     set_unload: boolean
@@ -29,7 +30,14 @@ export type RebuildRow = {
     new_completed: string | null
 }
 
-export type RebuildPlan = { locked: boolean; rows: RebuildRow[]; applied: number; found: number; total: number }
+export type RebuildPlan = {
+    locked: boolean
+    rows: RebuildRow[]
+    applied: number
+    found: number
+    total: number
+    sequence: { trusted: boolean; moved: number[]; breaks_before: number; breaks_after: number; error: string | null }
+}
 
 /** GPS to'xtash joylari bo'yicha aylanmani qayta tiklash: ko'rish → qo'llash. */
 export function GpsRebuildModal({ tripId }: { tripId?: string | undefined }) {
@@ -69,7 +77,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string | undefined }) {
     }, [isOpen, tripId])
 
     const changes = plan?.rows.filter((r) => r.will_change).length ?? 0
-    const canApply = !!plan && !plan.locked && changes > 0
+    const canApply = !!plan && changes > 0
     const cell = (row: RebuildRow, oldValue: string | null, newValue: string | null) =>
         row.will_change && newValue ? (
             <>
@@ -95,6 +103,20 @@ export function GpsRebuildModal({ tripId }: { tripId?: string | undefined }) {
                 {plan && (
                     <>
                         <div className="flex flex-wrap items-center gap-2 text-sm">
+                            {plan.sequence.error ? (
+                                <Badge variant="outline">{plan.sequence.error}</Badge>
+                            ) : plan.sequence.trusted ? (
+                                <>
+                                    <Badge className="bg-green-600 text-white">{t("reys_order.gps_trusted")}</Badge>
+                                    <span className="text-muted-foreground">
+                                        {t("reys_order.breaks", { before: plan.sequence.breaks_before, after: plan.sequence.breaks_after })}
+                                    </span>
+                                </>
+                            ) : plan.sequence.moved.length > 0 ? (
+                                <Badge variant="destructive">{t("reys_order.gps_untrusted")}</Badge>
+                            ) : (
+                                <Badge variant="secondary">{t("reys_order.gps_ok")}</Badge>
+                            )}
                             <Badge variant="secondary">{t("reys_order.rebuild_found", { found: plan.found, total: plan.total })}</Badge>
                             <span className="text-muted-foreground">{t("reys_order.rebuild_changes", { count: changes })}</span>
                             {plan.locked && <Badge variant="outline">{t("trips.reys_cols.trip_locked")}</Badge>}
@@ -116,6 +138,7 @@ export function GpsRebuildModal({ tripId }: { tripId?: string | undefined }) {
                                         <tr key={row.order} className={!row.found ? "bg-destructive/5" : row.will_change ? "bg-amber-500/10" : ""}>
                                             <td className="p-2">
                                                 {row.route} <span className="text-muted-foreground">#{row.order}</span>
+                                                {row.moved && <div className="text-xs text-green-600">{t("reys_order.rebuild_moved")}</div>}
                                                 {!row.found && <div className="text-xs text-destructive">{row.reason}</div>}
                                                 {(row.set_load || row.set_unload) && (
                                                     <div className="text-xs text-muted-foreground">{t("reys_order.rebuild_point")}</div>

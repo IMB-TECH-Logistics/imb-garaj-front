@@ -43,6 +43,8 @@ export function AddFinanceForm({
     const queryClient = useQueryClient()
     const editItem = getData(MANAGERS_EXPENSES) as FinanceRow | undefined
     const isEdit = !!editItem?.id
+    // Hisoblangan oylik (to'lov turisiz): tahrirda to'lov turi yo'q — «Naqd» tanlansa haydovchi naqd xarajatiga tushadi
+    const lockPaymentType = isEdit && editItem?.category_code === "salary" && !editItem?.payment_type
     // Zapravka moduli o'chiq tenantda stansiya maydoni ko'rsatilmaydi va yuborilmaydi.
     const { data: profile } = useUser()
     const withStation =
@@ -53,7 +55,7 @@ export function AddFinanceForm({
     const showOrderSelect = isOrderCategory || type === "xarajat"
     const orderRequired = isOrderCategory || isCodedExpense
     const isSalaryExpense = type === "xarajat" && selectedCategoryCode === "salary"
-    const hidePayment = withStation && !isEdit
+    const hidePayment = (withStation && !isEdit) || lockPaymentType
     // G-93: yangi reys xarajatida to'lov turi majburiy (zapravka orqali yoqilg'ida stansiya to'laydi — maydon yo'q)
     const paymentRequired = type === "xarajat" && !isEdit && !hidePayment
 
@@ -74,7 +76,7 @@ export function AddFinanceForm({
         useFinanceLookups({ form, isEdit, defaultPaymentMethod, showOrderSelect, tripId, isSalaryExpense })
     const { onSubmit, isPending } = useFinanceSubmit({
         form, t, queryClient, clearKey, closeModal, editItem, isEdit,
-        buildArgs: { tripId, selectedCategoryId, action, withStation, showOrderSelect, advanceId },
+        buildArgs: { tripId, selectedCategoryId, action, withStation, showOrderSelect, advanceId, lockPaymentType },
     })
 
     return (

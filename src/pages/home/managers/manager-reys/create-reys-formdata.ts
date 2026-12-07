@@ -47,7 +47,8 @@ export const buildReysFormData = ({
                     payment_type: inc.payment_type,
                     currency: 1,
                     amount: String(inc.amount ?? "0"),
-                    cash_receiver: inc.cash_receiver === "kassa" ? "kassa" : "driver",
+                    cash_receiver: inc.cash_receiver === "kassa" || inc.cash_receiver === "kontragent" ? inc.cash_receiver : "driver",
+                    ...(inc.cash_receiver === "kontragent" ? { cash_kontragent: inc.cash_kontragent ?? null } : {}),
                 }))
                 : [
                     {

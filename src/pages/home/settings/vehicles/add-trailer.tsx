@@ -12,13 +12,15 @@ import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { trailerSchema } from "@/lib/form-schemas/settings-simple"
-import { useForm } from "react-hook-form"
+import { useForm, type FieldValues, type UseFormReturn } from "react-hook-form"
 import { toast } from "sonner"
 import { useTranslation } from "react-i18next"
 import type { ListResponse } from '@/types/others'
 import type { VehicleDetailType } from '@/types/vehicle'
+import { InvestorJoinFields, InvestorJoinValues, investorJoinDefaults, useInvestorJoin } from "./investor-join"
+import { RentValues, VehicleRentFields, rentDefaults, useVehicleRent } from "./vehicle-rent"
 
-type TrailerForm = {
+type TrailerForm = InvestorJoinValues & RentValues & {
     vehicle: number | null
     trailer_number: string
     trailer_type: number | null
@@ -54,12 +56,30 @@ const AddTrailerModal = () => {
                 current?.trailer_capacity_tons != null ?
                     String(current.trailer_capacity_tons)
                 :   "",
+            ...investorJoinDefaults(),
+            ...rentDefaults(),
         },
     })
     const { handleSubmit, reset, control } = form
+    const investor = useInvestorJoin()
+    const rent = useVehicleRent()
+    const rentOn = form.watch("rent_on")
+    const truckId = form.watch("vehicle")
+    const showRent = !current?.trailer_number && rent.enabled && !!truckId
+    const showInvestor = !current?.trailer_number && investor.enabled && !(showRent && rentOn)
+    const joinInvestor = () => {
+        const v = form.getValues()
+        if (showRent && v.rent_on) {
+            rent.save(v.vehicle, "trailer", v)
+            return
+        }
+        if (!showInvestor) return
+        investor.join("trailer", v.trailer_number, trailerTypes.find((tt) => tt.id === v.trailer_type)?.name, null, v)
+    }
 
     const { mutate, isPending } = usePatch({
         onSuccess: () => {
+            joinInvestor()
             toast.success(current?.id ? t("messages.success_edit") : t("messages.success_add"))
             reset()
             clearKey(VEHICLES)
@@ -71,6 +91,7 @@ const AddTrailerModal = () => {
     // Mashina tanlanmasa — mustaqil tirkama (Texnik baza), keyin mashinaga biriktiriladi
     const { mutate: createStandalone, isPending: isCreating } = usePost({
         onSuccess: () => {
+            joinInvestor()
             toast.success(t("messages.success_add"))
             reset()
             clearKey(VEHICLES)
@@ -155,6 +176,9 @@ const AddTrailerModal = () => {
                     />
                 </div>
             </section>
+
+            {showRent && <VehicleRentFields form={form as unknown as UseFormReturn<FieldValues>} kontragents={rent.kontragents} />}
+            {showInvestor && <InvestorJoinFields form={form as unknown as UseFormReturn<FieldValues>} investors={investor.investors} />}
 
             <div className="flex items-center justify-end gap-2 md:col-span-2">
                 <Button className="min-w-36 w-full md:w-max" type="submit" loading={isPending || isCreating}>

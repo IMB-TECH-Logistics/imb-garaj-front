@@ -33,6 +33,7 @@ export function DataTable<TData>({
     viewAll,
     head,
     numeration = false,
+    footer,
     manualSorting = false,
     stickyHeader = true,
     stickyActions = true,
@@ -121,7 +122,7 @@ export function DataTable<TData>({
                             paramName={paramName}
                             totalPages={totalPages}
                         />
-                        <TableFooter></TableFooter>
+                        <TableFooter>{footer}</TableFooter>
                     </Table>
                 :   null}
                 {data?.length === 0 && !loading ?

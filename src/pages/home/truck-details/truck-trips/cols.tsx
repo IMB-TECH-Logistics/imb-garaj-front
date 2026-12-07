@@ -46,6 +46,7 @@ export interface TripDailyStatisticType {
     start_mileage_image: string | null
     end_mileage_image: string | null
     fuel_consume: number
+    fuel_price?: number | null
     orders_trip: OrderTripType[]
 }
 
@@ -68,7 +69,8 @@ interface TripRowBase {
     fuel_expense?: Money | undefined
     rest_expense?: Money | undefined
     total_expense?: number | null | undefined
-    other_notes?: { text: string; amount: number }[] | undefined
+    fuel_price?: number | null | undefined
+    fuel_money?: number | undefined
     /** Saralash kaliti (index.tsx da hisoblanadi). */
     _at?: number | undefined
 }
@@ -176,19 +178,14 @@ export const useOrderCols = (opts?: { onExpenseClick?: ((tripId: number, totalEx
                 enableSorting: false,
                 cell: ({ row }: { row: { original: TripRow } }) => {
                     const data = row.original
-                    const value = toNum(data[key])
+                    const isFuel = key === "fuel_expense"
+                    const value = isFuel && data.fuel_money !== undefined ? toNum(data.fuel_money) : toNum(data[key])
                     if (!value) return <span className="text-muted-foreground">—</span>
-                    const notes: { text: string; amount: number }[] = key === "rest_expense" && !data.is_summary ? (data.other_notes ?? []) : []
+                    const hint = isFuel && data.fuel_price
+                        ? t("fleet.fuel_money_hint", { price: formatMoney(Math.round(toNum(data.fuel_price))), defaultValue: "Sarf × 1 birlik narxi {{price}} (aylanmadagi zapravkalar o'rtacha narxi)" })
+                        : undefined
                     return (
-                        <div className="flex flex-col">
-                            <span className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
-                            {notes.map((n, i) => (
-                                <span key={i} className="text-xs text-muted-foreground leading-tight max-w-48 break-words">
-                                    {n.text}
-                                    {notes.length > 1 && <> · {formatMoney(n.amount)}</>}
-                                </span>
-                            ))}
-                        </div>
+                        <span title={hint} className={`${data.is_summary ? "font-bold text-red-500" : "font-medium text-red-600"} whitespace-nowrap`}>{formatMoney(value)}</span>
                     )
                 },
             })),

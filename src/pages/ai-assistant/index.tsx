@@ -1,5 +1,7 @@
 import { useUser } from "@/constants/useUser"
 import { cn } from "@/lib/utils"
+import { useMemo, useState } from "react"
+import { pickStarters } from "./ai-utils"
 import { createConvActions } from "./ai-conv-actions"
 import { AiChatBody } from "./ai-chat-body"
 import { AiHeader } from "./ai-header"
@@ -8,11 +10,18 @@ import { Composer } from "./composer"
 import { ConvSidebar } from "./conv-sidebar"
 import { useAiBase } from "./use-ai-base"
 import { useAttachments, usePasteCapture } from "./use-attachments"
+import { useDictation } from "./use-dictation"
 import { useMessageActions } from "./use-message-actions"
 
 export default function AiAssistant() {
     const { data: user } = useUser()
     const firstName = user?.first_name || ""
+    const [starterSeed, setStarterSeed] = useState(() => Date.now() % 1000)
+    const starters = useMemo(() => {
+        const actions: string[] = Array.isArray(user?.actions) ? (user?.actions as string[]) : []
+        const allowed = (keys: string[]) => !!user?.is_superuser || keys.some((k) => actions.includes(k))
+        return pickStarters(allowed, starterSeed)
+    }, [user, starterSeed])
     const base = useAiBase()
     const {
         input, setInput, busy, listOpen, setListOpen, dragging, setDragging, query, setQuery,
@@ -24,7 +33,12 @@ export default function AiAssistant() {
     const actions = useMessageActions(active, base.patchConv)
 
     const { openConv, removeConv, download } = createConvActions(base)
-    const { send, stop, onKey, newChat } = createSendActions(base, { files, setFiles, uploading })
+    const { send, stop, onKey, newChat: resetChat } = createSendActions(base, { files, setFiles, uploading })
+    const newChat = () => {
+        resetChat()
+        setStarterSeed((x) => x + 1)
+    }
+    const { voiceUploading, dictate } = useDictation(setInput, taRef)
 
     const composer = (
         <Composer
@@ -42,6 +56,8 @@ export default function AiAssistant() {
             stop={stop}
             send={send}
             uploading={uploading}
+            voiceUploading={voiceUploading}
+            onRecorded={dictate}
         />
     )
 
@@ -76,6 +92,8 @@ export default function AiAssistant() {
                     actions={actions}
                     setInput={setInput}
                     taRef={taRef}
+                    starters={starters}
+                    busy={busy}
                 />
             </section>
         </div>

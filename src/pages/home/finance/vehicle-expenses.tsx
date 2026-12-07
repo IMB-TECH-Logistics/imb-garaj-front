@@ -7,19 +7,19 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useTranslation } from "react-i18next"
-import { ExpenseItem, VehicleExpenseGroup, VehicleGroupRow, ExpensePage, SOURCE_LABEL_KEY, toNum, Money, useReportParams } from "./investor-report-parts"
+import { ExpenseItem, VehicleExpenseGroup, VehicleGroupRow, ExpensePage, VehicleKind, SOURCE_LABEL_KEY, toNum, Money, useReportParams } from "./investor-report-parts"
 import { looseSearch, type UrlSearch } from "@/lib/router-search"
 
-export const VehicleExpenses = ({ vehicleId }: { vehicleId?: string | number | undefined }) => {
+export const VehicleExpenses = ({ vehicleId, kind }: { vehicleId?: string | number | undefined; kind?: VehicleKind | undefined }) => {
     const { t } = useTranslation()
-    const params = useReportParams(vehicleId)
+    const params = useReportParams(vehicleId, kind)
     const search = useSearch({ strict: false }) as UrlSearch
     const navigate = useNavigate()
     const ready = !!params.from_date && !!params.to_date
     const [openVehicle, setOpenVehicle] = useState<VehicleExpenseGroup | null>(null)
 
     // Davr/egasi o'zgarsa jadval 1-sahifaga qaytadi
-    const filterKey = [params.from_date, params.to_date, params.owner, params.vehicle_id].join("|")
+    const filterKey = [params.from_date, params.to_date, params.owner, params.vehicle_id, params.kind].join("|")
     const firstFilterRun = useRef(true)
     useEffect(() => {
         if (firstFilterRun.current) {

@@ -4,10 +4,11 @@ import { ArrowUp, Paperclip, ShieldCheck, Square } from "lucide-react"
 import { Dispatch, KeyboardEvent, RefObject, SetStateAction } from "react"
 import { useTranslation } from "react-i18next"
 import { FileCard } from "./parts"
+import { VoiceButton } from "./voice-button"
 import type { Attachment } from "./types"
 
 export function Composer({
-    files, input, setInput, dragging, setDragging, taRef, fileRef, addFiles, removeFile, onKey, busy, stop, send, uploading,
+    files, input, setInput, dragging, setDragging, taRef, fileRef, addFiles, removeFile, onKey, busy, stop, send, uploading, voiceUploading, onRecorded,
 }: {
     files: Attachment[]
     input: string
@@ -21,8 +22,10 @@ export function Composer({
     onKey: (e: KeyboardEvent<HTMLTextAreaElement>) => void
     busy: boolean
     stop: () => void
-    send: (textArg?: string) => void
+    send: (textArg?: string, filesArg?: Attachment[]) => void
     uploading: number
+    voiceUploading: boolean
+    onRecorded: (file: File) => void
 }) {
     const { t } = useTranslation()
     return (
@@ -62,7 +65,7 @@ export function Composer({
                     addFiles(e.clipboardData.files)
                 }
             }}
-            placeholder={dragging ? "Faylni shu yerga tashlang" : "Savol yozing yoki fayl tashlang…"}
+            placeholder={dragging ? "Faylni shu yerga tashlang" : voiceUploading ? "🎙 Ovoz matnga aylantirilmoqda…" : "Savol yozing, 🎙 gapiring yoki fayl tashlang…"}
             className="block w-full resize-none bg-transparent px-4 pb-2 pt-3.5 text-[15px] outline-none placeholder:text-muted-foreground"
         />
         <div className="flex items-center justify-between px-2 pb-2">
@@ -88,6 +91,7 @@ export function Composer({
                 >
                     <Paperclip className="h-[18px] w-[18px]" />
                 </Button>
+                <VoiceButton disabled={voiceUploading} busy={voiceUploading} onRecorded={onRecorded} />
                 <span className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
                     <ShieldCheck className="h-3.5 w-3.5" /> Faqat sizning ruxsatlaringiz doirasida
                 </span>

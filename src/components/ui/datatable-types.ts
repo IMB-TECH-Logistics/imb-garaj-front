@@ -61,4 +61,6 @@ export interface DataTableProps<TData> {
     clearSelectionTrigger?: unknown
     controlledRowSelection?: RowSelectionState | undefined
     onAllSelectedChange?: ((allSelected: boolean) => void) | undefined
+    /** Jadval oxiridagi qo'shimcha qator(lar), masalan «Jami» — TableRow'lar */
+    footer?: React.ReactNode | undefined
 }

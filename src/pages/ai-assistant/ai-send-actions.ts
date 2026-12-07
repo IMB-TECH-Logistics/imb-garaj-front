@@ -18,10 +18,10 @@ export function createSendActions(b: AiBase, { files, setFiles, uploading }: Sen
         cancelRef, pendingIdRef, taRef,
     } = b
 
-    const send = async (textArg?: string) => {
+    const send = async (textArg?: string, filesArg?: Attachment[]) => {
         const text = (textArg ?? input).trim()
-        if ((!text && !files.length) || busy || uploading) return
-        const sentFiles = files
+        const sentFiles = filesArg ?? files
+        if ((!text && !sentFiles.length) || busy || (!filesArg && uploading)) return
         let convId = activeId
         setInput("")
         setFiles([])

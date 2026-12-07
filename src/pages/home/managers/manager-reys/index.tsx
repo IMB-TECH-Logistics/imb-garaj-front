@@ -9,7 +9,8 @@ import type { ManagerOrders } from "@/types/managers"
 import { useReysCols } from "./use-reys-cols"
 import { APPROVE_TRIP_MODAL_KEY } from "./approve-trip-modal"
 import { MOVE_TRIP_MODAL_KEY } from "./move-trip-modal"
-import { GPS_REBUILD_MODAL_KEY, GPS_SEQUENCE_MODAL_KEY, LOGISTICS_IMPORT_MODAL_KEY, SwapArrows, useSwapOrders } from "./reys-order-tools"
+import { GPS_MARK_MODAL_KEY } from "./gps-mark-modal"
+import { GPS_REBUILD_MODAL_KEY, LOGISTICS_IMPORT_MODAL_KEY, SwapArrows, useSwapOrders } from "./reys-order-tools"
 import { reysRowAction } from "./reys-row-actions"
 import { ReysHead } from "./reys-head"
 import { ReysModals } from "./reys-modals"
@@ -31,9 +32,10 @@ export default function ManagerReys() {
     const [approveOrder, setApproveOrder] = useState<ManagerOrders | null>(null)
     const { openModal: openApproveModal } = useModal(APPROVE_TRIP_MODAL_KEY)
     const [moveOrder, setMoveOrder] = useState<ManagerOrders | null>(null)
+    const [markOrder, setMarkOrder] = useState<ManagerOrders | null>(null)
+    const { openModal: openGpsMark } = useModal(GPS_MARK_MODAL_KEY)
     const { openModal: openMoveModal } = useModal(MOVE_TRIP_MODAL_KEY)
     const canReorder = useHasAction("manager_flights_control")
-    const { openModal: openGpsSequence } = useModal(GPS_SEQUENCE_MODAL_KEY)
     const { openModal: openGpsRebuild } = useModal(GPS_REBUILD_MODAL_KEY)
     const { openModal: openLogisticsImport } = useModal(LOGISTICS_IMPORT_MODAL_KEY)
     const { swap, isPending: swapping } = useSwapOrders(tripId)
@@ -58,8 +60,7 @@ export default function ManagerReys() {
         if (!near) return null
         return (
             <SwapArrows
-                disabled={locked || swapping}
-                title={lockedTitle}
+                disabled={swapping}
                 onUp={near.up ? () => swap(order, near.up) : undefined}
                 onDown={near.down ? () => swap(order, near.down) : undefined}
             />
@@ -106,6 +107,10 @@ export default function ManagerReys() {
                                       setMoveOrder(o)
                                       openMoveModal()
                                   },
+                                  onMark: (o) => {
+                                      setMarkOrder(o)
+                                      openGpsMark()
+                                  },
                               })
                         : undefined
                 }
@@ -119,7 +124,6 @@ export default function ManagerReys() {
                         canReorder={canReorder}
                         locked={locked}
                         lockedTitle={lockedTitle}
-                        openGpsSequence={openGpsSequence}
                         openGpsRebuild={openGpsRebuild}
                         openLogisticsImport={openLogisticsImport}
                         handleAdd={handleAdd}
@@ -130,6 +134,7 @@ export default function ManagerReys() {
                 currentId={currentSelected?.id}
                 approveOrder={approveOrder}
                 moveOrder={moveOrder}
+                markOrder={markOrder}
                 vehicle={trip?.vehicle}
                 tripId={tripId}
                 payLeg={payLeg}
