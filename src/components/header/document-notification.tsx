@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { useDocumentAlerts } from "@/hooks/use-document-alerts"
-import { DocumentAlert } from "@/pages/home/settings/documents/types"
+import { ALERT_DAYS, DocumentAlert } from "@/pages/home/settings/documents/types"
 import { formatDate } from "@/lib/format-date"
 import { useNavigate } from "@tanstack/react-router"
 import { ArrowRight, FileWarning } from "lucide-react"
@@ -59,7 +59,7 @@ export function DocumentNotification() {
                 <div className="px-4 py-3 border-b border-border">
                     <p className="text-sm font-semibold">{t("ui.doc_notification.title")}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                        {t("ui.notifications.expired_count", { expired: data?.expired ?? 0, expiring: data?.expiring ?? 0, days: 5 })}
+                        {t("ui.notifications.expired_count", { expired: data?.expired ?? 0, expiring: data?.expiring ?? 0, days: ALERT_DAYS })}
                     </p>
                 </div>
                 <div className="divide-y divide-border max-h-72 overflow-y-auto">

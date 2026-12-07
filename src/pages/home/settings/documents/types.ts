@@ -71,5 +71,5 @@ export const TAB_DOC_TYPES: Record<DocTab, DocType[]> = {
     vehicles: ["truck_passport", "trailer_passport"],
 }
 
-export const ALERT_DAYS = 5
+export const ALERT_DAYS = 7
 export const MAX_PHOTO_MB = 10
