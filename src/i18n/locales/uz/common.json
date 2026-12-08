@@ -1377,7 +1377,8 @@
             "refund_yes": "Ha, qaytardim",
             "refund_yes_hint": "Kassadan shu summa chiqim bo'ladi (kontragent hisobida \"qaytarildi\").",
             "refund_no": "Yo'q, qaytarmadim",
-            "refund_no_hint": "Pul mijozning avansi bo'lib qoladi (izohda \"Sotuv bekor qilindi\")."
+            "refund_no_hint": "Pul mijozning avansi bo'lib qoladi (izohda \"Sotuv bekor qilindi\").",
+            "refund_no_permission": "Kassadan pul qaytarish (chiqim) uchun kassaga chiqim yozish ruxsati kerak. Faqat \"Yo'q\" tanlay olasiz."
         }
     },
     "reys_move": {

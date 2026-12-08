@@ -1380,7 +1380,8 @@
             "refund_yes": "Yes, refunded",
             "refund_yes_hint": "The same amount is paid out of the cash desk (marked \"refunded\" in the counterparty account).",
             "refund_no": "No, not refunded",
-            "refund_no_hint": "The money stays as the customer's advance (comment \"Sale cancelled\")."
+            "refund_no_hint": "The money stays as the customer's advance (comment \"Sale cancelled\").",
+            "refund_no_permission": "Refunding from the cash desk (expense) requires permission to record cash desk expenses. Only \"No\" is available."
         }
     },
     "reys_move": {
