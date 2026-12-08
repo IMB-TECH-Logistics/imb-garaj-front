@@ -3,11 +3,12 @@ import { KASSA_PAYMENT_REQUESTS } from "@/constants/api-endpoints"
 import { handleFormError } from "@/lib/show-form-errors"
 import { Check, Undo2, X } from "lucide-react"
 import { useTranslation } from "react-i18next"
+import { isAmountChanged, payBody } from "../v2/modal-utils"
 import type { PaymentRequest } from "./types"
 
 type PostFn = (url: string, body: object, opts: { onError: (e: unknown) => void }) => void
 
-export const PaymentRequestActions = ({ row, canPay, canCancel, paying, pay, onReject, onCancel }: {
+export const PaymentRequestActions = ({ row, canPay, canCancel, paying, pay, onReject, onCancel, onAmountChanged }: {
     row: PaymentRequest
     canPay: boolean
     canCancel: boolean
@@ -15,6 +16,7 @@ export const PaymentRequestActions = ({ row, canPay, canCancel, paying, pay, onR
     pay: PostFn
     onReject: (row: PaymentRequest) => void
     onCancel: (row: PaymentRequest) => void
+    onAmountChanged?: () => void
 }) => {
     const { t } = useTranslation()
     return (
@@ -25,8 +27,12 @@ export const PaymentRequestActions = ({ row, canPay, canCancel, paying, pay, onR
                         className="h-8 gap-1"
                         loading={paying}
                         onClick={() =>
-                            pay(`${KASSA_PAYMENT_REQUESTS}/${row.id}/pay`, {}, {
-                                onError: (e: unknown) => handleFormError(e),
+                            // G-105 (G-32): ekranda ko'rilgan summa majburiy yuboriladi; summa o'zgargan bo'lsa ro'yxat yangilanadi
+                            pay(`${KASSA_PAYMENT_REQUESTS}/${row.id}/pay`, payBody(row), {
+                                onError: (e: unknown) => {
+                                    handleFormError(e)
+                                    if (isAmountChanged(e)) onAmountChanged?.()
+                                },
                             })
                         }
                     >
