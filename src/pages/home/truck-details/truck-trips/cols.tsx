@@ -35,12 +35,14 @@ export interface TripDailyStatisticType {
     total_expense: number | null
     salary_expense?: number | string | null | undefined
     fuel_expense?: number | string | null | undefined
-    other_salary?: number | string | null | undefined
+    other_salary?: number | string | null | undefined // G-104: null — oylik ko'rish ruxsati yo'q
+    /** G-104: ruxsatsizga — reysga bog'lanmagan oylik + bo'sh yurish to'lovi (jami to'liq bo'lishi uchun, ajratilmagan) */
+    hidden_expense?: number | string | null | undefined
     other_fuel?: number | string | null | undefined
     orders_fuel_consume?: number | string | null | undefined
     legs_fuel_consume?: number | string | null | undefined
     other_items?: { id: number; at: string; amount: number; category: string | null; comment: string }[] | undefined
-    empty_legs?: { id: number; date: string; start: string; idle_start: string | null; minutes: number; payment: number; idle_payment: number; from_place: string | null; to_place: string | null; km: number | null; fuel_consume: number | null }[] | undefined
+    empty_legs?: { id: number; date: string; start: string; idle_start: string | null; minutes: number; payment: number | null; idle_payment: number | null; from_place: string | null; to_place: string | null; km: number | null; fuel_consume: number | null }[] | undefined
     other_income: number | string | null
     total_mileage: number
     start_mileage_image: string | null
@@ -68,6 +70,8 @@ interface TripRowBase {
     salary_expense?: Money | undefined
     fuel_expense?: Money | undefined
     rest_expense?: Money | undefined
+    /** G-104: oylik yashirin — oylik + boshqa xarajat birga (ajratilmaydi, faqat jamiga kiradi) */
+    hidden_part?: number | undefined
     total_expense?: number | null | undefined
     fuel_price?: number | null | undefined
     fuel_money?: number | undefined
