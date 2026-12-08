@@ -24,7 +24,15 @@ function ViewPage() {
     const navigate = useNavigate()
     const search = useSearch({ strict: false }) as UrlSearch
     const { id } = useParams({ strict: false }) as { id?: string | undefined }
-    const canViewVehicle = useHasAction("settings_vehicles_view")
+    // G-69: mashinalar ro'yxatini ko'rish ruxsatlari bilan bir xil to'plam (backend VEHICLE_VIEW_ACTIONS)
+    const canViewVehicle = useHasAction([
+        "settings_vehicles_view",
+        "settings_vehicles_control",
+        "accounting_view",
+        "accounting_control",
+        "monitoring_view",
+        "monitoring_control",
+    ])
     // Barcha uch yorliq dashboard (financial_result) ma'lumoti — ruxsati yo'q bo'lsa yorliqlar ko'rsatilmaydi (G-57)
     const canViewResult = useHasAction("financial_result_view")
     const { error: vehicleError } = useGet(`${VEHICLES}/${id}`, {
