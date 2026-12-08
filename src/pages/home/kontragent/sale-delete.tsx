@@ -1,6 +1,7 @@
 import Modal from "@/components/custom/modal"
 import { Button } from "@/components/ui/button"
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { useHasAction } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import axiosInstance from "@/services/axios-instance"
@@ -22,6 +23,8 @@ export const SaleDeleteModal = ({ saleId }: { saleId: number | null }) => {
     const { data: sales } = useGet<SaleRow[]>(KONTRAGENT_SALES, { enabled: Boolean(isOpen) && saleId !== null })
     const sale = sales?.find((s) => s.id === saleId)
     const paid = num(sale?.paid)
+    // G-108: "Ha, qaytardim" (kassadan chiqim) faqat kassaga chiqim yozish ruxsati borga; lavozimga emas, ruxsatga qarab
+    const canRefund = useHasAction("kassa_cashier_control")
 
     const remove = (refund?: boolean) => {
         if (saleId === null) return
@@ -45,6 +48,7 @@ export const SaleDeleteModal = ({ saleId }: { saleId: number | null }) => {
                 </DialogTitle>
                 <DialogDescription>
                     {paid > 0 ? t("wh.sale.refund_paid", { amount: amountText(paid) }) : t("wh.sale.delete_hint")}
+                    {paid > 0 && !canRefund && <span className="block mt-1">{t("wh.sale.refund_no_permission")}</span>}
                 </DialogDescription>
             </DialogHeader>
             <DialogFooter className="gap-2">
@@ -56,9 +60,11 @@ export const SaleDeleteModal = ({ saleId }: { saleId: number | null }) => {
                         <Button variant="outline" title={t("wh.sale.refund_no_hint")} onClick={() => remove(false)} disabled={pending || !sale}>
                             {t("wh.sale.refund_no")}
                         </Button>
-                        <Button variant="destructive" title={t("wh.sale.refund_yes_hint")} onClick={() => remove(true)} loading={pending} disabled={!sale}>
-                            {t("wh.sale.refund_yes")}
-                        </Button>
+                        {canRefund && (
+                            <Button variant="destructive" title={t("wh.sale.refund_yes_hint")} onClick={() => remove(true)} loading={pending} disabled={!sale}>
+                                {t("wh.sale.refund_yes")}
+                            </Button>
+                        )}
                     </>
                 :   <Button variant="destructive" onClick={() => remove()} loading={pending} disabled={!sale}>
                         {t("actions.delete")}
