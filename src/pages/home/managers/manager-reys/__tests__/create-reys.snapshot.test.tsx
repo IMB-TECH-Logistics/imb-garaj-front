@@ -37,6 +37,16 @@ vi.mock("react-i18next", async (orig) => ({
     useTranslation: () => ({ t: (k: string) => k, i18n: { language: "uz" } }),
 }))
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
+// G-104: oylik ko'rish ruxsati — snapshotlar ruxsatli holatda (avvalgi xulq); ruxsatsiz holat alohida testda
+const salaryAccess = vi.hoisted(() => ({ see: true }))
+vi.mock("@/constants/useUser", async (orig) => {
+    const mod = await orig<typeof import("@/constants/useUser")>()
+    return {
+        ...mod,
+        useHasAction: (a: Parameters<typeof mod.useHasAction>[0]) =>
+            a === "driver_salary_amounts_view" ? salaryAccess.see : mod.useHasAction(a),
+    }
+})
 
 import AddTripOrders from "../create-reys"
 
@@ -95,5 +105,16 @@ describe("AddTripOrders render snapshot", () => {
         setOrder({ id: 8, activity: 4, status: 0, date: "2026-11-04" })
         const { container } = render(<AddTripOrders />)
         expect(container.innerHTML).toMatchSnapshot()
+    })
+    it("G-104: ruxsatsizga mavjud prastoy tahririda oylik maydoni ko'rsatilmaydi", () => {
+        setOrder({ id: 8, activity: 4, status: 0, date: "2026-11-04" })
+        salaryAccess.see = true
+        const shown = render(<AddTripOrders />)
+        expect(shown.container.innerHTML).toContain("trips.create_reys.idle_fee")
+        cleanup()
+        salaryAccess.see = false
+        const hidden = render(<AddTripOrders />)
+        expect(hidden.container.innerHTML).not.toContain("trips.create_reys.idle_fee")
+        salaryAccess.see = true
     })
 })

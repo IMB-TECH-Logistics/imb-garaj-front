@@ -7,11 +7,15 @@ export type Section = "tushum" | "avans" | "xarajat" | "zapravka" | "oylik"
 export const SECTION_ORDER: Section[] = ["avans", "tushum", "xarajat", "oylik", "zapravka"]
 
 export function useSectionAccess() {
+    // G-104: oylik bo'limi faqat «Haydovchi oyligini ko'rish» ruxsati borga (lavozimga qaramay)
+    const seeSalary = useHasAction("driver_salary_amounts_view")
+    const salaryView = useHasAction(["trip_kassa_salary_view", "trip_kassa_salary_control"])
+    const salaryControl = useHasAction("trip_kassa_salary_control")
     const access = {
         avans: { view: useHasAction(["trip_kassa_advance_view", "trip_kassa_advance_control"]), control: useHasAction("trip_kassa_advance_control") },
         tushum: { view: useHasAction(["trip_kassa_income_view", "trip_kassa_income_control"]), control: useHasAction("trip_kassa_income_control") },
         xarajat: { view: useHasAction(["trip_kassa_expense_view", "trip_kassa_expense_control"]), control: useHasAction("trip_kassa_expense_control") },
-        oylik: { view: useHasAction(["trip_kassa_salary_view", "trip_kassa_salary_control"]), control: useHasAction("trip_kassa_salary_control") },
+        oylik: { view: seeSalary && salaryView, control: seeSalary && salaryControl },
         zapravka: { view: useHasAction(["trip_kassa_fuel_transfer_view", "trip_kassa_fuel_transfer_control"]), control: useHasAction("trip_kassa_fuel_transfer_control") },
     } satisfies Record<Section, { view: boolean; control: boolean }>
     return {

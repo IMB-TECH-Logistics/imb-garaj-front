@@ -130,10 +130,12 @@ export function ReysRouteFields({ control, isNaqd, setValue, watch, clientsData,
     )
 }
 
-export function ReysCityFields({ control, loadsData, activityValue }: {
+export function ReysCityFields({ control, loadsData, activityValue, hideIdleFee = false }: {
     control: Control<ReysFormValues>
     loadsData: Option[]
     activityValue: string
+    /** G-104: oylik ko'rish ruxsati yo'q — mavjud prastoy oyligi ko'rsatilmaydi (server baribir o'zgartirmaydi) */
+    hideIdleFee?: boolean
 }) {
     const { t } = useTranslation()
     return (
@@ -149,7 +151,7 @@ export function ReysCityFields({ control, loadsData, activityValue }: {
                 labelKey="name"
                 placeholder={t("form.loading_location")}
             />
-            {activityValue === "4" && (
+            {activityValue === "4" && !hideIdleFee && (
                 <FormNumberInput
                     decimalScale={2}
                     control={control}

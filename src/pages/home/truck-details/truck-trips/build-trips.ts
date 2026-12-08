@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next"
 import { sumMoneyBy } from "@/lib/money-math"
 import type { TripDailyStatisticType, TripRow } from "./cols"
-import { orderRows, pushLegRows, sortRows, tripFuelOf } from "./trip-rows"
+import { isSalaryHidden, orderRows, pushLegRows, sortRows, tripFuelOf } from "./trip-rows"
 
 const ORDER_TYPE_EMPTY = 2
 const ACTIVITY_REYS = 1
@@ -22,7 +22,8 @@ const spreadOtherItems = (trip: TripDailyStatisticType, rows: TripRow[]) => {
             return
         }
         target.expense = (Number(target.expense) || 0) + amount
-        target.rest_expense = (Number(target.rest_expense) || 0) + amount
+        if (target.hidden_part !== undefined) target.hidden_part += amount // G-104: «boshqa» alohida ko'rsatilmaydi
+        else target.rest_expense = (Number(target.rest_expense) || 0) + amount
     })
     return unassigned
 }
@@ -38,7 +39,10 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
     const residualFuel = fuel.spreadFuel ? 0 : fuel.tripFuel
     const unassigned = spreadOtherItems(trip, rows)
     const residualSalary = Number(trip.other_salary) || 0
-    const residualExpense = residualSalary + residualFuel + unassigned
+    // G-104: oylik ko'rish ruxsati yo'q — oylik qismlari ajratilmagan `hidden_expense` da (jami to'liq)
+    const salaryHidden = isSalaryHidden(trip)
+    const hiddenExpense = Number(trip.hidden_expense) || 0
+    const residualExpense = residualSalary + residualFuel + unassigned + hiddenExpense
     const totalIncome = ordersIncome + residualIncome
 
     if (residualIncome || residualExpense) {
@@ -48,9 +52,10 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
             trip_id: trip.id,
             income: residualIncome,
             expense: residualExpense,
-            salary_expense: residualSalary,
+            salary_expense: salaryHidden ? null : residualSalary,
             fuel_expense: residualFuel,
-            rest_expense: unassigned,
+            rest_expense: salaryHidden ? null : unassigned,
+            ...(salaryHidden ? { hidden_part: unassigned + hiddenExpense } : {}),
         })
     }
 
@@ -64,7 +69,7 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
             }
             r.fuel_money = r.fuel_consume != null ? Math.round((Number(r.fuel_consume) || 0) * fuelPrice) : 0
             r.fuel_price = fuelPrice
-            r.expense = (Number(r.salary_expense) || 0) + r.fuel_money + (Number(r.rest_expense) || 0)
+            r.expense = r.hidden_part !== undefined ? r.hidden_part + r.fuel_money : (Number(r.salary_expense) || 0) + r.fuel_money + (Number(r.rest_expense) || 0)
         })
     }
     const sumOf = (key: "expense" | "salary_expense" | "fuel_expense" | "rest_expense" | "fuel_money") => sumMoneyBy(rows, (r) => Number(r[key]) || 0)
@@ -73,9 +78,9 @@ const buildTrip = (trip: TripDailyStatisticType, t: TFunction) => {
         id: trip.id,
         trip_id: trip.id,
         total_expense: sumOf("expense"),
-        salary_expense: sumOf("salary_expense"),
+        salary_expense: salaryHidden ? null : sumOf("salary_expense"),
         fuel_expense: sumOf("fuel_expense"),
-        rest_expense: sumOf("rest_expense"),
+        rest_expense: salaryHidden ? null : sumOf("rest_expense"),
         total_mileage: trip.total_mileage,
         fuel_consume: trip.fuel_consume,
         fuel_price: fuelPrice || null,

@@ -45,7 +45,9 @@ export type Preview = {
     due: number
     carry_in?: number | undefined
     carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[] | undefined
-    salary_default: number
+    salary_default?: number | undefined // G-104: oylik ko'rish ruxsati yo'qqa kelmaydi (salary_hidden)
+    net?: number | undefined // due - oylik (server hisobi, hamma uchun)
+    salary_hidden?: boolean | undefined
     expenses: Expense[]
     salary_orders?: SalaryOrder[] | undefined
     empty_leg_salary?: EmptyLegSalary | null | undefined
@@ -62,7 +64,8 @@ export type KassaCloseState = {
     amount: number
     settle: number
     salary: number
-    salaries: { order: number; amount: number; reason?: string | undefined }[]
+    // G-104: undefined — oylik yashirin, server yozilgan oyliklarni o'zi oladi (summa o'zgarmaydi)
+    salaries: { order: number; amount: number; reason?: string | undefined }[] | undefined
     expenses: { id: number; amount: number; category: number | null; comment: string | null }[]
 }
 

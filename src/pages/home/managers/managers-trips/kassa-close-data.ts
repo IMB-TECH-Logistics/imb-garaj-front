@@ -59,7 +59,9 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
     const pendingCount = pendingReqs?.results?.length ?? 0
     const pendingSum = sumMoney((pendingReqs?.results ?? []).map((r) => r.amount))
 
+    const salaryHidden = !!preview?.salary_hidden
     const salaryRows = useMemo<SalaryOrder[]>(() => {
+        if (preview?.salary_hidden) return [] // G-104: ruxsatsiz — oylik qatorlari yo'q
         if (preview?.salary_orders) return preview.salary_orders
         return (orders?.results ?? []).map((o) => ({
             order: o.id,
@@ -87,7 +89,8 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
     const manualAmount = Number(manualSalary?.amount ?? 0)
     const salaryTotal = sumMoney(Object.values(salaries).map((v) => Number(v) || 0))
     const due = preview ? Number(preview.due) : 0
-    const net = subMoney(subMoney(subMoney(subMoney(due, salaryTotal), emptyLegAmount), extraPayAmount), manualAmount)
+    // G-104: oylik yashirin bo'lsa «oladi/beradi» serverdan (net = due - oylik), pul hisobi o'zgarmaydi
+    const net = salaryHidden ? Number(preview?.net ?? 0) : subMoney(subMoney(subMoney(subMoney(due, salaryTotal), emptyLegAmount), extraPayAmount), manualAmount)
     const [settle, setSettle] = useState<number | "">("")
     // Yozilayotgan matn (minglik ajratgichlar harfma-harf yozilishi mumkin); tekshiruv blur/saqlashda
     const [settleRaw, setSettleRaw] = useState<string | null>(null)
@@ -113,14 +116,14 @@ export function useKassaCloseData({ tripId, closeDate, onChange, t }: {
             amount: net,
             settle: settleNow,
             salary: salaryTotal + emptyLegAmount + extraPayAmount + manualAmount,
-            salaries: Object.entries(salaries).map(([order, value]) => {
+            salaries: salaryHidden ? undefined : Object.entries(salaries).map(([order, value]) => {
                 const reason = reasons[Number(order)]?.trim()
                 return { order: Number(order), amount: Number(value) || 0, ...(reason ? { reason } : {}) }
             }),
             expenses: [],
         })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- onChange ota-komponentning har renderda yangi funksiyasi; qo'shilsa ota setState -> qayta render -> onChange sikli
-    }, [preview, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries, reasons, reasonMissing])
+    }, [preview, salaryHidden, net, settleNow, settleBad, salaryTotal, emptyLegAmount, extraPayAmount, manualAmount, salaries, reasons, reasonMissing])
 
-    return { previewUrl, preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, settleNow, carryOut, carryIn, carryAvans, advanceRows }
+    return { salaryHidden, previewUrl, preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, settleNow, carryOut, carryIn, carryAvans, advanceRows }
 }

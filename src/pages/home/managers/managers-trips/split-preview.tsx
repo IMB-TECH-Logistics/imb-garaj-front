@@ -9,11 +9,11 @@ import MoveItemButton, { MoveKind } from "./move-item-button"
 type Part = {
     start: string | null
     end: string | null
-    orders: { id: number; date: string | null; route: string | null; salary: number | string }[]
+    orders: { id: number; date: string | null; route: string | null; salary: number | string | null }[] // null — G-104 yashirin
     expenses: { id: number; date: string | null; category: string | null; amount: number | string; comment: string | null }[]
     advances: { id: number; date: string | null; amount: number | string; comment: string | null }[]
-    requests: { id: number; kind: string; amount: number | string; status: number | string }[]
-    totals: { salary: number | string; expenses: number | string; advances: number | string }
+    requests: { id: number; kind: string; amount: number | string | null; status: number | string }[]
+    totals: { salary: number | string | null; expenses: number | string; advances: number | string }
 }
 
 export type SplitPreviewData = { date: string; keep: Part; move: Part }
@@ -53,10 +53,10 @@ const PartView = ({ title, part, tripId }: { title: string; part: Part; tripId?:
         <div className="rounded-lg border bg-muted/20 p-3 space-y-2 min-w-0">
             <div className="text-sm font-semibold">{title}</div>
             {empty && <p className="text-xs text-muted-foreground">{t("trips.kclose.split_empty")}</p>}
-            {group(t("trips.kclose.trip"), part.orders.map((o) => item(`o${o.id}`, `${fmt(o.date)} ${o.route ?? ""}`.trim(), money(o.salary), "order", o.id)), part.totals.salary)}
+            {group(t("trips.kclose.trip"), part.orders.map((o) => item(`o${o.id}`, `${fmt(o.date)} ${o.route ?? ""}`.trim(), o.salary == null ? "—" : money(o.salary), "order", o.id)), part.totals.salary ?? undefined)}
             {group(t("trips.kclose.cash_expenses"), part.expenses.map((e) => item(`e${e.id}`, `${fmt(e.date)} ${e.category ?? ""}`.trim(), money(e.amount), "cashflow", e.id)), part.totals.expenses)}
             {group(t("trips.kclose.advance"), part.advances.map((a) => item(`a${a.id}`, `${fmt(a.date)} ${a.comment ?? ""}`.trim(), money(a.amount), "cashflow", a.id)), part.totals.advances)}
-            {group(t("trips.kclose.split_requests"), part.requests.map((r) => item(`r${r.id}`, r.kind, money(r.amount), "request", r.id)))}
+            {group(t("trips.kclose.split_requests"), part.requests.map((r) => item(`r${r.id}`, r.kind, r.amount == null ? "—" : money(r.amount), "request", r.id)))}
         </div>
     )
 }

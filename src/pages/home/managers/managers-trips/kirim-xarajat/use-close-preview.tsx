@@ -4,6 +4,8 @@ import { ExtraPayTarget } from "../../manager-reys/extra-pay-modal"
 
 export type ClosePreview = {
         due: number
+        net?: number | undefined // G-104: due - oylik (server)
+        salary_hidden?: boolean | undefined
         carry_in?: number | undefined
         carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[] | undefined
         salary_orders?: { amount: number | null; tariff: number | null }[] | undefined
@@ -56,7 +58,9 @@ export function useClosePreview({ tripId, hideToggle, salarySum }: { tripId?: nu
             })),
         ]
     :   []
-    const profit = closePreview ?
+    // G-104: oylik yashirin bo'lsa qoldiq serverdagi net dan (oylikni ayirib hisoblab bo'lmaydi)
+    const profit = closePreview?.salary_hidden ? Number(closePreview.net ?? 0)
+    : closePreview ?
         Number(closePreview.due) - extraSalarySum -
             (closePreview.salary_orders ?
                 closePreview.salary_orders.reduce((a, r) => a + Number(r.amount ?? r.tariff ?? 0), 0)

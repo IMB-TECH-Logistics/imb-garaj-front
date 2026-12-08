@@ -14,7 +14,9 @@ import { COMPACT, Row, minus, money, type EmptyLegSalary, type Expense, type Ext
 
 type Modal = ReturnType<typeof useModal>
 
-export function KassaCloseAccordion({ preview, tripId, pendingCount, pendingSum, carryAvans, carryIn, due, net, salaryTotal, salaryRows, incomes, advanceRows, advanceCols, incomeCols, expenseCols, salaryCols, emptyLegs, emptyLegAmount, emptyLegCols, extraPay, extraPayAmount, extraPayCols, manualSalary, manualAmount, manualCols, returns, setSelected, edit, del, setSalaryRow, salaryModal }: {
+export function KassaCloseAccordion({ salaryHidden = false, preview, tripId, pendingCount, pendingSum, carryAvans, carryIn, due, net, salaryTotal, salaryRows, incomes, advanceRows, advanceCols, incomeCols, expenseCols, salaryCols, emptyLegs, emptyLegAmount, emptyLegCols, extraPay, extraPayAmount, extraPayCols, manualSalary, manualAmount, manualCols, returns, setSelected, edit, del, setSalaryRow, salaryModal }: {
+    /** G-104: «Haydovchi oyligini ko'rish» ruxsati yo'q — oylik qatori chizilmaydi */
+    salaryHidden?: boolean | undefined
     preview: Preview
     tripId?: number | undefined
     pendingCount: number
@@ -101,7 +103,7 @@ export function KassaCloseAccordion({ preview, tripId, pendingCount, pendingSum,
                 />
             )}
             <Row className="py-2.5 pr-6" label={t("trips.kclose.driver_holds")} value={<span className="text-blue-600 dark:text-blue-400">{money(due)}</span>} />
-            <AccordionItem value="salaries" className="border-0">
+            {!salaryHidden && <AccordionItem value="salaries" className="border-0">
                 <AccordionTrigger className={trigger}>{line(t("trips.kclose.salary"), minus(salaryTotal))}</AccordionTrigger>
                 <AccordionContent className="pb-3">
                     <div className="max-h-[38vh] overflow-y-auto">
@@ -116,7 +118,7 @@ export function KassaCloseAccordion({ preview, tripId, pendingCount, pendingSum,
                         />
                     </div>
                 </AccordionContent>
-            </AccordionItem>
+            </AccordionItem>}
             <SalaryExtraItems
                 emptyLegs={emptyLegs} emptyLegAmount={emptyLegAmount} emptyLegCols={emptyLegCols}
                 extraPay={extraPay} extraPayAmount={extraPayAmount} extraPayCols={extraPayCols}

@@ -10,6 +10,9 @@ export const tripFuelOf = (trip: TripDailyStatisticType): TripFuel => {
     return { tripFuel, fuelLitres, spreadFuel: tripFuel > 0 && fuelLitres > 0 }
 }
 
+/** G-104: server `hidden_expense` ni faqat oylik ko'rish ruxsati yo'q foydalanuvchiga qaytaradi. */
+export const isSalaryHidden = (trip: { hidden_expense?: unknown }) => trip.hidden_expense !== undefined && trip.hidden_expense !== null
+
 const fuelShare = (f: TripFuel, litres: unknown) =>
     f.spreadFuel ? Math.round((f.tripFuel * (Number(litres) || 0)) / f.fuelLitres) : 0
 
@@ -20,11 +23,15 @@ export const orderRows = (trip: TripDailyStatisticType, f: TripFuel) => {
     const rows: TripRow[] = []
     trip.orders_trip?.forEach((order, idx) => {
         const share = fuelShare(f, order.fuel_consume)
+        // G-104: oylik yashirin (server `hidden_expense` beradi) — oylik va boshqa xarajat ajratilmaydi («—»), faqat jamiga kiradi
+        const hidden = isSalaryHidden(trip)
+        const nonFuel = (Number(order.expense) || 0) - (Number(order.fuel_expense) || 0)
         rows.push({
             ...order,
             expense: (Number(order.expense) || 0) + share,
             fuel_expense: (Number(order.fuel_expense) || 0) + share,
-            rest_expense: (Number(order.expense) || 0) - (Number(order.salary_expense) || 0) - (Number(order.fuel_expense) || 0),
+            rest_expense: hidden ? null : nonFuel - (Number(order.salary_expense) || 0),
+            ...(hidden ? { hidden_part: nonFuel } : {}),
         })
         if (idx === 0) {
             minDate = order.date
@@ -55,7 +62,7 @@ export const pushLegRows = (rows: TripRow[], trip: TripDailyStatisticType, f: Tr
                 fuel_consume: null,
                 income: 0,
                 expense: idlePay,
-                salary_expense: idlePay,
+                salary_expense: leg.idle_payment === null ? null : idlePay, // G-104: yashirin
                 fuel_expense: 0,
                 rest_expense: 0,
             })
@@ -75,7 +82,7 @@ export const pushLegRows = (rows: TripRow[], trip: TripDailyStatisticType, f: Tr
             fuel_consume: leg.fuel_consume,
             income: 0,
             expense: share + pay,
-            salary_expense: pay,
+            salary_expense: leg.payment === null ? null : pay, // G-104: yashirin (summa aylanma hidden_expense da)
             fuel_expense: share,
             rest_expense: 0,
         })

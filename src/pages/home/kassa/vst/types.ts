@@ -40,6 +40,7 @@ export type PaymentRequest = {
     category: number | null
     category_name: string | null
     amount: string | null
+    amount_token?: string | null | undefined // G-104: summa yashirin bo'lsa to'lash uchun imzo
     comment: string | null
     payer_type: 1 | 2
     payer_type_display: string

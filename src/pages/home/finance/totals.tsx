@@ -150,10 +150,11 @@ type TripStat = {
     end: string | null
     other_income?: number | string | null
     other_expense?: number | string | null
-    other_salary?: number | string | null
+    other_salary?: number | string | null // G-104: null — oylik ko'rish ruxsati yo'q
+    hidden_expense?: number | string | null // G-104: ruxsatsizga reysga bog'lanmagan oylik + bo'sh yurish to'lovi (ajratilmagan)
     other_fuel?: number | string | null
     other_items?: { id: number; at: string; amount: number; category: string | null; comment: string }[]
-    empty_legs?: { id: number; date: string; payment: number; idle_payment: number; from_place: string | null; to_place: string | null }[]
+    empty_legs?: { id: number; date: string; payment: number | null; idle_payment: number | null; from_place: string | null; to_place: string | null }[]
     orders_trip: {
         date: string; expense: number | string | null; salary_expense?: number | string | null; fuel_expense?: number | string | null
         loading_name: string; unloading_name: string; client_name: string | null; income: number; type: number
@@ -202,10 +203,11 @@ export function TotalDetail({ col, rows, totals, onTruck }: {
                     if (col === "unpriced" && busy && !(toNum(o.income) > 0)) out.push({ truck: row.truck_number, date: o.date, what: route(o), note: o.client_name || "", amount: 1 })
                     if (col === "income" && toNum(o.income)) out.push({ truck: row.truck_number, date: o.date, what: route(o), note: o.client_name || "", amount: toNum(o.income), tone: "text-green-600" })
                     if (col === "expense" && toNum(o.expense)) {
+                        const salaryHidden = tr.hidden_expense !== undefined && tr.hidden_expense !== null // G-104: oylik va «boshqa» ajratilmaydi
                         const parts = [
                             toNum(o.fuel_expense) ? `${d("fuel_w", "yoqilg'i")} ${formatMoneyText(toNum(o.fuel_expense))}` : "",
                             toNum(o.salary_expense) ? `${d("salary_w", "oylik")} ${formatMoneyText(toNum(o.salary_expense))}` : "",
-                            toNum(o.expense) - toNum(o.fuel_expense) - toNum(o.salary_expense) >= 1
+                            !salaryHidden && toNum(o.expense) - toNum(o.fuel_expense) - toNum(o.salary_expense) >= 1
                                 ? `${d("other_w", "boshqa")} ${formatMoneyText(toNum(o.expense) - toNum(o.fuel_expense) - toNum(o.salary_expense))}` : "",
                         ].filter(Boolean).join(" · ")
                         out.push({ truck: row.truck_number, date: o.date, what: `${d("reys", "Reys")}: ${route(o)}`, note: parts, amount: toNum(o.expense), tone: "text-red-600" })
@@ -222,9 +224,13 @@ export function TotalDetail({ col, rows, totals, onTruck }: {
                     const itemsSum = (tr.other_items || []).reduce((s, it) => s + toNum(it.amount), 0)
                     const legs = (tr.empty_legs || []).reduce((s, l) => s + toNum(l.payment) + toNum(l.idle_payment), 0)
                     if (legs) out.push({ truck: row.truck_number, date: tr.start ?? "", what: d("legs", "Bo'sh yurish / kutish to'lovi"), note: period, amount: legs, tone: "text-red-600" })
-                    const rest = toNum(tr.other_expense) - itemsSum
+                    // G-104: oylik yashirin bo'lsa oylik qismlari (hidden_expense) boshqa xarajat bilan bitta qatorda — jami to'liq
+                    const hiddenPart = toNum(tr.hidden_expense)
+                    const rest = toNum(tr.other_expense) - itemsSum + hiddenPart
                     if (Math.abs(rest) >= 1) {
-                        const what = toNum(tr.other_salary) ? d("ayl_salary", "Aylanma: oylik / bonus (reysga bog'lanmagan)") : d("ayl_rest", "Aylanma: boshqa xarajat")
+                        const what = hiddenPart
+                            ? d("ayl_mixed", "Aylanma: boshqa xarajat va oylik qismlari")
+                            : toNum(tr.other_salary) ? d("ayl_salary", "Aylanma: oylik / bonus (reysga bog'lanmagan)") : d("ayl_rest", "Aylanma: boshqa xarajat")
                         out.push({ truck: row.truck_number, date: tr.start ?? "", what, note: period, amount: rest, tone: "text-red-600" })
                     }
                 }

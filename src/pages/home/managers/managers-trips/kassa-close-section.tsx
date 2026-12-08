@@ -23,7 +23,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
     onCloseDateChange?: ((d: string) => void) | undefined
 }) {
     const { t } = useTranslation()
-    const { preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, carryOut, carryIn, carryAvans, advanceRows } = useKassaCloseData({ tripId, closeDate, onChange, t })
+    const { salaryHidden, preview, isLoading, categories, salaries, setSalaries, reasons, setReasons, selected, setSelected, salaryRow, setSalaryRow, edit, del, salaryModal, refresh, incomes, pendingCount, pendingSum, salaryRows, emptyLegs, emptyLegAmount, extraPay, extraPayAmount, manualSalary, manualAmount, salaryTotal, due, net, settle, setSettle, settleRaw, setSettleRaw, settleParsed, settleBad, carryOut, carryIn, carryAvans, advanceRows } = useKassaCloseData({ tripId, closeDate, onChange, t })
     const { mutate: patch, isPending: saving } = usePatch({ meta: { skipGlobalError: true } })
     const form = useForm<{ amount: number | ""; category: string; comment: string }>({ defaultValues: { amount: "", category: "", comment: "" } })
     useEffect(() => {
@@ -65,7 +65,7 @@ export default function KassaCloseSection({ tripId, onChange, tech, closeDate }:
             {!!preview.out_of_range?.length && <OutOfRangeWarning items={preview.out_of_range} />}
 
             <KassaCloseAccordion
-                preview={preview} tripId={tripId} pendingCount={pendingCount} pendingSum={pendingSum} carryAvans={carryAvans} carryIn={carryIn} due={due} net={net}
+                salaryHidden={salaryHidden} preview={preview} tripId={tripId} pendingCount={pendingCount} pendingSum={pendingSum} carryAvans={carryAvans} carryIn={carryIn} due={due} net={net}
                 salaryTotal={salaryTotal} salaryRows={salaryRows} incomes={incomes} advanceRows={advanceRows} advanceCols={advanceCols} incomeCols={incomeCols}
                 expenseCols={expenseCols} salaryCols={salaryCols} emptyLegs={emptyLegs} emptyLegAmount={emptyLegAmount} emptyLegCols={emptyLegCols}
                 extraPay={extraPay} extraPayAmount={extraPayAmount} extraPayCols={extraPayCols} manualSalary={manualSalary} manualAmount={manualAmount}

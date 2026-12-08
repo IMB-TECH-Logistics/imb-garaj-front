@@ -98,6 +98,7 @@ export type KassaRequest = {
     status_display: string
     // G-42: kassirga to'langan/rad etilgan OYLIK so'rovida summa yashirin (null) — faqat to'lash paytida (PENDING) ko'rinadi
     amount: string | null
+    amount_token?: string | null | undefined // G-104: summa yashirin bo'lsa to'lash uchun imzo (PENDING OYLIK)
     expected_amount: string | null
     driver: number | null
     driver_name: string | null
@@ -162,7 +163,7 @@ export type CloseBreakdown = {
     spent: number
     due: number
     avans_left: number
-    salary?: number | undefined // G-42: kassirga ro'yxatda yashirin (faqat to'lanayotgan so'rovda keladi)
+    salary?: number | undefined // G-104: «Haydovchi oyligini ko'rish» ruxsati yo'qqa kelmaydi
     net: number
     salary_changes?: SalaryChange[] | undefined
 }
@@ -174,7 +175,9 @@ export type ClosePreview = {
     earned: number
     spent: number
     due: number
-    salary_default: number
+    salary_default?: number | undefined // G-104: ruxsati yo'qqa kelmaydi (salary_hidden)
+    net?: number | undefined // due - oylik (server hisobi, hamma uchun)
+    salary_hidden?: boolean | undefined
     expenses: { id: number; amount: number; category: number | null; category_name: string | null; comment: string | null; date: string }[]
     other_expenses: { id: number; amount: number; category_name: string | null; payment_type: string | null; station: string | null; route: string | null; comment: string | null; date: string }[]
     other_spent: number

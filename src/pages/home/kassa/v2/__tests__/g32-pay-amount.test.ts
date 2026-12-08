@@ -22,3 +22,13 @@ describe("G-42: yashirin (null) summa to'lov tanasiga yuborilmaydi", () => {
         expect(payBody({ amount: null }, "2026-12-07")).toEqual({ date: "2026-12-07" })
     })
 })
+
+describe("G-104 x G-105: yashirin summa o'rniga imzo yuboriladi", () => {
+    it("amount null + amount_token -> faqat token", () => {
+        expect(payBody({ amount: null, amount_token: "5.abc" }, null)).toEqual({ amount_token: "5.abc" })
+        expect(payBody({ amount: null, amount_token: "5.abc" }, "2026-12-07")).toEqual({ amount_token: "5.abc", date: "2026-12-07" })
+    })
+    it("summa ko'rinsa token yuborilmaydi", () => {
+        expect(payBody({ amount: "10.00", amount_token: "5.abc" }, null)).toEqual({ amount: "10.00" })
+    })
+})
