@@ -25,8 +25,20 @@ const InvestorSharesPage = () => {
                     </Link>
             </div>
             {(data.late_warnings ?? []).map((w) => (
-                <div key={w.month} className="rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm text-amber-700">
-                    {t("investor_shares.late_warning", {
+                <div
+                    key={w.month}
+                    className={
+                        w.rate_missing
+                            ? "rounded-md border border-destructive/40 bg-destructive/10 px-4 py-2 text-sm text-destructive"
+                            : "rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm text-amber-700"
+                    }
+                >
+                    {w.rate_missing
+                        ? t("investor_shares.late_rate_missing", {
+                              defaultValue: "{{month}} oyiga logistikadan kech reys kelgan, lekin USD kursi olinmagan - farq yozilmadi. Qo'lda ko'rib chiqing.",
+                              month: label(w.month),
+                          })
+                        : t("investor_shares.late_warning", {
                         defaultValue: "{{month}} oyi yopilgan, unga logistikadan kech reys kelgan ({{count}} marta). Yopilgan oy raqamlari o'zgarmadi; farq birinchi ochiq oy balansida \"Kech qo'shilgan\" qatori bo'lib turibdi.",
                         month: label(w.month),
                         count: w.count,
