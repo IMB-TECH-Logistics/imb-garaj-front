@@ -1384,7 +1384,7 @@
         "title": "Boshqa aylanmaga ko'chirish",
         "placeholder": "Aylanmani tanlang",
         "open": "ochiq",
-        "hint": "Reys kirim-chiqimi bilan birga ko'chadi. Kassada yopilgan aylanmalar ro'yxatda yo'q — ularga ko'chirish uchun avval kassada yopilishni bekor qiling.",
+        "hint": "Reys kirim-chiqimi bilan birga ko'chadi. Kassada yopilgan aylanmalar ro'yxatda yo'q — ularga ko'chirish uchun avval kassada yopilishni bekor qiling. Reys sanasi oralig'iga to'g'ri kelmaydigan aylanmalar ham ro'yxatda yo'q.",
         "submit": "Ko'chirish",
         "moved": "Reys ko'chirildi",
         "error": "Ko'chirishda xatolik"

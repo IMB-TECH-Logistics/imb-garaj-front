@@ -1387,7 +1387,7 @@
         "title": "Move to another trip",
         "placeholder": "Choose a trip",
         "open": "open",
-        "hint": "The order moves with its income and expenses. Trips closed in the cash desk are not listed — reopen the cash close first.",
+        "hint": "The order moves with its income and expenses. Trips closed in the cash desk are not listed — reopen the cash close first. Trips whose dates do not cover the order date are not listed either.",
         "submit": "Move",
         "moved": "Order moved",
         "error": "Failed to move"
