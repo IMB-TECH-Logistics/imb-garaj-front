@@ -21,8 +21,9 @@ export type Asset = {
 }
 
 export type Owner = { id: number; name: string; trucks: string; trailers: string; others?: string; value: string; share: string; count?: number; leasing?: string }
-export type ShareCell = { kontragent: number; share: string; amount: string; given: boolean; owner?: boolean; value?: string; gross?: string; leasing?: string }
-export type ShareMonth = { month: string; income: string; net: string; rent?: string; rent_rate?: string | null; invested?: string; leasing?: string; office: string; profit: string; finished: boolean; closed?: boolean; closed_at?: string | null; closed_by?: string | null; version?: string | null; cells: ShareCell[] }
-export type Shares = { owners: Owner[]; months: ShareMonth[] }
+export type ShareCell = { kontragent: number; late?: string; share: string; amount: string; given: boolean; owner?: boolean; value?: string; gross?: string; leasing?: string }
+export type ShareMonth = { month: string; income: string; net: string; rent?: string; rent_rate?: string | null; invested?: string; leasing?: string; office: string; profit: string; finished: boolean; late?: { month: string; kontragent: number; amount: string; comment: string }[]; closed?: boolean; closed_at?: string | null; closed_by?: string | null; version?: string | null; cells: ShareCell[] }
+export type LateWarning = { month: string; orders: number[]; count: number; last_at: string | null }
+export type Shares = { owners: Owner[]; months: ShareMonth[]; late_warnings?: LateWarning[] }
 export type AssetMonths = { versions: string[]; version: string | null; owners: Owner[] }
 export type HistoryRow = { month: string; until: string | null; kind: AssetKind; plate: string; kontragent: number; name: string; value_usd: string }
