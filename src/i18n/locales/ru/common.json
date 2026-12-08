@@ -3187,6 +3187,7 @@
             "cancel_failed": "Не удалось отменить",
             "extra_money": "Дополнительные деньги",
             "cash_expense": "Наличный расход",
+            "cashless_expense": "Безналичный расход",
             "fuel_transfer": "Заправка (перечисление)",
             "fuel_in_tank": "Топливо в баке",
             "carry_from_trip": "из оборота {{from}} – {{to}}",

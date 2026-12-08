@@ -18,6 +18,8 @@ export type FinanceRow = {
     comment: string | null
     payment_type: number | null
     payment_type_name: string
+    // G-58: to'lov usuli (1 Naqd, 2 Plastik, 3 Kassa); eski javobda bo'lmasligi mumkin
+    payment_type_method?: number | null | undefined
     receipt: string | null
     quantity: string | null
     created: string

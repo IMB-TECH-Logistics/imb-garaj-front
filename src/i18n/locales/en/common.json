@@ -3179,6 +3179,7 @@
             "cancel_failed": "Could not cancel",
             "extra_money": "Extra money",
             "cash_expense": "Cash expense",
+            "cashless_expense": "Non-cash expense",
             "fuel_transfer": "Fuel (bank transfer)",
             "fuel_in_tank": "Fuel in tank",
             "carry_from_trip": "from cycle {{from}} – {{to}}",

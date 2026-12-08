@@ -2,9 +2,9 @@ import { useHasAction } from "@/constants/useUser"
 import { ADVANCE_ACTION } from "../row-extras"
 import { FinanceRow } from "./types"
 
-export type Section = "tushum" | "avans" | "xarajat" | "zapravka" | "oylik"
+export type Section = "tushum" | "avans" | "xarajat" | "naqdsiz" | "zapravka" | "oylik"
 
-export const SECTION_ORDER: Section[] = ["avans", "tushum", "xarajat", "oylik", "zapravka"]
+export const SECTION_ORDER: Section[] = ["avans", "tushum", "xarajat", "naqdsiz", "oylik", "zapravka"]
 
 export function useSectionAccess() {
     // G-104: oylik bo'limi faqat «Haydovchi oyligini ko'rish» ruxsati borga (lavozimga qaramay)
@@ -15,6 +15,8 @@ export function useSectionAccess() {
         avans: { view: useHasAction(["trip_kassa_advance_view", "trip_kassa_advance_control"]), control: useHasAction("trip_kassa_advance_control") },
         tushum: { view: useHasAction(["trip_kassa_income_view", "trip_kassa_income_control"]), control: useHasAction("trip_kassa_income_control") },
         xarajat: { view: useHasAction(["trip_kassa_expense_view", "trip_kassa_expense_control"]), control: useHasAction("trip_kassa_expense_control") },
+        // G-58: naqdsiz xarajat - xarajat bo'limi ruxsatlari bilan bir xil (sectionOfRow baribir "xarajat" qaytaradi)
+        naqdsiz: { view: useHasAction(["trip_kassa_expense_view", "trip_kassa_expense_control"]), control: useHasAction("trip_kassa_expense_control") },
         oylik: { view: seeSalary && salaryView, control: seeSalary && salaryControl },
         zapravka: { view: useHasAction(["trip_kassa_fuel_transfer_view", "trip_kassa_fuel_transfer_control"]), control: useHasAction("trip_kassa_fuel_transfer_control") },
     } satisfies Record<Section, { view: boolean; control: boolean }>

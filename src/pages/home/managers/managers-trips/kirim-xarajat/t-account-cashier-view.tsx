@@ -13,7 +13,7 @@ import { ADVANCE_ACTION, AdvanceReturnModal, RowMarks } from "../row-extras"
 import { noReceiptRow } from "./columns"
 import { ExtraSalaryList } from "./extra-salary-list"
 import { Section, SectionAccess } from "./t-account-access"
-import { isCashExpense, sumOf } from "./t-account-utils"
+import { isCashExpense, isCashlessExpense, isTransferFuel, sumOf } from "./t-account-utils"
 import { FinanceRow, formatAmount } from "./types"
 import { ClosePreview, ExtraSalaryRow } from "./use-close-preview"
 
@@ -64,7 +64,6 @@ export function CashierView(props: CashierViewProps) {
     const control = access[filter].control
     // Hamma ro'yxatlar yozuv qilingan sana bo'yicha: yangisi tepada, eskisi pastda
     const byDate = (rows: FinanceRow[]) => [...rows].sort((x, y) => String(y.created).localeCompare(String(x.created)) || y.id - x.id)
-    const isTransferFuel = (r: FinanceRow) => r.category_code === "fuel" && /o.?tkaz/i.test(r.payment_type_name ?? "")
     if (filter === "avans") {
         const advances = byDate(incomeRows.filter((r) => r.action === ADVANCE_ACTION))
         const spentOf = (a: FinanceRow) =>
@@ -182,15 +181,16 @@ export function CashierView(props: CashierViewProps) {
         filter === "tushum" ? byDate(incomeRows.filter((r) => r.action === 1))
         : filter === "zapravka" ? byDate(allExpenses.filter(isTransferFuel))
         : filter === "xarajat" ? byDate(allExpenses.filter(isCashExpense))
+        : filter === "naqdsiz" ? byDate(allExpenses.filter(isCashlessExpense))
         : byDate(allExpenses.filter((r) => r.category_code === "salary"))
-    const title = { tushum: t("trips.kclose.cash_trip_money"), avans: t("trips.kirim.advance_and_expenses"), xarajat: t("trips.kirim.cash_expense"), zapravka: t("trips.kirim.fuel_transfer"), oylik: t("trips.kclose.salary") }[filter]
+    const title = { tushum: t("trips.kclose.cash_trip_money"), avans: t("trips.kirim.advance_and_expenses"), xarajat: t("trips.kirim.cash_expense"), naqdsiz: t("trips.kirim.cashless_expense"), zapravka: t("trips.kirim.fuel_transfer"), oylik: t("trips.kclose.salary") }[filter]
     const actions =
         !control ? null
         : filter === "tushum" ?
             <Button size="sm" className="gap-1" disabled={locked} title={lockedTitle} onClick={() => startAdd("tushum")}><Plus size={16} />{t("page.add_income")}</Button>
         : filter === "zapravka" ?
             <Button size="sm" className="gap-1" onClick={() => startAdd("xarajat", { category: "fuel", method: 3 })}><Plus size={16} />{t("trips.kirim.fuel_up")}</Button>
-        : filter === "xarajat" ?
+        : filter === "xarajat" || filter === "naqdsiz" ?
             <Button size="sm" className="gap-1" disabled={locked} title={lockedTitle} onClick={() => startAdd("xarajat", { advance: latestAdvanceId })}><Plus size={16} />{t("page.add_expense")}</Button>
         :   <Button size="sm" className="gap-1" disabled={locked} title={lockedTitle} onClick={() => { setSalaryEditRow(null); openSalaryRequest() }}><Plus size={16} />{t("trips.row.extra_salary")}</Button>
     return (
