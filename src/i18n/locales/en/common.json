@@ -3832,7 +3832,7 @@
     "fin_report": {
         "late": {
             "title": "Late expenses for past months",
-            "hint": "Expenses for trips of an approved month entered after approval. The approved month does not change — they are added to this month's trip expenses.",
+            "hint": "Expenses for trips of an approved month entered after approval. The approved month does not change — they are added to this month's trip expenses. Late expenses are not included in the per-vehicle breakdown (Vehicles sheet).",
             "month": "Trip month",
             "vehicle": "Vehicle",
             "amount": "Amount",

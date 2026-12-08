@@ -3831,7 +3831,7 @@
     "fin_report": {
         "late": {
             "title": "O'tgan oylar uchun kech kiritilgan xarajat",
-            "hint": "Tasdiqlangan oy reysiga keyin kiritilgan xarajatlar. Tasdiqlangan oy o'zgarmaydi — ular shu oyning reys xarajati jamiga qo'shilgan.",
+            "hint": "Tasdiqlangan oy reysiga keyin kiritilgan xarajatlar. Tasdiqlangan oy o'zgarmaydi — ular shu oyning reys xarajati jamiga qo'shilgan. Mashinalar kesimiga (mashinalar varag'i) kech xarajat kirmaydi.",
             "month": "Reys oyi",
             "vehicle": "Mashina",
             "amount": "Summa",
