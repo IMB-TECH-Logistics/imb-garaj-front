@@ -12,7 +12,7 @@ import { SummaryRow } from "./t-account-summary-row"
 import { TAccountModals } from "./t-account-modals"
 import { TAccountTwoColumns } from "./t-account-two-columns"
 import { CloseBalanceStrip } from "./close-balance"
-import { isCashExpense, sumOf } from "./t-account-utils"
+import { isCashExpense, isCashlessExpense, isTransferFuel, sumOf } from "./t-account-utils"
 import { useClosePreview } from "./use-close-preview"
 import { useTAccountActions } from "./use-t-account-actions"
 import { useTAccountCols } from "./use-t-account-cols"
@@ -50,9 +50,10 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     // UZS kartalar: summa serverdan so'mda keladi (uzsOf)
     const avansSum = sumOf(incomeRows.filter((r) => r.action === ADVANCE_ACTION))
     const allExpenses = allExpenseData?.results ?? []
-    const transferFuelSum = sumOf(allExpenses.filter((r) => r.category_code === "fuel" && /o.?tkaz/i.test(r.payment_type_name ?? "")))
+    const transferFuelSum = sumOf(allExpenses.filter(isTransferFuel))
     const salarySum = sumOf(allExpenses.filter((r) => r.category_code === "salary"))
     const cashExpenseSum = sumOf(allExpenses.filter(isCashExpense))
+    const cashlessExpenseSum = sumOf(allExpenses.filter(isCashlessExpense))
     const { closePreview, salaryCardExtra, extraSalaryRows, profit, carryAvans, carryFrom } = useClosePreview({ tripId, hideToggle, salarySum })
     const latestAdvanceId = [...incomeRows.filter((r) => r.action === ADVANCE_ACTION)]
         .sort((x, y) => String(y.created).localeCompare(String(x.created)))[0]?.id
@@ -85,6 +86,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
                     expenseUzs={expenseUzs}
                     balanceUzs={balanceUzs}
                     cashExpenseSum={cashExpenseSum}
+                    cashlessExpenseSum={cashlessExpenseSum}
                     salarySum={salarySum}
                     salaryCardExtra={salaryCardExtra}
                     transferFuelSum={transferFuelSum}

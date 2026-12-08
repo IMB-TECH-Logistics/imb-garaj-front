@@ -18,6 +18,7 @@ export type SummaryRowProps = {
     expenseUzs: number
     balanceUzs: number
     cashExpenseSum: number
+    cashlessExpenseSum: number
     salarySum: number
     salaryCardExtra: number
     transferFuelSum: number
@@ -31,7 +32,7 @@ export type SummaryRowProps = {
 
 export function SummaryRow({
     mode, hideToggle, access, filter, setFilter, avansSum, carryAvans, incomeUzs, expenseUzs, balanceUzs,
-    cashExpenseSum, salarySum, salaryCardExtra, transferFuelSum, profit, driverStat, fuelUnit, locked, lockedTitle, openAvansModal,
+    cashExpenseSum, cashlessExpenseSum, salarySum, salaryCardExtra, transferFuelSum, profit, driverStat, fuelUnit, locked, lockedTitle, openAvansModal,
 }: SummaryRowProps) {
     const { t } = useTranslation()
     return (
@@ -42,6 +43,7 @@ export function SummaryRow({
                         {access.avans.view && <SummaryCard label={t("trips.kclose.advance")} amountUzs={avansSum + carryAvans} variant="advance" active={filter === "avans"} onClick={() => setFilter("avans")} />}
                         {access.tushum.view && <SummaryCard label={t("trips.kclose.cash_trip_money")} amountUzs={incomeUzs - avansSum} variant="income" active={filter === "tushum"} onClick={() => setFilter("tushum")} />}
                         {access.xarajat.view && <SummaryCard label={t("trips.kirim.cash_expense")} amountUzs={cashExpenseSum} variant="expense" active={filter === "xarajat"} onClick={() => setFilter("xarajat")} />}
+                        {access.naqdsiz.view && <SummaryCard label={t("trips.kirim.cashless_expense")} amountUzs={cashlessExpenseSum} variant="expense" active={filter === "naqdsiz"} onClick={() => setFilter("naqdsiz")} />}
                         {access.oylik.view && <SummaryCard label={t("trips.kclose.salary")} amountUzs={salarySum + salaryCardExtra} variant="expense" active={filter === "oylik"} onClick={() => setFilter("oylik")} />}
                         {profit != null && access.balance && <SummaryCard label={t("form.balance")} amountUzs={profit} variant={profit < 0 ? "expense" : "balance"} />}
                     </>

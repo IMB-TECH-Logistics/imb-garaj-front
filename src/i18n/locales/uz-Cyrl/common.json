@@ -3148,6 +3148,7 @@
             "cancel_failed": "Бекор қилиб бўлмади",
             "extra_money": "Қўшимча пул",
             "cash_expense": "Нақд харажат",
+            "cashless_expense": "Нақдсиз харажат",
             "fuel_transfer": "Заправка (пул ўтказма)",
             "fuel_in_tank": "Бакдаги ёқилғи",
             "carry_from_trip": "{{from}} – {{to}} айланмасидан",
