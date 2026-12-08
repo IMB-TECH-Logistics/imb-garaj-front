@@ -23,12 +23,14 @@ const InvestorLedgerDetailPage = () => {
     if (!data) return null
     const KIND = {
         due: { text: t("investor_ledger.due", { defaultValue: "Ulush hisoblandi" }), cls: "border-primary/40 text-primary", sign: "+" },
+        late: { text: t("investor_ledger.late", { defaultValue: "Kech qo'shilgan" }), cls: "border-amber-500/40 text-amber-600", sign: "" },
         leasing: { text: t("investor_ledger.leasing", { defaultValue: "Lizing" }), cls: "border-orange-500/40 text-orange-600", sign: "−" },
         given: { text: t("investor_ledger.given", { defaultValue: "Berildi" }), cls: "border-green-600/40 text-green-600", sign: "−" },
         taken: { text: t("investor_ledger.taken", { defaultValue: "Olindi" }), cls: "border-destructive/40 text-destructive", sign: "+" },
     }
     const stats = [
         { label: t("investor_ledger.due_total", { defaultValue: "Jami hisoblangan ulush" }), value: data.total.due },
+        ...(num(data.total.late ?? 0) !== 0 ? [{ label: t("investor_ledger.late_total", { defaultValue: "Jami kech qo'shilgan" }), value: data.total.late ?? "0", tone: "text-amber-600" }] : []),
         { label: t("investor_ledger.leasing_total", { defaultValue: "Jami lizing" }), value: data.total.leasing ?? "0", tone: "text-orange-600" },
         { label: t("investor_ledger.given_total", { defaultValue: "Jami berildi" }), value: data.total.given, tone: "text-green-600" },
         { label: t("investor_ledger.taken_total", { defaultValue: "Jami olindi" }), value: data.total.taken, tone: "text-destructive" },
@@ -42,7 +44,7 @@ const InvestorLedgerDetailPage = () => {
                 </Link>
                 <h1 className="text-xl font-semibold">{data.name}</h1>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
                 {stats.map((s) => (
                     <Card key={s.label} className="border-none bg-muted/50 shadow-none">
                         <CardContent className="p-4">
