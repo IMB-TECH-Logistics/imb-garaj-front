@@ -1,6 +1,7 @@
 import { FormCombobox } from "@/components/form/combobox"
 import { FormDateTimePicker } from "@/components/form/form-datetime-picker"
 import { useTranslation } from "react-i18next"
+import { useHasAction } from "@/constants/useUser"
 import PriceDiff from "./price-diff"
 import type { Control, UseFormReturn, UseFormSetValue, UseFormWatch } from "react-hook-form"
 import type { ReysFormValues } from "./create-reys-defaults"
@@ -39,6 +40,9 @@ export type ReysTripInfoSectionProps = {
 
 export function ReysTripInfoSection(p: ReysTripInfoSectionProps) {
     const { t } = useTranslation()
+    // G-104: ruxsatsizga mavjud prastoy buyurtma tahririda oylik maydoni ko'rsatilmaydi (soxta sukut summa o'rniga)
+    const seeSalary = useHasAction("driver_salary_amounts_view")
+    const hideIdleFee = !seeSalary && !!p.currentTripOrder?.id && Number(p.currentTripOrder.activity) === 4
     const { tripRange, control, form, setValue, watch, isLogisticsOrder, currentTripOrder, isReysActivity, isCityOnlyActivity, isGarajOrTamirActivity, isNaqd, isDraft, clientsData, loadsData, unloadsData, logisticsLocked, loadingValue, unloadingValue, activityValue, cargoTypesData, driverOptions, trailerOptions, directionOptions, ACTIVITY_OPTIONS_TRANSLATED, STATUS_OPTIONS } = p
     return (
                 <section className="md:col-span-2 rounded-lg border bg-muted/20 p-4">
@@ -81,7 +85,7 @@ export function ReysTripInfoSection(p: ReysTripInfoSectionProps) {
                         )}
 
                         {isCityOnlyActivity && (
-                            <ReysCityFields control={control} loadsData={loadsData} activityValue={activityValue} />
+                            <ReysCityFields control={control} loadsData={loadsData} activityValue={activityValue} hideIdleFee={hideIdleFee} />
                         )}
 
                         <ReysCommonFields
