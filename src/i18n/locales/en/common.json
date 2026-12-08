@@ -1380,14 +1380,15 @@
             "refund_yes": "Yes, refunded",
             "refund_yes_hint": "The same amount is paid out of the cash desk (marked \"refunded\" in the counterparty account).",
             "refund_no": "No, not refunded",
-            "refund_no_hint": "The money stays as the customer's advance (comment \"Sale cancelled\")."
+            "refund_no_hint": "The money stays as the customer's advance (comment \"Sale cancelled\").",
+            "refund_no_permission": "Refunding from the cash desk (expense) requires permission to record cash desk expenses. Only \"No\" is available."
         }
     },
     "reys_move": {
         "title": "Move to another trip",
         "placeholder": "Choose a trip",
         "open": "open",
-        "hint": "The order moves with its income and expenses. Trips closed in the cash desk are not listed — reopen the cash close first.",
+        "hint": "The order moves with its income and expenses. Trips closed in the cash desk are not listed — reopen the cash close first. Trips whose dates do not cover the order date are not listed either.",
         "submit": "Move",
         "moved": "Order moved",
         "error": "Failed to move"

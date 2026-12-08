@@ -25,3 +25,13 @@ export function reysDateDisabledMatchers(range: TripDateRange | undefined) {
 }
 
 export const formatRangeDay = (value: string) => format(parseDay(value), "dd.MM.yyyy")
+
+/** G-111: "aylanmani o'zgartirish" — reys sanasi maqsadli aylanma oralig'ida bo'lsin. Logistika reysi (external_id, "garaj:" emas) tekshirilmaydi (server bilan bir xil G-66 istisnosi). */
+export function tripFitsReysDate(
+    order: { date?: string | null | undefined; external_id?: string | null | undefined } | null | undefined,
+    range: TripDateRange | undefined,
+): boolean {
+    const externalId = String(order?.external_id ?? "").trim()
+    if (externalId && !externalId.startsWith("garaj:")) return true
+    return reysDateOutOfRange(order?.date, range) === null
+}

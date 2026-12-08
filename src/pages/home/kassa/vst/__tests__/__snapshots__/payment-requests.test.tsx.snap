@@ -10,7 +10,9 @@ exports[`VstPaymentRequests SUBMIT / xulq > rad etish va bekor qilish modallarin
 exports[`VstPaymentRequests SUBMIT / xulq > to'lash: POST url, tana, opsiyalar 1`] = `
 [
   "checkout/payment-requests/1/pay",
-  {},
+  {
+    "amount": "150000",
+  },
   [
     "onError",
   ],

@@ -165,6 +165,18 @@ describe("VstPaymentRequests SUBMIT / xulq", () => {
         expect(state.formError).toHaveBeenCalledWith("xato")
         expect(container).toBeTruthy()
     })
+    it("G-105: summa majburiy yuboriladi; 'Summa o'zgargan' xatosida ro'yxat yangilanadi", () => {
+        setup()
+        fireEvent.click(screen.getByText("vst.gave"))
+        const call = state.postCalls[0]!
+        expect(call[1]).toEqual({ amount: "150000" })
+        const onError = (call[2] as { onError: (e: unknown) => void }).onError
+        onError("xato")
+        expect(state.invalidate).not.toHaveBeenCalled()
+        onError({ response: { data: { amount: "Summa o'zgargan, yangilang" } } })
+        expect(state.formError).toHaveBeenCalledTimes(2)
+        expect(state.invalidate).toHaveBeenCalledTimes(3)
+    })
     it("usePost opsiyalari: meta va onSuccess (toast + 3 ta invalidate)", () => {
         setup()
         expect(state.postOpts!.meta).toEqual({ skipGlobalError: true })
