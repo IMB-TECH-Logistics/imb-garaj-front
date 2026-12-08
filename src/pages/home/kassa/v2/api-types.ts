@@ -98,6 +98,7 @@ export type KassaRequest = {
     status_display: string
     // G-42: kassirga to'langan/rad etilgan OYLIK so'rovida summa yashirin (null) — faqat to'lash paytida (PENDING) ko'rinadi
     amount: string | null
+    amount_token?: string | null | undefined // G-104: summa yashirin bo'lsa to'lash uchun imzo (PENDING OYLIK)
     expected_amount: string | null
     driver: number | null
     driver_name: string | null
