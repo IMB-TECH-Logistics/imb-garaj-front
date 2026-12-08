@@ -40,7 +40,7 @@ export default function CloseRequestRefresh({ tripId }: { tripId?: number | unde
         enabled: isV2 && !!tripId,
     })
     const request = data?.results?.[0]
-    const { data: preview } = useGet<{ due: number | string; salary_default: number | string }>(`checkout/kassa-v2/trips/${tripId}/close-preview`, {
+    const { data: preview } = useGet<{ due: number | string; salary_default?: number | string | undefined; net?: number | string | undefined }>(`checkout/kassa-v2/trips/${tripId}/close-preview`, {
         enabled: !!request,
         options: { staleTime: 0 },
     })
@@ -50,7 +50,8 @@ export default function CloseRequestRefresh({ tripId }: { tripId?: number | unde
     const sent = signed(request.kind, Number(request.amount))
     const carried = Number(request.close?.carried ?? 0)
     const sentNet = request.close ? Number(request.close.net) : sent
-    const now = preview ? subMoney(preview.due, preview.salary_default) : null
+    // G-104: net serverdan (oylik ko'rish ruxsati yo'qqa salary_default kelmaydi)
+    const now = preview ? (preview.net != null ? Number(preview.net) : subMoney(preview.due, preview.salary_default ?? 0)) : null
     const changed = now != null && roundMoney(now) !== roundMoney(sentNet)
     const side = (v: number) => (v >= 0 ? t("trips.kclose.cashier_takes") : t("trips.kclose.cashier_gives"))
 

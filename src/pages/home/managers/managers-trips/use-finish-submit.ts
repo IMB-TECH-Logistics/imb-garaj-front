@@ -57,7 +57,7 @@ export function useFinishSubmit({ item, closeDate, kassa, isKassaV2, canFinish, 
         try {
             await patchTripAsync(`${MANAGERS_TRIPS}/${tripId}`, formData)
             const res = await postCloseAsync(`checkout/kassa-v2/trips/${tripId}/close`, {
-                salaries: kassa.salaries,
+                ...(kassa.salaries ? { salaries: kassa.salaries } : {}), // G-104: yashirin oylikda server o'zi oladi
                 expenses: kassa.expenses,
                 settle: kassa.settle,
                 ...(closeDate ? { date: closeDate } : {}),

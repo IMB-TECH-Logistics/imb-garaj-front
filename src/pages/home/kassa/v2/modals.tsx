@@ -55,7 +55,9 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
 
     if (!trip) return null
     if (!preview) return <p className="text-sm text-muted-foreground">{t("messages.loading")}</p>
-    const salary = n(preview.salary_default)
+    // G-104: oylik ko'rish ruxsati yo'q — oylik qatori yo'q, «oladi/beradi» serverdagi net (= due - oylik) dan
+    const hidden = !!preview.salary_hidden
+    const salary = hidden ? subMoney(n(preview.due), n(preview.net)) : n(preview.salary_default)
     const net = due - salary
     const returns = net >= 0
     const expBad = (e: ExpenseEdit) => { if (e.raw === undefined) return false; const r = parseWholeAmount(e.raw); return !r.ok && r.reason !== "empty" }
@@ -123,7 +125,7 @@ export const CloseTripModal = ({ trip }: { trip: KassaTrip | null }) => {
                     <Row label={t("fin.kv2.expenses_cash")} value={`-${money(spent)}`} />
                 </div>
                 <Row label={t("fin.kv2.left_with_driver")} value={`${money(due)} ${t("page.som")}`} />
-                <Row label={t("fin.kv2.salary_by_trips")} value={`-${money(salary)}`} />
+                {!hidden && <Row label={t("fin.kv2.salary_by_trips")} value={`-${money(salary)}`} />}
                 <Row
                     className={cn("font-semibold", returns ? "text-green-600" : "text-destructive")}
                     label={returns ? t("fin.kv2.takes_cap") : t("fin.kv2.gives_cap")}

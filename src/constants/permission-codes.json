@@ -3,6 +3,7 @@
   "accounting_view",
   "ai_assistant_view",
   "bank_approve_control",
+  "driver_salary_amounts_view",
   "fin_report_control",
   "fin_report_view",
   "finance_control",
