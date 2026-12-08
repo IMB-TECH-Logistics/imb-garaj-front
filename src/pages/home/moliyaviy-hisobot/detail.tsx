@@ -25,6 +25,7 @@ import { Section } from "./detail-lines"
 import { SimpleReportCard } from "./detail-simple-card"
 import { DistributionCard } from "./distribution-card"
 import { DuesList } from "./dues"
+import { LateExpensesCard } from "./late-expenses-card"
 import { RateEditor } from "./rate-editor"
 import { TaxReport, TaxToggle } from "./tax-card"
 
@@ -148,6 +149,8 @@ const FinanceReportDetail = ({ id }: { id: number }) => {
                         toggle={toggle}
                     />
                     )}
+
+                    <LateExpensesCard report={r} />
 
                     {!formula && (
                     <p className="text-xs text-muted-foreground">

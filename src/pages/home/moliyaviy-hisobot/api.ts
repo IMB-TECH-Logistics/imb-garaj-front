@@ -69,6 +69,18 @@ export type MonthlyReport = {
     created: string
     updated: string
     created_by_name: string | null
+    /** G-98: o'tgan oylar reysiga keyin kiritilgan xarajat (reys xarajati jamiga kirgan) */
+    late_expense?: string | undefined
+    late_expenses?: LateExpenseRow[] | undefined
+}
+
+/** G-98: kech kiritilgan xarajat qatori — reys oyi, mashina, summa */
+export type LateExpenseRow = {
+    month: string
+    month_label: string
+    vehicle_id: number
+    vehicle: string | null
+    amount: string
 }
 
 export type VehicleRow = {

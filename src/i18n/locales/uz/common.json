@@ -3829,6 +3829,14 @@
         "tab_dismissed": "Ishdan bo'shatilganlar"
     },
     "fin_report": {
+        "late": {
+            "title": "O'tgan oylar uchun kech kiritilgan xarajat",
+            "hint": "Tasdiqlangan oy reysiga keyin kiritilgan xarajatlar. Tasdiqlangan oy o'zgarmaydi — ular shu oyning reys xarajati jamiga qo'shilgan.",
+            "month": "Reys oyi",
+            "vehicle": "Mashina",
+            "amount": "Summa",
+            "total": "Jami"
+        },
         "dues": {
             "title": "To'lovlar",
             "pay": "Biz beramiz",
