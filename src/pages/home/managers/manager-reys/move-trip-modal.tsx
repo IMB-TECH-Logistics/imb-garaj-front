@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { requiredSelect } from "@/lib/required-schema"
+import { tripFitsReysDate } from "@/lib/reys-date-range"
 import { useTranslation } from "react-i18next"
 import { toast } from "sonner"
 import type { ListResponse } from '@/types/others'
@@ -51,13 +52,15 @@ export default function MoveTripModal({ order, vehicle }: { order: ManagerOrders
         () =>
             (trips?.results ?? [])
                 .filter((trip) => trip.id != null && trip.id !== order?.trip && trip.cash_close_status !== CASH_CLOSED)
+                // G-111: reys sanasi oralig'iga to'g'ri kelmaydigan aylanmalar ro'yxatda yo'q (server ham 400 qaytaradi)
+                .filter((trip) => tripFitsReysDate(order, trip))
                 .map((trip) => ({
                     id: trip.id as number,
                     name: `#${trip.id} · ${fmt(trip.start)} – ${trip.end ? fmt(trip.end) : t("reys_move.open")}${
                         trip.driver_name ? ` · ${trip.driver_name}` : ""
                     }`,
                 })),
-        [trips?.results, order?.trip, t],
+        [trips?.results, order, t],
     )
 
     const close = () => {
