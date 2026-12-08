@@ -58,6 +58,7 @@ export function useFinanceLookups({ form, isEdit, defaultPaymentMethod, showOrde
             params: {
                 from_region: fromRegion || undefined,
                 to_region: toRegion || undefined,
+                cargo_type__isnull: true, // G-68: faqat yo'nalish tarifi (yuk turili yozuvlar hisobga olinmaydi)
                 page_size: 1,
             },
             enabled: isSalaryExpense && !!fromRegion && !!toRegion,
