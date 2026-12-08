@@ -84,6 +84,7 @@ const VstPaymentRequests = ({ switcher }: Props) => {
                         pay={pay}
                         onReject={(r) => { setSelected(r); openReject() }}
                         onCancel={(r) => { setSelected(r); openCancel() }}
+                        onAmountChanged={refresh}
                     />
                 )}
                 wrapperClassName="md:h-full flex flex-col"
