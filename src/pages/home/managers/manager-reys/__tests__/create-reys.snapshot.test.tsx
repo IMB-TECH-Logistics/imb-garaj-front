@@ -1,6 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+
+beforeAll(() => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2026-12-07T09:00:00+05:00"))
+})
+afterAll(() => {
+    vi.useRealTimers()
+})
 import {
     COMMON_DIRECTIONS,
     MANAGERS_ORDERS,
