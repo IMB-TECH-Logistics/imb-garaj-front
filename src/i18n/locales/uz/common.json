@@ -700,6 +700,8 @@
         "vt_salary_change_title": "Oyliklar o'zgaradi",
         "vt_salary_change_desc": "{{count}} ta to'lanmagan oylik {{from}} dan {{to}} ga o'zgaradi. Saqlansinmi?",
         "vt_salary_change_zero": "Shundan {{count}} tasi tarifsiz 0 oylik — to'ldiriladi.",
+        "vt_salary_change_manual": "Diqqat: {{count}} ta qo'lda kiritilgan oylik yangi tarifdan boshqacha. Ular o'zgartirilmaydi, kerak bo'lsa qo'lda tuzating.",
+        "vt_salary_change_manual_title": "Qo'lda kiritilgan oyliklar",
         "vt_bulk_hint": "Tanlangan {{count}} ta tarifga bir xil oylik tayinlanadi.",
         "vt_prastoy_title": "Prastoy (bekor turish)",
         "vt_prastoy_unit": "so'm / kun",
@@ -3116,6 +3118,7 @@
             "done": "Ko'chirildi: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "manual_tariff_differs": "tarif boshqacha",
             "salary_reason": "Farq sababi",
             "salary_reason_placeholder": "Nega tarifdan farq qiladi? Masalan: bonus, jarima, kelishuv",
             "salary_reason_required": "Summa tarifdan farq qiladi — sababini yozing",

@@ -670,6 +670,8 @@
         "vt_salary_change_title": "給与が変更されます",
         "vt_salary_change_desc": "未払い給与 {{count}} 件が {{from}} から {{to}} に変わります。保存しますか？",
         "vt_salary_change_zero": "うち {{count}} 件は料金なしの 0 給与で、補填されます。",
+        "vt_salary_change_manual": "注意: 手入力の給与 {{count}} 件が新しい料金と異なります。変更されないため、必要なら手動で修正してください。",
+        "vt_salary_change_manual_title": "手入力の給与",
         "vt_bulk_hint": "選択した {{count}} 件のタリフに同じ月額を設定します。",
         "vt_prastoy_title": "待機 (停車)",
         "vt_prastoy_unit": "UZS / 日",
@@ -3083,6 +3085,7 @@
             "done": "移動しました: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "manual_tariff_differs": "料金と異なる",
             "salary_reason": "差異の理由",
             "salary_reason_placeholder": "料金表と異なる理由は？例：ボーナス、罰金、合意",
             "salary_reason_required": "金額が料金表と異なります — 理由を入力してください",

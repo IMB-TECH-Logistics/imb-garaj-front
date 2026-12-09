@@ -697,6 +697,8 @@
         "vt_salary_change_title": "Salaries will change",
         "vt_salary_change_desc": "{{count}} unpaid salaries will change from {{from}} to {{to}}. Save?",
         "vt_salary_change_zero": "{{count}} of them are 0 salaries without a tariff and will be filled.",
+        "vt_salary_change_manual": "Note: {{count}} manually entered salaries differ from the new tariff. They will not be changed; fix them manually if needed.",
+        "vt_salary_change_manual_title": "Manually entered salaries",
         "vt_bulk_hint": "The same monthly pay will be set for the {{count}} selected tariffs.",
         "vt_prastoy_title": "Idle time (downtime)",
         "vt_prastoy_unit": "UZS / day",
@@ -3117,6 +3119,7 @@
             "done": "Moved: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "manual_tariff_differs": "tariff differs",
             "salary_reason": "Reason for difference",
             "salary_reason_placeholder": "Why does it differ from the tariff? E.g.: bonus, penalty, agreement",
             "salary_reason_required": "Amount differs from the tariff — enter the reason",

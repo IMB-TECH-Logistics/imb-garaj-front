@@ -59,4 +59,18 @@ describe("useSalaryChangeSave", () => {
         await expect(save()(post, URL, BODY)).rejects.toThrow("400")
         expect(post).toHaveBeenCalledTimes(1)
     })
+    it("G-119: oylik o'zgarmasa ham qo'lda oylik tarifdan farq qilsa ogohlantiriladi", async () => {
+        const post = vi.fn()
+            .mockResolvedValueOnce({ count: 0, old_total: 0, new_total: 0, manual_kept: 2 })
+            .mockResolvedValueOnce({})
+        state.confirm.mockResolvedValue(true)
+
+        await expect(save()(post, URL, BODY)).resolves.toBe(true)
+
+        const arg = state.confirm.mock.calls[0]![0] as { title: string; description: string }
+        expect(arg.title).toBe("page.vt_salary_change_manual_title")
+        expect(arg.description).toContain("page.vt_salary_change_manual")
+        expect(arg.description).not.toContain("page.vt_salary_change_desc")
+        expect(post).toHaveBeenNthCalledWith(2, URL, { ...BODY, [CONFIRM_FIELD]: true })
+    })
 })
