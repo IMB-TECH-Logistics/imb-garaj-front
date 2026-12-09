@@ -700,6 +700,8 @@
         "vt_salary_change_title": "Ойликлар ўзгаради",
         "vt_salary_change_desc": "{{count}} та тўланмаган ойлик {{from}} дан {{to}} га ўзгаради. Сақлансинми?",
         "vt_salary_change_zero": "Шундан {{count}} таси тарифсиз 0 ойлик — тўлдирилади.",
+        "vt_salary_change_manual": "Диққат: {{count}} та қўлда киритилган ойлик янги тарифдан бошқача. Улар ўзгартирилмайди, керак бўлса қўлда тузатинг.",
+        "vt_salary_change_manual_title": "Қўлда киритилган ойликлар",
         "vt_bulk_hint": "Танланган {{count}} та тарифга бир хил ойлик тайинланади.",
         "vt_prastoy_title": "Прастой (бекор туриш)",
         "vt_prastoy_unit": "сўм / кун",
@@ -3093,6 +3095,7 @@
             "done": "Кўчирилди: #{{src}} → #{{target}}"
         },
         "kclose": {
+            "manual_tariff_differs": "тариф бошқача",
             "salary_reason": "Фарқ сабаби",
             "salary_reason_placeholder": "Нега тарифдан фарқ қилади? Масалан: бонус, жарима, келишув",
             "salary_reason_required": "Сумма тарифдан фарқ қилади — сабабини ёзинг",

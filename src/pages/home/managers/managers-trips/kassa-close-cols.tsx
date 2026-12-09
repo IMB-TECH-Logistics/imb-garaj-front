@@ -43,7 +43,7 @@ export const salaryColumns = (t: TFunction, salaries: Record<number, number>, re
     { header: t("trips.kclose.trip"), accessorKey: "route" },
     { header: t("trips.kclose.state"), accessorKey: "status_label", cell: ({ row }) => row.original.status_label || "—" },
     // G-97/G-10: tarif topilmagan reys — haydovchi reyslari jadvalidagi bilan bir xil belgi
-    { header: t("trips.kclose.by_tariff"), accessorKey: "tariff", cell: ({ row }) => row.original.salary_missing ? <SalaryMissingBadge fromPlace={row.original.tariff_from_place} reason={row.original.salary_missing_label} /> : <span className="text-muted-foreground whitespace-nowrap">{row.original.tariff != null ? formatMoney(Number(row.original.tariff)) : "—"}</span> },
+    { header: t("trips.kclose.by_tariff"), accessorKey: "tariff", cell: ({ row }) => row.original.salary_missing ? <SalaryMissingBadge fromPlace={row.original.tariff_from_place} reason={row.original.salary_missing_label} /> : <div className="flex flex-col"><span className="text-muted-foreground whitespace-nowrap">{row.original.tariff != null ? formatMoney(Number(row.original.tariff)) : "—"}</span>{row.original.manual_tariff_differs && <span className="text-xs text-amber-600 whitespace-nowrap">{t("trips.kclose.manual_tariff_differs")}</span>}</div> },
     { header: t("form.date"), accessorKey: "date", cell: ({ row }) => <span className="whitespace-nowrap text-muted-foreground">{row.original.date || "—"}</span> },
 ]
 

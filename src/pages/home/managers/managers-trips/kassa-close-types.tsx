@@ -12,6 +12,8 @@ export type SalaryOrder = {
     salary_missing?: boolean | undefined; salary_missing_label?: string | null | undefined; tariff_from_place?: number | null | undefined
     /** G-28 (3-raund): tarif umuman hisoblanadimi (REYS); false — prastoy / bo'sh reys. */
     tariff_auto?: boolean | undefined
+    /** G-119: qo'lda kiritilgan oylik joriy tarifdan farq qiladi (summa o'zgarmaydi, faqat ogohlantirish). */
+    manual_tariff_differs?: boolean | undefined
 }
 
 export type EmptyLegSalary = {
