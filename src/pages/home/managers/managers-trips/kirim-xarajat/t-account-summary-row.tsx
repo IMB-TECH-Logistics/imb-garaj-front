@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { formatNumber } from "@/lib/format-money"
+import { formatMoney, formatNumber } from "@/lib/format-money"
 import { cn } from "@/lib/utils"
 import { Plus } from "lucide-react"
 import { useTranslation } from "react-i18next"
@@ -19,8 +19,8 @@ export type SummaryRowProps = {
     balanceUzs: number
     cashExpenseSum: number
     cashlessExpenseSum: number
-    salarySum: number
-    salaryCardExtra: number
+    salaryCardTotal: number
+    salaryUnpaid: number
     transferFuelSum: number
     profit: number | null
     driverStat?: { return_fuel_amount_uzs?: number | string | null | undefined; return_fuel?: number | string | null | undefined } | null | undefined
@@ -32,9 +32,13 @@ export type SummaryRowProps = {
 
 export function SummaryRow({
     mode, hideToggle, access, filter, setFilter, avansSum, carryAvans, incomeUzs, expenseUzs, balanceUzs,
-    cashExpenseSum, cashlessExpenseSum, salarySum, salaryCardExtra, transferFuelSum, profit, driverStat, fuelUnit, locked, lockedTitle, openAvansModal,
+    cashExpenseSum, cashlessExpenseSum, salaryCardTotal, salaryUnpaid, transferFuelSum, profit, driverStat, fuelUnit, locked, lockedTitle, openAvansModal,
 }: SummaryRowProps) {
     const { t } = useTranslation()
+    const unpaidHint =
+        salaryUnpaid <= 0 ? undefined
+        : salaryUnpaid === salaryCardTotal ? t("table.not_paid")
+        : <>{t("table.not_paid")}: {formatMoney(salaryUnpaid)}</>
     return (
         <div className="flex items-center justify-between gap-3">
             <div className={cn("flex items-stretch gap-3 overflow-x-auto no-scrollbar", hideToggle && "flex-1")}>
@@ -44,7 +48,7 @@ export function SummaryRow({
                         {access.tushum.view && <SummaryCard label={t("trips.kclose.cash_trip_money")} amountUzs={incomeUzs - avansSum} variant="income" active={filter === "tushum"} onClick={() => setFilter("tushum")} />}
                         {access.xarajat.view && <SummaryCard label={t("trips.kirim.cash_expense")} amountUzs={cashExpenseSum} variant="expense" active={filter === "xarajat"} onClick={() => setFilter("xarajat")} />}
                         {access.naqdsiz.view && <SummaryCard label={t("trips.kirim.cashless_expense")} amountUzs={cashlessExpenseSum} variant="expense" active={filter === "naqdsiz"} onClick={() => setFilter("naqdsiz")} />}
-                        {access.oylik.view && <SummaryCard label={t("trips.kclose.salary")} amountUzs={salarySum + salaryCardExtra} variant="expense" active={filter === "oylik"} onClick={() => setFilter("oylik")} />}
+                        {access.oylik.view && <SummaryCard label={t("trips.kclose.salary")} amountUzs={salaryCardTotal} sub={unpaidHint && <span className="text-xs text-muted-foreground">{unpaidHint}</span>} variant="expense" active={filter === "oylik"} onClick={() => setFilter("oylik")} />}
                         {profit != null && access.balance && <SummaryCard label={t("form.balance")} amountUzs={profit} variant={profit < 0 ? "expense" : "balance"} />}
                     </>
                 :   <SummaryCard label={t("page.all_income")} amountUzs={incomeUzs} variant="income" />}

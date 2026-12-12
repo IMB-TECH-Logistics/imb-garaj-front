@@ -12,10 +12,11 @@ import PendingAdvances from "../pending-advances"
 import { ADVANCE_ACTION, AdvanceReturnModal, RowMarks } from "../row-extras"
 import { noReceiptRow } from "./columns"
 import { ExtraSalaryList } from "./extra-salary-list"
+import { PendingSalaryList } from "./pending-salary-list"
 import { Section, SectionAccess } from "./t-account-access"
 import { isCashExpense, isCashlessExpense, isTransferFuel, sumOf } from "./t-account-utils"
 import { FinanceRow, formatAmount } from "./types"
-import { ClosePreview, ExtraSalaryRow } from "./use-close-preview"
+import { ClosePreview, ExtraSalaryRow, PendingSalaryRow } from "./use-close-preview"
 
 const dmy = (d: string | null) => (d ? d.slice(0, 10).split("-").reverse().join(".") : "…")
 
@@ -48,6 +49,7 @@ export type CashierViewProps = {
     carryFrom: NonNullable<ClosePreview["carry_from"]>
     tripId?: number | undefined
     extraSalaryRows: ExtraSalaryRow[]
+    pendingSalaryRows: PendingSalaryRow[]
     onEditExtra: (target: ExtraPayTarget) => void
     onDeleteExtra: (target: ExtraPayTarget) => void
 }
@@ -57,7 +59,7 @@ export function CashierView(props: CashierViewProps) {
         access, filter, incomeRows, expenseRows, allExpenses, selectedAdvance, setSelectedAdvance, canControlRow,
         returnRowAction, returnRowsOf, setAdvRow, openAdvDelete, handleDeleteExpense, handleDeleteIncome, startEdit,
         startAdd, setSalaryEditRow, openSalaryRequest, openAvansModal, openReturn, locked, lockedTitle, mixedCols,
-        zapravkaCols, latestAdvanceId, carryFrom, tripId, extraSalaryRows, onEditExtra, onDeleteExtra,
+        zapravkaCols, latestAdvanceId, carryFrom, tripId, extraSalaryRows, pendingSalaryRows, onEditExtra, onDeleteExtra,
     } = props
     const { t } = useTranslation()
     if (!access[filter].view) return null
@@ -223,6 +225,7 @@ export function CashierView(props: CashierViewProps) {
                     </>
                 }
             />
+            {filter === "oylik" && pendingSalaryRows.length > 0 && <PendingSalaryList rows={pendingSalaryRows} />}
             {filter === "oylik" && extraSalaryRows.length > 0 && (
             <ExtraSalaryList
                 rows={extraSalaryRows}

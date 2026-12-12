@@ -51,10 +51,16 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const avansSum = sumOf(incomeRows.filter((r) => r.action === ADVANCE_ACTION))
     const allExpenses = allExpenseData?.results ?? []
     const transferFuelSum = sumOf(allExpenses.filter(isTransferFuel))
-    const salarySum = sumOf(allExpenses.filter((r) => r.category_code === "salary"))
+    const salaryRows = allExpenses.filter((r) => r.category_code === "salary")
+    const salarySum = sumOf(salaryRows)
     const cashExpenseSum = sumOf(allExpenses.filter(isCashExpense))
     const cashlessExpenseSum = sumOf(allExpenses.filter(isCashlessExpense))
-    const { closePreview, salaryCardExtra, extraSalaryRows, profit, carryAvans, carryFrom } = useClosePreview({ tripId, hideToggle, salarySum })
+    const { closePreview, salaryCardTotal, salaryUnpaid, pendingSalaryRows, extraSalaryRows, profit, carryAvans, carryFrom } = useClosePreview({
+        tripId,
+        hideToggle,
+        salarySum,
+        salaryOrderIds: salaryRows.flatMap((r) => (r.order ? [Number(r.order)] : [])),
+    })
     const latestAdvanceId = [...incomeRows.filter((r) => r.action === ADVANCE_ACTION)]
         .sort((x, y) => String(y.created).localeCompare(String(x.created)))[0]?.id
     const expenseRows = expenseData?.results ?? []
@@ -87,8 +93,8 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
                     balanceUzs={balanceUzs}
                     cashExpenseSum={cashExpenseSum}
                     cashlessExpenseSum={cashlessExpenseSum}
-                    salarySum={salarySum}
-                    salaryCardExtra={salaryCardExtra}
+                    salaryCardTotal={salaryCardTotal}
+                    salaryUnpaid={salaryUnpaid}
                     transferFuelSum={transferFuelSum}
                     profit={profit}
                     driverStat={driverStat}
@@ -130,6 +136,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
                     carryFrom={carryFrom}
                     tripId={tripId}
                     extraSalaryRows={extraSalaryRows}
+                    pendingSalaryRows={pendingSalaryRows}
                     onEditExtra={(target) => { setExtraTarget(target); openExtraPay() }}
                     onDeleteExtra={(target) => { setExtraDelete(target); extraDeleteModal.openModal() }}
                 />

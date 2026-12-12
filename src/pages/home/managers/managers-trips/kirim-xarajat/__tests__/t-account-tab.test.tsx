@@ -66,7 +66,7 @@ vi.mock("../t-account-access", async (orig) => ({
     }),
 }))
 vi.mock("../use-close-preview", () => ({
-    useClosePreview: (p: Props) => { log("closePreview", p); return { closePreview: undefined, salaryCardExtra: 7, extraSalaryRows: [1], profit: 9, carryAvans: 3, carryFrom: 4 } },
+    useClosePreview: (p: Props) => { log("closePreview", p); return { closePreview: undefined, salaryCardTotal: 7, salaryUnpaid: 0, pendingSalaryRows: [], extraSalaryRows: [1], profit: 9, carryAvans: 3, carryFrom: 4 } },
 }))
 vi.mock("../use-t-account-cols", () => ({ useTAccountCols: () => ({ moliyaTrip: { driver: 11 }, fuelUnit: "l", mixedCols: ["m"], zapravkaCols: ["z"] }) }))
 vi.mock("../use-t-account-data", () => ({
