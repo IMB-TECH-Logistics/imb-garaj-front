@@ -1892,6 +1892,7 @@
             "advance_overspent": "前渡金の超過",
             "file_from_start": "開始から",
             "file_until_today": "本日まで",
+            "no_category": "カテゴリなし",
             "kind_filter_all": "すべての種別",
             "ongoing": "進行中",
             "close_detail_title": "ターン #{{id}} の締め",

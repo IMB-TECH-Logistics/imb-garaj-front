@@ -13,6 +13,7 @@ const state = vi.hoisted(() => ({
     vst: false,
     list: undefined as unknown,
     vehicles: undefined as unknown,
+    categories: undefined as string[] | undefined,
     loading: false,
     loose: { rows: undefined as unknown, count: 0, hasMore: false, pendingCount: 0 as number | undefined },
     posting: false,
@@ -40,6 +41,7 @@ vi.mock("@/hooks/use-vst-finance", () => ({ useVstFinance: () => { state.order.p
 vi.mock("@/hooks/useGet", () => ({
     useGet: (url: string, o?: unknown) => {
         state.order.push("get:" + url); state.getCalls.push([url, o])
+        if (url.endsWith("/categories")) return { data: state.categories, isLoading: false }
         return { data: url === "vehicles-list" || (o as { enabled?: boolean })?.enabled !== undefined ? state.vehicles : state.list, isLoading: state.loading }
     },
 }))
@@ -129,7 +131,7 @@ const mount = (extra: Record<string, unknown> = {}) => {
 
 beforeEach(() => {
     Object.assign(state, {
-        search: {}, period: {}, cashier: false, vst: false, list: undefined, vehicles: undefined, loading: false, posting: false,
+        search: {}, period: {}, cashier: false, vst: false, list: undefined, vehicles: undefined, categories: undefined, loading: false, posting: false,
         loose: { rows: undefined, count: 0, hasMore: false, pendingCount: 0 }, order: [], getCalls: [], looseCalls: [], postCalls: [], open: [],
     })
     for (const f of [state.navigate, state.toast, state.toastErr]) f.mockClear()
@@ -185,8 +187,30 @@ describe("KassaTable so'rovlar va xulq", () => {
         mount()
         fireEvent.click(document.querySelector('[data-opt=":avans"]')!)
         fireEvent.click(document.querySelector('[data-opt=":out"]')!)
-        const last = state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/transactions" || String(c[0]).includes("transactions")).pop()
+        const last = state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/transactions").pop()
         expect([JSON.stringify(last), JSON.stringify(state.looseCalls.at(-1))]).toMatchSnapshot()
+    })
+    it("kategoriya: borlari ro'yxatda, tanlansa ro'yxat va so'rovlarga ketadi, sahifa 1 ga, jami chiqadi", () => {
+        state.list = { results: txs, total_pages: 1, totals: { net: "-777" } }
+        state.categories = ["Ta'mirlash", "—"]
+        const { container } = mount()
+        const tx = () => JSON.stringify(state.getCalls.filter((c) => String(c[0]).endsWith("/transactions")).pop())
+        expect(tx()).not.toContain("category_name")
+        expect(container.textContent).not.toContain("fin.kv2.col_total:")
+        expect(screen.getByText("fin.kv2.no_category")).toBeTruthy()
+        fireEvent.click(document.querySelector('[data-opt="table.category:Ta\'mirlash"]')!)
+        expect(tx()).toContain('"category_name":"Ta\'mirlash"')
+        expect(JSON.stringify(state.looseCalls.at(-1))).toContain('"category":"Ta\'mirlash"')
+        expect(state.navigate).toHaveBeenCalledTimes(1)
+        expect(container.textContent).toContain("fin.kv2.col_total:")
+        fireEvent.click(document.querySelector('[data-clear="table.category"]')!)
+        expect(tx()).not.toContain("category_name")
+    })
+    it("kategoriya yo'q tanlovda filtr ko'rinmaydi", () => {
+        state.list = { results: [], total_pages: 1 }
+        state.categories = []
+        mount({ group: "in_vst", groupLabel: "x" })
+        expect(document.querySelector('[data-combo="table.category"]')).toBeNull()
     })
     it("«Yana» bosilganda sahifalar +1, filtr o'zgarsa 1 ga qaytadi", () => {
         state.list = { results: [], total_pages: 1 }
@@ -229,7 +253,7 @@ describe("KassaTable so'rovlar va xulq", () => {
         fireEvent.click(document.querySelector("[data-switch]")!)
         fireEvent.click(document.querySelector('[data-opt="table.vehicle:7"]')!)
         const nav = state.navigate.mock.calls[0]![0] as { search: (p: Record<string, unknown>) => unknown }
-        expect([state.open, onClearGroup.mock.calls.length, nav.search({ a: 1 }), JSON.stringify(state.getCalls.at(-1))]).toMatchSnapshot()
+        expect([state.open, onClearGroup.mock.calls.length, nav.search({ a: 1 }), JSON.stringify(state.getCalls.filter((c) => c[0] === "checkout/kassa-v2/transactions").pop())]).toMatchSnapshot()
     })
     it("filtr/davr o'zgarsa sahifa tashlanadi (navigate), birinchi davr yozilsa yo'q", () => {
         state.list = { results: [txs[0]], total_pages: 1 }

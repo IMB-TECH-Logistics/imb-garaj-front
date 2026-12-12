@@ -1933,6 +1933,7 @@
             "advance_overspent": "Потрачено сверх аванса",
             "file_from_start": "с_начала",
             "file_until_today": "до_сегодня",
+            "no_category": "Без категории",
             "kind_filter_all": "Все типы",
             "ongoing": "продолжается",
             "close_detail_title": "Закрытие оборота #{{id}}",

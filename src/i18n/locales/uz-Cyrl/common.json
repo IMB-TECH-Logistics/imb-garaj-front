@@ -1902,6 +1902,7 @@
             "advance_overspent": "Авансдан ортиқ сарфлади",
             "file_from_start": "бошидан",
             "file_until_today": "бугунгача",
+            "no_category": "Категориясиз",
             "kind_filter_all": "Барча турлар",
             "ongoing": "давом этмоқда",
             "close_detail_title": "Айланма #{{id}} ёпилиши",

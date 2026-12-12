@@ -26,17 +26,17 @@ export const buildKassaRows = (
     return dir === "all" ? merged : merged.filter((r) => r.dir === dir)
 }
 
-// Filtr (dir/kind/mashina) yoki davr o'zgarsa 1-sahifaga qaytamiz (N7 aylanmalar jadvalidagidek). Birinchi yuklanish va davr
+// Filtr (dir/kind va `picked` — mashina + kategoriya) yoki davr o'zgarsa 1-sahifaga qaytamiz (N7 aylanmalar jadvalidagidek). Birinchi yuklanish va davr
 // URL ga birinchi marta yozilishi — emas (`?page=2` havolasi saqlanadi). Guruh o'zgarishi index.tsx da (jadval qayta yaratiladi).
-export const useResetPageOnFilter = (dir: string, kindF: string, vehicle: number | null, period: Period, navigate: (o: { search: never }) => void) => {
-    const filterKey = `${dir}|${kindF}|${vehicle ?? ""}|${period.from_date ?? ""}|${period.to_date ?? ""}|${period.real ?? ""}`
+export const useResetPageOnFilter = (dir: string, kindF: string, picked: string, period: Period, navigate: (o: { search: never }) => void) => {
+    const filterKey = `${dir}|${kindF}|${picked.replaceAll("|", "/")}|${period.from_date ?? ""}|${period.to_date ?? ""}|${period.real ?? ""}`
     const prevKey = useRef(filterKey)
     useEffect(() => {
         const prev = prevKey.current
         prevKey.current = filterKey
-        const [pDir, pKind, pVeh, pFrom, pTo, pReal] = prev.split("|")
-        const [cDir, cKind, cVeh, , , cReal] = filterKey.split("|")
-        const periodFirstWrite = pFrom === "" && pTo === "" && pDir === cDir && pKind === cKind && pVeh === cVeh && pReal === cReal
+        const [pDir, pKind, pPicked, pFrom, pTo, pReal] = prev.split("|")
+        const [cDir, cKind, cPicked, , , cReal] = filterKey.split("|")
+        const periodFirstWrite = pFrom === "" && pTo === "" && pDir === cDir && pKind === cKind && pPicked === cPicked && pReal === cReal
         if (prev === filterKey || periodFirstWrite) return
         navigate({ search: ((s: Record<string, unknown>) => ({ ...s, page: undefined })) as never })
         // eslint-disable-next-line react-hooks/exhaustive-deps

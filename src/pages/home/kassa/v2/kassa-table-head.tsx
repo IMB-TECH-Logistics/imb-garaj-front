@@ -7,6 +7,7 @@ import { Combobox } from "@/components/ui/combobox"
 import { Switch } from "@/components/ui/switch"
 import { formatMoney } from "@/lib/format-money"
 import { KassaRequest, LOOSE_PAGE_SIZE, n } from "./api"
+import { CategoryFilter } from "./category-filter"
 import { CloseDetailModal } from "./close-detail-modal"
 import { ExcelModal } from "./excel-modal"
 import { KassaRow, kindFilters } from "./kassa-rows"
@@ -26,6 +27,9 @@ type Props = {
     vehicleList: { id: number; truck_number: string }[]
     vehicle: number | null
     setVehicle: (v: number | null) => void
+    categoryNames: string[] | undefined
+    category: string | null
+    setCategory: (v: string | null) => void
     totals: { net: string | number } | undefined
     kindF: string
     setKindF: (v: string) => void
@@ -39,7 +43,7 @@ type Props = {
     onReject: (r: KassaRequest) => void
 }
 
-export const KassaTableHead = ({ switcher, actions, group, groupLabel, onClearGroup, pendingCount, hasMore, remaining, onMore, byVehicle, vehicleList, vehicle, setVehicle, totals, kindF, setKindF, dir, setDir, vst, real, navigate, onExcel, detail, onReject }: Props) => {
+export const KassaTableHead = ({ switcher, actions, group, groupLabel, onClearGroup, pendingCount, hasMore, remaining, onMore, byVehicle, vehicleList, vehicle, setVehicle, categoryNames, category, setCategory, totals, kindF, setKindF, dir, setDir, vst, real, navigate, onExcel, detail, onReject }: Props) => {
     const { t } = useTranslation()
     return (
             <Head
@@ -65,11 +69,12 @@ export const KassaTableHead = ({ switcher, actions, group, groupLabel, onClearGr
                             className="h-10 w-44"
                         />
                     )}
-                    {group && totals && (
+                    {(group || category) && totals && (
                         <span className="text-sm whitespace-nowrap">
                             {t("fin.kv2.col_total")}: <b className="tabular-nums">{formatMoney(n(totals.net))} {t("page.som")}</b>
                         </span>
                     )}
+                    <CategoryFilter names={categoryNames} value={category} onChange={setCategory} />
                     {!group && <>
                         <Filter value={kindF} onChange={setKindF} options={kindFilters(t)} />
                         <Filter value={dir} onChange={setDir} options={[["all", t("fin.kv2.filter_in_out")], ["in", t("fin.kv2.filter_only_in")], ["out", t("fin.kv2.filter_only_out")]]} />

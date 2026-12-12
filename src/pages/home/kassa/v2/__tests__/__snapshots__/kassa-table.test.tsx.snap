@@ -51,6 +51,7 @@ exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi r
   "get:vehicles-list",
   "search",
   "get:checkout/kassa-v2/transactions",
+  "get:checkout/kassa-v2/transactions/categories",
   "vst",
   "loose",
   "loose",
@@ -76,12 +77,26 @@ exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi r
     {
       "params": {
         "category": undefined,
+        "category_name": undefined,
         "dir": undefined,
         "group": "in_kontragent",
         "kind": undefined,
         "kontragent": "5",
         "page": undefined,
         "page_size": undefined,
+        "vehicle": undefined,
+      },
+    },
+  ],
+  [
+    "checkout/kassa-v2/transactions/categories",
+    {
+      "params": {
+        "category": undefined,
+        "dir": undefined,
+        "group": "in_kontragent",
+        "kind": undefined,
+        "kontragent": "5",
         "vehicle": undefined,
       },
     },
@@ -93,6 +108,7 @@ exports[`KassaTable so'rovlar va xulq > hook/so'rov chaqiruv TARTIBI (birinchi r
 [
   undefined,
   {
+    "category": undefined,
     "kinds": [],
     "pages": 1,
   },
@@ -117,6 +133,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 1`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
     "["checkout/kassa-v2/transactions",{"params":{}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{}}]",
   ],
   [
     undefined,
@@ -131,6 +148,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 2`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
     "["checkout/kassa-v2/transactions",{"params":{}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{}}]",
   ],
   [
     undefined,
@@ -145,6 +163,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 3`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":true}]",
     "["checkout/kassa-v2/transactions",{"params":{"group":"out_garaj"}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{"group":"out_garaj"}}]",
   ],
   [
     undefined,
@@ -159,6 +178,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 4`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
     "["checkout/kassa-v2/transactions",{"params":{"group":"in_kontragent","kontragent":"5"}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{"group":"in_kontragent","kontragent":"5"}}]",
   ],
   [
     undefined,
@@ -173,6 +193,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 5`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
     "["checkout/kassa-v2/transactions",{"params":{"group":"out","category":"Soliq"}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{"group":"out","category":"Soliq"}}]",
   ],
   [
     undefined,
@@ -187,6 +208,7 @@ exports[`KassaTable so'rovlar va xulq > so'rov parametrlari: guruh turlari 6`] =
   [
     "["vehicles-list",{"params":{"page_size":10000},"enabled":false}]",
     "["checkout/kassa-v2/transactions",{"params":{"group":"out_garaj","category":"3"}}]",
+    "["checkout/kassa-v2/transactions/categories",{"params":{"group":"out_garaj","category":"3"}}]",
   ],
   [
     undefined,

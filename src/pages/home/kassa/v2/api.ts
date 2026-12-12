@@ -21,6 +21,7 @@ export const KV2 = "checkout/kassa-v2"
 export const KV2_OVERVIEW = `${KV2}/overview`
 export const KV2_DRIVER_EXPENSES = `${KV2}/driver-expenses`
 export const KV2_TRANSACTIONS = `${KV2}/transactions`
+export const KV2_TX_CATEGORIES = `${KV2}/transactions/categories`
 export const KV2_EXCEL = `${KV2}/transactions/excel`
 export const KV2_EXPORTS = `${KV2}/exports`
 export const KV2_INCOME = `${KV2}/income`
@@ -97,7 +98,7 @@ export const LOOSE_PAGE_SIZE = 100
  * 15 050 DOM qator. Endi `pages` ta sahifa (har biri LOOSE_PAGE_SIZE); jami son va kutilayotganlar soni serverdan (`count`, `pending_count`).
  * `kinds` — so'rov turlari bo'yicha filtr (server `kind=`); bo'sh massiv = hech narsa (so'rov yuborilmaydi).
  */
-export const useLooseRequests = (opts?: { kinds?: string[] | undefined; pages?: number | undefined }) => {
+export const useLooseRequests = (opts?: { kinds?: string[] | undefined; pages?: number | undefined; category?: string | undefined }) => {
     const period = usePeriod()
     const { scope, pending } = useTenantRequest(KV2_REQUESTS)
     const pages = opts?.pages ?? 1
@@ -105,7 +106,7 @@ export const useLooseRequests = (opts?: { kinds?: string[] | undefined; pages?: 
     const none = !!kinds && kinds.length === 0
     const results = useQueries({
         queries: Array.from({ length: pages }, (_, i) => {
-            const params = { ...period, loose: 1, page_size: LOOSE_PAGE_SIZE, page: i > 0 ? i + 1 : undefined, kind: kinds?.join(",") }
+            const params = { ...period, loose: 1, page_size: LOOSE_PAGE_SIZE, page: i > 0 ? i + 1 : undefined, kind: kinds?.join(","), category_name: opts?.category }
             const base = buildQueryKey(KV2_REQUESTS, params)
             return {
                 queryKey: scope ? [...base, scope] : base,

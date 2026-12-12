@@ -8,6 +8,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { DriverExpense, KV2_DRIVERS, KV2_DRIVER_EXPENSES, LedgerRow, n, usePeriod } from "./api"
+import { CategoryFilter } from "./category-filter"
 import { paginationProps, usePaging } from "./table-utils"
 import { Money, Party, Note, DateCell } from "./table-cells"
 import { looseSearch } from "@/lib/router-search"
@@ -65,9 +66,10 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
     const paging = usePaging()
     const [who, setWho] = useState<string | null>(null)
     const [plate, setPlate] = useState<string | null>(null)
+    const [category, setCategory] = useState<string | null>(null)
     // 02-PERF-152: ro'yxat sahifalab olinadi, haydovchi/mashina filtri va jami serverda (butun tanlov bo'yicha)
-    const { data, isLoading } = useGet<{ results: DriverExpense[]; count: number; total_pages: number; total: number | string; drivers: string[]; plates: string[] }>(KV2_DRIVER_EXPENSES, {
-        params: { ...period, kind, driver: who ?? undefined, plate: plate ?? undefined, page: paging.page ?? 1, page_size: paging.page_size },
+    const { data, isLoading } = useGet<{ results: DriverExpense[]; count: number; total_pages: number; total: number | string; drivers: string[]; plates: string[]; categories?: string[] | undefined }>(KV2_DRIVER_EXPENSES, {
+        params: { ...period, kind, driver: who ?? undefined, plate: plate ?? undefined, category_name: category ?? undefined, page: paging.page ?? 1, page_size: paging.page_size },
         options: { placeholderData: keepPreviousData },
     })
     const firstRun = useRef(true)
@@ -78,7 +80,7 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
         }
         navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, page: undefined })) })
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [who, plate, period.from_date, period.to_date])
+    }, [who, plate, category, period.from_date, period.to_date])
     const drivers = data?.drivers ?? []
     const plates = data?.plates ?? []
     const rows = data?.results
@@ -108,8 +110,9 @@ export const DriverExpensesTable = ({ head, kind }: { head: (total: number | nul
             tableWrapperClassName="flex-1 min-h-0 overflow-auto"
             paginationProps={paginationProps(data?.total_pages)}
             head={head(
-                who || plate ? (kind === "trip_cash" ? total : -total) : null,
+                who || plate || category ? (kind === "trip_cash" ? total : -total) : null,
                 <>
+                        {kind === "other" && <CategoryFilter names={data?.categories} value={category} onChange={setCategory} />}
                         <Combobox
                             label={t("table.driver")}
                             options={drivers.map((d) => ({ id: d, name: d }))}

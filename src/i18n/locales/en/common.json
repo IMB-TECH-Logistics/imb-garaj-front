@@ -1925,6 +1925,7 @@
             "advance_overspent": "Overspent the advance",
             "file_from_start": "from_start",
             "file_until_today": "until_today",
+            "no_category": "No category",
             "kind_filter_all": "All types",
             "ongoing": "ongoing",
             "close_detail_title": "Turnover #{{id}} closing",

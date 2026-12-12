@@ -1924,6 +1924,7 @@
             "advance_overspent": "Avansdan ortiq sarfladi",
             "file_from_start": "boshidan",
             "file_until_today": "bugungacha",
+            "no_category": "Kategoriyasiz",
             "kind_filter_all": "Barcha turlar",
             "ongoing": "davom etmoqda",
             "close_detail_title": "Aylanma #{{id}} yopilishi",

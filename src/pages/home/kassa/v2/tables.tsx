@@ -11,6 +11,7 @@ import {
     KassaRequest,
     KassaTx,
     KV2_TRANSACTIONS,
+    KV2_TX_CATEGORIES,
     VEHICLES_LIST,
     useLooseRequests,
     Paged,
@@ -55,22 +56,26 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
         enabled: byVehicle,
     })
     const vehicleList = Array.isArray(vehiclesData) ? vehiclesData : vehiclesData?.results ?? []
+    const [category, setCategory] = useState<string | null>(null)
+    const txFilter = kassaTxParams(group, dir, kindF, vehicle, byVehicle)
     const params = {
         ...period,
         ...usePaging(),
-        ...kassaTxParams(group, dir, kindF, vehicle, byVehicle),
+        ...txFilter,
+        category_name: category ?? undefined,
     }
     const { data, isLoading } = useGet<Paged<KassaTx>>(KV2_TRANSACTIONS, { params })
-    useResetPageOnFilter(dir, kindF, vehicle, period, navigate as never)
+    const { data: categoryNames } = useGet<string[]>(KV2_TX_CATEGORIES, { params: { ...period, ...txFilter } })
+    useResetPageOnFilter(dir, kindF, `${vehicle ?? ""}/${category ?? ""}`, period, navigate as never)
     const vst = useVstFinance()
-    const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle
+    const filtered = !!group || dir !== "all" || kindF !== "all" || !!vehicle || !!category
     // "Erkin" so'rovlar serverda sahifalanadi: filtrsiz so'rov (son va kutilayotganlar soni; yorliq bilan bir xil kalit) + filtrlangan qatorlar
     // «Yana» bosilgan sahifalar soni filtr (tur/yo'nalish/guruh) o'zgarganda darhol 1 ga qaytadi (ortiqcha so'rovsiz)
-    const looseKey = `${group ?? ""}|${dir}|${kindF}`
+    const looseKey = `${group ?? ""}|${dir}|${kindF}|${category ?? ""}`
     const [more, setMore] = useState({ key: looseKey, pages: 1 })
     const loosePages = more.key === looseKey ? more.pages : 1
     const { pendingCount: pendingTotal } = useLooseRequests()
-    const loose = useLooseRequests({ kinds: group ? [] : requestKindsFor(kindF, dir), pages: loosePages })
+    const loose = useLooseRequests({ kinds: group ? [] : requestKindsFor(kindF, dir), pages: loosePages, category: category ?? undefined })
     const reqs = loose.rows
     const { mutate: post, isPending } = useKassaPost()
     const act = (url: string, ok: string) =>
@@ -108,6 +113,7 @@ export const KassaTable = ({ switcher, actions, onEdit, onDelete, onReverse, onR
                     pendingCount={pendingTotal ?? 0} hasMore={loose.hasMore} remaining={(loose.count ?? 0) - (reqs?.length ?? 0)}
                     onMore={() => setMore({ key: looseKey, pages: loosePages + 1 })}
                     byVehicle={byVehicle} vehicleList={vehicleList} vehicle={vehicle} setVehicle={setVehicle}
+                    categoryNames={categoryNames} category={category} setCategory={setCategory}
                     totals={data?.totals} kindF={kindF} setKindF={setKindF} dir={dir} setDir={setDir}
                     vst={vst} real={period.real} navigate={navigate as never} onExcel={() => excelModal.openModal()}
                     detail={detail} onReject={onReject}
