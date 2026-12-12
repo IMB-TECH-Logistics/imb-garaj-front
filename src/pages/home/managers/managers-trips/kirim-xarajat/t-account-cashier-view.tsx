@@ -66,6 +66,9 @@ export function CashierView(props: CashierViewProps) {
     const control = access[filter].control
     // Hamma ro'yxatlar yozuv qilingan sana bo'yicha: yangisi tepada, eskisi pastda
     const byDate = (rows: FinanceRow[]) => [...rows].sort((x, y) => String(y.created).localeCompare(String(x.created)) || y.id - x.id)
+    // To'lanmagan reys oyligi jadvalda emas, pastdagi ro'yxatda («Oylik berilmaydi» tugmasi bilan) ko'rinadi
+    const pendingOrders = new Set(pendingSalaryRows.map((r) => r.order))
+    const pendingFlow = (r: FinanceRow) => r.order != null && pendingOrders.has(Number(r.order))
     if (filter === "avans") {
         const advances = byDate(incomeRows.filter((r) => r.action === ADVANCE_ACTION))
         const spentOf = (a: FinanceRow) =>
@@ -184,7 +187,7 @@ export function CashierView(props: CashierViewProps) {
         : filter === "zapravka" ? byDate(allExpenses.filter(isTransferFuel))
         : filter === "xarajat" ? byDate(allExpenses.filter(isCashExpense))
         : filter === "naqdsiz" ? byDate(allExpenses.filter(isCashlessExpense))
-        : byDate(allExpenses.filter((r) => r.category_code === "salary"))
+        : byDate(allExpenses.filter((r) => r.category_code === "salary" && !pendingFlow(r)))
     const title = { tushum: t("trips.kclose.cash_trip_money"), avans: t("trips.kirim.advance_and_expenses"), xarajat: t("trips.kirim.cash_expense"), naqdsiz: t("trips.kirim.cashless_expense"), zapravka: t("trips.kirim.fuel_transfer"), oylik: t("trips.kclose.salary") }[filter]
     const actions =
         !control ? null
@@ -219,13 +222,23 @@ export function CashierView(props: CashierViewProps) {
                     <>
                         <div className="flex mb-3 items-center gap-3">
                             <h1 className="text-lg font-semibold">{title}</h1>
-                            <Badge className="text-sm">{rows.length}</Badge>
+                            <Badge className="text-sm">{rows.length + (filter === "oylik" ? pendingSalaryRows.length : 0)}</Badge>
                             <div className="ml-auto flex items-center gap-2">{actions}</div>
                         </div>
                     </>
                 }
             />
-            {filter === "oylik" && pendingSalaryRows.length > 0 && <PendingSalaryList rows={pendingSalaryRows} />}
+            {filter === "oylik" && pendingSalaryRows.length > 0 && (
+                <PendingSalaryList
+                    rows={pendingSalaryRows}
+                    flows={allExpenses.filter((r) => r.category_code === "salary" && pendingFlow(r))}
+                    tripId={tripId}
+                    canControl={access.oylik.control}
+                    locked={locked}
+                    lockedTitle={lockedTitle}
+                    onEdit={startEdit}
+                />
+            )}
             {filter === "oylik" && extraSalaryRows.length > 0 && (
             <ExtraSalaryList
                 rows={extraSalaryRows}

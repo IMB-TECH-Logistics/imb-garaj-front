@@ -55,7 +55,7 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
     const salarySum = sumOf(salaryRows)
     const cashExpenseSum = sumOf(allExpenses.filter(isCashExpense))
     const cashlessExpenseSum = sumOf(allExpenses.filter(isCashlessExpense))
-    const { closePreview, salaryCardTotal, salaryUnpaid, pendingSalaryRows, extraSalaryRows, profit, carryAvans, carryFrom } = useClosePreview({
+    const { closePreview, salaryCardTotal, pendingSalaryRows, extraSalaryRows, profit, carryAvans, carryFrom } = useClosePreview({
         tripId,
         hideToggle,
         salarySum,
@@ -94,7 +94,6 @@ export function TAccountTab({ mode, onToggle, tripId, hideToggle }: { mode: "ayl
                     cashExpenseSum={cashExpenseSum}
                     cashlessExpenseSum={cashlessExpenseSum}
                     salaryCardTotal={salaryCardTotal}
-                    salaryUnpaid={salaryUnpaid}
                     transferFuelSum={transferFuelSum}
                     profit={profit}
                     driverStat={driverStat}

@@ -3121,6 +3121,10 @@
             "not_set": "未設定"
         },
         "kirim": {
+            "no_salary": "給与なし",
+            "restore_salary": "給与を戻す",
+            "salary_waived": "給与をなしにしました",
+            "salary_restored": "給与を戻しました",
             "date_today": "今日",
             "station_balance": "{{name}}（残高: {{balance}} スム）",
             "quantity_liters": "数量（リットル）",

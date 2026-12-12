@@ -8,7 +8,7 @@ export type ClosePreview = {
         salary_hidden?: boolean | undefined
         carry_in?: number | undefined
         carry_from?: { trip: number; start: string | null; end: string | null; amount: number }[] | undefined
-        salary_orders?: { order?: number | undefined; route?: string | undefined; date?: string | null | undefined; paid?: boolean | undefined; amount: number | null; tariff: number | null }[] | undefined
+        salary_orders?: { order?: number | undefined; route?: string | undefined; date?: string | null | undefined; paid?: boolean | undefined; waived?: boolean | undefined; amount: number | null; tariff: number | null }[] | undefined
         empty_leg_salary?: { amount: number; legs: { id: number; route: string; start: string | null; amount: number }[] } | null | undefined
         extra_pay_salary?: { amount: number; orders: { order: number; route: string; date: string | null; comment: string | null; amount: number }[] } | null | undefined
         manual_salary?: { amount: number; rows: { id: number; date: string | null; comment: string | null; amount: number }[] } | null | undefined
@@ -25,7 +25,7 @@ export type ExtraSalaryRow = {
     target: ExtraPayTarget
 }
 
-export type PendingSalaryRow = { key: string; route: string; date: string | null; amount: number }
+export type PendingSalaryRow = { key: string; order: number | null; route: string; date: string | null; amount: number; waived: boolean; canWaive: boolean }
 
 export function useClosePreview({ tripId, hideToggle, salarySum, salaryOrderIds = [] }: {
     tripId?: number | undefined
@@ -42,12 +42,20 @@ export function useClosePreview({ tripId, hideToggle, salarySum, salaryOrderIds 
         Number(closePreview.empty_leg_salary?.amount ?? 0) + Number(closePreview.extra_pay_salary?.amount ?? 0) + Number(closePreview.manual_salary?.amount ?? 0)
     :   0
     const salaryCardExtra = extraSalarySum - Number(closePreview?.manual_salary?.amount ?? 0) + Number(closePreview?.paid_extra_salary?.amount ?? 0)
-    const unpaidOrders = (closePreview?.salary_orders ?? []).filter((r) => !r.paid && Number(r.amount ?? r.tariff ?? 0) > 0)
-    const pendingSalaryRows: PendingSalaryRow[] = unpaidOrders
+    const pendingSalaryRows: PendingSalaryRow[] = (closePreview?.salary_orders ?? [])
+        .filter((r) => !r.paid && (r.waived || Number(r.amount ?? r.tariff ?? 0) > 0))
+        .map((r, i) => ({
+            key: `s${r.order ?? i}`,
+            order: r.order ?? null,
+            route: r.route ?? "—",
+            date: r.date ?? null,
+            amount: Number(r.amount ?? r.tariff ?? 0),
+            waived: !!r.waived,
+            canWaive: r.order != null && r.waived !== undefined, // eski server `waived` yubormaydi — tugma ko'rinmaydi
+        }))
+    const salaryCardTotal = salarySum + salaryCardExtra + pendingSalaryRows
         .filter((r) => r.order == null || !salaryOrderIds.includes(r.order))
-        .map((r, i) => ({ key: `s${r.order ?? i}`, route: r.route ?? "—", date: r.date ?? null, amount: Number(r.amount ?? r.tariff ?? 0) }))
-    const salaryCardTotal = salarySum + salaryCardExtra + pendingSalaryRows.reduce((a, r) => a + r.amount, 0)
-    const salaryUnpaid = extraSalarySum + unpaidOrders.reduce((a, r) => a + Number(r.amount ?? r.tariff ?? 0), 0)
+        .reduce((a, r) => a + r.amount, 0)
     const extraSalaryRows: ExtraSalaryRow[] = closePreview ?
         [
             ...(closePreview.extra_pay_salary?.orders ?? []).map((r) => ({
@@ -81,5 +89,5 @@ export function useClosePreview({ tripId, hideToggle, salarySum, salaryOrderIds 
     :   null
     const carryAvans = Math.max(Number(closePreview?.carry_in ?? 0), 0)
     const carryFrom = (closePreview?.carry_from ?? []).filter((c) => Number(c.amount) > 0)
-    return { closePreview, extraSalarySum, salaryCardTotal, salaryUnpaid, pendingSalaryRows, extraSalaryRows, profit, carryAvans, carryFrom }
+    return { closePreview, extraSalarySum, salaryCardTotal, pendingSalaryRows, extraSalaryRows, profit, carryAvans, carryFrom }
 }

@@ -3131,6 +3131,10 @@
             "not_set": "белгиланмаган"
         },
         "kirim": {
+            "no_salary": "Ойлик берилмайди",
+            "restore_salary": "Ойликни қайтариш",
+            "salary_waived": "Ойлик берилмайдиган қилинди",
+            "salary_restored": "Ойлик қайтарилди",
             "date_today": "Бугун",
             "station_balance": "{{name}} (Баланс: {{balance}} сўм)",
             "quantity_liters": "Миқдори (литр)",

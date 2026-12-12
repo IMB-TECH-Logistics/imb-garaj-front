@@ -3170,6 +3170,10 @@
             "not_set": "не задан"
         },
         "kirim": {
+            "no_salary": "Без зарплаты",
+            "restore_salary": "Вернуть зарплату",
+            "salary_waived": "Зарплата за рейс убрана",
+            "salary_restored": "Зарплата возвращена",
             "date_today": "Сегодня",
             "station_balance": "{{name}} (Баланс: {{balance}} сум)",
             "quantity_liters": "Количество (л)",

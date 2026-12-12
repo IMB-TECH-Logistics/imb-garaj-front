@@ -24,21 +24,25 @@ describe("Oylik kartasi: to'lanmagan oylik", () => {
         }
         const r = run()
         expect(r.salaryCardTotal).toBe(600000)
-        expect(r.salaryUnpaid).toBe(600000)
-        expect(r.pendingSalaryRows).toEqual([{ key: "s6813", route: "B", date: "2026-12-11", amount: 600000 }])
+        expect(r.pendingSalaryRows).toEqual([{ key: "s6813", order: 6813, route: "B", date: "2026-12-11", amount: 600000, waived: false, canWaive: false }])
         expect(30000000 + 81000000 - 65959000 - r.salaryCardTotal).toBe(r.profit)
     })
     it("yozuvi ro'yxatda bor oylik ikki marta qo'shilmaydi", () => {
         preview = { due: 1000, salary_orders: [{ order: 1, route: "A", paid: false, amount: 300, tariff: 300 }] }
         const r = run(300, [1])
         expect(r.salaryCardTotal).toBe(300)
-        expect(r.salaryUnpaid).toBe(300)
-        expect(r.pendingSalaryRows).toEqual([])
+        expect(r.pendingSalaryRows).toHaveLength(1)
+    })
+    it("«Oylik berilmaydi»: oylik 0, qoldiq ayirilmaydi, qator qaytarish uchun qoladi", () => {
+        preview = { due: 45041000, salary_orders: [{ order: 6813, route: "B", paid: false, waived: true, amount: 0, tariff: 600000 }] }
+        const r = run(0, [6813])
+        expect(r.salaryCardTotal).toBe(0)
+        expect(r.profit).toBe(45041000)
+        expect(r.pendingSalaryRows).toMatchObject([{ order: 6813, amount: 0, waived: true, canWaive: true }])
     })
     it("to'langan oylik to'lanmagan deb ko'rinmaydi", () => {
         preview = { due: 1000, salary_orders: [{ order: 1, route: "A", paid: true, amount: 0, tariff: 300 }] }
         const r = run(300, [1])
         expect(r.salaryCardTotal).toBe(300)
-        expect(r.salaryUnpaid).toBe(0)
     })
 })

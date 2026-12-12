@@ -3162,6 +3162,10 @@
             "not_set": "not set"
         },
         "kirim": {
+            "no_salary": "No salary",
+            "restore_salary": "Restore salary",
+            "salary_waived": "Salary removed for this trip",
+            "salary_restored": "Salary restored",
             "date_today": "Today",
             "station_balance": "{{name}} (Balance: {{balance}} UZS)",
             "quantity_liters": "Quantity (liters)",
