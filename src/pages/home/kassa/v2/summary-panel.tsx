@@ -10,9 +10,7 @@ import { num, useKontragentSummary } from "@/pages/home/kontragent/api"
 import { useVstFinance } from "@/hooks/use-vst-finance"
 import { LegacySummaryPanel } from "./summary-panel-legacy"
 
-const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean | undefined; sub?: boolean | undefined; tone?: "green" | "red" | undefined; onClick?: (() => void) | undefined; active?: boolean | undefined }) => {
-    const { t } = useTranslation()
-    return (
+const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: ReactNode; value: number | string | null | undefined; strong?: boolean | undefined; sub?: boolean | undefined; tone?: "green" | "red" | undefined; onClick?: (() => void) | undefined; active?: boolean | undefined }) => (
     <div
         onClick={onClick}
         role={onClick ? "button" : undefined}
@@ -26,11 +24,10 @@ const Line = ({ label, value, strong, sub, tone, onClick, active }: { label: Rea
     >
         <span className={cn(strong ? "font-semibold text-foreground" : "", sub ? "text-xs" : "text-sm")}>{label}</span>
         <span className={cn("tabular-nums whitespace-nowrap", strong ? "font-semibold" : "", sub ? "text-xs" : "text-sm", tone === "green" && "text-green-600", tone === "red" && "text-destructive")}>
-            {formatMoney(n(value))} {t("page.som")}
+            {formatMoney(n(value))}
         </span>
     </div>
-    )
-}
+)
 
 const Box = ({ children, className }: { children: ReactNode; className?: string | undefined }) => (
     <div className={cn("rounded-lg border p-3 flex flex-col gap-1.5", className)}>{children}</div>
