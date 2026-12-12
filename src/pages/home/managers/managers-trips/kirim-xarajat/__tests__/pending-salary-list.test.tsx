@@ -18,7 +18,9 @@ afterEach(() => { cleanup(); calls.length = 0 })
 
 describe("PendingSalaryList", () => {
     it("«Oylik berilmaydi» bosilsa shu reys oyligi bekor qilinadi", () => {
-        show()
+        const { container } = show()
+        expect(container.textContent!.replace(/\s/g, "")).toContain("-600000")
+        expect(container.textContent).not.toContain("[object")
         fireEvent.click(screen.getByRole("button", { name: "trips.kirim.no_salary" }))
         expect(calls).toEqual(["waive 1"])
         expect(screen.queryByText("table.not_paid")).toBeNull()

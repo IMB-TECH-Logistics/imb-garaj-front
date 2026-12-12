@@ -26,7 +26,7 @@ export function PendingSalaryList({ rows, flows, tripId, canControl, locked, loc
                 return (
                 <div key={r.key} className="flex items-center gap-3 px-3 py-2 text-sm">
                     <span className={cn("whitespace-nowrap font-medium tabular-nums", r.waived ? "text-muted-foreground" : "text-red-500")}>
-                        {r.waived ? formatMoney(0) : `-${formatMoney(r.amount)}`}
+                        {!r.waived && "-"}{formatMoney(r.amount)}
                     </span>
                     <span className="flex-1">{r.route}</span>
                     {flow?.comment && <span className="text-muted-foreground">{flow.comment}</span>}

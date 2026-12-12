@@ -198,6 +198,49 @@ export function CashierView(props: CashierViewProps) {
         : filter === "xarajat" || filter === "naqdsiz" ?
             <Button size="sm" className="gap-1" disabled={locked} title={lockedTitle} onClick={() => startAdd("xarajat", { advance: latestAdvanceId })}><Plus size={16} />{t("page.add_expense")}</Button>
         :   <Button size="sm" className="gap-1" disabled={locked} title={lockedTitle} onClick={() => { setSalaryEditRow(null); openSalaryRequest() }}><Plus size={16} />{t("trips.row.extra_salary")}</Button>
+    const head = (
+        <div className="flex mb-3 items-center gap-3">
+            <h1 className="text-lg font-semibold">{title}</h1>
+            <Badge className="text-sm">{rows.length + (filter === "oylik" ? pendingSalaryRows.length : 0)}</Badge>
+            <div className="ml-auto flex items-center gap-2">{actions}</div>
+        </div>
+    )
+    const salaryLists = filter === "oylik" && (
+        <>
+            {pendingSalaryRows.length > 0 && (
+                <PendingSalaryList
+                    rows={pendingSalaryRows}
+                    flows={allExpenses.filter((r) => r.category_code === "salary" && pendingFlow(r))}
+                    tripId={tripId}
+                    canControl={access.oylik.control}
+                    locked={locked}
+                    lockedTitle={lockedTitle}
+                    onEdit={startEdit}
+                />
+            )}
+            {extraSalaryRows.length > 0 && (
+            <ExtraSalaryList
+                rows={extraSalaryRows}
+                canControl={access.oylik.control}
+                locked={locked}
+                lockedTitle={lockedTitle}
+                onEdit={onEditExtra}
+                onDelete={onDeleteExtra}
+            />
+            )}
+        </>
+    )
+    // Bo'sh jadval o'rni (75vh) ro'yxatlarni ekrandan pastga surib yubormasin
+    if (filter === "oylik" && rows.length === 0 && (pendingSalaryRows.length > 0 || extraSalaryRows.length > 0)) {
+        return (
+            <div className="flex-1 min-h-0 overflow-y-auto">
+                <div className="w-full p-4 bg-card rounded-md">
+                    {head}
+                    {salaryLists}
+                </div>
+            </div>
+        )
+    }
     return (
         <div className="flex-1 min-h-0 overflow-y-auto">
             <DataTable
@@ -218,37 +261,9 @@ export function CashierView(props: CashierViewProps) {
                     if (original.action === 1) handleDeleteIncome(original)
                     else handleDeleteExpense(original)
                 }}
-                head={
-                    <>
-                        <div className="flex mb-3 items-center gap-3">
-                            <h1 className="text-lg font-semibold">{title}</h1>
-                            <Badge className="text-sm">{rows.length + (filter === "oylik" ? pendingSalaryRows.length : 0)}</Badge>
-                            <div className="ml-auto flex items-center gap-2">{actions}</div>
-                        </div>
-                    </>
-                }
+                head={head}
             />
-            {filter === "oylik" && pendingSalaryRows.length > 0 && (
-                <PendingSalaryList
-                    rows={pendingSalaryRows}
-                    flows={allExpenses.filter((r) => r.category_code === "salary" && pendingFlow(r))}
-                    tripId={tripId}
-                    canControl={access.oylik.control}
-                    locked={locked}
-                    lockedTitle={lockedTitle}
-                    onEdit={startEdit}
-                />
-            )}
-            {filter === "oylik" && extraSalaryRows.length > 0 && (
-            <ExtraSalaryList
-                rows={extraSalaryRows}
-                canControl={access.oylik.control}
-                locked={locked}
-                lockedTitle={lockedTitle}
-                onEdit={onEditExtra}
-                onDelete={onDeleteExtra}
-            />
-            )}
+            {salaryLists}
         </div>
     )
 }
