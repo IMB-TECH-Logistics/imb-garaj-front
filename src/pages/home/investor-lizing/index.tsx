@@ -8,9 +8,10 @@ import { Asset, INVESTOR_ASSETS } from "@/pages/home/investor-ulush/api"
 import { amountText, useKontragents } from "@/pages/home/kontragent/api"
 import { useNavigate } from "@tanstack/react-router"
 import { format } from "date-fns"
-import { ChevronRight, FileText, Plus } from "lucide-react"
+import { ChevronRight, FileText, Pencil, Plus } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
+import { AgreedDialog } from "./agreed"
 import { useContracts } from "./api"
 import { cash, LeaseContract, LeaseVehicle } from "./calc"
 import { ContractForm } from "./contract-form"
@@ -34,6 +35,7 @@ const InvestorLeasingPage = () => {
     const { data: assets = [] } = useGet<Asset[]>(INVESTOR_ASSETS, { params: { month: format(new Date(), "yyyy-MM") } })
     const { contracts, totals } = useContracts()
     const [adding, setAdding] = useState<{ id: number; name: string } | null>(null)
+    const [agreeing, setAgreeing] = useState<LeaseContract | null>(null)
 
     const busy = useMemo(() => busyVehicles(contracts), [contracts])
     const both = (k: "this_month" | "overdue" | "remaining") =>
@@ -96,12 +98,13 @@ const InvestorLeasingPage = () => {
                             </div>
                             {g.rows.length > 0 && (
                                 <div className="overflow-x-auto border-t">
-                                    <table className="w-full min-w-[900px]">
+                                    <table className="w-full min-w-[1040px]">
                                         <thead className="bg-muted/50">
                                             <tr>
                                                 <th className={cn(th, left)}>{t("leasing.number", { defaultValue: "Shartnoma" })}</th>
                                                 <th className={cn(th, left)}>{t("leasing.vehicles", { defaultValue: "Mashina" })}</th>
-                                                <th className={th}>{t("leasing.monthly", { defaultValue: "Oylik to'lov" })}</th>
+                                                <th className={th}>{t("leasing.paper", { defaultValue: "Qog'ozda (oyiga)" })}</th>
+                                                <th className={th}>{t("leasing.agreed", { defaultValue: "Kelishilgan (oyiga)" })}</th>
                                                 <th className={cn(th, "w-56")}>{t("leasing.paid_of", { defaultValue: "To'langan / jami" })}</th>
                                                 <th className={th}>{t("leasing.remaining", { defaultValue: "Qolgan" })}</th>
                                                 <th className={th}>{t("leasing.next", { defaultValue: "Keyingi to'lov" })}</th>
@@ -130,7 +133,33 @@ const InvestorLeasingPage = () => {
                                                                 </p>
                                                             ))}
                                                         </td>
-                                                        <td className={td}>{c.plan.length ? t("leasing.by_plan", { defaultValue: "jadval bo'yicha" }) : cash(c.monthly, c.currency)}</td>
+                                                        <td className={cn(td, "text-muted-foreground")}>{cash(c.plan.length ? (s.next?.amount ?? 0) : c.monthly, c.currency)}</td>
+                                                        <td className={td}>
+                                                            <div className="flex items-center justify-end gap-1">
+                                                                {c.agreed_monthly === null ?
+                                                                    <span className="text-muted-foreground">{t("leasing.agreed_none", { defaultValue: "kiritilmagan" })}</span>
+                                                                :   <div>
+                                                                        <p className="font-semibold">{cash(c.agreed_monthly, c.currency)}</p>
+                                                                        <p className="text-xs text-muted-foreground">
+                                                                            {t("leasing.agreed_since", { defaultValue: "{{m}} dan", m: c.agreed_from?.split("-").reverse().join(".") })}
+                                                                        </p>
+                                                                    </div>
+                                                                }
+                                                                {editable && !c.closed && (
+                                                                    <button
+                                                                        type="button"
+                                                                        aria-label={t("leasing.agreed_title", { defaultValue: "Investor haqiqatda to'laydi" })}
+                                                                        className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                                                                        onClick={(e) => {
+                                                                            e.stopPropagation()
+                                                                            setAgreeing(c)
+                                                                        }}
+                                                                    >
+                                                                        <Pencil className="h-4 w-4" />
+                                                                    </button>
+                                                                )}
+                                                            </div>
+                                                        </td>
                                                         <td className={td}>
                                                             <div className="flex flex-col items-end gap-1">
                                                                 <span>
@@ -178,6 +207,7 @@ const InvestorLeasingPage = () => {
                 )
             })}
 
+            {agreeing && <AgreedDialog key={agreeing.id} contract={agreeing} onClose={() => setAgreeing(null)} />}
             {adding && (
                 <ContractForm
                     open

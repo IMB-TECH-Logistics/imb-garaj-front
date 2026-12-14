@@ -38,7 +38,7 @@ export const useLeasingOptions = (extra?: { onSuccess: (data: unknown) => void }
     const { t } = useTranslation()
     const qc = useQueryClient()
     return {
-        onSettled: () => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith(LEASING) }),
+        onSettled: () => qc.invalidateQueries({ predicate: (q) => [LEASING, "kontragent/investor-shares"].some((p) => String(q.queryKey[0]).startsWith(p)) }),
         onError: onApiError(t("messages.error")),
         ...extra,
     }

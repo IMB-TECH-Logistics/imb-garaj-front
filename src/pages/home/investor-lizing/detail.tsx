@@ -235,7 +235,7 @@ const LeasingDetailPage = () => {
             <PaidBar value={s.progress} className="h-2" />
 
             <Card>
-                <CardContent className="grid grid-cols-1 gap-4 p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                <CardContent className="grid grid-cols-1 gap-4 p-4 text-sm sm:grid-cols-2 lg:grid-cols-5">
                     <div>
                         <p className="text-muted-foreground">{t("leasing.vehicles", { defaultValue: "Mashina" })}</p>
                         {c.vehicles.map((v) => (
@@ -254,6 +254,15 @@ const LeasingDetailPage = () => {
                             {planned ? t("leasing.interest", { defaultValue: "Lizing foizi" }) : t("leasing.monthly", { defaultValue: "Oylik to'lov" })}:{" "}
                             <b>{planned ? total("interest") : val(c.monthly)}</b>
                         </p>
+                    </div>
+                    <div>
+                        <p className="text-muted-foreground">{t("leasing.agreed_title", { defaultValue: "Investor haqiqatda to'laydi" })}</p>
+                        {c.agreed.length === 0 && <p>{t("leasing.agreed_none", { defaultValue: "kiritilmagan" })}</p>}
+                        {c.agreed.map((a) => (
+                            <p key={a.month}>
+                                <b>{val(Number(a.amount))}</b> {t("leasing.agreed_since", { defaultValue: "{{m}} dan", m: a.month.split("-").reverse().join(".") })}
+                            </p>
+                        ))}
                     </div>
                     <div>
                         <p className="text-muted-foreground">{t("leasing.period", { defaultValue: "Muddat" })}</p>
@@ -291,7 +300,7 @@ const LeasingDetailPage = () => {
                 <TabsContent value="schedule" className="mt-0">
                     <Card className="min-w-0">
                         <CardContent className="overflow-x-auto p-0">
-                            <table className="w-full min-w-[640px]">
+                            <table className="w-full min-w-[760px]">
                                 <thead className="border-b bg-muted/50">
                                     <tr>
                                         <th className={cn(th, left, "w-12")}>№</th>
@@ -299,7 +308,8 @@ const LeasingDetailPage = () => {
                                         <th className={th}>{t("leasing.due_date", { defaultValue: "To'lov sanasi" })}</th>
                                         {planned && <th className={th}>{t("leasing.principal", { defaultValue: "Asosiy qarz" })}</th>}
                                         {planned && <th className={th}>{t("leasing.interest", { defaultValue: "Lizing foizi" })}</th>}
-                                        <th className={th}>{t("leasing.due", { defaultValue: "To'lanishi kerak" })}</th>
+                                        <th className={th}>{t("leasing.paper_short", { defaultValue: "Qog'ozda" })}</th>
+                                        <th className={th}>{t("leasing.agreed_short", { defaultValue: "Kelishilgan" })}</th>
                                         <th className={th}>{t("leasing.paid", { defaultValue: "To'langan" })}</th>
                                         <th className={th}>{t("leasing.left_row", { defaultValue: "Qoldiq" })}</th>
                                         <th className={cn(th, left)}>{t("leasing.state", { defaultValue: "Holat" })}</th>
@@ -316,6 +326,7 @@ const LeasingDetailPage = () => {
                                             {planned && <td className={cn(td, "text-muted-foreground")}>{val(r.principal ?? 0)}</td>}
                                             {planned && <td className={cn(td, "text-muted-foreground")}>{val(r.interest ?? 0)}</td>}
                                             <td className={td}>{val(r.amount)}</td>
+                                            <td className={cn(td, "font-semibold")}>{r.agreed === null ? "—" : val(r.agreed)}</td>
                                             <td className={cn(td, r.paid > 0 && "text-green-600")}>{r.paid ? val(r.paid) : "—"}</td>
                                             <td className={cn(td, "font-medium")}>{r.amount - r.paid >= 0.005 ? val(r.amount - r.paid) : "—"}</td>
                                             <td className={cn(td, left)}>
@@ -330,6 +341,7 @@ const LeasingDetailPage = () => {
                                             {t("investor_hisob.total")}
                                         </td>
                                         <td className={cn(td, "font-semibold")}>{val(s.total)}</td>
+                                        <td className={cn(td, "font-semibold")}>{c.agreed.length ? val(rows.reduce((x, r) => x + (r.agreed ?? 0), 0)) : "—"}</td>
                                         <td className={cn(td, "font-semibold text-green-600")}>{val(s.paid)}</td>
                                         <td className={cn(td, "font-semibold")}>{val(s.remaining)}</td>
                                         <td />

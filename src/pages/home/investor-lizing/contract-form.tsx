@@ -12,6 +12,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
+import { AgreedFields, useAgreed } from "./agreed"
 import { LEASING, useLeasingOptions } from "./api"
 import { cash, contractTotal, Currency, LeaseContract, LeaseVehicle } from "./calc"
 import { Field, inputText, money, MoneyInput, useKindLabel } from "./parts"
@@ -47,6 +48,7 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
     const planned = !!initial?.plan.length
     const locked = !!initial && (planned || initial.summary.paid > 0)
     const isUsd = currency === "USD"
+    const agreed = useAgreed(initial)
     const [start, setStart] = useState(initial?.start_month ?? now)
     const [months, setMonths] = useState(initial ? String(initial.months) : "")
     const [payDay, setPayDay] = useState(initial ? String(initial.pay_day) : "15")
@@ -85,13 +87,14 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
                     months: n,
                     pay_day: Number(payDay),
                 }),
+            ...agreed.body,
             comment: comment.trim(),
             vehicles: list.filter((v) => picked.has(key(v))),
         }
         let payload: unknown = body
         if (file) {
             const form = new FormData()
-            Object.entries(body).forEach(([k, v]) => form.append(k, typeof v === "object" ? JSON.stringify(v) : String(v)))
+            Object.entries(body).forEach(([k, v]) => form.append(k, v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v)))
             form.append("file", file)
             payload = form
         }
@@ -177,7 +180,7 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
 
                     <section className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="text-sm font-semibold">3. {t("leasing.money", { defaultValue: "Summa va muddat" })}</h3>
+                            <h3 className="text-sm font-semibold">3. {t("leasing.money_paper", { defaultValue: "Qog'ozdagi summa va muddat" })}</h3>
                             <div className="flex rounded-md border p-0.5" role="group" aria-label={t("leasing.currency", { defaultValue: "Valyuta" })}>
                                 {(["USD", "UZS"] as const).map((cur) => (
                                     <button
@@ -237,7 +240,12 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
                     </section>
 
                     <section className="flex flex-col gap-3">
-                        <h3 className="text-sm font-semibold">4. {t("leasing.extra", { defaultValue: "Qo'shimcha" })}</h3>
+                        <h3 className="text-sm font-semibold">4. {t("leasing.agreed_title", { defaultValue: "Investor haqiqatda to'laydi" })}</h3>
+                        <AgreedFields state={agreed} currency={currency} />
+                    </section>
+
+                    <section className="flex flex-col gap-3">
+                        <h3 className="text-sm font-semibold">5. {t("leasing.extra", { defaultValue: "Qo'shimcha" })}</h3>
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <Field label={t("leasing.file", { defaultValue: "Shartnoma fayli" })}>
                                 <label className="flex h-10 cursor-pointer items-center gap-2 rounded-md border border-dashed px-3 text-sm text-muted-foreground hover:bg-muted/50">

@@ -12,6 +12,7 @@ export type ScheduleRow = {
     principal?: number | undefined
     interest?: number | undefined
     paid: number
+    agreed: number | null
     status: "paid" | "partial" | "overdue" | "due" | "upcoming" | "closed"
 }
 export type LeaseSummary = {
@@ -41,6 +42,9 @@ export type LeaseContract = {
     pay_day: number
     currency: Currency
     plan: PlanRow[]
+    agreed: { month: string; amount: string }[]
+    agreed_monthly: number | null
+    agreed_from: string | null
     comment: string
     file_name: string
     has_file: boolean
@@ -64,6 +68,9 @@ const toContract = (c: LeaseContract): LeaseContract => ({
     monthly: n(c.monthly),
     currency: c.currency ?? "UZS",
     plan: c.plan ?? [],
+    agreed: c.agreed ?? [],
+    agreed_monthly: c.agreed_monthly == null ? null : n(c.agreed_monthly),
+    agreed_from: c.agreed_from ?? null,
     summary: {
         ...c.summary,
         total: n(c.summary.total),
@@ -78,6 +85,7 @@ const toContract = (c: LeaseContract): LeaseContract => ({
         ...r,
         amount: n(r.amount),
         paid: n(r.paid),
+        agreed: r.agreed == null ? null : n(r.agreed),
         principal: r.principal == null ? undefined : n(r.principal),
         interest: r.interest == null ? undefined : n(r.interest),
     })),
