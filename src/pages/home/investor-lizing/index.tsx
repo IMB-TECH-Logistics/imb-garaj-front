@@ -133,7 +133,7 @@ const InvestorLeasingPage = () => {
                                                                 </p>
                                                             ))}
                                                         </td>
-                                                        <td className={cn(td, "text-muted-foreground")}>{cash(c.plan.length ? (s.next?.amount ?? 0) : c.monthly, c.currency)}</td>
+                                                        <td className={cn(td, "text-muted-foreground")}>{cash(c.plan.length ? (s.next?.paper ?? 0) : c.monthly, c.currency)}</td>
                                                         <td className={td}>
                                                             <div className="flex items-center justify-end gap-1">
                                                                 {c.agreed_monthly === null ?

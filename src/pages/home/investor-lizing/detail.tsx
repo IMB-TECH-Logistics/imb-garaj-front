@@ -217,7 +217,7 @@ const LeasingDetailPage = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-                <Stat label={t("leasing.total_short", { defaultValue: "Umumiy summa" })} value={val(s.total)} />
+                <Stat label={t("leasing.total_short", { defaultValue: "Umumiy summa" })} value={val(s.total)} sub={c.agreed.length ? t("leasing.on_paper", { defaultValue: "qog'ozda {{sum}}", sum: val(s.paper_total) }) : undefined} />
                 <Stat label={t("leasing.paid", { defaultValue: "To'langan" })} value={val(s.paid)} tone="text-green-600" sub={`${Math.round(s.progress * 100)}%${isUsd && s.paid_uzs ? ` · ${som(s.paid_uzs)}` : ""}`} />
                 <Stat label={t("leasing.remaining", { defaultValue: "Qolgan" })} value={val(s.remaining)} sub={t("leasing.months_left", { defaultValue: "{{n}} oy qoldi", n: s.months_left })} />
                 <Stat
@@ -328,7 +328,7 @@ const LeasingDetailPage = () => {
                                             <td className={td}>{val(r.amount)}</td>
                                             <td className={cn(td, "font-semibold")}>{r.agreed === null ? "—" : val(r.agreed)}</td>
                                             <td className={cn(td, r.paid > 0 && "text-green-600")}>{r.paid ? val(r.paid) : "—"}</td>
-                                            <td className={cn(td, "font-medium")}>{r.amount - r.paid >= 0.005 ? val(r.amount - r.paid) : "—"}</td>
+                                            <td className={cn(td, "font-medium")}>{r.due - r.paid >= 0.005 ? val(r.due - r.paid) : "—"}</td>
                                             <td className={cn(td, left)}>
                                                 <StatusBadge status={r.status} />
                                             </td>
@@ -340,7 +340,7 @@ const LeasingDetailPage = () => {
                                         <td className={cn(td, left, "font-semibold")} colSpan={planned ? 5 : 3}>
                                             {t("investor_hisob.total")}
                                         </td>
-                                        <td className={cn(td, "font-semibold")}>{val(s.total)}</td>
+                                        <td className={cn(td, "font-semibold")}>{val(s.paper_total)}</td>
                                         <td className={cn(td, "font-semibold")}>{c.agreed.length ? val(rows.reduce((x, r) => x + (r.agreed ?? 0), 0)) : "—"}</td>
                                         <td className={cn(td, "font-semibold text-green-600")}>{val(s.paid)}</td>
                                         <td className={cn(td, "font-semibold")}>{val(s.remaining)}</td>
@@ -374,7 +374,10 @@ const LeasingDetailPage = () => {
                                             {isUsd && <td className={td}>{p.amount_uzs ? amountText(p.amount_uzs) : "—"}</td>}
                                             <td className={cn(td, left, "whitespace-normal text-muted-foreground")}>{p.comment || "—"}</td>
                                             <td className={td}>
-                                                {editable && (
+                                                {p.entry !== null && (
+                                                    <span className="text-xs text-muted-foreground">{t("leasing.from_kassa", { defaultValue: "kassadan" })}</span>
+                                                )}
+                                                {editable && p.entry === null && (
                                                     <button
                                                         type="button"
                                                         aria-label={t("actions.edit")}
@@ -384,7 +387,7 @@ const LeasingDetailPage = () => {
                                                         <Pencil className="h-4 w-4" />
                                                     </button>
                                                 )}
-                                                {editable && (
+                                                {editable && p.entry === null && (
                                                     <button
                                                         type="button"
                                                         aria-label={t("actions.delete")}
@@ -416,7 +419,7 @@ const LeasingDetailPage = () => {
                     open
                     onOpenChange={setPaying}
                     currency={c.currency}
-                    suggested={nextDue ? nextDue.amount - nextDue.paid : 0}
+                    suggested={nextDue ? nextDue.due - nextDue.paid : 0}
                     saving={adding}
                     onSave={(body) => post(`${LEASING}/${c.id}/payments`, body)}
                 />
