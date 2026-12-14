@@ -2,11 +2,13 @@ import Modal from "@/components/custom/modal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { useHasAction } from "@/constants/useUser"
+import { useVstFinance } from "@/hooks/use-vst-finance"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useNavigate, useSearch } from "@tanstack/react-router"
+import { Navigate, useNavigate, useSearch } from "@tanstack/react-router"
 import { ArrowDownLeft, ArrowLeft, ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Input } from "@/components/ui/input"
@@ -25,9 +27,11 @@ import { looseSearch } from "@/lib/router-search"
 
 const ContragentDetail = ({ id }: { id: number }) => {
     const { t } = useTranslation()
+    const vst = useVstFinance()
     const { data: owned = [] } = useOwnedVehicles(id)
     const hasDues = useKontragentDues(id).rows.length > 0
     const navigate = useNavigate()
+    const investorPage = useHasAction("investor_view") && vst
     const { data: row, isLoading, refetch: refetchRow } = useGet<Kontragent>(kontragentUrl(id))
     const [tab, setTab] = useState<"cars" | "tx">("cars")
     const [dirFilter, setDirFilter] = useState("all")
@@ -78,6 +82,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
             </div>
         )
     }
+
+    if (investorPage && row.type === "investor") return <Navigate to="/investor-royxati/$id" params={{ id: String(id) }} replace />
 
     const balance = num(row.balance)
 

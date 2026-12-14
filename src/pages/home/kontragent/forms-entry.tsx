@@ -14,9 +14,9 @@ import { toast } from "sonner"
 import { EntryKind, LedgerRow, num, onApiError, useRefreshFinance } from "./api"
 import { CONTRAGENT_ENTRY_EDIT, MAX_AMOUNT } from "./forms-consts"
 
-export const EntryEditForm = ({ row }: { row: LedgerRow }) => {
+export const EntryEditForm = ({ row, modalKey = CONTRAGENT_ENTRY_EDIT }: { row: LedgerRow; modalKey?: string }) => {
     const { t } = useTranslation()
-    const { closeModal } = useModal(CONTRAGENT_ENTRY_EDIT)
+    const { closeModal } = useModal(modalKey)
     const refresh = useRefreshFinance()
     const form = useForm<{ date: string; kind: EntryKind; amount: number | ""; comment: string }>({
         defaultValues: { date: row.date.slice(0, 10), kind: row.kind, amount: num(row.amount), comment: row.comment ?? "" },

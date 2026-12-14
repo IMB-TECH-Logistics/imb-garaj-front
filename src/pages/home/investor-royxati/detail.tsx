@@ -1,51 +1,53 @@
 import { Button, buttonVariants } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useHasAction } from "@/constants/useUser"
-import { useDelete } from "@/hooks/useDelete"
 import { useGet } from "@/hooks/useGet"
+import { looseSearch } from "@/lib/router-search"
 import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
 import { useContracts } from "@/pages/home/investor-lizing/api"
 import { cash } from "@/pages/home/investor-lizing/calc"
-import { amountText, num } from "@/pages/home/kontragent/api"
-import { Link, useParams } from "@tanstack/react-router"
+import { ContractsTable } from "@/pages/home/investor-lizing/contracts-table"
+import { amountText, Kontragent, kontragentUrl, num } from "@/pages/home/kontragent/api"
+import { EditDeleteActions } from "@/pages/home/kontragent/edit-actions"
+import { OwnedVehiclesCard, useOwnedVehicles } from "@/pages/home/kontragent/owned-vehicles-card"
+import { Link, useNavigate, useSearch } from "@tanstack/react-router"
 import { format } from "date-fns"
-import { ArrowLeft, Trash2 } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { INVESTOR_LEDGER, LEDGER_PATH, LedgerDetail } from "./api"
+import { INVESTOR_LEDGER, INVESTORS_PATH, InvestorTab, LedgerDetail } from "./api"
 import { balanceTone, COLS, rowValue, useColLabel } from "./cols"
-import { CashDialog, useLedgerOptions } from "./dialogs"
+import { CashDialog } from "./dialogs"
+import { History } from "./history"
 
 const th = "px-4 py-2.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap"
 const td = "px-4 py-3 text-sm align-top"
 
-const InvestorLedgerDetailPage = () => {
+const InvestorDetailPage = ({ id }: { id: number }) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
     const colLabel = useColLabel()
     const cashier = useHasAction("kassa_cashier_control")
     const editable = useHasAction("investor_control")
     const [dialog, setDialog] = useState<"in" | "out" | null>(null)
-    const { mutate: remove } = useDelete(useLedgerOptions())
-    const { id } = useParams({ strict: false }) as { id: string }
+    const navigate = useNavigate()
+    const { tab: picked = "history" } = useSearch({ strict: false }) as { tab?: InvestorTab }
+    const setTab = (v: string) => navigate({ search: looseSearch((prev: Record<string, unknown>) => ({ ...prev, tab: v === "history" ? undefined : v })), replace: true })
+    const { data: person } = useGet<Kontragent>(kontragentUrl(id))
+    const { data: owned = [] } = useOwnedVehicles(id)
     const { data } = useGet<LedgerDetail>(`${INVESTOR_LEDGER}/${id}`)
     const { contracts } = useContracts()
     if (!data) return null
-    const leases = contracts.filter((c) => c.kontragent === data.id && !c.closed)
+    const own = contracts.filter((c) => c.kontragent === data.id)
+    const leases = own.filter((c) => !c.closed)
+    const tab = picked === "leasing" && !own.length ? "history" : picked
     const leaseSum = (k: "total" | "remaining") =>
         (["USD", "UZS"] as const)
             .filter((cur) => leases.some((c) => c.currency === cur))
             .map((cur) => cash(leases.filter((c) => c.currency === cur).reduce((x, c) => x + c.summary[k], 0), cur))
             .join(" + ")
-    const KIND = {
-        due: { text: t("investor_ledger.due", { defaultValue: "Ulush hisoblandi" }), cls: "border-primary/40 text-primary" },
-        late: { text: t("investor_ledger.late", { defaultValue: "Kech qo'shilgan" }), cls: "border-amber-500/40 text-amber-600" },
-        leasing: { text: t("investor_ledger.leasing", { defaultValue: "Lizing" }), cls: "border-orange-500/40 text-orange-600" },
-        given: { text: t("investor_ledger.given_to", { defaultValue: "Investorga berildi" }), cls: "border-green-600/40 text-green-600" },
-        taken: { text: t("investor_ledger.taken_from", { defaultValue: "Investordan olindi" }), cls: "border-destructive/40 text-destructive" },
-    }
     const stats: { label: string; value: string; tone?: string; sub?: string }[] = [
         { label: t("investor_ledger.due_total", { defaultValue: "Jami hisoblangan ulush" }), value: amountText(data.total.due) },
         ...(num(data.total.late ?? 0) !== 0 ? [{ label: t("investor_ledger.late_total", { defaultValue: "Jami kech qo'shilgan" }), value: amountText(data.total.late ?? "0"), tone: "text-amber-600" }] : []),
@@ -66,11 +68,17 @@ const InvestorLedgerDetailPage = () => {
     return (
         <div className="flex min-w-0 flex-col gap-4">
             <div className="flex items-center gap-2">
-                <Link to={LEDGER_PATH as never} className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("actions.back")}>
+                <Link to={INVESTORS_PATH as never} className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("actions.back")}>
                     <ArrowLeft className="h-4 w-4" />
                 </Link>
-                <h1 className="text-xl font-semibold">{data.name}</h1>
+                <div className="min-w-0">
+                    <h1 className="text-xl font-semibold">{data.name}</h1>
+                    {(person?.phone || person?.comment) && (
+                        <p className="text-sm text-muted-foreground">{[person.phone, person.comment].filter(Boolean).join(" · ")}</p>
+                    )}
+                </div>
                 <div className="ml-auto flex flex-wrap justify-end gap-2">
+                    {editable && person && <EditDeleteActions row={person} listUrl={INVESTORS_PATH} fixedType="investor" />}
                     {cashier && (
                         <Button variant="outline" onClick={() => setDialog("in")}>
                             {t("investor_ledger.take_short", { defaultValue: "Kirim" })}
@@ -130,67 +138,46 @@ const InvestorLedgerDetailPage = () => {
                     </table>
                 </CardContent>
             </Card>
-            <Card className="min-w-0">
-                <CardContent className="overflow-x-auto p-0">
-                    <h2 className="px-4 pb-2 pt-3 text-base font-semibold">{t("investor_ledger.history", { defaultValue: "Tranzaksiyalar tarixi" })}</h2>
-                    <table className="w-full min-w-[720px]">
-                        <thead className="border-y bg-muted/50">
-                            <tr>
-                                <th className={th}>{t("office_fund.date", { defaultValue: "Sana" })}</th>
-                                <th className={th}>{t("office_fund.type", { defaultValue: "Turi" })}</th>
-                                <th className={cn(th, "text-right")}>{t("office_fund.amount", { defaultValue: "Summa" })}</th>
-                                <th className={th}>{t("office_fund.comment", { defaultValue: "Izoh" })}</th>
-                                <th className={cn(th, "text-right")}>{t("investor_ledger.balance_after", { defaultValue: "Balans" })}</th>
-                                <th className="w-10" />
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {data.transactions.map((x, i) => {
-                                const k = KIND[x.kind]
-                                return (
-                                    <tr key={`${x.kind}-${x.id ?? x.date}-${i}`}>
-                                        <td className={cn(td, "whitespace-nowrap tabular-nums")}>{format(new Date(x.date), "dd.MM.yyyy")}</td>
-                                        <td className={td}>
-                                            <Badge variant="outline" className={k.cls}>
-                                                {k.text}
-                                            </Badge>
-                                        </td>
-                                        <td className={cn(td, "whitespace-nowrap text-right font-semibold tabular-nums")}>
-                                            {amountText(num(x.amount))}
-                                        </td>
-                                        <td className={cn(td, "max-w-[360px] whitespace-pre-wrap break-words text-muted-foreground")}>
-                                            {x.kind === "due" || x.kind === "leasing" ? label(x.comment) : x.comment || "—"}
-                                        </td>
-                                        <td className={cn(td, "whitespace-nowrap text-right tabular-nums", balanceTone(x.balance))}>{amountText(x.balance)}</td>
-                                        <td className="pr-3 pt-2">
-                                            {editable && x.old && (
-                                                <button
-                                                    type="button"
-                                                    aria-label={t("actions.delete")}
-                                                    className="rounded p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                                                    onClick={() => remove(`kontragent/entries/${x.id}`)}
-                                                >
-                                                    <Trash2 className="h-4 w-4" />
-                                                </button>
-                                            )}
-                                        </td>
-                                    </tr>
-                                )
-                            })}
-                            {!data.transactions.length && (
-                                <tr>
-                                    <td colSpan={6} className="p-6 text-center text-sm text-muted-foreground">
-                                        {t("office_fund.empty", { defaultValue: "Hali yozuv yo'q" })}
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
-                </CardContent>
-            </Card>
+            <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-3">
+                <TabsList className="w-fit">
+                    <TabsTrigger value="history">
+                        {t("investor_ledger.tab_history", { defaultValue: "Tranzaksiyalar" })} ({data.transactions.length})
+                    </TabsTrigger>
+                    <TabsTrigger value="cars">
+                        {t("investor_ledger.tab_cars", { defaultValue: "Mashinalari" })} ({owned.length})
+                    </TabsTrigger>
+                    {own.length > 0 && (
+                        <TabsTrigger value="leasing">
+                            {t("investor_ledger.leasing", { defaultValue: "Lizing" })} ({own.length})
+                        </TabsTrigger>
+                    )}
+                </TabsList>
+                <TabsContent value="history" className="mt-0">
+                    <History investor={data} />
+                </TabsContent>
+                <TabsContent value="cars" className="mt-0">
+                    {owned.length > 0 ?
+                        <OwnedVehiclesCard rows={owned} hideTitle />
+                    :   <Card>
+                            <CardContent className="p-6 text-center text-sm text-muted-foreground">
+                                {t("investor_ledger.no_cars", { defaultValue: "Bu investorga mashina biriktirilmagan" })}
+                            </CardContent>
+                        </Card>
+                    }
+                </TabsContent>
+                {own.length > 0 && (
+                    <TabsContent value="leasing" className="mt-0">
+                        <Card className="min-w-0">
+                            <CardContent className="p-0">
+                                <ContractsTable rows={own} />
+                            </CardContent>
+                        </Card>
+                    </TabsContent>
+                )}
+            </Tabs>
             {dialog && <CashDialog investor={data} dir={dialog} onClose={() => setDialog(null)} />}
         </div>
     )
 }
 
-export default InvestorLedgerDetailPage
+export default InvestorDetailPage

@@ -1,5 +1,6 @@
 export const INVESTOR_LEDGER = "kontragent/investor-shares/ledger"
-export const LEDGER_PATH = "/investor-oldi-berdi"
+export const INVESTORS_PATH = "/investor-royxati"
+export type InvestorTab = "history" | "cars" | "leasing"
 
 export type Sums = { opening?: string; due: string; late?: string; leasing?: string; given: string; taken: string; balance: string }
 export type LedgerRow = Sums & { month: string }

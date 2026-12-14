@@ -125,11 +125,7 @@ export const buildMenuItems = (
                         {
                             label: t("nav.investor_list", { defaultValue: "Investorlar" }),
                             path: "/investor-royxati",
-                            allowKey: "investor_view",
-                        },
-                        {
-                            label: t("nav.investor_ledger", { defaultValue: "Oldi-berdi" }),
-                            path: "/investor-oldi-berdi",
+                            extraPaths: ["/investor-oldi-berdi"],
                             allowKey: "investor_view",
                         },
                         {
