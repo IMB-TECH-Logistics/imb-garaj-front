@@ -15,13 +15,28 @@ const first = "sticky left-0 z-10 bg-card shadow-[inset_-1px_0_0_hsl(var(--borde
 const tint = "[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
 const hoverTint = "group-hover:[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
 
+const useProfitUsd = (month: ShareMonth) => {
+    const day = format(min([endOfMonth(new Date(`${month.month}-01T00:00:00`)), new Date()]), "yyyy-MM-dd")
+    const { rate } = useRate(day)
+    return { rate, profit: rate ? num(month.profit) / rate : 0 }
+}
+
+const ProfitUsd = ({ month }: { month: ShareMonth }) => {
+    const { rate, profit } = useProfitUsd(month)
+    if (!rate) return <span className="text-muted-foreground">—</span>
+    return (
+        <>
+            <p className="font-semibold">${amountText(profit)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">1$ = {amountText(rate)}</p>
+        </>
+    )
+}
+
 const Roi = ({ month }: { month: ShareMonth }) => {
     const { t } = useTranslation()
     const invested = num(month.invested ?? 0)
-    const day = format(min([endOfMonth(new Date(`${month.month}-01T00:00:00`)), new Date()]), "yyyy-MM-dd")
-    const { rate } = useRate(day, invested > 0)
+    const { rate, profit } = useProfitUsd(month)
     if (!rate || invested <= 0) return null
-    const profit = num(month.profit) / rate
     return (
         <p
             className="mt-1 text-xs font-normal text-muted-foreground"
@@ -63,6 +78,7 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                 </th>
                             ))}
                             <th className={cn(th, tint)}>{t("investor_hisob.total")}</th>
+                            <th className={th}>{t("investor_shares.distributable_usd", { defaultValue: "Taqsimlanadigan, $" })}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -106,11 +122,14 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     </td>
                                 ))}
                                 <td className={cn(td, tint, "font-semibold")}>${amountText(m.invested ?? 0)}</td>
+                                <td className={td}>
+                                    <ProfitUsd month={m} />
+                                </td>
                             </tr>
                         ))}
                         {!months.length && (
                             <tr>
-                                <td colSpan={owners.length + 6} className="p-6 text-center text-sm text-muted-foreground">
+                                <td colSpan={owners.length + 7} className="p-6 text-center text-sm text-muted-foreground">
                                     {t("investor_shares.empty")}
                                 </td>
                             </tr>
@@ -128,6 +147,7 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     {amountText(months.reduce((s, m) => s + num(m.cells[i]?.amount), 0))}
                                 </td>
                             ))}
+                            <td className={td} />
                             <td className={td} />
                         </tr>
                     </tfoot>
