@@ -100,6 +100,7 @@ export const CashDialog = ({ investor, dir, onClose }: { investor: Investor; dir
                 <Field label={t("investor_ledger.purpose", { defaultValue: "Nima uchun" })}>
                     <Select
                         label=""
+                        className="border border-input"
                         ariaLabel={t("investor_ledger.purpose", { defaultValue: "Nima uchun" })}
                         value={target}
                         setValue={setTarget}

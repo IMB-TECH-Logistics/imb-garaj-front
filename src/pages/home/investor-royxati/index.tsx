@@ -42,7 +42,7 @@ const InvestorListPage = () => {
                     {month && (
                         <Select
                             label=""
-                            className="w-48"
+                            className="w-48 border border-input"
                             ariaLabel={t("investor_ledger.month", { defaultValue: "Oy" })}
                             value={month}
                             setValue={setPicked}
