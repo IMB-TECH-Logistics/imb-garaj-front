@@ -1,8 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
+import { useRate } from "@/pages/home/investor-lizing/api"
 import { pct } from "@/pages/home/investors"
 import { amountText, num } from "@/pages/home/kontragent/api"
+import { endOfMonth, format, min } from "date-fns"
 import { Lock } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Owner, ShareMonth } from "./api"
@@ -12,6 +14,28 @@ const td = "px-3 py-2.5 text-right text-sm tabular-nums whitespace-nowrap first:
 const first = "sticky left-0 z-10 bg-card shadow-[inset_-1px_0_0_hsl(var(--border))]"
 const tint = "[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
 const hoverTint = "group-hover:[background-image:linear-gradient(hsl(var(--muted)/0.5),hsl(var(--muted)/0.5))]"
+
+const Roi = ({ month }: { month: ShareMonth }) => {
+    const { t } = useTranslation()
+    const invested = num(month.invested ?? 0)
+    const day = format(min([endOfMonth(new Date(`${month.month}-01T00:00:00`)), new Date()]), "yyyy-MM-dd")
+    const { rate } = useRate(day, invested > 0)
+    if (!rate || invested <= 0) return null
+    const profit = num(month.profit) / rate
+    return (
+        <p
+            className="mt-1 text-xs font-normal text-muted-foreground"
+            title={t("investor_shares.roi_hint", {
+                defaultValue: "{{profit}} $ / {{invested}} $ (1$ = {{rate}})",
+                profit: amountText(profit),
+                invested: amountText(invested),
+                rate: amountText(rate),
+            })}
+        >
+            ROI {((profit / invested) * 100).toFixed(2).replace(".", ",")}%
+        </p>
+    )
+}
 
 type Props = {
     owners: Owner[]
@@ -60,7 +84,10 @@ export const SharesTable = ({ owners, months, onMonth }: Props) => {
                                     {num(m.rent) ? amountText(m.rent ?? 0) : "—"}
                                 </td>
                                 <td className={cn(td, "text-muted-foreground")}>{amountText(m.office)}</td>
-                                <td className={cn(td, "font-semibold")}>{amountText(m.profit)}</td>
+                                <td className={cn(td, "font-semibold")}>
+                                    {amountText(m.profit)}
+                                    <Roi month={m} />
+                                </td>
                                 {m.cells.map((c) => (
                                     <td key={c.kontragent} className={td}>
                                         {c.owner === false && !c.given ? (
