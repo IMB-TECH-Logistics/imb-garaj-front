@@ -180,7 +180,7 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
 
                     <section className="flex flex-col gap-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="text-sm font-semibold">3. {t("leasing.money_paper", { defaultValue: "Qog'ozdagi summa va muddat" })}</h3>
+                            <h3 className="text-sm font-semibold">3. {t("leasing.money_paper", { defaultValue: "Shartnomadagi summa va muddat" })}</h3>
                             <div className="flex rounded-md border p-0.5" role="group" aria-label={t("leasing.currency", { defaultValue: "Valyuta" })}>
                                 {(["USD", "UZS"] as const).map((cur) => (
                                     <button

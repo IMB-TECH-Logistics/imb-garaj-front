@@ -218,7 +218,7 @@ const LeasingDetailPage = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-                <Stat label={t("leasing.total_short", { defaultValue: "Umumiy summa" })} value={val(s.total)} sub={c.agreed.length ? t("leasing.on_paper", { defaultValue: "qog'ozda {{sum}}", sum: val(s.paper_total) }) : undefined} />
+                <Stat label={t("leasing.total_short", { defaultValue: "Umumiy summa" })} value={val(s.total)} sub={c.agreed.length ? t("leasing.on_paper", { defaultValue: "shartnomada {{sum}}", sum: val(s.paper_total) }) : undefined} />
                 <Stat label={t("leasing.paid", { defaultValue: "To'langan" })} value={val(s.paid)} tone="text-green-600" sub={`${Math.round(s.progress * 100)}%${isUsd && s.paid_uzs ? ` · ${som(s.paid_uzs)}` : ""}`} />
                 <Stat label={t("leasing.remaining", { defaultValue: "Qolgan" })} value={val(s.remaining)} sub={t("leasing.months_left", { defaultValue: "{{n}} oy qoldi", n: s.months_left })} />
                 <Stat
@@ -309,7 +309,7 @@ const LeasingDetailPage = () => {
                                         <th className={th}>{t("leasing.due_date", { defaultValue: "To'lov sanasi" })}</th>
                                         {planned && <th className={th}>{t("leasing.principal", { defaultValue: "Asosiy qarz" })}</th>}
                                         {planned && <th className={th}>{t("leasing.interest", { defaultValue: "Lizing foizi" })}</th>}
-                                        <th className={th}>{t("leasing.paper_short", { defaultValue: "Qog'ozda" })}</th>
+                                        <th className={th}>{t("leasing.paper_short", { defaultValue: "Shartnoma" })}</th>
                                         <th className={th}>{t("leasing.agreed_short", { defaultValue: "Kelishilgan" })}</th>
                                         <th className={th}>{t("leasing.paid", { defaultValue: "To'langan" })}</th>
                                         <th className={th}>{t("leasing.left_row", { defaultValue: "Qoldiq" })}</th>

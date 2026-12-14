@@ -31,7 +31,7 @@ export const ContractsTable = ({ rows, className }: { rows: LeaseContract[]; cla
                         <tr>
                             <th className={cn(th, left)}>{t("leasing.number", { defaultValue: "Shartnoma" })}</th>
                             <th className={cn(th, left)}>{t("leasing.vehicles", { defaultValue: "Mashina" })}</th>
-                            <th className={th}>{t("leasing.paper", { defaultValue: "Qog'ozda (oyiga)" })}</th>
+                            <th className={th}>{t("leasing.paper", { defaultValue: "Shartnoma (oyiga)" })}</th>
                             <th className={th}>{t("leasing.agreed", { defaultValue: "Kelishilgan (oyiga)" })}</th>
                             <th className={cn(th, "w-56")}>{t("leasing.paid_of", { defaultValue: "To'langan / jami" })}</th>
                             <th className={th}>{t("leasing.remaining", { defaultValue: "Qolgan" })}</th>
