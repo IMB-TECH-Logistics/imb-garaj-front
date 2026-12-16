@@ -43,6 +43,7 @@ const LinesSection = forwardRef<HTMLDivElement, LinesSectionProps>(({ productId,
         : isOwner && tab !== "withdrawals" ? "receipts" : "withdrawals"
 
     const listParams = {
+        is_fuel: false,
         product,
         page: search.lpage,
         page_size: search.lpage_size,

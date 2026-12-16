@@ -148,6 +148,8 @@ export const MONITORING_STATUS_ROUTE = "monitoring/status/route"
 export const MONITORING_STATUS_ROWS = "monitoring/status/rows"
 
 /** ===== WAREHOUSE / OMBOR ===== */
+export const WAREHOUSE_FUEL_RESERVE = "warehouse/fuel-reserve/"
+export const WAREHOUSE_FUEL_RESERVE_MOVES = "warehouse/fuel-reserve/moves/"
 export const WAREHOUSE_UNITS = "warehouse/units"
 export const WAREHOUSE_PRODUCTS = "warehouse/products"
 export const WAREHOUSE_RECEIPTS = "warehouse/receipts"

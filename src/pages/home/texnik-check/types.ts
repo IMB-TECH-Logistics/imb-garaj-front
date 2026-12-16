@@ -15,6 +15,7 @@ export type ExpenseItem = {
     unit_name: string
     factory_number?: string | null | undefined
     odometer?: number | null | undefined
+    is_fuel?: boolean | undefined
 }
 
 export type SerialProduct = WhProduct & {

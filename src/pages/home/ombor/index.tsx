@@ -11,6 +11,7 @@ import { Plus } from "lucide-react"
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useProductCols } from "./cols"
+import FuelReserve from "./fuel-reserve"
 import SuppliersSection from "./suppliers-section"
 import ProductCatalogPage from "@/pages/home/settings/product-catalog"
 import UnitsPage from "@/pages/home/settings/units"
@@ -56,6 +57,7 @@ const Stock = () => {
         {
             params: {
                 received: 1,
+                is_fuel: false,
                 search: searchValue || undefined,
                 page: search.page,
                 page_size: search.page_size,
@@ -93,6 +95,7 @@ const Stock = () => {
                                 name={t("nav.warehouse")}
                                 params={{
                                     received: 1,
+                                    is_fuel: false,
                                     search: searchValue || undefined,
                                 }}
                             >
@@ -148,6 +151,8 @@ const Ombor = () => {
         <div className="flex flex-col w-full gap-3">
             {section === "moves" ?
                 <Moves />
+            : section === "fuel" ?
+                <FuelReserve />
             : section === "suppliers" ?
                 <SuppliersSection />
             : section === "catalog" ?

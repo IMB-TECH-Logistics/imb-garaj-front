@@ -1086,6 +1086,19 @@
         "no_trailer_hint": "Bu mashinada tirkama yo'q"
     },
     "wh": {
+        "fuel": {
+            "title": "Yoqilg'i zaxirasi",
+            "total_qty": "Jami miqdor",
+            "total_value": "Jami qiymat",
+            "moves": "Harakatlar",
+            "kirim": "Kirim",
+            "chiqim": "Chiqim",
+            "by_vehicle": "Mashinalar bo'yicha",
+            "kind": "Turi",
+            "supplier": "Yetkazib beruvchi",
+            "from_reserve": "Yoqilg'i zaxirasidan",
+            "litres_label": "Yoqilg'i"
+        },
         "units": "Birliklar",
         "catalog": "Mahsulotlar katalogi",
         "unit_add": "Birlik qo'shish",

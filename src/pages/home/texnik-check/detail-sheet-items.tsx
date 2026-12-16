@@ -11,6 +11,7 @@ import { DaysBadge } from "./detail-sheet-parts"
 export const ItemsSection = ({ row }: { row: VehicleExpenseRow }) => {
     const { t } = useTranslation()
     const items = row.items ?? []
+    const fuelItems = items.filter((item) => item.is_fuel)
     return (
         <>
             <h3 className="font-medium mt-5 mb-2 flex items-center gap-2">
@@ -52,6 +53,9 @@ export const ItemsSection = ({ row }: { row: VehicleExpenseRow }) => {
                             <TableCell>{index + 1}</TableCell>
                             <TableCell className="font-medium">
                                 {item.product_name}
+                                {item.is_fuel && (
+                                    <Badge className="ml-2">{t("wh.fuel.from_reserve")}</Badge>
+                                )}
                             </TableCell>
                             <TableCell className="font-mono whitespace-nowrap">
                                 {item.factory_number ?
@@ -84,10 +88,10 @@ export const ItemsSection = ({ row }: { row: VehicleExpenseRow }) => {
                                 {item.unit_name}
                             </TableCell>
                             <TableCell className="text-right tabular-nums whitespace-nowrap">
-                                {formatMoney(Number(item.unit_price) || 0)}
+                                {item.is_fuel ? "—" : formatMoney(Number(item.unit_price) || 0)}
                             </TableCell>
                             <TableCell className="text-right tabular-nums whitespace-nowrap font-medium">
-                                {formatMoney(Number(item.total) || 0)}
+                                {item.is_fuel ? "—" : formatMoney(Number(item.total) || 0)}
                             </TableCell>
                         </TableRow>
                     ))}
@@ -101,6 +105,11 @@ export const ItemsSection = ({ row }: { row: VehicleExpenseRow }) => {
                     <div className="text-base font-semibold tabular-nums text-red-600">
                         {formatMoney(expenseParts(row).products)} {t("page.som")}
                     </div>
+                    {fuelItems.map((item) => (
+                        <div key={item.id} className="text-xs text-muted-foreground tabular-nums mt-1">
+                            {t("wh.fuel.from_reserve")}: {item.product_name} — {toNumber(item.quantity)} {item.unit_name}
+                        </div>
+                    ))}
                 </div>
             )}
         </>

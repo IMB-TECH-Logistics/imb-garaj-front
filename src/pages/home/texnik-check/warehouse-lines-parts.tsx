@@ -11,6 +11,7 @@ export type ProductOption = {
     name: string
     unit_name: string
     is_serialized: boolean
+    is_fuel: boolean
 }
 
 export type LotOption = {
@@ -32,6 +33,7 @@ export const buildProducts = (
             name: p.name,
             unit_name: p.unit_name,
             is_serialized: !!p.is_serialized,
+            is_fuel: !!p.is_fuel,
         }),
     )
     current?.items?.forEach((item) => {
@@ -41,6 +43,7 @@ export const buildProducts = (
                 name: item.product_name,
                 unit_name: "",
                 is_serialized: !!item.factory_number,
+                is_fuel: !!item.is_fuel,
             })
         }
     })

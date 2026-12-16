@@ -1,4 +1,5 @@
 import { FormNumberInput } from "@/components/form/number-input"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Combobox } from "@/components/ui/combobox"
 import Select from "@/components/ui/select"
@@ -148,6 +149,11 @@ export const WarehouseLineRow = ({
                         options={positionOptions}
                         label={t("tb.position_optional")}
                     />
+                </div>
+            )}
+            {product?.is_fuel && (
+                <div className="-mt-1.5">
+                    <Badge>{t("wh.fuel.from_reserve")}</Badge>
                 </div>
             )}
             {c?.stock && (

@@ -12,7 +12,7 @@ type Row = Pick<VehicleExpenseRow, "amount" | "warehouse_total" | "items" | "ser
 export const expenseParts = (row: Row) => {
     const products =
         Number(row.warehouse_total) ||
-        sumMoney((row.items ?? []).map((item) => Number(item.total) || 0))
+        sumMoney((row.items ?? []).filter((item) => !item.is_fuel).map((item) => Number(item.total) || 0))
     const services =
         Number(row.services_total) ||
         sumMoney((row.services ?? []).map((s) => Number(s.amount) || 0)) ||

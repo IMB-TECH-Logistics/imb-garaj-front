@@ -1,4 +1,4 @@
-export const OMBOR_SECTIONS = ["moves", "suppliers", "catalog", "units"] as const
+export const OMBOR_SECTIONS = ["moves", "fuel", "suppliers", "catalog", "units"] as const
 export type OmborSection = (typeof OMBOR_SECTIONS)[number]
 
 export type WhUnit = {

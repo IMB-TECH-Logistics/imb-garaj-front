@@ -1086,6 +1086,19 @@
         "no_trailer_hint": "This vehicle has no trailer"
     },
     "wh": {
+        "fuel": {
+            "title": "Fuel reserve",
+            "total_qty": "Total quantity",
+            "total_value": "Total value",
+            "moves": "Movements",
+            "kirim": "Receipt",
+            "chiqim": "Issue",
+            "by_vehicle": "By vehicle",
+            "kind": "Type",
+            "supplier": "Supplier",
+            "from_reserve": "From fuel reserve",
+            "litres_label": "Fuel"
+        },
         "units": "Units",
         "catalog": "Product catalog",
         "unit_add": "Add unit",

@@ -1059,6 +1059,19 @@
         "no_trailer_hint": "この車両にはトレーラーがありません"
     },
     "wh": {
+        "fuel": {
+            "title": "燃料備蓄",
+            "total_qty": "合計数量",
+            "total_value": "合計金額",
+            "moves": "入出庫",
+            "kirim": "入庫",
+            "chiqim": "出庫",
+            "by_vehicle": "車両別",
+            "kind": "種別",
+            "supplier": "仕入先",
+            "from_reserve": "燃料備蓄から",
+            "litres_label": "燃料"
+        },
         "units": "単位",
         "catalog": "商品カタログ",
         "unit_add": "単位を追加",
