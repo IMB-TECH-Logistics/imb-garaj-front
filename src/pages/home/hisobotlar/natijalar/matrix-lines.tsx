@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils"
+import { subMoney } from "@/lib/money-math"
 import { num } from "@/pages/home/kontragent/api"
-import { MonthlyReport } from "@/pages/home/moliyaviy-hisobot/api"
+import { MonthlyReport, RENT_PARTS } from "@/pages/home/moliyaviy-hisobot/api"
 import { ChevronDown } from "lucide-react"
 import { Fragment, ReactNode } from "react"
 import type { TFunction } from "i18next"
@@ -10,6 +11,10 @@ export const marja = (v: number, inc: number) => (inc ? `${((v / inc) * 100).toF
 
 export function buildLines(t: TFunction, investors: [number, string][]): Line[] {
     const dist = (k: string) => (r: MonthlyReport) => (r as Col)._dist?.[k] ?? 0
+
+    const rentParts = (r: MonthlyReport) => dist("rent_head")(r) + dist("rent_trailer")(r)
+    const rentRest = (r: MonthlyReport) => subMoney(num(r.rent_total), rentParts(r))
+    const noParts = (rs: MonthlyReport[]) => rs.every((r) => !rentParts(r))
 
     const neg = (f: (r: MonthlyReport) => number) => (r: MonthlyReport) => -f(r)
     const lines: Line[] = [
@@ -53,7 +58,23 @@ export function buildLines(t: TFunction, investors: [number, string][]): Line[] 
             ],
         },
         { key: "mgmt", label: t("fin_report.lines.management"), get: neg((r) => num(r.management_total)), kind: "indent", expense: true },
-        { key: "rent", label: t("fin_report.lines.rent"), get: neg((r) => num(r.rent_total)), kind: "indent", expense: true },
+        { key: "rent", label: t("fin_report.lines.rent"), get: neg((r) => num(r.rent_total)), kind: "indent", expense: true, hide: (rs) => !noParts(rs) },
+        ...RENT_PARTS.map((part) => ({
+            key: `rent_${part}`,
+            label: `${t("fin_report.lines.rent")} — ${t(`fin_report.part.${part}`)}`,
+            get: neg(dist(`rent_${part}`)),
+            kind: "indent" as const,
+            expense: true,
+            hide: noParts,
+        })),
+        {
+            key: "rent_rest",
+            label: t("fin_report.lines.rent_kassa"),
+            get: neg(rentRest),
+            kind: "indent",
+            expense: true,
+            hide: (rs) => noParts(rs) || rs.every((r) => !rentRest(r)),
+        },
         {
             key: "leasing",
             label: t("fin_report.lines.leasing"),

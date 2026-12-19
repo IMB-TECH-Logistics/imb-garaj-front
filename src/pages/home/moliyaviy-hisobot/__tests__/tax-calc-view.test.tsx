@@ -33,7 +33,7 @@ const report = {
     vehicle_rent: "900000", recoverable: "12000", company_vehicle_expense: "20000", other: "50000", net: "1234567", management_fee_usd: "150", fleet: 12,
     management: "60000", tax_params: params, tax_calc: calc,
     owners: [
-        { name: "Ega B", vehicles: [{ vehicle: 2, plate: "10B", part: "trailer", rent_usd: "300", vat_percent: "12", rent: "3600000" }, { vehicle: 1, plate: "01A", part: "truck", rent_usd: "500", vat_percent: "0", rent: "6000000" }] },
+        { name: "Ega B", vehicles: [{ vehicle: 2, plate: "10B", part: "trailer", rent_usd: "300", vat_percent: "12", rent: "3600000" }, { vehicle: 1, plate: "01A", part: "head", rent_usd: "500", vat_percent: "0", rent: "6000000" }] },
         { name: "Ega A", vehicles: [{ vehicle: 1, plate: "01A", part: "trailer", rent_usd: "100", vat_percent: "12", rent: "1200000" }] },
     ],
 } as unknown as MonthlyReport
@@ -53,7 +53,7 @@ afterEach(() => cleanup())
 
 describe("TaxCalcView render", () => {
     it("yopiq, to'liq hisob", () => { expect(clean(view(report, null).container.innerHTML)).toMatchSnapshot() })
-    it("rent ochiq (mashinalar tartiblangan)", () => { expect(clean(view(report, "rent").container.innerHTML)).toMatchSnapshot() })
+    it("rent_trailer ochiq (mashinalar tartiblangan)", () => { expect(clean(view(report, "rent_trailer").container.innerHTML)).toMatchSnapshot() })
     it("other ochiq", () => { expect(clean(view(report, "other").container.innerHTML)).toMatchSnapshot() })
     it("management ochiq", () => { expect(clean(view(report, "management").container.innerHTML)).toMatchSnapshot() })
     it("bo'sh hisob (tax_calc yo'q, ijara/soliq 0)", () => { expect(clean(view(empty, null).container.innerHTML)).toMatchSnapshot() })

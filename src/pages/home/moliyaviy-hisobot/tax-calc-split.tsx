@@ -1,7 +1,8 @@
 import { num } from "@/pages/home/kontragent/api"
 import { addMoney } from "@/lib/money-math"
+import { Fragment } from "react"
 import { useTranslation } from "react-i18next"
-import type { MonthlyReport } from "./api"
+import { RENT_PARTS, rentOfPart, type MonthlyReport } from "./api"
 import { Money } from "./index"
 import { Row, Section } from "./tax-card-parts"
 
@@ -24,27 +25,38 @@ export const TaxSplitSection = ({ report: r, open, toggle }: {
                 value={c.fuel_bank}
                 hint={t("fin_report.tf.split_fuel_hint")}
             />
-            <Row
-                sub
-                label={t("fin_report.tf.split_rent")}
-                value={r.vehicle_rent}
-                hint={t("fin_report.tf.split_rent_hint")}
-                open={open === "rent"}
-                onClick={rentRows.length ? toggle("rent") : undefined}
-            />
-            {open === "rent" &&
-                rentRows.map((v) => (
-                    <div
-                        key={`${v.vehicle}-${v.part}`}
-                        className="flex items-center justify-between gap-3 pl-12 pr-4 py-1 text-xs border-b bg-muted/10"
-                    >
-                        <span className="text-muted-foreground">
-                            {v.plate} · {t(`fin_report.part.${v.part}`)} · ${num(v.rent_usd)} +{" "}
-                            {num(v.vat_percent)}% → {v.owner}
-                        </span>
-                        <Money value={v.rent} />
-                    </div>
-                ))}
+            {rentRows.length === 0 && (
+                <Row sub label={t("fin_report.tf.split_rent")} value={r.vehicle_rent} hint={t("fin_report.tf.split_rent_hint")} />
+            )}
+            {RENT_PARTS.map((part) => {
+                const rows = rentRows.filter((v) => v.part === part)
+                if (!rows.length) return null
+                const key = `rent_${part}`
+                return (
+                    <Fragment key={part}>
+                        <Row
+                            sub
+                            label={`${t("fin_report.tf.split_rent")} — ${t(`fin_report.part.${part}`)}`}
+                            value={rentOfPart(r.owners, part)}
+                            hint={t("fin_report.tf.split_rent_hint")}
+                            open={open === key}
+                            onClick={toggle(key)}
+                        />
+                        {open === key &&
+                            rows.map((v) => (
+                                <div
+                                    key={`${v.vehicle}-${v.part}`}
+                                    className="flex items-center justify-between gap-3 pl-12 pr-4 py-1 text-xs border-b bg-muted/10"
+                                >
+                                    <span className="text-muted-foreground">
+                                        {v.plate} · ${num(v.rent_usd)} + {num(v.vat_percent)}% → {v.owner}
+                                    </span>
+                                    <Money value={v.rent} />
+                                </div>
+                            ))}
+                    </Fragment>
+                )
+            })}
             <Row hint={t("fin_report.tf.i.cash_salary_back")} sub label={t("fin_report.tf.cash_salary_back")} value={c.cash_salary_back} />
             <Row hint={t("fin_report.tf.i.vat_pay")} sub label={t("fin_report.tf.vat_pay")} value={c.vat_pay} />
             <Row hint={t("fin_report.tf.i.pit")} sub label={t("fin_report.tf.pit")} value={c.pit} />

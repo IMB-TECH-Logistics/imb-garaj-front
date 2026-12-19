@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 import { amountText, num } from "@/pages/home/kontragent/api"
-import { MonthlyReport } from "@/pages/home/moliyaviy-hisobot/api"
+import { MonthlyReport, rentOfPart } from "@/pages/home/moliyaviy-hisobot/api"
 import { sumMoneyBy } from "@/lib/money-math"
 
 export type Line = {
@@ -48,7 +48,12 @@ export type Col = MonthlyReport & { _n?: number | undefined; _dist?: Record<stri
 
 // Sof foyda taqsimoti — hisobot ichidagi «Sof foyda taqsimoti» bilan bir xil (backend saqlagan qiymatlar)
 export const distOf = (r: MonthlyReport): Record<string, number> => {
-    const d: Record<string, number> = { firm: num(r.firm_amount), investors: num(r.dividends) }
+    const d: Record<string, number> = {
+        firm: num(r.firm_amount),
+        investors: num(r.dividends),
+        rent_head: rentOfPart(r.owners, "head"),
+        rent_trailer: rentOfPart(r.owners, "trailer"),
+    }
     ;(r.owners ?? []).forEach((o) => {
         if (num(o.dividend)) d[`inv_${o.kontragent}`] = num(o.dividend)
     })

@@ -92,7 +92,7 @@ export const Items = ({ items }: { items: OverheadItem[] }) => {
     )
 }
 
-export type Section = "other" | "tax" | "management" | "rent" | "leasing"
+export type Section = "other" | "tax" | "management" | "rent" | "rent_head" | "rent_trailer" | "leasing"
 
 export const OfficeGroups = ({ items }: { items: OverheadItem[] }) => {
     const { t } = useTranslation()

@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction } from "react"
 import { useTranslation } from "react-i18next"
 import { MonthlyReport } from "./api"
 import { Items, Line, OfficeGroups, Section } from "./detail-lines"
-import { LeasingSection, ManagementSection, RentSection, TaxSection } from "./detail-sections"
+import { LeasingSection, ManagementSection, RentCash, RentVehicles, TaxSection } from "./detail-sections"
 import { SaveFn, ByLine } from "./detail-section-types"
 import type { RentPart } from "./detail-sections-rent"
 
@@ -134,16 +134,28 @@ export const SimpleReportCard = ({
 
                             {(!r.leasing_mode || num(r.rent_total) !== 0) && (
                             <>
-                            <Line
-                                label={t("fin_report.lines.rent")}
-                                value={-num(r.rent_total)}
-                                indent
-                                open={open === "rent"}
-                                onClick={toggle("rent")}
-                            />
-{open === "rent" && (
-<RentSection r={r} rentParts={rentParts} byLine={byLine} />
-)}
+                            {rentParts.map((g) => (
+                                <div key={g.part}>
+                                    <Line
+                                        label={`${t("fin_report.lines.rent")} — ${t(`fin_report.part.${g.part}`)} → ${g.owners}`}
+                                        value={-g.total}
+                                        indent
+                                        open={open === `rent_${g.part}`}
+                                        onClick={toggle(`rent_${g.part}`)}
+                                    />
+                                    {open === `rent_${g.part}` && <RentVehicles rows={g.rows} />}
+                                </div>
+                            ))}
+                            {(rentParts.length === 0 || num(r.rent) !== 0) && (
+                                <Line
+                                    label={t(rentParts.length ? "fin_report.lines.rent_kassa" : "fin_report.lines.rent")}
+                                    value={-num(rentParts.length ? r.rent : r.rent_total)}
+                                    indent
+                                    open={open === "rent"}
+                                    onClick={toggle("rent")}
+                                />
+                            )}
+                            {open === "rent" && <RentCash empty={rentParts.length === 0} items={byLine("rent")} />}
 
                             </>
                             )}

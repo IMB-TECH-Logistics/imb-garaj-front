@@ -1,3 +1,4 @@
+import { sumMoneyBy } from "@/lib/money-math"
 export const MONTHLY_REPORTS = "kontragent/monthly-reports"
 export const reportUrl = (id: number, tail = "") =>
     `${MONTHLY_REPORTS}/${id}${tail ? `/${tail}` : ""}`
@@ -124,6 +125,13 @@ export type OwnerVehicle = {
     vat_percent: string
     rent: string
 }
+
+export const RENT_PARTS = ["head", "trailer"] as const
+export type RentPartKey = (typeof RENT_PARTS)[number]
+
+/** Ijara to'lovining shu qismi (tyagach yoki tirkama), QQS bilan, so'mda */
+export const rentOfPart = (owners: OwnerRow[] | undefined, part: RentPartKey) =>
+    sumMoneyBy((owners ?? []).flatMap((o) => o.vehicles ?? []).filter((v) => v.part === part), (v) => Number(v.rent) || 0)
 
 export type OwnerRow = {
     kontragent: number

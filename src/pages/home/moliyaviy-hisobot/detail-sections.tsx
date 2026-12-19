@@ -11,7 +11,7 @@ import { Money } from "./index"
 import { Items, Line, ManualTaxKey, TaxLine, usd } from "./detail-lines"
 import { SaveFn, ByLine } from "./detail-section-types"
 
-export { RentSection, LeasingSection } from "./detail-sections-rent"
+export { RentCash, RentVehicles, LeasingSection } from "./detail-sections-rent"
 export const TaxSection = ({
     r,
     id,
