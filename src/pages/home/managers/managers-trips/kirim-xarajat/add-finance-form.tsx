@@ -2,7 +2,9 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { reqMsg, requiredValue, formSchema } from "@/lib/required-schema"
 import { useModal } from "@/hooks/useModal"
-import { MANAGERS_EXPENSES } from "@/constants/api-endpoints"
+import { MANAGERS_EXPENSES, MANAGERS_ORDERS } from "@/constants/api-endpoints"
+import { useGet } from "@/hooks/useGet"
+import type { ListResponse } from "@/types/others"
 import { useGlobalStore } from "@/store/global-store"
 import { useQueryClient } from "@tanstack/react-query"
 import { useUser } from "@/constants/useUser"
@@ -53,7 +55,12 @@ export function AddFinanceForm({
     const isOrderCategory = type === "tushum" && selectedCategoryCode === "order"
     const isCodedExpense = type === "xarajat" && !!selectedCategoryCode
     const showOrderSelect = isOrderCategory || type === "xarajat"
-    const orderRequired = isOrderCategory || isCodedExpense
+    const { data: tripOrders } = useGet<ListResponse<unknown>>(MANAGERS_ORDERS, {
+        params: { trip: tripId, page_size: 10000 },
+        enabled: showOrderSelect && !!tripId,
+    })
+    const tripHasNoOrders = !!tripId && !!tripOrders && (tripOrders.results ?? []).length === 0
+    const orderRequired = isOrderCategory || (isCodedExpense && !tripHasNoOrders)
     const isSalaryExpense = type === "xarajat" && selectedCategoryCode === "salary"
     const hidePayment = (withStation && !isEdit) || lockPaymentType
     // G-93: yangi reys xarajatida to'lov turi majburiy (zapravka orqali yoqilg'ida stansiya to'laydi — maydon yo'q)
