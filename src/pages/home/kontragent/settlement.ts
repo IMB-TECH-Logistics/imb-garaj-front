@@ -8,7 +8,21 @@ export type SettlementRow = Sums & { month: string; start: string | number }
 export type Settlement = { enabled: boolean; rows: SettlementRow[]; total: Sums | null }
 export type SettlementMonth = {
     month: string
-    trips: { from: string; to: string; count: number; amount: string }[]
+    trips: {
+        id: number
+        number: string
+        date: string
+        from: string
+        to: string
+        vehicle: string
+        driver: string
+        trip: number
+        trip_driver: number
+        cargo: string
+        ttn: string
+        amount: string
+        cash: boolean
+    }[]
     payments: { id: number; date: string; part: Part; amount: string; comment: string; driver: string; station: string }[]
     leasing: {
         contract: number | null
@@ -36,7 +50,7 @@ export const useParts = (): Record<Part, string> => {
     const { t } = useTranslation()
     return {
         should: t("contragent.settle.should", { defaultValue: "To'lashi kerak" }),
-        paid: t("contragent.settle.paid", { defaultValue: "To'ladi" }),
+        paid: t("contragent.settle.paid", { defaultValue: "To'lov" }),
         leasing: t("contragent.settle.leasing", { defaultValue: "Lizing" }),
         fuel: t("contragent.settle.fuel", { defaultValue: "Zapravka" }),
         other: t("contragent.settle.other", { defaultValue: "Boshqa" }),
