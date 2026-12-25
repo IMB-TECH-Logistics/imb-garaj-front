@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
 import { Link, useSearch } from "@tanstack/react-router"
 import { ArrowLeft, Search } from "lucide-react"
-import { useState } from "react"
+import { ReactNode, useState } from "react"
 import type { TFunction } from "i18next"
 import { useTranslation } from "react-i18next"
-import { amountText, Kontragent, kontragentUrl, num, som, usd } from "./api"
+import { amountText, Kontragent, kontragentUrl, num, usd } from "./api"
 import { Part, SettlementMonth, shownParts, useParts, useSettlement, useSettlementMonth } from "./settlement"
 
 type Item = {
@@ -28,6 +28,8 @@ type Item = {
     auto?: boolean | undefined
     amount: string
 }
+
+type Column = { key: string; label: string; head?: string; cell: string; value: (r: Item) => ReactNode }
 
 const PAGE = 50
 
@@ -95,7 +97,6 @@ const SettlementMonthPage = ({ id, month }: { id: number; month: string }) => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
     const items = words.length ? all.filter((r) => { const s = haystack(r); return words.every((w) => s.includes(w)) }) : all
     const byTrip = part === "should"
-    const total = items.reduce((s, r) => s + num(r.amount), 0)
     const dated = items.some((r) => r.date)
     const titles: Record<Part, string> = {
         should: t("contragent.settle.route", { defaultValue: "Yo'nalish" }),
@@ -111,6 +112,41 @@ const SettlementMonthPage = ({ id, month }: { id: number; month: string }) => {
         r.to ?
             <Link to="/haydovchilar/$id/aylanma/$tripId" params={r.to} className="hover:text-primary hover:underline">{r.title}</Link>
         :   r.title
+
+    const muted = cn(text, "text-muted-foreground")
+    const columns: Column[] = [
+        ...(dated ? [{ key: "date", label: t("contragent.fields.date"), head: "w-32", cell: "whitespace-nowrap tabular-nums", value: (r: Item) => r.date && dmy(r.date) }] : []),
+        ...(byTrip ? [{ key: "number", label: t("table.order_id"), cell: "whitespace-nowrap", value: (r: Item) => r.number }] : []),
+        {
+            key: "title",
+            label: titles[part],
+            cell: cn(text, "font-medium"),
+            value: (r) => (
+                <>
+                    {r.nameless ? "—" : title(r)} {auto(r)}
+                    {r.cargo && <span className="block text-xs font-normal text-muted-foreground">{r.cargo}</span>}
+                </>
+            ),
+        },
+        ...(byTrip ?
+            [
+                { key: "vehicle", label: t("contragent.settle.vehicle", { defaultValue: "Mashina" }), cell: "whitespace-nowrap", value: (r: Item) => r.note },
+                { key: "driver", label: t("contragent.settle.driver", { defaultValue: "Haydovchi" }), cell: text, value: (r: Item) => r.driver },
+            ]
+        :   [{ key: "note", label: part === "leasing" ? t("contragent.type.investor") : t("contragent.fields.comment"), cell: muted, value: (r: Item) => (r.nameless ? r.title : r.note) }]),
+        {
+            key: "amount",
+            label: t("contragent.fields.amount"),
+            head: "text-right",
+            cell: cn(sum, "font-medium"),
+            value: (r) => (
+                <>
+                    {amountText(r.amount)}
+                    {r.sub && <span className="block text-xs font-normal text-muted-foreground">{r.sub}</span>}
+                </>
+            ),
+        },
+    ]
 
     return (
         <div className="flex min-w-0 flex-col gap-4">
@@ -151,22 +187,19 @@ const SettlementMonthPage = ({ id, month }: { id: number; month: string }) => {
 
             <Card className="min-w-0">
                 <CardContent className="p-0">
-                    <div className="flex items-baseline justify-between gap-3 border-b px-4 py-3">
-                        <h2 className="font-semibold">{names[part]} <span className="font-normal text-muted-foreground">({items.length})</span></h2>
-                        <span className="whitespace-nowrap font-semibold tabular-nums">{som(total)}</span>
-                    </div>
-                    {all.length > 10 && (
-                        <div className="border-b px-4 py-3">
+                    <div className="flex min-h-14 flex-col justify-between gap-2 border-b px-4 py-2 sm:flex-row sm:items-center">
+                        <h2 className="py-1 font-semibold">{names[part]} <span className="font-normal text-muted-foreground">({items.length})</span></h2>
+                        {all.length > 10 && (
                             <Input
+                                wrapperClassName="w-full sm:w-80"
                                 fullWidth
-                                className="sm:max-w-sm"
                                 value={q}
                                 onChange={(e) => setView({ part, q: e.target.value, shown: PAGE })}
                                 prefixIcon={<Search className="h-4 w-4 text-muted-foreground" />}
                                 placeholder={byTrip ? t("contragent.settle.search_trip", { defaultValue: "Buyurtma ID, mashina, haydovchi" }) : t("contragent.settle.search", { defaultValue: "Qidirish" })}
                             />
-                        </div>
-                    )}
+                        )}
+                    </div>
                     {isLoading && <div className="m-4 h-40 animate-pulse rounded-md bg-muted/50" />}
                     {!isLoading && items.length === 0 && (
                         <p className="px-4 py-10 text-center text-sm text-muted-foreground">{q ? t("contragent.settle.not_found", { defaultValue: "Hech narsa topilmadi" }) : t("contragent.settle.empty", { defaultValue: "Bu oyda yozuv yo'q" })}</p>
@@ -188,34 +221,16 @@ const SettlementMonthPage = ({ id, month }: { id: number; month: string }) => {
                         ))}
                     </ul>
                     {items.length > 0 && (
-                        <table className="hidden w-full sm:table">
-                            <thead className="border-b">
+                        <table key={part} className="hidden w-full sm:table">
+                            <thead className="border-b bg-secondary dark:bg-muted">
                                 <tr>
-                                    {dated && <th className={cn(head, "w-32")}>{t("contragent.fields.date")}</th>}
-                                    {byTrip && <th className={head}>{t("table.order_id")}</th>}
-                                    <th className={head}>{titles[part]}</th>
-                                    <th className={head}>
-                                        {part === "leasing" ? t("contragent.type.investor") : byTrip ? t("contragent.settle.vehicle", { defaultValue: "Mashina" }) : t("contragent.fields.comment")}
-                                    </th>
-                                    {byTrip && <th className={head}>{t("contragent.settle.driver", { defaultValue: "Haydovchi" })}</th>}
-                                    <th className={cn(head, "text-right")}>{t("contragent.fields.amount")}</th>
+                                    {columns.map((c) => <th key={c.key} className={cn(head, c.head)}>{c.label}</th>)}
                                 </tr>
                             </thead>
                             <tbody className="divide-y">
                                 {items.slice(0, shown).map((r) => (
                                     <tr key={r.key}>
-                                        {dated && <td className={cn(cell, "whitespace-nowrap tabular-nums")}>{r.date ? dmy(r.date) : "—"}</td>}
-                                        {byTrip && <td className={cn(cell, "whitespace-nowrap")}>{r.number || "—"}</td>}
-                                        <td className={cn(cell, text, "font-medium")}>
-                                            {r.nameless ? "—" : title(r)} {auto(r)}
-                                            {r.cargo && <span className="block text-xs font-normal text-muted-foreground">{r.cargo}</span>}
-                                        </td>
-                                        <td className={cn(cell, text, byTrip ? "whitespace-nowrap" : "text-muted-foreground")}>{(r.nameless ? r.title : r.note) || "—"}</td>
-                                        {byTrip && <td className={cn(cell, text)}>{r.driver || "—"}</td>}
-                                        <td className={cn(cell, sum, "font-medium")}>
-                                            {amountText(r.amount)}
-                                            {r.sub && <span className="block text-xs font-normal text-muted-foreground">{r.sub}</span>}
-                                        </td>
+                                        {columns.map((c) => <td key={c.key} className={cn(cell, c.cell)}>{c.value(r) || "—"}</td>)}
                                     </tr>
                                 ))}
                             </tbody>
