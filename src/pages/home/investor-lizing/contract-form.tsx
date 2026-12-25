@@ -12,6 +12,8 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { usePatch } from "@/hooks/usePatch"
 import { usePost } from "@/hooks/usePost"
+import Select from "@/components/ui/select"
+import { useKontragents } from "@/pages/home/kontragent/api"
 import { AgreedFields, useAgreed } from "./agreed"
 import { LEASING, useLeasingOptions } from "./api"
 import { cash, contractTotal, Currency, LeaseContract, LeaseVehicle } from "./calc"
@@ -52,6 +54,8 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
     const [start, setStart] = useState(initial?.start_month ?? now)
     const [months, setMonths] = useState(initial ? String(initial.months) : "")
     const [payDay, setPayDay] = useState(initial ? String(initial.pay_day) : "15")
+    const [payer, setPayer] = useState(initial?.payer ? String(initial.payer) : "0")
+    const { data: partners = [] } = useKontragents()
     const [comment, setComment] = useState(initial?.comment ?? "")
     const [file, setFile] = useState<File | null>(null)
     const fileName = file?.name ?? (initial?.file_name || null)
@@ -88,6 +92,7 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
                     pay_day: Number(payDay),
                 }),
             ...agreed.body,
+            payer: Number(payer) || null,
             comment: comment.trim(),
             vehicles: list.filter((v) => picked.has(key(v))),
         }
@@ -242,6 +247,21 @@ export const ContractForm = ({ open, onOpenChange, investor, vehicles, busy, ini
                     <section className="flex flex-col gap-3">
                         <h3 className="text-sm font-semibold">4. {t("leasing.agreed_title", { defaultValue: "Investor haqiqatda to'laydi" })}</h3>
                         <AgreedFields state={agreed} currency={currency} />
+                        <Field
+                            label={t("leasing.payer", { defaultValue: "Lizingga pulni kim o'tkazadi" })}
+                            hint={payer !== "0" ? t("leasing.payer_hint", { defaultValue: "Kelishilgan summa to'lov kuni kelganda o'zi «To'langan» bo'ladi va shu kontragent hisobiga yoziladi." }) : undefined}
+                        >
+                            <Select
+                                className="w-full sm:w-80"
+                                value={payer}
+                                setValue={setPayer}
+                                label={t("leasing.payer_self", { defaultValue: "Investorning o'zi" })}
+                                options={[
+                                    { value: "0", label: t("leasing.payer_self", { defaultValue: "Investorning o'zi" }) },
+                                    ...partners.filter((k) => k.type !== "investor").map((k) => ({ value: String(k.id), label: k.name })),
+                                ]}
+                            />
+                        </Field>
                     </section>
 
                     <section className="flex flex-col gap-3">

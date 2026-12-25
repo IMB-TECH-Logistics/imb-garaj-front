@@ -264,6 +264,7 @@ const LeasingDetailPage = () => {
                                 <b>{val(Number(a.amount))}</b> {t("leasing.agreed_since", { defaultValue: "{{m}} dan", m: a.month.split("-").reverse().join(".") })}
                             </p>
                         ))}
+                        {c.payer_name && <p className="text-muted-foreground">{t("leasing.payer_is", { defaultValue: "To'laydi: {{name}}", name: c.payer_name })}</p>}
                     </div>
                     <div>
                         <p className="text-muted-foreground">{t("leasing.period", { defaultValue: "Muddat" })}</p>

@@ -3778,7 +3778,8 @@
             "cash": "Pul",
             "goods": "Tovar",
             "service": "Xizmat",
-            "trip": "Reys"
+            "trip": "Reys",
+            "fuel": "Zapravka"
         },
         "fields": {
             "name": "Nomi",

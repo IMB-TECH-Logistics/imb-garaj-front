@@ -47,11 +47,11 @@ export const AddContragentForm = ({
             ...(fixedType ? {} : { type: requiredSelect(t, t("contragent.fields.type")) }),
         })
         .passthrough()
-    const form = useForm<{ name: string; phone: string; inn: string; type: ContragentType | ""; comment: string; trip_collector: boolean }>({
+    const form = useForm<{ name: string; phone: string; inn: string; type: ContragentType | ""; comment: string; trip_collector: boolean; main_partner: boolean }>({
         resolver: zodResolver(schema),
         defaultValues: initial ?
-            { name: initial.name, phone: initial.phone, inn: initial.inn ?? "", type: initial.type, comment: initial.comment, trip_collector: !!initial.trip_collector }
-        :   { name: "", phone: "", inn: "", type: fixedType ?? "", comment: "", trip_collector: false },
+            { name: initial.name, phone: initial.phone, inn: initial.inn ?? "", type: initial.type, comment: initial.comment, trip_collector: !!initial.trip_collector, main_partner: !!initial.main_partner }
+        :   { name: "", phone: "", inn: "", type: fixedType ?? "", comment: "", trip_collector: false, main_partner: false },
     })
     const warnDuplicate = (data: { warning?: string } | undefined) => {
         if (data?.warning) toast.warning(t("contragent.duplicate_saved"))
@@ -82,7 +82,7 @@ export const AddContragentForm = ({
             className="flex flex-col gap-3"
             onSubmit={form.handleSubmit(async (v) => {
                 if (checking || isPending || updating) return
-                const payload = { name: v.name.trim(), phone: v.phone.trim(), inn: v.inn.replace(/\s/g, ""), type: fixedType ?? v.type, comment: v.comment.trim(), trip_collector: v.trip_collector }
+                const payload = { name: v.name.trim(), phone: v.phone.trim(), inn: v.inn.replace(/\s/g, ""), type: fixedType ?? v.type, comment: v.comment.trim(), trip_collector: v.trip_collector, main_partner: v.main_partner }
                 if (needsNameCheck(payload.name, payload.inn, initial?.name)) {
                     setChecking(true)
                     try {
@@ -124,6 +124,12 @@ export const AddContragentForm = ({
             <div className="flex flex-col gap-1">
                 <FormCheckbox control={form.control} name="trip_collector" label={t("contragent.fields.trip_collector")} />
                 <p className="text-xs text-muted-foreground pl-6">{t("contragent.fields.trip_collector_hint")}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+                <FormCheckbox control={form.control} name="main_partner" label={t("contragent.fields.main_partner", { defaultValue: "Asosiy hamkor" })} />
+                <p className="text-xs text-muted-foreground pl-6">
+                    {t("contragent.fields.main_partner_hint", { defaultValue: "Reyslar puli shu kontragentdan kutiladi: sahifasida oyma-oy hisob chiqadi." })}
+                </p>
             </div>
             <div className="flex justify-end">
                 <Button className="min-w-32" type="submit" loading={isPending || updating || checking}>{t("actions.save")}</Button>

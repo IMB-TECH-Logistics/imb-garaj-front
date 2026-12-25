@@ -1,11 +1,14 @@
 import { moneyPayload } from "@/lib/money-payload"
 import { useState } from "react"
 import PaymentMethodToggle, { type PaymentMethod, useBankEnabled } from "@/components/custom/payment-method"
+import { FormCombobox } from "@/components/form/combobox"
 import { FormDatePicker } from "@/components/form/date-picker"
 import { FormNumberInput } from "@/components/form/number-input"
 import FormTextarea from "@/components/form/textarea"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { SETTINGS_PETROL_STATIONS } from "@/constants/api-endpoints"
+import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
 import { cn } from "@/lib/utils"
 import { usePost } from "@/hooks/usePost"
@@ -18,8 +21,10 @@ import { toast } from "sonner"
 import { EntryDir, kontragentUrl, onApiError, som, useRefreshFinance } from "./api"
 import { CONTRAGENT_TX, CONTRAGENT_CASH, MAX_AMOUNT, today } from "./forms-consts"
 
-export type DealKind = "cash" | "goods" | "service" | "trip"
-export const DEAL_KINDS: DealKind[] = ["cash", "goods", "service", "trip"]
+export type DealKind = "cash" | "goods" | "service" | "trip" | "fuel"
+const kindsOf = (dir: EntryDir): DealKind[] => (dir === "in" ? ["cash", "fuel", "goods", "service", "trip"] : ["cash", "goods", "service", "trip"])
+
+type Station = { id: number; name: string; is_cash?: boolean }
 
 export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: number; dir: EntryDir; max?: number | undefined }) => {
     const { t } = useTranslation()
@@ -27,14 +32,18 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
     const refresh = useRefreshFinance()
     const [kind, setKind] = useState<DealKind>("cash")
     const isCash = kind === "cash"
+    const isFuel = kind === "fuel"
+    const { data: stations } = useGet<Station[] | { results: Station[] }>(SETTINGS_PETROL_STATIONS, { enabled: isFuel })
+    const stationList = (Array.isArray(stations) ? stations : (stations?.results ?? [])).filter((s) => !s.is_cash)
     const limit = isCash && dir === "out" ? max : undefined
-    const form = useForm<{ date: string; amount: number | ""; comment: string }>({
-        defaultValues: { date: today(), amount: "", comment: "" },
+    const form = useForm<{ date: string; amount: number | ""; comment: string; station: number | "" }>({
+        defaultValues: { date: today(), amount: "", comment: "", station: "" },
         resolver: zodResolver(
             formSchema({
                 date: requiredValue(reqMsg.date(t)),
                 // Qarzdan ko'p ham to'lash mumkin — ortig'i kontragentning bizdan qarzi bo'ladi (prod 5a99ea67)
                 amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => (Number(v) <= 0 ? t("investors.errors.gt_zero") : true)),
+                ...(isFuel ? { station: requiredValue(t("contragent.settle.pick_station", { defaultValue: "Zapravkani tanlang" })) } : {}),
             }),
         ),
     })
@@ -56,6 +65,7 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
             onSubmit={form.handleSubmit((v) => {
                 const base = { dir, amount: moneyPayload(v.amount), date: v.date, comment: v.comment.trim() }
                 if (isCash) mutate(kontragentUrl(contragentId, "cash"), { ...base, ...(bankEnabled ? { via } : {}) })
+                else if (isFuel) mutate(kontragentUrl(contragentId, "fuel"), { station: v.station, amount: base.amount, date: base.date, comment: base.comment })
                 else mutate(kontragentUrl(contragentId, "ledger"), { ...base, kind })
             })}
         >
@@ -70,13 +80,13 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                                 </button>
                             </TooltipTrigger>
                             <TooltipContent side="bottom" align="start" className="max-w-72 font-normal">
-                                {t(isCash ? (dir === "in" ? "contragent.cash.in_hint" : "contragent.cash.out_hint") : dir === "in" ? "contragent.tx.in_hint" : "contragent.tx.out_hint")}
+                                {isFuel ? t("contragent.settle.fuel_hint", { defaultValue: "Kontragent zapravkaga o'zi to'lagan pul. Kassaga tushmaydi: zapravkaga qarzimiz kamayadi, summa kontragent hisobiga yoziladi." }) : t(isCash ? (dir === "in" ? "contragent.cash.in_hint" : "contragent.cash.out_hint") : dir === "in" ? "contragent.tx.in_hint" : "contragent.tx.out_hint")}
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {DEAL_KINDS.map((k) => (
+                <div className={cn("grid grid-cols-2 gap-2", dir === "in" ? "sm:grid-cols-5" : "sm:grid-cols-4")}>
+                    {kindsOf(dir).map((k) => (
                         <button
                             key={k}
                             type="button"
@@ -91,6 +101,17 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                     ))}
                 </div>
             </fieldset>
+            {isFuel && (
+                <FormCombobox
+                    required
+                    control={form.control}
+                    name="station"
+                    label={t("contragent.settle.station", { defaultValue: "Zapravka" })}
+                    options={stationList}
+                    valueKey="id"
+                    labelKey="name"
+                />
+            )}
             {isCash && bankEnabled && <PaymentMethodToggle value={via} onChange={setVia} />}
             {limit !== undefined && (
                 <div className="rounded-lg border bg-muted/30 px-3 py-2 flex items-center justify-between text-sm">

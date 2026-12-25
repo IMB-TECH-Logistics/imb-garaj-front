@@ -3779,7 +3779,8 @@
             "cash": "Cash",
             "goods": "Goods",
             "service": "Service",
-            "trip": "Trip"
+            "trip": "Trip",
+            "fuel": "Fuel station"
         },
         "fields": {
             "name": "Name",

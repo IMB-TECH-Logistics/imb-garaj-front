@@ -51,6 +51,8 @@ export type LeaseContract = {
     file_name: string
     has_file: boolean
     closed: boolean
+    payer: number | null
+    payer_name: string
     vehicles: LeaseVehicle[]
     summary: LeaseSummary
     schedule?: ScheduleRow[]

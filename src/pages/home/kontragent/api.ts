@@ -23,6 +23,7 @@ export type Kontragent = {
     comment: string
     dividend_share?: string | undefined
     trip_collector?: boolean | undefined
+    main_partner?: boolean | undefined
     balance: string
     taken: string
     given: string
@@ -33,7 +34,7 @@ export type Kontragent = {
 }
 
 export type EntryDir = "in" | "out"
-export type EntryKind = "cash" | "goods" | "service" | "trip"
+export type EntryKind = "cash" | "goods" | "service" | "trip" | "fuel"
 
 export type LedgerRow = {
     id: number
@@ -106,7 +107,7 @@ export const useRefreshFinance = () => {
         qc.invalidateQueries({
             predicate: (q) => {
                 const key = String(q.queryKey[0])
-                return key.startsWith("kontragent") || key.startsWith("checkout/kassa-v2") || key.startsWith("warehouse/")
+                return key.startsWith("kontragent") || key.startsWith("checkout/kassa-v2") || key.startsWith("warehouse/") || key.startsWith("petrol-stations")
             },
         })
 }

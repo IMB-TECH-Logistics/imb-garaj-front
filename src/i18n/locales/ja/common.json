@@ -3738,7 +3738,8 @@
             "cash": "現金",
             "goods": "商品",
             "service": "サービス",
-            "trip": "運行"
+            "trip": "運行",
+            "fuel": "給油所"
         },
         "fields": {
             "name": "名称",

@@ -21,6 +21,7 @@ import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedgerPage } from "./ledger-table"
 import { DuesCard, DuesSummary, useKontragentDues } from "./dues-card"
 import { RentCard } from "./rent-card"
+import { SettlementCard, useSettlement } from "./settlement-card"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 import { subMoney } from "@/lib/money-math"
 import { looseSearch } from "@/lib/router-search"
@@ -30,6 +31,8 @@ const ContragentDetail = ({ id }: { id: number }) => {
     const vst = useVstFinance()
     const { data: owned = [] } = useOwnedVehicles(id)
     const hasDues = useKontragentDues(id).rows.length > 0
+    const { data: settlement } = useSettlement(id)
+    const settled = !!settlement?.enabled && !hasDues
     const navigate = useNavigate()
     const investorPage = useHasAction("investor_view") && vst
     const { data: row, isLoading, refetch: refetchRow } = useGet<Kontragent>(kontragentUrl(id))
@@ -127,7 +130,9 @@ const ContragentDetail = ({ id }: { id: number }) => {
                 </div>
             </div>
 
-            <div className={cn("grid grid-cols-1 gap-3", hasDues ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
+            {settled && <SettlementCard id={id} data={settlement} />}
+
+            {!settled && <div className={cn("grid grid-cols-1 gap-3", hasDues ? "sm:grid-cols-2" : "sm:grid-cols-3")}>
                 <Card>
                     <CardContent className="p-4 flex flex-col gap-1">
                         <span className="text-sm text-muted-foreground">{t("contragent.tx.in_total")}</span>
@@ -151,7 +156,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                         </span>
                     </CardContent>
                 </Card>}
-            </div>
+            </div>}
 
             <DuesSummary kontragentId={id} />
             <DuesCard kontragentId={id} />
@@ -197,7 +202,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                             label={t("contragent.filter.all")}
                             options={[
                                 { value: "all", label: t("contragent.filter.all") },
-                                ...(["cash", "goods", "service", "trip"] as const).map((k) => ({ value: k, label: t(`contragent.kind.${k}`) })),
+                                ...(["cash", "goods", "service", "trip", "fuel"] as const).map((k) => ({ value: k, label: t(`contragent.kind.${k}`) })),
                             ]}
                         />
                         <YearMonthRange
@@ -211,7 +216,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                         />
                         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("contragent.filter.search")} className="w-52" />
                     </div>
-                    <LedgerTable rows={ledger?.results} loading={ledgerLoading} hideBalance={filtered} totalPages={ledger?.total_pages} />
+                    <LedgerTable rows={ledger?.results} loading={ledgerLoading} hideBalance={filtered || settled} totalPages={ledger?.total_pages} />
                 </CardContent>
             </Card>
             </TabsContent>
