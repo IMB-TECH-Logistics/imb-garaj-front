@@ -18,9 +18,10 @@ import { ArrowLeft } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { INVESTOR_LEDGER, INVESTORS_PATH, InvestorTab, LedgerDetail } from "./api"
-import { balanceTone, COLS, rowValue, useColLabel } from "./cols"
+import { balanceTone, rowValue, useColLabel, visibleCols } from "./cols"
 import { CashDialog } from "./dialogs"
 import { History } from "./history"
+import { PreJoinCard } from "./pre-join"
 
 const th = "px-4 py-2.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap"
 const td = "px-4 py-3 text-sm align-top"
@@ -40,6 +41,7 @@ const InvestorDetailPage = ({ id }: { id: number }) => {
     const { data } = useGet<LedgerDetail>(`${INVESTOR_LEDGER}/${id}`)
     const { contracts } = useContracts()
     if (!data) return null
+    const cols = visibleCols(data.rows ?? [])
     const own = contracts.filter((c) => c.kontragent === data.id)
     const leases = own.filter((c) => !c.closed)
     const tab = picked === "leasing" && !own.length ? "history" : picked
@@ -51,6 +53,7 @@ const InvestorDetailPage = ({ id }: { id: number }) => {
     const stats: { label: string; value: string; tone?: string; sub?: string }[] = [
         { label: t("investor_ledger.due_total", { defaultValue: "Jami hisoblangan ulush" }), value: amountText(data.total.due) },
         ...(num(data.total.late ?? 0) !== 0 ? [{ label: t("investor_ledger.late_total", { defaultValue: "Jami kech qo'shilgan" }), value: amountText(data.total.late ?? "0"), tone: "text-amber-600" }] : []),
+        ...(num(data.total.pre ?? 0) !== 0 ? [{ label: t("investor_ledger.pre_title", { defaultValue: "Ulushga qo'shilguncha" }), value: amountText(data.total.pre ?? "0"), tone: num(data.total.pre ?? 0) > 0 ? "text-green-600" : "text-destructive" }] : []),
         ...(leases.length ?
             [
                 {
@@ -105,7 +108,7 @@ const InvestorDetailPage = ({ id }: { id: number }) => {
                         <thead className="border-y bg-muted/50">
                             <tr>
                                 <th className={th}>{t("investor_ledger.month", { defaultValue: "Oy" })}</th>
-                                {COLS.map((c) => (
+                                {cols.map((c) => (
                                     <th key={c.key} className={cn(th, "text-right")}>
                                         {colLabel(c.key)}
                                     </th>
@@ -121,7 +124,7 @@ const InvestorDetailPage = ({ id }: { id: number }) => {
                                             <span className="ml-2 text-xs font-normal text-muted-foreground">{t("investor_ledger.running", { defaultValue: "oy tugamagan" })}</span>
                                         )}
                                     </td>
-                                    {COLS.map((c) => {
+                                    {cols.map((c) => {
                                         const v = rowValue(r, c.key)
                                         return (
                                             <td
@@ -138,6 +141,7 @@ const InvestorDetailPage = ({ id }: { id: number }) => {
                     </table>
                 </CardContent>
             </Card>
+            <PreJoinCard investor={data} />
             <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-3">
                 <TabsList className="w-fit">
                     <TabsTrigger value="history">

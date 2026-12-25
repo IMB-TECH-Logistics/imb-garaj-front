@@ -37,6 +37,7 @@ export const History = ({ investor }: { investor: LedgerDetail }) => {
     const others = entries.filter((e) => e.kind !== "cash")
     const KIND = {
         due: { text: t("investor_ledger.due", { defaultValue: "Ulush hisoblandi" }), cls: "border-primary/40 text-primary" },
+        pre: { text: t("investor_ledger.pre_title", { defaultValue: "Ulushga qo'shilguncha" }), cls: "border-sky-500/40 text-sky-600" },
         late: { text: t("investor_ledger.late", { defaultValue: "Kech qo'shilgan" }), cls: "border-amber-500/40 text-amber-600" },
         leasing: { text: t("investor_ledger.leasing", { defaultValue: "Lizing" }), cls: "border-orange-500/40 text-orange-600" },
         given: { text: t("investor_ledger.given_to", { defaultValue: "Investorga berildi" }), cls: "border-green-600/40 text-green-600" },

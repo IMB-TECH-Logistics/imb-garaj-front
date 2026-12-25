@@ -14,7 +14,7 @@ import { ChevronRight, Plus } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { INVESTOR_LEDGER, INVESTORS_PATH, Ledger } from "./api"
-import { balanceTone, COLS, rowValue, useColLabel } from "./cols"
+import { balanceTone, rowValue, useColLabel, visibleCols } from "./cols"
 
 const th = "px-4 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap first:text-left"
 const td = "px-4 py-3 text-right text-sm tabular-nums whitespace-nowrap first:text-left"
@@ -34,6 +34,7 @@ const InvestorListPage = () => {
     const open = (id: number) => navigate({ to: `${INVESTORS_PATH}/${id}` as never })
     const month = picked ?? data.months[0] ?? ""
     const list = data.investors.map((i) => ({ ...i, row: i.rows?.find((r) => r.month === month) }))
+    const cols = visibleCols(list.map((i) => i.row))
     return (
         <div className="flex min-w-0 flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -63,7 +64,7 @@ const InvestorListPage = () => {
                         <thead className="border-b bg-muted/50">
                             <tr>
                                 <th className={th}>{t("investor_shares.owner")}</th>
-                                {COLS.map((c) => (
+                                {cols.map((c) => (
                                     <th key={c.key} className={th}>
                                         {colLabel(c.key)}
                                     </th>
@@ -75,7 +76,7 @@ const InvestorListPage = () => {
                             {list.map((i) => (
                                 <tr key={i.id} className="cursor-pointer hover:bg-muted/50" onClick={() => open(i.id)}>
                                     <td className={cn(td, "font-medium")}>{i.name}</td>
-                                    {COLS.map((c) => {
+                                    {cols.map((c) => {
                                         const v = rowValue(i.row, c.key)
                                         return (
                                             <td key={c.key} className={cn(td, c.key === "balance" && cn("font-semibold", balanceTone(v)), !v && "text-muted-foreground")}>
@@ -92,7 +93,7 @@ const InvestorListPage = () => {
                         <tfoot className="border-t bg-muted/50">
                             <tr>
                                 <td className={cn(td, "font-semibold")}>{t("investor_hisob.total")}</td>
-                                {COLS.map((c) => {
+                                {cols.map((c) => {
                                     const v = list.reduce((s, i) => s + rowValue(i.row, c.key), 0)
                                     return (
                                         <td key={c.key} className={cn(td, "font-semibold")}>
@@ -109,7 +110,7 @@ const InvestorListPage = () => {
             <p className="text-xs text-muted-foreground">
                 {t("investor_ledger.legend_formula", {
                     defaultValue:
-                        "Balans = oy boshida + daromadi − lizing − investorga berildi + investordan olindi. Musbat bo'lsa biz investorga qarzdormiz, minus bo'lsa investor bizga qarzdor. Olinmagan pul keyingi oyga o'tadi.",
+                        "Balans = oy boshida + daromadi + ulushga qo'shilguncha − lizing − investorga berildi + investordan olindi. Musbat bo'lsa biz investorga qarzdormiz, minus bo'lsa investor bizga qarzdor. Olinmagan pul keyingi oyga o'tadi.",
                 })}
             </p>
             <Modal title={t("investor_list.add", { defaultValue: "Investor qo'shish" })} modalKey={INVESTOR_CREATE}>
