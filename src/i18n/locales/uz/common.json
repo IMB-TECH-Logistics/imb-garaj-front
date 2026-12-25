@@ -3779,7 +3779,8 @@
             "goods": "Tovar",
             "service": "Xizmat",
             "trip": "Reys",
-            "fuel": "Zapravka"
+            "fuel": "Zapravka",
+            "leasing": "Lizing"
         },
         "fields": {
             "name": "Nomi",

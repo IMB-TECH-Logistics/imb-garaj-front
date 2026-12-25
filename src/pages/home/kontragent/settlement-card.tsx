@@ -1,45 +1,17 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { useGet } from "@/hooks/useGet"
+import { looseSearch } from "@/lib/router-search"
 import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
+import { Link } from "@tanstack/react-router"
 import { ChevronRight } from "lucide-react"
-import { ReactNode, useState } from "react"
+import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { amountText, kontragentUrl, num, som, usd } from "./api"
+import { amountText, num, som } from "./api"
+import { closedSum, Part, Settlement, SettlementRow, shownParts, useParts } from "./settlement"
 
-type Part = "should" | "paid" | "leasing" | "fuel" | "other"
-type Sums = Record<Part | "left", string | number> & { trips: number }
-type Row = Sums & { month: string; start: string | number }
-export type Settlement = { enabled: boolean; rows: Row[]; total: Sums | null }
-type Payment = { id: number; date: string; part: Part; amount: string; comment: string; driver: string; station: string }
-type Lease = { contract: number; number: string; investor: string; date: string; vehicles: string[]; currency: string; original: string; rate: string | null; amount: string }
-type Detail = {
-    month: string
-    trips: { from: string; to: string; count: number; amount: string }[]
-    payments: Payment[]
-    leasing: Lease[]
-}
-type Picked = { month: string; part: Part }
-
-const PARTS: Part[] = ["should", "paid", "leasing", "fuel", "other"]
 const head = "px-4 py-2.5 text-right text-sm font-medium text-muted-foreground whitespace-nowrap"
 const cell = "px-4 py-3 text-right text-sm tabular-nums whitespace-nowrap"
 const first = "text-left"
-const dmy = (d: string) => d.split("-").reverse().join(".")
-
-export const useSettlement = (id: number) => useGet<Settlement>(kontragentUrl(id, "settlement"))
-
-const useParts = () => {
-    const { t } = useTranslation()
-    return {
-        should: t("contragent.settle.should", { defaultValue: "To'lashi kerak" }),
-        paid: t("contragent.settle.paid", { defaultValue: "To'ladi" }),
-        leasing: t("contragent.settle.leasing", { defaultValue: "Lizing" }),
-        fuel: t("contragent.settle.fuel", { defaultValue: "Zapravka" }),
-        other: t("contragent.settle.other", { defaultValue: "Boshqa" }),
-    } satisfies Record<Part, string>
-}
 
 const Left = ({ v, big }: { v: string | number; big?: boolean }) => {
     const { t } = useTranslation()
@@ -48,100 +20,31 @@ const Left = ({ v, big }: { v: string | number; big?: boolean }) => {
     return <span className={n > 0 ? "text-green-600" : "text-destructive"}>{big ? som(Math.abs(n)) : amountText(n)}</span>
 }
 
-const Table = ({ heads, children, total }: { heads: string[]; children: ReactNode; total: string | number }) => {
-    const { t } = useTranslation()
-    return (
-        <div className="overflow-x-auto rounded-md border">
-            <table className="w-full">
-                <thead className="border-b bg-muted/50">
-                    <tr>
-                        {heads.map((h, i) => (
-                            <th key={h} className={cn(head, i < heads.length - 1 && first)}>{h}</th>
-                        ))}
-                    </tr>
-                </thead>
-                <tbody className="divide-y">{children}</tbody>
-                <tfoot className="border-t bg-muted/50">
-                    <tr>
-                        <td className={cn(cell, first, "font-semibold")} colSpan={heads.length - 1}>{t("investor_hisob.total")}</td>
-                        <td className={cn(cell, "font-semibold")}>{amountText(total)}</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-    )
-}
-
-const text = cn(cell, first, "min-w-40 whitespace-normal [overflow-wrap:anywhere]")
-
-const MonthDialog = ({ id, picked, onClose }: { id: number; picked: Picked; onClose: () => void }) => {
+const MonthCard = ({ id, row, parts }: { id: number; row: SettlementRow; parts: Part[] }) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
-    const parts = useParts()
-    const { data, isLoading } = useGet<Detail>(kontragentUrl(id, `settlement/${picked.month}`))
-    const rows = (data?.payments ?? []).filter((p) => p.part === picked.part)
-    const lease = data?.leasing ?? []
-    const trips = data?.trips ?? []
-    const sum = (list: { amount: string }[]) => list.reduce((s, r) => s + num(r.amount), 0)
-    const amount = t("contragent.fields.amount")
-    const date = t("contragent.fields.date")
+    const names = useParts()
+    const lines: [string, ReactNode][] = [
+        [t("contragent.settle.start", { defaultValue: "Oy boshida" }), num(row.start) ? amountText(row.start) : "—"],
+        ...parts.map((p): [string, ReactNode] => [names[p], num(row[p]) ? amountText(row[p]) : "—"]),
+    ]
     return (
-        <Dialog open onOpenChange={(o) => !o && onClose()}>
-            <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
-                <DialogHeader>
-                    <DialogTitle>
-                        {parts[picked.part]} · {label(picked.month)}
-                    </DialogTitle>
-                </DialogHeader>
-                {isLoading && <div className="h-40 animate-pulse rounded-md bg-muted/50" />}
-                {!isLoading && picked.part === "should" && trips.length > 0 && (
-                    <Table heads={[t("contragent.settle.route", { defaultValue: "Yo'nalish" }), t("contragent.settle.trips", { defaultValue: "Reys" }), amount]} total={sum(trips)}>
-                        {trips.map((r) => (
-                            <tr key={`${r.from}-${r.to}`}>
-                                <td className={text}>{r.from || "—"} → {r.to || "—"}</td>
-                                <td className={cn(cell, first)}>{r.count}</td>
-                                <td className={cn(cell, "font-medium")}>{amountText(r.amount)}</td>
-                            </tr>
-                        ))}
-                    </Table>
-                )}
-                {!isLoading && picked.part === "leasing" && (
-                    <Table heads={[date, t("contragent.settle.vehicle", { defaultValue: "Mashina" }), t("contragent.type.investor"), amount]} total={sum(lease)}>
-                        {lease.map((r) => (
-                            <tr key={`${r.contract}-${r.date}`}>
-                                <td className={cn(cell, first)}>{dmy(r.date)}</td>
-                                <td className={cn(cell, first, "font-medium")}>{r.vehicles.join(", ") || r.number}</td>
-                                <td className={text}>{r.investor}</td>
-                                <td className={cn(cell, "font-medium")}>
-                                    {amountText(r.amount)}
-                                    {r.rate && <span className="block text-xs font-normal text-muted-foreground">{usd(r.original)} × {amountText(r.rate)}</span>}
-                                </td>
-                            </tr>
-                        ))}
-                    </Table>
-                )}
-                {!isLoading && picked.part !== "leasing" && rows.length > 0 && (
-                    <Table
-                        heads={[
-                            date,
-                            picked.part === "fuel" ? t("contragent.settle.station", { defaultValue: "Zapravka" }) : t("contragent.settle.driver", { defaultValue: "Haydovchi" }),
-                            t("contragent.fields.comment"),
-                            amount,
-                        ]}
-                        total={sum(rows)}
-                    >
-                        {rows.map((r) => (
-                            <tr key={r.id}>
-                                <td className={cn(cell, first)}>{dmy(r.date)}</td>
-                                <td className={cn(text, "font-medium")}>{(picked.part === "fuel" ? r.station : r.driver) || "—"}</td>
-                                <td className={cn(text, "text-muted-foreground")}>{r.comment || "—"}</td>
-                                <td className={cn(cell, "font-medium")}>{amountText(r.amount)}</td>
-                            </tr>
-                        ))}
-                    </Table>
-                )}
-            </DialogContent>
-        </Dialog>
+        <Link to="/kontragentlar/$id/$month" params={{ id: String(id), month: row.month }} className="flex flex-col gap-2 px-4 py-3 active:bg-muted/50">
+            <span className="flex items-center justify-between font-semibold">
+                {label(row.month)}
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            </span>
+            {lines.map(([name, value]) => (
+                <span key={name} className="flex justify-between gap-3 text-sm">
+                    <span className="text-muted-foreground">{name}</span>
+                    <span className="tabular-nums">{value}</span>
+                </span>
+            ))}
+            <span className="flex justify-between gap-3 border-t pt-2 text-sm font-semibold">
+                <span>{t("contragent.settle.left", { defaultValue: "Qoldiq" })}</span>
+                <span className="tabular-nums"><Left v={row.left} /></span>
+            </span>
+        </Link>
     )
 }
 
@@ -149,11 +52,10 @@ export const SettlementCard = ({ id, data }: { id: number; data: Settlement }) =
     const { t } = useTranslation()
     const label = useMonthLabel()
     const parts = useParts()
-    const [picked, setPicked] = useState<Picked | null>(null)
     const { rows, total } = data
     if (!total) return null
-    const closed = num(total.paid) + num(total.leasing) + num(total.fuel) + num(total.other)
-    const shown = PARTS.filter((p) => num(total[p]) !== 0 || (num(total.should) !== 0 && p !== "other"))
+    const closed = closedSum(total)
+    const shown = shownParts(total)
     const left = num(total.left)
     const stats: { name: string; value: ReactNode }[] = [
         { name: parts.should, value: som(total.should) },
@@ -173,8 +75,12 @@ export const SettlementCard = ({ id, data }: { id: number; data: Settlement }) =
                 ))}
             </div>
             <Card className="min-w-0">
-                <CardContent className="overflow-x-auto p-0">
+                <CardContent className="p-0">
                     <h2 className="px-4 pb-2 pt-3 text-base font-semibold">{t("contragent.settle.title", { defaultValue: "Oyma-oy hisob" })}</h2>
+                    <div className="divide-y border-t sm:hidden">
+                        {rows.map((r) => <MonthCard key={r.month} id={id} row={r} parts={shown} />)}
+                    </div>
+                    <div className="hidden overflow-x-auto sm:block">
                     <table className="w-full min-w-[820px]">
                         <thead className="border-y bg-muted/50">
                             <tr>
@@ -187,12 +93,21 @@ export const SettlementCard = ({ id, data }: { id: number; data: Settlement }) =
                         <tbody className="divide-y">
                             {rows.map((r) => (
                                 <tr key={r.month}>
-                                    <td className={cn(cell, first, "font-medium")}>{label(r.month)}</td>
+                                    <td className={cn(cell, first, "font-medium")}>
+                                        <Link to="/kontragentlar/$id/$month" params={{ id: String(id), month: r.month }} className="hover:text-primary hover:underline">
+                                            {label(r.month)}
+                                        </Link>
+                                    </td>
                                     <td className={cn(cell, "text-muted-foreground")}>{num(r.start) ? amountText(r.start) : "—"}</td>
                                     {shown.map((p) => (
                                         <td key={p} className={cn(cell, !num(r[p]) && "pr-[34px]")}>
                                             {num(r[p]) ?
-                                                <button type="button" title={t("contragent.settle.open", { defaultValue: "Tarkibini ko'rish" })} className="group inline-flex items-center gap-1 hover:text-primary" onClick={() => setPicked({ month: r.month, part: p })}>
+                                                <Link
+                                                    to="/kontragentlar/$id/$month"
+                                                    params={{ id: String(id), month: r.month }}
+                                                    search={looseSearch({ part: p })}
+                                                    className="group inline-flex items-center gap-1 hover:text-primary"
+                                                >
                                                     <span>
                                                         {amountText(r[p])}
                                                         {p === "should" && r.trips > 0 && (
@@ -200,7 +115,7 @@ export const SettlementCard = ({ id, data }: { id: number; data: Settlement }) =
                                                         )}
                                                     </span>
                                                     <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary" />
-                                                </button>
+                                                </Link>
                                             :   "—"}
                                         </td>
                                     ))}
@@ -217,9 +132,9 @@ export const SettlementCard = ({ id, data }: { id: number; data: Settlement }) =
                             </tr>
                         </tfoot>
                     </table>
+                    </div>
                 </CardContent>
             </Card>
-            {picked && <MonthDialog id={id} picked={picked} onClose={() => setPicked(null)} />}
         </>
     )
 }

@@ -377,7 +377,7 @@ const LeasingDetailPage = () => {
                                             <td className={cn(td, left, "whitespace-normal text-muted-foreground")}>{p.comment || "—"}</td>
                                             <td className={td}>
                                                 {p.entry !== null && (
-                                                    <span className="text-xs text-muted-foreground">{t("leasing.from_kassa", { defaultValue: "kassadan" })}</span>
+                                                    <span className="text-xs text-muted-foreground">{p.paid_by || t("leasing.from_kassa", { defaultValue: "kassadan" })}</span>
                                                 )}
                                                 {editable && p.entry === null && (
                                                     <button

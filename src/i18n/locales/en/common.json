@@ -3780,7 +3780,8 @@
             "goods": "Goods",
             "service": "Service",
             "trip": "Trip",
-            "fuel": "Fuel station"
+            "fuel": "Fuel station",
+            "leasing": "Leasing"
         },
         "fields": {
             "name": "Name",

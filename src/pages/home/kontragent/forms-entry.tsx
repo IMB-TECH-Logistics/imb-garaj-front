@@ -23,11 +23,12 @@ export const EntryEditForm = ({ row, modalKey = CONTRAGENT_ENTRY_EDIT }: { row: 
         resolver: zodResolver(
             formSchema({
                 date: requiredValue(reqMsg.date(t)),
-                ...(row.is_manual ? { kind: requiredValue(reqMsg.select(t, t("contragent.fields.kind"))) } : {}),
+                ...(row.is_manual && row.kind !== "leasing" ? { kind: requiredValue(reqMsg.select(t, t("contragent.fields.kind"))) } : {}),
                 amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => Number(v) > 0 || t("investors.errors.gt_zero")),
             }),
         ),
     })
+    const pickKind = row.is_manual && row.kind !== "leasing"
     const kinds: EntryKind[] = ["goods", "service", "trip"]
     const { mutate, isPending } = usePatch({
         onSuccess: () => {
@@ -46,14 +47,14 @@ export const EntryEditForm = ({ row, modalKey = CONTRAGENT_ENTRY_EDIT }: { row: 
                     date: v.date,
                     amount: moneyPayload(v.amount),
                     comment: v.comment.trim(),
-                    ...(row.is_manual ? { kind: v.kind } : {}),
+                    ...(pickKind ? { kind: v.kind } : {}),
                 }),
             )}
         >
             {!row.is_manual && <p className="text-sm text-muted-foreground">{t("contragent.tx.kassa_edit_hint")}</p>}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <FormDatePicker required fullWidth control={form.control} name="date" label={t("contragent.fields.date")} />
-                {row.is_manual && (
+                {pickKind && (
                     <FormCombobox
                         required
                         isSearch={false}

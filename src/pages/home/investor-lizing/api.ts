@@ -8,8 +8,8 @@ import { LeaseContract, LeaseTotals, normContract, normTotals } from "./calc"
 export const LEASING = "kontragent/leasing"
 export const LEASING_PATH = "/investor-lizing" as const
 
-export const useContracts = () => {
-    const q = useGet<{ totals: unknown; results: unknown[] }>(LEASING)
+export const useContracts = (enabled = true) => {
+    const q = useGet<{ totals: unknown; results: unknown[] }>(LEASING, { enabled })
     return useMemo(
         () => ({
             ...q,

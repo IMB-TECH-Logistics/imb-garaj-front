@@ -3,7 +3,7 @@ import { amountText, num, usd } from "@/pages/home/kontragent/api"
 export type LeaseVehicle = { kind: "truck" | "trailer" | "other"; plate: string; model: string }
 export type Currency = "UZS" | "USD"
 export type PlanRow = { due_date: string; principal: string; interest: string }
-export type LeasePayment = { id: number; date: string; amount: number; rate: number | null; amount_uzs: number | null; comment: string; entry: number | null }
+export type LeasePayment = { id: number; date: string; amount: number; rate: number | null; amount_uzs: number | null; comment: string; entry: number | null; paid_by?: string | undefined }
 export type ScheduleRow = {
     n: number
     label: "down" | "month"

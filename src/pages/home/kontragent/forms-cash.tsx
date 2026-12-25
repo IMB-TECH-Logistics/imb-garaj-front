@@ -10,7 +10,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { SETTINGS_PETROL_STATIONS } from "@/constants/api-endpoints"
 import { useGet } from "@/hooks/useGet"
 import { useModal } from "@/hooks/useModal"
-import { cn } from "@/lib/utils"
+import Select from "@/components/ui/select"
+import { useContracts } from "@/pages/home/investor-lizing/api"
 import { usePost } from "@/hooks/usePost"
 import { Info } from "lucide-react"
 import { useForm } from "react-hook-form"
@@ -21,12 +22,13 @@ import { toast } from "sonner"
 import { EntryDir, kontragentUrl, onApiError, som, useRefreshFinance } from "./api"
 import { CONTRAGENT_TX, CONTRAGENT_CASH, MAX_AMOUNT, today } from "./forms-consts"
 
-export type DealKind = "cash" | "goods" | "service" | "trip" | "fuel"
-const kindsOf = (dir: EntryDir): DealKind[] => (dir === "in" ? ["cash", "fuel", "goods", "service", "trip"] : ["cash", "goods", "service", "trip"])
+export type DealKind = "cash" | "goods" | "service" | "trip" | "fuel" | "leasing"
+const kindsOf = (dir: EntryDir, investor: boolean): DealKind[] =>
+    dir === "in" ? ["cash", ...(investor ? [] : (["leasing"] as const)), "fuel", "goods", "service", "trip"] : ["cash", "goods", "service", "trip"]
 
 type Station = { id: number; name: string; is_cash?: boolean }
 
-export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: number; dir: EntryDir; max?: number | undefined }) => {
+export const ContragentTxForm = ({ contragentId, dir, max, investor = false }: { contragentId: number; dir: EntryDir; max?: number | undefined; investor?: boolean | undefined }) => {
     const { t } = useTranslation()
     const { closeModal } = useModal(CONTRAGENT_TX)
     const refresh = useRefreshFinance()
@@ -35,15 +37,24 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
     const isFuel = kind === "fuel"
     const { data: stations } = useGet<Station[] | { results: Station[] }>(SETTINGS_PETROL_STATIONS, { enabled: isFuel })
     const stationList = (Array.isArray(stations) ? stations : (stations?.results ?? [])).filter((s) => !s.is_cash)
+    const isLeasing = kind === "leasing"
+    const { contracts } = useContracts(isLeasing)
+    const contractList = contracts
+        .filter((c) => !c.closed && c.agreed.length > 0)
+        .map((c) => {
+            const plates = c.vehicles.map((v) => v.plate).join(", ")
+            return { id: c.id, name: [plates, c.kontragent_name, c.number === plates ? "" : c.number].filter(Boolean).join(" · ") }
+        })
     const limit = isCash && dir === "out" ? max : undefined
-    const form = useForm<{ date: string; amount: number | ""; comment: string; station: number | "" }>({
-        defaultValues: { date: today(), amount: "", comment: "", station: "" },
+    const form = useForm<{ date: string; amount: number | ""; comment: string; station: number | ""; contract: number | "" }>({
+        defaultValues: { date: today(), amount: "", comment: "", station: "", contract: "" },
         resolver: zodResolver(
             formSchema({
                 date: requiredValue(reqMsg.date(t)),
                 // Qarzdan ko'p ham to'lash mumkin — ortig'i kontragentning bizdan qarzi bo'ladi (prod 5a99ea67)
                 amount: requiredValue(reqMsg.number(t, t("contragent.fields.amount")), (v) => (Number(v) <= 0 ? t("investors.errors.gt_zero") : true)),
                 ...(isFuel ? { station: requiredValue(t("contragent.settle.pick_station", { defaultValue: "Zapravkani tanlang" })) } : {}),
+                ...(isLeasing ? { contract: requiredValue(t("contragent.settle.pick_contract", { defaultValue: "Shartnomani tanlang" })) } : {}),
             }),
         ),
     })
@@ -59,6 +70,10 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
         onError: onApiError(t("messages.error")),
     })
 
+    const leasingHint = t("contragent.settle.leasing_hint", {
+        defaultValue: "Kontragent investor o'rniga to'lagan lizing. Kassaga tushmaydi: shartnoma to'langan bo'ladi, investordan kelishilgan summa avvalgidek ayriladi.",
+    })
+
     return (
         <form
             className="flex flex-col gap-3"
@@ -66,6 +81,7 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                 const base = { dir, amount: moneyPayload(v.amount), date: v.date, comment: v.comment.trim() }
                 if (isCash) mutate(kontragentUrl(contragentId, "cash"), { ...base, ...(bankEnabled ? { via } : {}) })
                 else if (isFuel) mutate(kontragentUrl(contragentId, "fuel"), { station: v.station, amount: base.amount, date: base.date, comment: base.comment })
+                else if (isLeasing) mutate(kontragentUrl(contragentId, "leasing"), { contract: v.contract, amount: base.amount, date: base.date, comment: base.comment })
                 else mutate(kontragentUrl(contragentId, "ledger"), { ...base, kind })
             })}
         >
@@ -80,26 +96,18 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                                 </button>
                             </TooltipTrigger>
                             <TooltipContent side="bottom" align="start" className="max-w-72 font-normal">
-                                {isFuel ? t("contragent.settle.fuel_hint", { defaultValue: "Kontragent zapravkaga o'zi to'lagan pul. Kassaga tushmaydi: zapravkaga qarzimiz kamayadi, summa kontragent hisobiga yoziladi." }) : t(isCash ? (dir === "in" ? "contragent.cash.in_hint" : "contragent.cash.out_hint") : dir === "in" ? "contragent.tx.in_hint" : "contragent.tx.out_hint")}
+                                {isLeasing ? leasingHint : isFuel ? t("contragent.settle.fuel_hint", { defaultValue: "Kontragent zapravkaga o'zi to'lagan pul. Kassaga tushmaydi: zapravkaga qarzimiz kamayadi, summa kontragent hisobiga yoziladi." }) : t(isCash ? (dir === "in" ? "contragent.cash.in_hint" : "contragent.cash.out_hint") : dir === "in" ? "contragent.tx.in_hint" : "contragent.tx.out_hint")}
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
                 </span>
-                <div className={cn("grid grid-cols-2 gap-2", dir === "in" ? "sm:grid-cols-5" : "sm:grid-cols-4")}>
-                    {kindsOf(dir).map((k) => (
-                        <button
-                            key={k}
-                            type="button"
-                            onClick={() => setKind(k)}
-                            className={cn(
-                                "flex h-10 items-center justify-center rounded-md border border-input text-sm shadow-sm transition-colors",
-                                kind === k ? "border-primary bg-primary/10 text-primary font-medium" : "bg-background hover:bg-muted",
-                            )}
-                        >
-                            {t(`contragent.kind.${k}`)}
-                        </button>
-                    ))}
-                </div>
+                <Select
+                    className="w-full border border-input shadow-sm"
+                    value={kind}
+                    setValue={(v: string) => setKind(v as DealKind)}
+                    label={t("contragent.fields.kind")}
+                    options={kindsOf(dir, investor).map((k) => ({ value: k, label: t(`contragent.kind.${k}`) }))}
+                />
             </fieldset>
             {isFuel && (
                 <FormCombobox
@@ -112,6 +120,18 @@ export const ContragentTxForm = ({ contragentId, dir, max }: { contragentId: num
                     labelKey="name"
                 />
             )}
+            {isLeasing && (
+                <FormCombobox
+                    required
+                    control={form.control}
+                    name="contract"
+                    label={t("contragent.settle.contract", { defaultValue: "Lizing shartnomasi" })}
+                    options={contractList}
+                    valueKey="id"
+                    labelKey="name"
+                />
+            )}
+            {(isLeasing || isFuel) && <p className="text-xs text-muted-foreground">{isLeasing ? leasingHint : t("contragent.settle.fuel_short", { defaultValue: "Kassaga tushmaydi: zapravkaga qarzimiz kamayadi." })}</p>}
             {isCash && bankEnabled && <PaymentMethodToggle value={via} onChange={setVia} />}
             {limit !== undefined && (
                 <div className="rounded-lg border bg-muted/30 px-3 py-2 flex items-center justify-between text-sm">

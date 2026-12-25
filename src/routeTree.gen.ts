@@ -178,6 +178,9 @@ const MainManagersFlightsIndexLazyImport = createFileRoute(
 const MainMonitoringTripsIdLazyImport = createFileRoute(
   '/_main/monitoring/trips/$id',
 )()
+const MainKontragentlarIdMonthLazyImport = createFileRoute(
+  '/_main/kontragentlar/$id/$month',
+)()
 const MainSettingsUsersCreateIndexLazyImport = createFileRoute(
   '/_main/_settings/users/create/',
 )()
@@ -706,6 +709,16 @@ const MainMonitoringTripsIdLazyRoute = MainMonitoringTripsIdLazyImport.update({
   import('./routes/_main/monitoring/trips/$id.lazy').then((d) => d.Route),
 )
 
+const MainKontragentlarIdMonthLazyRoute =
+  MainKontragentlarIdMonthLazyImport.update({
+    path: '/kontragentlar/$id/$month',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/kontragentlar/$id_.$month.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+
 const MainTrucksTruckDetailIdRoute = MainTrucksTruckDetailIdImport.update({
   path: '/truck-detail/$id',
   getParentRoute: () => MainRoute,
@@ -1067,6 +1080,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainTrucksTruckDetailIdImport
       parentRoute: typeof MainImport
     }
+    '/_main/kontragentlar/$id/$month': {
+      id: '/_main/kontragentlar/$id/$month'
+      path: '/kontragentlar/$id/$month'
+      fullPath: '/kontragentlar/$id/$month'
+      preLoaderRoute: typeof MainKontragentlarIdMonthLazyImport
+      parentRoute: typeof MainImport
+    }
     '/_main/monitoring/trips/$id': {
       id: '/_main/monitoring/trips/$id'
       path: '/monitoring/trips/$id'
@@ -1379,6 +1399,7 @@ interface MainRouteChildren {
   MainManagersPetrolStationsIdRoute: typeof MainManagersPetrolStationsIdRoute
   MainTrucksOrdersIdRoute: typeof MainTrucksOrdersIdRoute
   MainTrucksTruckDetailIdRoute: typeof MainTrucksTruckDetailIdRoute
+  MainKontragentlarIdMonthLazyRoute: typeof MainKontragentlarIdMonthLazyRoute
   MainMonitoringTripsIdLazyRoute: typeof MainMonitoringTripsIdLazyRoute
   MainManagersFlightsIndexLazyRoute: typeof MainManagersFlightsIndexLazyRoute
   MainManagersPetrolStationsIndexLazyRoute: typeof MainManagersPetrolStationsIndexLazyRoute
@@ -1453,6 +1474,7 @@ const MainRouteChildren: MainRouteChildren = {
   MainManagersPetrolStationsIdRoute: MainManagersPetrolStationsIdRoute,
   MainTrucksOrdersIdRoute: MainTrucksOrdersIdRoute,
   MainTrucksTruckDetailIdRoute: MainTrucksTruckDetailIdRoute,
+  MainKontragentlarIdMonthLazyRoute: MainKontragentlarIdMonthLazyRoute,
   MainMonitoringTripsIdLazyRoute: MainMonitoringTripsIdLazyRoute,
   MainManagersFlightsIndexLazyRoute: MainManagersFlightsIndexLazyRoute,
   MainManagersPetrolStationsIndexLazyRoute:
@@ -1543,6 +1565,7 @@ export interface FileRoutesByFullPath {
   '/petrol-stations/$id': typeof MainManagersPetrolStationsIdRoute
   '/orders/$id': typeof MainTrucksOrdersIdRoute
   '/truck-detail/$id': typeof MainTrucksTruckDetailIdRoute
+  '/kontragentlar/$id/$month': typeof MainKontragentlarIdMonthLazyRoute
   '/monitoring/trips/$id': typeof MainMonitoringTripsIdLazyRoute
   '/haydovchilar/$id/': typeof MainHaydovchilarIdIndexRoute
   '/flights': typeof MainManagersFlightsIndexLazyRoute
@@ -1620,6 +1643,7 @@ export interface FileRoutesByTo {
   '/petrol-stations/$id': typeof MainManagersPetrolStationsIdRoute
   '/orders/$id': typeof MainTrucksOrdersIdRoute
   '/truck-detail/$id': typeof MainTrucksTruckDetailIdRoute
+  '/kontragentlar/$id/$month': typeof MainKontragentlarIdMonthLazyRoute
   '/monitoring/trips/$id': typeof MainMonitoringTripsIdLazyRoute
   '/haydovchilar/$id': typeof MainHaydovchilarIdIndexRoute
   '/flights': typeof MainManagersFlightsIndexLazyRoute
@@ -1700,6 +1724,7 @@ export interface FileRoutesById {
   '/_main/_managers/petrol-stations/$id': typeof MainManagersPetrolStationsIdRoute
   '/_main/_trucks/orders/$id': typeof MainTrucksOrdersIdRoute
   '/_main/_trucks/truck-detail/$id': typeof MainTrucksTruckDetailIdRoute
+  '/_main/kontragentlar/$id/$month': typeof MainKontragentlarIdMonthLazyRoute
   '/_main/monitoring/trips/$id': typeof MainMonitoringTripsIdLazyRoute
   '/_main/haydovchilar/$id/': typeof MainHaydovchilarIdIndexRoute
   '/_main/_managers/flights/': typeof MainManagersFlightsIndexLazyRoute
@@ -1780,6 +1805,7 @@ export interface FileRouteTypes {
     | '/petrol-stations/$id'
     | '/orders/$id'
     | '/truck-detail/$id'
+    | '/kontragentlar/$id/$month'
     | '/monitoring/trips/$id'
     | '/haydovchilar/$id/'
     | '/flights'
@@ -1856,6 +1882,7 @@ export interface FileRouteTypes {
     | '/petrol-stations/$id'
     | '/orders/$id'
     | '/truck-detail/$id'
+    | '/kontragentlar/$id/$month'
     | '/monitoring/trips/$id'
     | '/haydovchilar/$id'
     | '/flights'
@@ -1934,6 +1961,7 @@ export interface FileRouteTypes {
     | '/_main/_managers/petrol-stations/$id'
     | '/_main/_trucks/orders/$id'
     | '/_main/_trucks/truck-detail/$id'
+    | '/_main/kontragentlar/$id/$month'
     | '/_main/monitoring/trips/$id'
     | '/_main/haydovchilar/$id/'
     | '/_main/_managers/flights/'
@@ -2045,6 +2073,7 @@ export const routeTree = rootRoute
         "/_main/_managers/petrol-stations/$id",
         "/_main/_trucks/orders/$id",
         "/_main/_trucks/truck-detail/$id",
+        "/_main/kontragentlar/$id/$month",
         "/_main/monitoring/trips/$id",
         "/_main/_managers/flights/",
         "/_main/_managers/petrol-stations/",
@@ -2238,6 +2267,10 @@ export const routeTree = rootRoute
     },
     "/_main/_trucks/truck-detail/$id": {
       "filePath": "_main/_trucks/truck-detail/$id.tsx",
+      "parent": "/_main"
+    },
+    "/_main/kontragentlar/$id/$month": {
+      "filePath": "_main/kontragentlar/$id_.$month.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/monitoring/trips/$id": {

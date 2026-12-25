@@ -21,7 +21,8 @@ import { CONTRAGENT_TX, ContragentTxForm } from "./forms"
 import { LedgerTable, useLedgerPage } from "./ledger-table"
 import { DuesCard, DuesSummary, useKontragentDues } from "./dues-card"
 import { RentCard } from "./rent-card"
-import { SettlementCard, useSettlement } from "./settlement-card"
+import { SettlementCard } from "./settlement-card"
+import { useSettlement } from "./settlement"
 import { OwnedVehiclesCard, useOwnedVehicles } from "./owned-vehicles-card"
 import { subMoney } from "@/lib/money-math"
 import { looseSearch } from "@/lib/router-search"
@@ -202,7 +203,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                             label={t("contragent.filter.all")}
                             options={[
                                 { value: "all", label: t("contragent.filter.all") },
-                                ...(["cash", "goods", "service", "trip", "fuel"] as const).map((k) => ({ value: k, label: t(`contragent.kind.${k}`) })),
+                                ...(["cash", "goods", "service", "trip", "fuel", "leasing"] as const).map((k) => ({ value: k, label: t(`contragent.kind.${k}`) })),
                             ]}
                         />
                         <YearMonthRange
@@ -227,6 +228,7 @@ const ContragentDetail = ({ id }: { id: number }) => {
                     key={dir}
                     contragentId={id}
                     dir={dir}
+                    investor={row.type === "investor"}
                     max={dir === "out" && (row.type === "investor" || row.type === "supplier") ? Math.max(subMoney(balance, num(row.pending)), 0) : undefined}
                 />
             </Modal>

@@ -3739,7 +3739,8 @@
             "goods": "商品",
             "service": "サービス",
             "trip": "運行",
-            "fuel": "給油所"
+            "fuel": "給油所",
+            "leasing": "リース"
         },
         "fields": {
             "name": "名称",

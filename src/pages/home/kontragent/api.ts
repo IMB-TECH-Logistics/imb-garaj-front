@@ -34,7 +34,7 @@ export type Kontragent = {
 }
 
 export type EntryDir = "in" | "out"
-export type EntryKind = "cash" | "goods" | "service" | "trip" | "fuel"
+export type EntryKind = "cash" | "goods" | "service" | "trip" | "fuel" | "leasing"
 
 export type LedgerRow = {
     id: number
