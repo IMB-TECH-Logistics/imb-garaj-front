@@ -16,5 +16,16 @@ export type LedgerTx = {
     old?: boolean
 }
 export type PreJoinRow = { vehicle: number; plate: string; kind: string; month: string; target: string; income: string; expense: string; net: string }
-export type PreJoinDue = { month: string; target: string; net: string; office: string; amount: string }
+export type PreJoinDue = { month: string; target: string; amount: string }
+export type PreJoinPart = "income" | "trip" | "vehicle"
+type PreJoinTrip = { id: number; number: string; date: string; from: string; to: string; driver: string; trip: number; trip_driver: number; cargo: string; ttn: string; amount: string }
+type PreJoinExpense = { id: string; date: string; title: string; note: string; route: string; amount: string }
+export type PreJoinDetail = {
+    plate: string
+    name: string
+    total: Record<PreJoinPart | "net", string>
+    income: PreJoinTrip[]
+    trip: PreJoinExpense[]
+    vehicle: PreJoinExpense[]
+}
 export type LedgerDetail = LedgerInvestor & { transactions: LedgerTx[]; pre_join?: PreJoinRow[]; pre_join_dues?: PreJoinDue[] }

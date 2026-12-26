@@ -2,8 +2,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { useMonthLabel } from "@/pages/home/investor-hisob/view"
 import { amountText, num } from "@/pages/home/kontragent/api"
+import { Link, useNavigate } from "@tanstack/react-router"
 import { useTranslation } from "react-i18next"
-import { LedgerDetail } from "./api"
+import { LedgerDetail, PreJoinRow } from "./api"
 
 const th = "px-4 py-2.5 text-left text-sm font-medium text-muted-foreground whitespace-nowrap"
 const td = "px-4 py-3 text-sm align-top"
@@ -15,18 +16,16 @@ const signed = (v: string | number) => (num(v) > 0 ? `+${amountText(v)}` : amoun
 export const PreJoinCard = ({ investor }: { investor: LedgerDetail }) => {
     const { t } = useTranslation()
     const label = useMonthLabel()
+    const navigate = useNavigate()
+    const params = (r: PreJoinRow) => ({ id: String(investor.id), vehicle: String(r.vehicle), month: r.month })
+    const open = (r: PreJoinRow) => navigate({ to: "/investor-royxati/$id/$vehicle/$month", params: params(r) })
     const rows = investor.pre_join ?? []
     if (!rows.length) return null
     const kind = (k: string) => (k === "trailer" ? t("investor_ledger.pre_trailer", { defaultValue: "Tirkama" }) : t("investor_ledger.pre_truck", { defaultValue: "Mashina" }))
     return (
         <Card className="min-w-0">
             <CardContent className="overflow-x-auto p-0">
-                <div className="px-4 pb-2 pt-3">
-                    <h2 className="text-base font-semibold">{t("investor_ledger.pre_title", { defaultValue: "Ulushga qo'shilguncha" })}</h2>
-                    <p className="text-sm text-muted-foreground">
-                        {t("investor_ledger.pre_hint", { defaultValue: "Investorlar ro'yxatiga kirguncha topgan foydasi yoki zarari. Faqat egasining balansiga o'tadi." })}
-                    </p>
-                </div>
+                <h2 className="px-4 pb-2 pt-3 text-base font-semibold">{t("investor_ledger.pre_title", { defaultValue: "Ulushga qo'shilguncha" })}</h2>
                 <table className="w-full min-w-[820px]">
                     <thead className="border-y bg-muted/50">
                         <tr>
@@ -39,9 +38,11 @@ export const PreJoinCard = ({ investor }: { investor: LedgerDetail }) => {
                     </thead>
                     <tbody className="divide-y">
                         {rows.map((r) => (
-                            <tr key={`${r.vehicle}-${r.month}`}>
+                            <tr key={`${r.vehicle}-${r.month}`} className="cursor-pointer hover:bg-muted/50" onClick={() => open(r)}>
                                 <td className={cn(td, "whitespace-nowrap")}>
-                                    <span className="font-medium">{r.plate}</span>
+                                    <Link to="/investor-royxati/$id/$vehicle/$month" params={params(r)} onClick={(e) => e.stopPropagation()} className="font-medium hover:text-primary hover:underline">
+                                        {r.plate}
+                                    </Link>
                                     <span className="ml-2 text-xs text-muted-foreground">{kind(r.kind)}</span>
                                 </td>
                                 <td className={cn(td, "whitespace-nowrap")}>{label(r.month)}</td>
@@ -56,11 +57,6 @@ export const PreJoinCard = ({ investor }: { investor: LedgerDetail }) => {
                             <tr key={`${d.month}-${d.target}`}>
                                 <td className={cn(td, "font-medium")} colSpan={4}>
                                     {t("investor_ledger.pre_to_balance", { defaultValue: "{{month}} balansiga o'tdi", month: label(d.target) })}
-                                    {num(d.office) > 0 && (
-                                        <span className="ml-2 text-xs font-normal text-muted-foreground">
-                                            {t("investor_ledger.pre_office", { defaultValue: "{{net}} − ofis 10% ({{office}})", net: amountText(d.net), office: amountText(d.office) })}
-                                        </span>
-                                    )}
                                 </td>
                                 <td className={cn(td, sum, "text-base font-bold", tone(d.amount))}>{signed(d.amount)}</td>
                             </tr>

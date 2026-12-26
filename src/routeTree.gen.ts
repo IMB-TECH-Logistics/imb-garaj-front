@@ -184,6 +184,9 @@ const MainKontragentlarIdMonthLazyImport = createFileRoute(
 const MainSettingsUsersCreateIndexLazyImport = createFileRoute(
   '/_main/_settings/users/create/',
 )()
+const MainInvestorRoyxatiIdVehicleMonthLazyImport = createFileRoute(
+  '/_main/investor-royxati/$id/$vehicle/$month',
+)()
 const MainSettingsUsersIdEditLazyImport = createFileRoute(
   '/_main/_settings/users/$id/edit',
 )()
@@ -757,6 +760,16 @@ const MainTripTripParentIdIndexRoute = MainTripTripParentIdIndexImport.update({
   getParentRoute: () => MainRoute,
 } as any)
 
+const MainInvestorRoyxatiIdVehicleMonthLazyRoute =
+  MainInvestorRoyxatiIdVehicleMonthLazyImport.update({
+    path: '/investor-royxati/$id/$vehicle/$month',
+    getParentRoute: () => MainRoute,
+  } as any).lazy(() =>
+    import('./routes/_main/investor-royxati/$id_.$vehicle.$month.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+
 const MainSettingsUsersIdEditLazyRoute =
   MainSettingsUsersIdEditLazyImport.update({
     path: '/users/$id/edit',
@@ -1318,6 +1331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainSettingsUsersIdEditLazyImport
       parentRoute: typeof MainImport
     }
+    '/_main/investor-royxati/$id/$vehicle/$month': {
+      id: '/_main/investor-royxati/$id/$vehicle/$month'
+      path: '/investor-royxati/$id/$vehicle/$month'
+      fullPath: '/investor-royxati/$id/$vehicle/$month'
+      preLoaderRoute: typeof MainInvestorRoyxatiIdVehicleMonthLazyImport
+      parentRoute: typeof MainImport
+    }
     '/_main/_trip/trip/$parentId/': {
       id: '/_main/_trip/trip/$parentId/'
       path: '/trip/$parentId'
@@ -1431,6 +1451,7 @@ interface MainRouteChildren {
   MainManagersPetrolStationsVehiclePlateRoute: typeof MainManagersPetrolStationsVehiclePlateRoute
   MainTripTripParentIdChildIdRoute: typeof MainTripTripParentIdChildIdRoute
   MainSettingsUsersIdEditLazyRoute: typeof MainSettingsUsersIdEditLazyRoute
+  MainInvestorRoyxatiIdVehicleMonthLazyRoute: typeof MainInvestorRoyxatiIdVehicleMonthLazyRoute
   MainTripTripParentIdIndexRoute: typeof MainTripTripParentIdIndexRoute
   MainSettingsUsersCreateIndexLazyRoute: typeof MainSettingsUsersCreateIndexLazyRoute
 }
@@ -1518,6 +1539,8 @@ const MainRouteChildren: MainRouteChildren = {
     MainManagersPetrolStationsVehiclePlateRoute,
   MainTripTripParentIdChildIdRoute: MainTripTripParentIdChildIdRoute,
   MainSettingsUsersIdEditLazyRoute: MainSettingsUsersIdEditLazyRoute,
+  MainInvestorRoyxatiIdVehicleMonthLazyRoute:
+    MainInvestorRoyxatiIdVehicleMonthLazyRoute,
   MainTripTripParentIdIndexRoute: MainTripTripParentIdIndexRoute,
   MainSettingsUsersCreateIndexLazyRoute: MainSettingsUsersCreateIndexLazyRoute,
 }
@@ -1599,6 +1622,7 @@ export interface FileRoutesByFullPath {
   '/trip/$parentId/$childId': typeof MainTripTripParentIdChildIdRoute
   '/haydovchilar/$id/aylanma/$tripId': typeof MainHaydovchilarIdAylanmaTripIdRoute
   '/users/$id/edit': typeof MainSettingsUsersIdEditLazyRoute
+  '/investor-royxati/$id/$vehicle/$month': typeof MainInvestorRoyxatiIdVehicleMonthLazyRoute
   '/trip/$parentId': typeof MainTripTripParentIdIndexRoute
   '/users/create': typeof MainSettingsUsersCreateIndexLazyRoute
 }
@@ -1677,6 +1701,7 @@ export interface FileRoutesByTo {
   '/trip/$parentId/$childId': typeof MainTripTripParentIdChildIdRoute
   '/haydovchilar/$id/aylanma/$tripId': typeof MainHaydovchilarIdAylanmaTripIdRoute
   '/users/$id/edit': typeof MainSettingsUsersIdEditLazyRoute
+  '/investor-royxati/$id/$vehicle/$month': typeof MainInvestorRoyxatiIdVehicleMonthLazyRoute
   '/trip/$parentId': typeof MainTripTripParentIdIndexRoute
   '/users/create': typeof MainSettingsUsersCreateIndexLazyRoute
 }
@@ -1758,6 +1783,7 @@ export interface FileRoutesById {
   '/_main/_trip/trip/$parentId/$childId': typeof MainTripTripParentIdChildIdRoute
   '/_main/haydovchilar/$id/aylanma/$tripId': typeof MainHaydovchilarIdAylanmaTripIdRoute
   '/_main/_settings/users/$id/edit': typeof MainSettingsUsersIdEditLazyRoute
+  '/_main/investor-royxati/$id/$vehicle/$month': typeof MainInvestorRoyxatiIdVehicleMonthLazyRoute
   '/_main/_trip/trip/$parentId/': typeof MainTripTripParentIdIndexRoute
   '/_main/_settings/users/create/': typeof MainSettingsUsersCreateIndexLazyRoute
 }
@@ -1839,6 +1865,7 @@ export interface FileRouteTypes {
     | '/trip/$parentId/$childId'
     | '/haydovchilar/$id/aylanma/$tripId'
     | '/users/$id/edit'
+    | '/investor-royxati/$id/$vehicle/$month'
     | '/trip/$parentId'
     | '/users/create'
   fileRoutesByTo: FileRoutesByTo
@@ -1916,6 +1943,7 @@ export interface FileRouteTypes {
     | '/trip/$parentId/$childId'
     | '/haydovchilar/$id/aylanma/$tripId'
     | '/users/$id/edit'
+    | '/investor-royxati/$id/$vehicle/$month'
     | '/trip/$parentId'
     | '/users/create'
   id:
@@ -1995,6 +2023,7 @@ export interface FileRouteTypes {
     | '/_main/_trip/trip/$parentId/$childId'
     | '/_main/haydovchilar/$id/aylanma/$tripId'
     | '/_main/_settings/users/$id/edit'
+    | '/_main/investor-royxati/$id/$vehicle/$month'
     | '/_main/_trip/trip/$parentId/'
     | '/_main/_settings/users/create/'
   fileRoutesById: FileRoutesById
@@ -2105,6 +2134,7 @@ export const routeTree = rootRoute
         "/_main/_managers/petrol-stations/vehicle/$plate",
         "/_main/_trip/trip/$parentId/$childId",
         "/_main/_settings/users/$id/edit",
+        "/_main/investor-royxati/$id/$vehicle/$month",
         "/_main/_trip/trip/$parentId/",
         "/_main/_settings/users/create/"
       ]
@@ -2403,6 +2433,10 @@ export const routeTree = rootRoute
     },
     "/_main/_settings/users/$id/edit": {
       "filePath": "_main/_settings/users/$id/edit.lazy.tsx",
+      "parent": "/_main"
+    },
+    "/_main/investor-royxati/$id/$vehicle/$month": {
+      "filePath": "_main/investor-royxati/$id_.$vehicle.$month.lazy.tsx",
       "parent": "/_main"
     },
     "/_main/_trip/trip/$parentId/": {
