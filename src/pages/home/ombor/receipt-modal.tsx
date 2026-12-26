@@ -6,8 +6,10 @@ import { RECEIPT_EDIT_MODAL_KEY, RECEIPT_MODAL_KEY, useReceiptForm } from "./use
 
 export { RECEIPT_EDIT_MODAL_KEY, RECEIPT_MODAL_KEY }
 
-const ReceiptForm = ({ receiptId }: { receiptId?: number | undefined }) => {
-    const r = useReceiptForm(receiptId)
+type Props = { receiptId?: number | undefined; initialProduct?: number | undefined }
+
+const ReceiptForm = ({ receiptId, initialProduct }: Props) => {
+    const r = useReceiptForm(receiptId, initialProduct)
     const { t } = r
 
     return (
@@ -57,7 +59,7 @@ const ReceiptForm = ({ receiptId }: { receiptId?: number | undefined }) => {
     )
 }
 
-const ReceiptModal = ({ receiptId }: { receiptId?: number | undefined }) => {
+const ReceiptModal = ({ receiptId, initialProduct }: Props) => {
     const { t } = useTranslation()
     if (receiptId !== undefined) {
         return (
@@ -76,7 +78,7 @@ const ReceiptModal = ({ receiptId }: { receiptId?: number | undefined }) => {
             title={t("wh.receipt.title")}
             size="max-w-5xl"
         >
-            <ReceiptForm />
+            <ReceiptForm initialProduct={initialProduct} />
         </Modal>
     )
 }

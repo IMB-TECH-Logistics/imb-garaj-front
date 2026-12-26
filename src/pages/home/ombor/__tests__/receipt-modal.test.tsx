@@ -91,6 +91,10 @@ describe("ReceiptModal (CLEAN-44 H19)", () => {
         expect(clean(container.innerHTML)).toMatchSnapshot()
         expect({ order: state.order, gets: state.gets, values: form().getValues() }).toMatchSnapshot()
     })
+    it("create: initialProduct berilsa mahsulot tanlangan qator bilan ochiladi", () => {
+        render(<ReceiptModal initialProduct={1} />)
+        expect((form().getValues() as { lines: unknown[] }).lines).toEqual([{ product: 1, quantity: "1", unit_price: "", factory_numbers: [] }])
+    })
     it("edit receiptId=0: forma ko'rsatilmaydi", () => {
         const { container } = mount(0)
         expect(clean(container.innerHTML)).toMatchSnapshot()

@@ -21,6 +21,10 @@ export default tseslint.config(
         linterOptions: { reportUnusedDisableDirectives: 'off' },
         rules: {
             'react-hooks/rules-of-hooks': 'error',
+            'no-restricted-syntax': ['error', {
+                selector: 'TemplateLiteral > CallExpression[callee.name=/^formatMoney$/]',
+                message: 'formatMoney JSX qaytaradi, matn ichida "[object Object]" chiqadi. formatMoneyText ishlating.',
+            }],
             'react-hooks/exhaustive-deps': 'warn',
             '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
             // Existing-code noise: kept off to avoid mass changes (any: 0 (CLEAN-40 yopildi), qoida error).

@@ -20,7 +20,7 @@ import { buildReceiptPayload, isUsedPriceChanged, paidOf, receiptResolver, recei
 export const RECEIPT_MODAL_KEY = "wh-receipt"
 export const RECEIPT_EDIT_MODAL_KEY = "wh-receipt-edit"
 
-export const useReceiptForm = (receiptId?: number | undefined) => {
+export const useReceiptForm = (receiptId?: number | undefined, initialProduct?: number | undefined) => {
     const { t } = useTranslation()
     const queryClient = useQueryClient()
     const { closeModal } = useModal(
@@ -46,7 +46,14 @@ export const useReceiptForm = (receiptId?: number | undefined) => {
     })
 
     const form = useForm<FormValues>({
-        defaultValues: { date: todayISO(), comment: "", price_fix_reason: "", lines: [], supplier: "", paid_now: "" },
+        defaultValues: {
+            date: todayISO(),
+            comment: "",
+            price_fix_reason: "",
+            lines: initialProduct ? [{ ...emptyLine(), product: initialProduct }] : [],
+            supplier: "",
+            paid_now: "",
+        },
         resolver: receiptResolver(t),
     })
     const { control, handleSubmit } = form

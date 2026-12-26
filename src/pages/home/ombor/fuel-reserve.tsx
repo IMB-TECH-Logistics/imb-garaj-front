@@ -2,15 +2,19 @@ import { StatCard } from "@/pages/home/bank/bank-parts"
 import { ParamCombobox } from "@/components/as-params/combobox"
 import ParamDateRange from "@/components/as-params/date-picker-range"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { DataTable } from "@/components/ui/datatable"
 import { WAREHOUSE_FUEL_RESERVE, WAREHOUSE_FUEL_RESERVE_MOVES } from "@/constants/api-endpoints"
+import { useHasAction, useWarehouseOwner } from "@/constants/useUser"
 import { useGet } from "@/hooks/useGet"
-import { formatMoney } from "@/lib/format-money"
+import { useModal } from "@/hooks/useModal"
+import { formatMoney, formatMoneyText } from "@/lib/format-money"
 import { useSearch } from "@tanstack/react-router"
-import { Fuel, Wallet } from "lucide-react"
+import { Fuel, Plus, Wallet } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useFuelMoveCols, useFuelProductCols } from "./fuel-reserve-cols"
 import type { FuelMovesResponse, FuelReserveResponse } from "./fuel-reserve-types"
+import ReceiptModal, { RECEIPT_MODAL_KEY } from "./receipt-modal"
 import type { OmborSearchParams } from "./types"
 
 type FuelSearch = OmborSearchParams & { vehicle?: number | undefined }
@@ -36,6 +40,11 @@ const FuelReserve = () => {
         params: { model_name: "vehicle" },
     })
 
+    const isOwner = useWarehouseOwner()
+    const hasControl = useHasAction("warehouse_control")
+    const canReceive = isOwner && hasControl
+    const { openModal: openReceipt } = useModal(RECEIPT_MODAL_KEY)
+
     const productCols = useFuelProductCols()
     const moveCols = useFuelMoveCols()
     const unit = reserve?.products[0]?.unit ?? ""
@@ -48,13 +57,13 @@ const FuelReserve = () => {
                     icon={<Fuel size={20} />}
                     tone="bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
                     label={t("wh.fuel.total_qty")}
-                    value={`${formatMoney(reserve?.total_qty ?? 0)} ${unit}`}
+                    value={`${formatMoneyText(reserve?.total_qty ?? 0)} ${unit}`}
                 />
                 <StatCard
                     icon={<Wallet size={20} />}
                     tone="bg-primary/10 text-primary"
                     label={t("wh.fuel.total_value")}
-                    value={`${formatMoney(reserve?.total_value ?? 0)} ${t("page.som")}`}
+                    value={`${formatMoneyText(reserve?.total_value ?? 0)} ${t("page.som")}`}
                 />
             </div>
 
@@ -65,9 +74,16 @@ const FuelReserve = () => {
                 data={reserve?.products}
                 className="min-w-[560px]"
                 head={
-                    <div className="flex items-center gap-2 mb-3">
-                        <h1 className="text-lg">{t("wh.fuel.title")}</h1>
-                        <Badge>{reserve?.products.length ?? 0}</Badge>
+                    <div className="flex justify-between items-center gap-3 mb-3 flex-wrap">
+                        <div className="flex items-center gap-2">
+                            <h1 className="text-lg">{t("wh.fuel.title")}</h1>
+                            <Badge>{reserve?.products.length ?? 0}</Badge>
+                        </div>
+                        {canReceive && (
+                            <Button icon={<Plus size={16} />} onClick={openReceipt}>
+                                {t("wh.receipt.title")}
+                            </Button>
+                        )}
                     </div>
                 }
             />
@@ -140,6 +156,8 @@ const FuelReserve = () => {
                     </div>
                 }
             />
+
+            {canReceive && <ReceiptModal initialProduct={reserve?.products[0]?.id} />}
         </div>
     )
 }
